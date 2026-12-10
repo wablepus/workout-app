@@ -5,8 +5,10 @@ import rulesJson from '../../data/rules.json'
 import type { Exercise, Limitation, Rules, Workout } from '../core/types'
 import { db } from './db'
 import { defaultGym, defaultHome, defaultLimitations } from './defaults'
-import { closeStaleSession, deleteSession, deleteSet, finishSession, logSet, rebuildDerived, restoreExercise, skipExercise, startSession, swapExercise } from './repo'
-import { prescribe } from '../core/generator'
+import { abandonSession, addExerciseToSession, addedOrder, closeStaleSession, deleteFinishedSet, deleteSession, deleteSet, finishSession, hideExercise, loadExerciseLogData, logSet, rebuildDerived, removeEmptyExercise, restoreExercise, restorePref, revertSwap, savePref, skipExercise, startSession, swapExercise, unhideExercise, updateFinishedSet } from './repo'
+import { buildCorrective, buildPool, prescribe } from '../core/generator'
+import { nextTarget } from '../core/session'
+import { exerciseLog } from '../core/progress'
 
 const exercises = (exercisesJson as unknown as { exercises: Exercise[] }).exercises
 const rules = rulesJson as unknown as Rules
@@ -210,5 +212,173 @@ describe('undo during a workout', () => {
     await swapExercise(se, curl, prescribe(curl, home, undefined, rules))
     await restoreExercise(se.id)
     expect((await db.sessionExercises.get(se.id))!.status).toBe('swapped')
+  })
+})
+
+describe('undo of swap and add during a workout', () => {
+  it('undo of a swap in place puts the original exercise back', async () => {
+    const id = await startSession(workout(), byId, 'manual')
+    const se = (await db.sessionExercises.where('sessionId').equals(id).first())!
+    const newId = await swapExercise(se, curl, prescribe(curl, home, undefined, rules))
+    expect(await revertSwap(se, newId)).toBe(true)
+    const back = (await db.sessionExercises.get(se.id))!
+    expect(back.exerciseId).toBe(row.id)
+    expect(back.prescription).toEqual(se.prescription)
+    expect(back.swappedFromExerciseId).toBeUndefined()
+  })
+
+  it('undo of a swap after logged sets removes the new row and keeps the old sets', async () => {
+    const id = await startSession(workout(), byId, 'manual')
+    const se = (await db.sessionExercises.where('sessionId').equals(id).first())!
+    await logSet(se, { loadKg: 8, reps: 10, holdSec: null, rir: 2 })
+    const before = (await db.sessionExercises.get(se.id))!
+    const newId = await swapExercise(before, curl, prescribe(curl, home, undefined, rules))
+    expect(await revertSwap(before, newId)).toBe(true)
+    expect(await db.sessionExercises.get(newId)).toBeUndefined()
+    expect((await db.sessionExercises.get(se.id))!.status).toBe('done')
+    expect(await db.setLogs.where('sessionExerciseId').equals(se.id).count()).toBe(1)
+  })
+
+  it('undo of a swap is refused once a set is logged on the new exercise', async () => {
+    const id = await startSession(workout(), byId, 'manual')
+    const se = (await db.sessionExercises.where('sessionId').equals(id).first())!
+    const newId = await swapExercise(se, curl, prescribe(curl, home, undefined, rules))
+    await logSet((await db.sessionExercises.get(newId))!, { loadKg: 8, reps: 10, holdSec: null, rir: 2 })
+    expect(await revertSwap(se, newId)).toBe(false)
+    expect((await db.sessionExercises.get(newId))!.exerciseId).toBe(curl.id)
+  })
+
+  it('an added exercise can be removed again only while it has no sets', async () => {
+    const id = await startSession(workout(), byId, 'manual')
+    const a = await addExerciseToSession(id, curl, prescribe(curl, home, undefined, rules))
+    expect((await db.sessionExercises.get(a))!.exerciseId).toBe(curl.id)
+    expect(await removeEmptyExercise(a)).toBe(true)
+    expect(await db.sessionExercises.get(a)).toBeUndefined()
+    const b = await addExerciseToSession(id, curl, prescribe(curl, home, undefined, rules))
+    await logSet((await db.sessionExercises.get(b))!, { loadKg: 8, reps: 10, holdSec: null, rir: 2 })
+    expect(await removeEmptyExercise(b)).toBe(false)
+    expect(await db.sessionExercises.get(b)).toBeDefined()
+  })
+})
+
+describe('hidden exercises ("Neponúkať tento cvik") and the sensitive wrist', () => {
+  it('hiding bans the exercise with the reason and date, keeps the own note, clears the favourite and can be undone', async () => {
+    await db.exercisePrefs.put({ exerciseId: row.id, favorite: true, banned: false, note: 'sedadlo na 4', updatedAt: '2026-01-01T00:00:00Z' })
+    const prev = await hideExercise(row.id, 'wrist_pain')
+    const p = (await db.exercisePrefs.get(row.id))!
+    expect(p).toMatchObject({ banned: true, favorite: false, note: 'sedadlo na 4', bannedReason: 'wrist_pain' })
+    expect(p.bannedAt).toBeTruthy()
+    const prefs = Object.fromEntries((await db.exercisePrefs.toArray()).map((x) => [x.exerciseId, x]))
+    expect(buildPool(exercises, home, [], prefs, rules).some((e) => e.ex.id === row.id)).toBe(false)
+    await restorePref(row.id, prev)
+    expect(await db.exercisePrefs.get(row.id)).toEqual(prev)
+  })
+  it('undo of hiding an exercise without a preference removes the row', async () => {
+    const prev = await hideExercise(curl.id, 'swap')
+    expect(prev).toBeUndefined()
+    expect((await db.exercisePrefs.get(curl.id))!.bannedReason).toBe('swap')
+    await restorePref(curl.id, prev)
+    expect(await db.exercisePrefs.get(curl.id)).toBeUndefined()
+  })
+  it('cancelling ("Zrušiť") offers the exercise again and forgets the reason', async () => {
+    await hideExercise(row.id, 'wrist_pain')
+    await unhideExercise(row.id)
+    const p = (await db.exercisePrefs.get(row.id))!
+    expect(p.banned).toBe(false)
+    expect(p.bannedReason).toBeUndefined()
+    expect(p.bannedAt).toBeUndefined()
+    await unhideExercise('not-there') // nothing to cancel
+    expect(await db.exercisePrefs.get('not-there')).toBeUndefined()
+  })
+  it('a workout started with "Dnes citlivé zápästie" keeps the flag for swaps', async () => {
+    const id = await startSession({ ...workout(), sensitiveWrist: true }, byId, 'manual')
+    expect((await db.workoutSessions.get(id))!.sensitiveWrist).toBe(true)
+    await abandonSession(id)
+    const plain = await startSession(workout(), byId, 'manual')
+    expect((await db.workoutSessions.get(plain))!.sensitiveWrist).toBeUndefined()
+  })
+})
+
+describe('phase B2: added exercise order, editing a finished workout, preferences, exercise log', () => {
+  const withCorrective = (): Workout => ({ ...workout(), corrective: buildCorrective(rules, defaultLimitations().map((l): Limitation => ({ ...l, status: 'active' })), exercises, home, {}) })
+
+  it('an added exercise goes before the corrective block, a second one after the first; without a block it is appended', async () => {
+    const id = await startSession(withCorrective(), byId, 'manual')
+    const a = await addExerciseToSession(id, curl, prescribe(curl, home, undefined, rules))
+    const b = await addExerciseToSession(id, byId.get('dumbbell-floor-press')!, prescribe(byId.get('dumbbell-floor-press')!, home, undefined, rules))
+    const rows = (await db.sessionExercises.where('sessionId').equals(id).sortBy('order'))
+    expect(rows.length).toBeGreaterThan(3)
+    expect(rows.map((r) => r.id).slice(0, 3)).toEqual([rows[0].id, a, b])
+    expect(rows.slice(3).every((r) => r.isCorrective)).toBe(true)
+    expect(nextTarget(rows, [])!.item.exerciseId).toBe(row.id)
+    await abandonSession(id)
+    const plain = await startSession(workout(), byId, 'manual')
+    const c = await addExerciseToSession(plain, curl, prescribe(curl, home, undefined, rules))
+    expect((await db.sessionExercises.get(c))!.order).toBe(1)
+    expect(addedOrder([{ order: 0, isCorrective: true }, { order: 1, isCorrective: true }])).toBe(2) // a standalone corrective block: appended
+  })
+
+  it('editing a set of a finished workout rebuilds progression, records and the workout summary', async () => {
+    const a = await startSession(workout(), byId, 'manual')
+    const sa = (await db.sessionExercises.where('sessionId').equals(a).first())!
+    for (let i = 0; i < 3; i++) await logSet(sa, { loadKg: 5.5, reps: 10, holdSec: null, rir: 2 })
+    await finishSession(a, ctx)
+    const b = await startSession(workout(), byId, 'manual')
+    const sb = (await db.sessionExercises.where('sessionId').equals(b).first())!
+    const logs = []
+    for (let i = 0; i < 3; i++) logs.push(await logSet(sb, { loadKg: 8, reps: 10, holdSec: null, rir: 2 }))
+    await finishSession(b, ctx)
+    expect((await db.exerciseState.get(row.id))!.bestLoadKg).toBe(8)
+    expect((await db.workoutSessions.get(b))!.summary!.prs.length).toBe(1)
+    // a typo: the weight was 10,5 kg, not 8
+    await updateFinishedSet(logs[0].id, { loadKg: 10.5 }, ctx)
+    const st = (await db.exerciseState.get(row.id))!
+    expect(st.bestLoadKg).toBe(10.5)
+    expect(st.lastLoadKg).toBe(10.5)
+    const s = (await db.workoutSessions.get(b))!
+    expect(s.summary!.totalVolumeKg).toBe(Math.round((10.5 + 8 + 8) * 10))
+    expect(s.summary!.prs.join(' ')).toMatch(/10,5 kg/)
+    expect((await db.personalRecords.where('exerciseId').equals(row.id).toArray()).some((r) => r.type === 'load' && r.value === 10.5)).toBe(true)
+    // the other way back: the record goes away again
+    await updateFinishedSet(logs[0].id, { loadKg: 5.5 }, ctx)
+    expect((await db.exerciseState.get(row.id))!.bestLoadKg).toBe(8)
+  })
+
+  it('deleting the last set of an exercise in a finished workout marks it skipped and rebuilds', async () => {
+    const a = await startSession(workout(), byId, 'manual')
+    const sa = (await db.sessionExercises.where('sessionId').equals(a).first())!
+    const log = await logSet(sa, { loadKg: 8, reps: 10, holdSec: null, rir: 2 })
+    await finishSession(a, ctx)
+    expect(await db.exerciseState.get(row.id)).toBeDefined()
+    await deleteFinishedSet(log.id, ctx)
+    expect((await db.sessionExercises.get(sa.id))!.status).toBe('skipped')
+    expect(await db.exerciseState.get(row.id)).toBeUndefined()
+    expect((await db.workoutSessions.get(a))!.summary!.totalVolumeKg).toBe(0)
+  })
+
+  it('saving a note or a favourite keeps the rest of the preference; a favourite is offered again; an empty note is removed', async () => {
+    await hideExercise(row.id, 'wrist_pain')
+    await savePref(row.id, { note: '  sedadlo na 4 ' })
+    expect(await db.exercisePrefs.get(row.id)).toMatchObject({ banned: true, bannedReason: 'wrist_pain', note: 'sedadlo na 4' })
+    await savePref(row.id, { favorite: true })
+    const p = (await db.exercisePrefs.get(row.id))!
+    expect(p).toMatchObject({ favorite: true, banned: false, note: 'sedadlo na 4' })
+    expect(p.bannedReason).toBeUndefined()
+    await savePref(row.id, { note: '' })
+    expect((await db.exercisePrefs.get(row.id))!.note).toBeUndefined()
+    await savePref(curl.id, { note: 'úzky úchop' })
+    expect(await db.exercisePrefs.get(curl.id)).toMatchObject({ favorite: false, banned: false, note: 'úzky úchop' })
+  })
+
+  it('the exercise log data feeds "Moje tréningy"', async () => {
+    for (const load of [5.5, 8]) {
+      const id = await startSession(workout(), byId, 'manual')
+      const se = (await db.sessionExercises.where('sessionId').equals(id).first())!
+      await logSet(se, { loadKg: load, reps: 10, holdSec: null, rir: 2 })
+      await finishSession(id, ctx)
+    }
+    const d = await loadExerciseLogData([row.id])
+    const log = exerciseLog(row.id, d.sessions, d.items, d.sets)
+    expect(log.map((e) => [e.best.loadKg, e.trend])).toEqual([[8, 'up'], [5.5, null]])
   })
 })

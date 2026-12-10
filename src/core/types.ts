@@ -44,6 +44,8 @@ export interface Rules {
   volume: { directSet: number; indirectSet: number; hardSetMaxRir: number; weeklyTarget: number[]; weeklyMinimum: number; perSessionSoftCap: number }
   recovery: { minHoursSameMuscle: number; returnAfterDaysOff: number; returnRirBonus: number }
   time: { workSecDefault: number; transitionSec: number; generalWarmupSec: number }
+  /** specific warm-up before the first heavy exercise of a muscle group (R04): set i has its reps and a share of the work load in % */
+  warmupSpecific: { sets: { reps: number | number[]; pctWorkLoad: number | number[] }[]; homeLightLoadSets: number[] }
   progression: { stepPctMax: number; maxSets: number; dropAfterLowSessions: number; plateauSessions: number }
   supersets: { antagonistPairs: string[][]; allowUpperLower: boolean }
   wrist: { quadrupedExercises: string[] }
@@ -100,7 +102,9 @@ export interface Profile {
   updatedAt: string
 }
 
-export interface ExercisePref { exerciseId: string; favorite: boolean; banned: boolean; note?: string; updatedAt: string }
+/** Why an exercise is not offered: hidden after wrist pain or from the swap sheet; none = banned in the exercise list. */
+export type BanReason = 'wrist_pain' | 'swap'
+export interface ExercisePref { exerciseId: string; favorite: boolean; banned: boolean; note?: string; bannedReason?: BanReason; bannedAt?: string; updatedAt: string }
 
 // ---------- workout
 export interface Rx {
@@ -142,6 +146,12 @@ export interface Workout {
   applied: string[]        // shortening steps
   dropped: string[]        // exercises dropped due to time
   warning?: string
+  /** "Dnes citlivé zápästie": no exercise with wrist load or support on the hands in this workout (swaps included) */
+  sensitiveWrist?: boolean
+  /** why this workout was suggested ("Navrhni mi tréning", "Zopakovať tréning"), shown in the preview */
+  reason?: string
+  /** "Zopakovať tréning": the finished workout this plan repeats (the preview offers no "Znova" for it) */
+  repeatOf?: string
 }
 
 export interface ExerciseState {
@@ -192,6 +202,8 @@ export interface WorkoutSession {
   warmupGeneral: boolean
   corrective: { included: boolean; done: boolean }
   movedPatterns?: string[]
+  /** started with "Dnes citlivé zápästie": swaps and added exercises keep the same filter */
+  sensitiveWrist?: boolean
   note?: string
   summary?: { durationMin: number; totalVolumeKg: number; hardSets: Record<string, number>; prs: string[] }
   updatedAt: string

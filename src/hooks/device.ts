@@ -1,6 +1,6 @@
-// Device: the screen stays on during a workout (Screen Wake Lock), sound and vibration at the end of a rest.
+// Device: the screen stays on during a workout (Screen Wake Lock), sound and vibration at the end of a rest, online state.
 // Limitations (R02): on a hidden page Chrome throttles timers and vibration does not work, so only an alert with the app open is reliable.
-import { useEffect } from 'react'
+import { useEffect, useState } from 'react'
 
 export function useWakeLock(enabled: boolean): void {
   useEffect(() => {
@@ -31,3 +31,14 @@ export function beep(ctx: AudioContext, times = 2): void {
 }
 
 export const vibrate = (pattern: number | number[]): void => { try { navigator.vibrate?.(pattern) } catch { /* not supported */ } }
+
+/** Whether the browser reports a network connection (links such as the video search need it). */
+export function useOnline(): boolean {
+  const [online, setOnline] = useState(() => typeof navigator === 'undefined' || navigator.onLine)
+  useEffect(() => {
+    const on = () => setOnline(true), off = () => setOnline(false)
+    window.addEventListener('online', on); window.addEventListener('offline', off)
+    return () => { window.removeEventListener('online', on); window.removeEventListener('offline', off) }
+  }, [])
+  return online
+}

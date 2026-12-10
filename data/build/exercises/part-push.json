@@ -68,14 +68,14 @@
    "Vytlač sa späť do vystretých paží. Čím nižšia plocha, tým ťažší cvik."
   ],
   "commonMistakes": [
-   "Prepadnuté boky, trup stráca napätie (NASM).",
-   "Trhané pohyby a švih (NASM).",
-   "Lakte príliš roztiahnuté do strán, čo zvyšuje záťaž ramien (NASM).",
-   "Neúplný rozsah pohybu pri zvýšených rukách (NASM).",
-   "Nadmerný náklon dopredu, ktorý presúva záťaž na ramená a triceps (NASM)."
+   "Prepadnuté boky, trup stráca napätie.",
+   "Trhané pohyby a švih.",
+   "Lakte príliš roztiahnuté do strán, čo zvyšuje záťaž ramien.",
+   "Neúplný rozsah pohybu pri zvýšených rukách.",
+   "Nadmerný náklon dopredu, ktorý presúva záťaž na ramená a triceps."
   ],
   "safety": [
-   "Kľuky zaťažujú zápästia; úchop rukovätí (podpery alebo jednoručky) túto záťaž zmierňuje (ACE). Neutrálne zápästie rozkladá sily v zápästí priaznivejšie ako záklon (Polovinets 2018)."
+   "Kľuky zaťažujú zápästia; úchop rukovätí (podpery alebo jednoručky) túto záťaž zmierňuje. Neutrálne zápästie rozkladá sily v zápästí priaznivejšie ako záklon (Polovinets 2018)."
   ],
   "media": {
    "images": [
@@ -188,14 +188,14 @@
    "Vytlač sa späť do vystretých paží, akoby si odtláčal zem."
   ],
   "commonMistakes": [
-   "Prepadnuté boky, trup stráca napätie (NASM); rovnako chybou je vytŕčanie bokov hore (ACE).",
-   "Trhané pohyby a švih namiesto kontroly (NASM).",
-   "Lakte príliš roztiahnuté do strán, čo zvyšuje záťaž ramien (NASM).",
-   "Neúplný rozsah pohybu (NASM).",
-   "Nadmerný náklon dopredu, ktorý presúva záťaž na ramená a triceps (NASM)."
+   "Prepadnuté boky, trup stráca napätie; rovnako chybou je vytŕčanie bokov hore.",
+   "Trhané pohyby a švih namiesto kontroly.",
+   "Lakte príliš roztiahnuté do strán, čo zvyšuje záťaž ramien.",
+   "Neúplný rozsah pohybu.",
+   "Nadmerný náklon dopredu, ktorý presúva záťaž na ramená a triceps."
   ],
   "safety": [
-   "Kľuky zaťažujú zápästia; úchop rukovätí (podpery alebo jednoručky) túto záťaž zmierňuje (ACE). Neutrálne zápästie rozkladá sily v zápästí priaznivejšie ako záklon (Polovinets 2018)."
+   "Kľuky zaťažujú zápästia; úchop rukovätí (podpery alebo jednoručky) túto záťaž zmierňuje. Neutrálne zápästie rozkladá sily v zápästí priaznivejšie ako záklon (Polovinets 2018)."
   ],
   "media": {
    "images": [
@@ -315,14 +315,14 @@
    "Vytlač sa späť hore. Vyššie nohy znamenajú väčšiu záťaž hornej časti hrudníka a ramien."
   ],
   "commonMistakes": [
-   "Prepadnuté boky (NASM).",
-   "Trhané pohyby a švih (NASM).",
-   "Lakte príliš roztiahnuté do strán (NASM).",
-   "Nadmerný náklon dopredu, ktorý presúva záťaž z hrudníka (NASM).",
-   "Príliš rýchle zvyšovanie výšky podložky (NASM)."
+   "Prepadnuté boky.",
+   "Trhané pohyby a švih.",
+   "Lakte príliš roztiahnuté do strán.",
+   "Nadmerný náklon dopredu, ktorý presúva záťaž z hrudníka.",
+   "Príliš rýchle zvyšovanie výšky podložky."
   ],
   "safety": [
-   "Začni s nízkym vyvýšením nôh (asi 15 až 30 cm) a zvyšuj ho postupne; vyššie nohy prudko zvyšujú obtiažnosť (NASM)."
+   "Začni s nízkym vyvýšením nôh (asi 15 až 30 cm) a zvyšuj ho postupne; vyššie nohy prudko zvyšujú obtiažnosť."
   ],
   "media": {
    "images": [
@@ -434,7 +434,7 @@
    "Príliš hlboké spúšťanie, ktoré preťažuje ramená (Fitness Volt).",
    "Prepadnuté boky alebo hlava, strata rovnej línie tela (Fitness Volt).",
    "Ohýbanie zápästí namiesto neutrálnej polohy (Fitness Volt).",
-   "Lakte príliš roztiahnuté do strán (NASM)."
+   "Lakte príliš roztiahnuté do strán."
   ],
   "safety": [
    "Väčší rozsah pohybu viac zaťažuje ramenný kĺb: začni s miernym prehĺbením (asi 15 až 23 cm) a pri bolesti ramena ho zmenši (Fitness Volt, blog)."
@@ -624,7 +624,7 @@
    "handlesOk": true,
    "forearmsOk": false,
    "fistsOk": false,
-   "note": "Podpery daj širšie ako ramená; Rob na podperách s rovným zápästím (zápästie v predĺžení predlaktia), dlane neklaď na zem."
+   "note": "Podpery daj širšie ako ramená; rob na podperách s rovným zápästím (zápästie v predĺžení predlaktia), dlane neklaď na zem."
   },
   "restrictions": [
    {
@@ -642,14 +642,14 @@
    "Strany striedaj s kontrolou, bez rotácie trupu."
   ],
   "commonMistakes": [
-   "Rotácia trupu alebo vybočenie bokov (NASM, archer push-up).",
-   "Nedostatočný presun váhy na jednu ruku (NASM).",
-   "Trhané prechody medzi stranami (NASM).",
-   "Slabé spevnenie trupu (NASM).",
-   "Prechod na tento cvik bez zvládnutých bežných kľukov (NASM)."
+   "Rotácia trupu alebo vybočenie bokov.",
+   "Nedostatočný presun váhy na jednu ruku.",
+   "Trhané prechody medzi stranami.",
+   "Slabé spevnenie trupu.",
+   "Prechod na tento cvik bez zvládnutých bežných kľukov."
   ],
   "safety": [
-   "Najprv zvládni bežné kľuky s dobrou technikou a stabilitou trupu (NASM)."
+   "Najprv zvládni bežné kľuky s dobrou technikou a stabilitou trupu."
   ],
   "media": {
    "images": [
@@ -833,7 +833,7 @@
    "handlesOk": true,
    "forearmsOk": false,
    "fistsOk": false,
-   "note": "Podpery postav široko, Rob na podperách s rovným zápästím (zápästie v predĺžení predlaktia), dlane neklaď na zem."
+   "note": "Podpery postav široko, rob na podperách s rovným zápästím (zápästie v predĺžení predlaktia), dlane neklaď na zem."
   },
   "restrictions": [
    {
@@ -851,14 +851,14 @@
    "Silou hrudníka sa vytlač späť do vystretých paží."
   ],
   "commonMistakes": [
-   "Prepadnuté boky, trup stráca napätie (NASM); rovnako chybou je vytŕčanie bokov hore (ACE).",
-   "Trhané pohyby a švih namiesto kontroly (NASM).",
-   "Lakte príliš roztiahnuté do strán, čo zvyšuje záťaž ramien (NASM).",
-   "Neúplný rozsah pohybu (NASM).",
-   "Nadmerný náklon dopredu, ktorý presúva záťaž na ramená a triceps (NASM)."
+   "Prepadnuté boky, trup stráca napätie; rovnako chybou je vytŕčanie bokov hore.",
+   "Trhané pohyby a švih namiesto kontroly.",
+   "Lakte príliš roztiahnuté do strán, čo zvyšuje záťaž ramien.",
+   "Neúplný rozsah pohybu.",
+   "Nadmerný náklon dopredu, ktorý presúva záťaž na ramená a triceps."
   ],
   "safety": [
-   "Kľuky zaťažujú zápästia; úchop rukovätí (podpery alebo jednoručky) túto záťaž zmierňuje (ACE). Neutrálne zápästie rozkladá sily v zápästí priaznivejšie ako záklon (Polovinets 2018)."
+   "Kľuky zaťažujú zápästia; úchop rukovätí (podpery alebo jednoručky) túto záťaž zmierňuje. Neutrálne zápästie rozkladá sily v zápästí priaznivejšie ako záklon (Polovinets 2018)."
   ],
   "media": {
    "images": [
@@ -966,9 +966,9 @@
    "Vytlač sa späť; nižšia tyč zvyšuje obtiažnosť."
   ],
   "commonMistakes": [
-   "Prepadnuté boky (NASM, incline push-up).",
-   "Trhané pohyby a švih (NASM).",
-   "Neúplný rozsah pohybu (NASM)."
+   "Prepadnuté boky.",
+   "Trhané pohyby a švih.",
+   "Neúplný rozsah pohybu."
   ],
   "safety": [],
   "media": {
@@ -1058,7 +1058,7 @@
    "handlesOk": true,
    "forearmsOk": false,
    "fistsOk": false,
-   "note": "Podpery tesne pri sebe a rovnobežne, Rob na podperách s rovným zápästím (zápästie v predĺžení predlaktia), dlane neklaď na zem."
+   "note": "Podpery tesne pri sebe a rovnobežne, rob na podperách s rovným zápästím (zápästie v predĺžení predlaktia), dlane neklaď na zem."
   },
   "restrictions": [
    {
@@ -1075,14 +1075,14 @@
    "Vytlač sa hore hlavne silou tricepsu a hore krátko zastav."
   ],
   "commonMistakes": [
-   "Prepadnuté boky, trup stráca napätie (NASM); rovnako chybou je vytŕčanie bokov hore (ACE).",
-   "Trhané pohyby a švih namiesto kontroly (NASM).",
-   "Lakte príliš roztiahnuté do strán, čo zvyšuje záťaž ramien (NASM).",
-   "Neúplný rozsah pohybu (NASM).",
-   "Nadmerný náklon dopredu, ktorý presúva záťaž na ramená a triceps (NASM)."
+   "Prepadnuté boky, trup stráca napätie; rovnako chybou je vytŕčanie bokov hore.",
+   "Trhané pohyby a švih namiesto kontroly.",
+   "Lakte príliš roztiahnuté do strán, čo zvyšuje záťaž ramien.",
+   "Neúplný rozsah pohybu.",
+   "Nadmerný náklon dopredu, ktorý presúva záťaž na ramená a triceps."
   ],
   "safety": [
-   "Kľuky zaťažujú zápästia; úchop rukovätí (podpery alebo jednoručky) túto záťaž zmierňuje (ACE). Neutrálne zápästie rozkladá sily v zápästí priaznivejšie ako záklon (Polovinets 2018)."
+   "Kľuky zaťažujú zápästia; úchop rukovätí (podpery alebo jednoručky) túto záťaž zmierňuje. Neutrálne zápästie rozkladá sily v zápästí priaznivejšie ako záklon (Polovinets 2018)."
   ],
   "media": {
    "images": [
@@ -1197,9 +1197,9 @@
    "Vytlač sa do vystretých lakťov, akoby si odtláčal zem."
   ],
   "commonMistakes": [
-   "Prepadnutý driek alebo vytŕčanie bokov hore (ACE).",
-   "Lakte príliš roztiahnuté do strán (NASM).",
-   "Trhané pohyby a švih (NASM)."
+   "Prepadnutý driek alebo vytŕčanie bokov hore.",
+   "Lakte príliš roztiahnuté do strán.",
+   "Trhané pohyby a švih."
   ],
   "safety": [],
   "media": {
@@ -1301,8 +1301,8 @@
    "Vytlač sa hore proti narastajúcemu odporu gumy."
   ],
   "commonMistakes": [
-   "Prepadnutý driek alebo vytŕčanie bokov hore (ACE, bežný kľuk).",
-   "Lakte príliš roztiahnuté do strán (NASM)."
+   "Prepadnutý driek alebo vytŕčanie bokov hore.",
+   "Lakte príliš roztiahnuté do strán."
   ],
   "safety": [],
   "media": {
@@ -1564,12 +1564,12 @@
    "Vytlač ich hore nad hrudník; spúšťanie nech trvá asi dvakrát dlhšie ako tlak."
   ],
   "commonMistakes": [
-   "Odrážanie jednoručiek od hrudníka (ACE).",
-   "Prehýbanie v krížoch a strata kontaktu hlavy, ramien, zadku a chodidiel s lavičkou a zemou (ACE).",
-   "Ohýbanie zápästí namiesto neutrálnej polohy (ACE)."
+   "Odrážanie jednoručiek od hrudníka.",
+   "Prehýbanie v krížoch a strata kontaktu hlavy, ramien, zadku a chodidiel s lavičkou a zemou.",
+   "Ohýbanie zápästí namiesto neutrálnej polohy."
   ],
   "safety": [
-   "Pri ťažkých sériách použi dopomoc spotra, ktorý má ruky blízko tvojich zápästí (ACE)."
+   "Pri ťažkých sériách použi dopomoc spotra, ktorý má ruky blízko tvojich zápästí."
   ],
   "media": {
    "images": [
@@ -1664,12 +1664,12 @@
    "Krátko zastav a vytlač ich späť hore."
   ],
   "commonMistakes": [
-   "Odrážanie jednoručiek od hrudníka (ACE).",
-   "Prehýbanie v krížoch a strata kontaktu hlavy, ramien, zadku a chodidiel s lavičkou a zemou (ACE).",
-   "Ohýbanie zápästí namiesto neutrálnej polohy (ACE)."
+   "Odrážanie jednoručiek od hrudníka.",
+   "Prehýbanie v krížoch a strata kontaktu hlavy, ramien, zadku a chodidiel s lavičkou a zemou.",
+   "Ohýbanie zápästí namiesto neutrálnej polohy."
   ],
   "safety": [
-   "Pri ťažkých sériách použi dopomoc spotra, ktorý má ruky blízko tvojich zápästí (ACE)."
+   "Pri ťažkých sériách použi dopomoc spotra, ktorý má ruky blízko tvojich zápästí."
   ],
   "media": {
    "images": [
@@ -1764,13 +1764,13 @@
    "Spúšťaj pomaly k hornej časti hrudníka; po sérii polož jednoručky najprv na stehná."
   ],
   "commonMistakes": [
-   "Príliš strmá lavička (nad 45 stupňov) presúva záťaž na predné delty (NASM).",
-   "Lakte príliš široko alebo príliš pri tele (NASM).",
-   "Rýchle spúšťanie alebo odraz dole (NASM).",
-   "Nadmerné prehnutie v krížoch pri ťažkej váhe (NASM)."
+   "Príliš strmá lavička (nad 45 stupňov) presúva záťaž na predné delty.",
+   "Lakte príliš široko alebo príliš pri tele.",
+   "Rýchle spúšťanie alebo odraz dole.",
+   "Nadmerné prehnutie v krížoch pri ťažkej váhe."
   ],
   "safety": [
-   "Pri ťažkých sériách použi dopomoc spotra, ktorý má ruky blízko tvojich zápästí (ACE)."
+   "Pri ťažkých sériách použi dopomoc spotra, ktorý má ruky blízko tvojich zápästí."
   ],
   "media": {
    "images": [
@@ -1865,8 +1865,8 @@
    "Vytlač ich späť hore; spúšťanie nech je pomalšie ako tlak."
   ],
   "commonMistakes": [
-   "Nedostatočné ukotvenie gumy, ktorá sa počas pohybu posúva (NASM, variant s veľkou činkou).",
-   "Lakte príliš roztiahnuté do strán (NASM)."
+   "Nedostatočné ukotvenie gumy, ktorá sa počas pohybu posúva.",
+   "Lakte príliš roztiahnuté do strán."
   ],
   "safety": [],
   "media": {
@@ -1958,15 +1958,15 @@
    "Vytlač ju späť nad hrudník a po sérii vráť do stojana."
   ],
   "commonMistakes": [
-   "Odrážanie činky od hrudníka (NSCA).",
-   "Zdvihnutie zadku alebo hlavy z lavičky (NSCA).",
-   "Prehnutie v driekovej chrbtici (NSCA, NASM).",
-   "Lakte príliš široko alebo príliš pri tele (NASM).",
-   "Príliš rýchle spúšťanie a príliš veľká váha (NASM)."
+   "Odrážanie činky od hrudníka.",
+   "Zdvihnutie zadku alebo hlavy z lavičky.",
+   "Prehnutie v driekovej chrbtici.",
+   "Lakte príliš široko alebo príliš pri tele.",
+   "Príliš rýchle spúšťanie a príliš veľká váha."
   ],
   "safety": [
-   "Široký úchop zvyšuje krútiaci moment v ramene asi 1,5-násobne; drž úchop na šírku ramien alebo mierne širšie (ACE).",
-   "Ťažké série rob s dopomocou spotra (NSCA)."
+   "Široký úchop zvyšuje krútiaci moment v ramene asi 1,5-násobne; drž úchop na šírku ramien alebo mierne širšie.",
+   "Ťažké série rob s dopomocou spotra."
   ],
   "media": {
    "images": [
@@ -2080,10 +2080,10 @@
    "Vytlač ju späť hore a po sérii vráť do stojana."
   ],
   "commonMistakes": [
-   "Príliš strmá lavička (nad 45 stupňov) presúva záťaž na predné delty (NASM).",
-   "Lakte príliš široko alebo príliš pri tele (NASM).",
-   "Príliš rýchle spúšťanie (NASM).",
-   "Nadmerné prehnutie v krížoch pri ťažkej váhe (NASM)."
+   "Príliš strmá lavička (nad 45 stupňov) presúva záťaž na predné delty.",
+   "Lakte príliš široko alebo príliš pri tele.",
+   "Príliš rýchle spúšťanie.",
+   "Nadmerné prehnutie v krížoch pri ťažkej váhe."
   ],
   "safety": [],
   "media": {
@@ -2181,7 +2181,7 @@
   ],
   "commonMistakes": [],
   "safety": [
-   "Vyhni sa extrémne úzkemu úchopu, ktorý ohrozuje rameno a zvyšuje záťaž zápästia (NASM)."
+   "Vyhni sa extrémne úzkemu úchopu, ktorý ohrozuje rameno a zvyšuje záťaž zápästia."
   ],
   "media": {
    "images": [
@@ -2350,11 +2350,11 @@
    "Pomaly ich vráť k hrudníku bez straty kontaktu lopatiek s operadlom."
   ],
   "commonMistakes": [
-   "Príliš veľká váha a švih (NASM).",
-   "Neúplný rozsah pohybu (NASM).",
-   "Lakte príliš široko alebo príliš pri tele (NASM).",
-   "Odlepovanie lopatiek od operadla a ich vysúvanie dopredu na konci tlaku (ACE).",
-   "Prehýbanie v krížoch (ACE)."
+   "Príliš veľká váha a švih.",
+   "Neúplný rozsah pohybu.",
+   "Lakte príliš široko alebo príliš pri tele.",
+   "Odlepovanie lopatiek od operadla a ich vysúvanie dopredu na konci tlaku.",
+   "Prehýbanie v krížoch."
   ],
   "safety": [],
   "media": {
@@ -2619,14 +2619,14 @@
    "Vytlač sa nahor a mierne dozadu do obráteného V."
   ],
   "commonMistakes": [
-   "Prepadnuté boky, ktoré presúvajú záťaž z ramien na hrudník (NASM).",
-   "Lakte roztiahnuté do strán (NASM, StrongFirst).",
-   "Trhané a príliš rýchle opakovania bez kontroly (NASM).",
-   "Strata uhla obráteného V (NASM).",
-   "Pohľad smeruje dole medzi ruky (StrongFirst)."
+   "Prepadnuté boky, ktoré presúvajú záťaž z ramien na hrudník.",
+   "Lakte roztiahnuté do strán.",
+   "Trhané a príliš rýchle opakovania bez kontroly.",
+   "Strata uhla obráteného V.",
+   "Pohľad smeruje dole medzi ruky."
   ],
   "safety": [
-   "Príliš rýchly postup v progresiách vedie ku kompenzácii prehnutím driekov a k zraneniu (StrongFirst)."
+   "Príliš rýchly postup v progresiách vedie ku kompenzácii prehnutím driekov a k zraneniu."
   ],
   "media": {
    "images": [],
@@ -2750,12 +2750,12 @@
    "Vytlač sa späť; na vyššiu podložku prejdi až keď nižšiu zvládaš s dokonalou technikou."
   ],
   "commonMistakes": [
-   "Lakte roztiahnuté do 90 stupňov (StrongFirst).",
-   "Pohľad dole medzi ruky (StrongFirst).",
-   "Príliš rýchle opakovania s prehnutím driekov (StrongFirst)."
+   "Lakte roztiahnuté do 90 stupňov.",
+   "Pohľad dole medzi ruky.",
+   "Príliš rýchle opakovania s prehnutím driekov."
   ],
   "safety": [
-   "Progresiu výšky nepreskakuj; rýchly postup bez sily celého tela vedie k zlým návykom alebo zraneniu (StrongFirst)."
+   "Progresiu výšky nepreskakuj; rýchly postup bez sily celého tela vedie k zlým návykom alebo zraneniu."
   ],
   "media": {
    "images": [],
@@ -2855,13 +2855,13 @@
    "Kontrolovane sa vytlač do takmer vystretých lakťov."
   ],
   "commonMistakes": [
-   "Lakte roztiahnuté do strán (StrongFirst).",
-   "Pohľad dole medzi ruky (StrongFirst).",
-   "Príliš rýchly pohyb s prehnutím driekov (StrongFirst)."
+   "Lakte roztiahnuté do strán.",
+   "Pohľad dole medzi ruky.",
+   "Príliš rýchly pohyb s prehnutím driekov."
   ],
   "safety": [
    "Spúšťaj sa pomaly, aby si neudrel hlavu o zem; pri prvých pokusoch použi dopomoc (free-exercise-db).",
-   "Do stojky prejdi až po zvládnutí kľuku v strieške s nohami na rôznych výškach (StrongFirst)."
+   "Do stojky prejdi až po zvládnutí kľuku v strieške s nohami na rôznych výškach."
   ],
   "media": {
    "images": [
@@ -2961,16 +2961,16 @@
    "Pomaly ich vráť do východiskovej polohy."
   ],
   "commonMistakes": [
-   "Lakte vytočené do strán namiesto smerom dopredu pod zápästia (ISSA).",
-   "Príliš úzky postoj a malá stabilita (ISSA).",
-   "Nedotiahnuté vystretie lakťov hore (ISSA).",
-   "Tlak príliš pred telo alebo za hlavu, záťaž nie je nad stredom tela (ISSA).",
-   "Prehýbanie v krížoch a záklon trupu (ISSA, Boyle).",
-   "Príliš veľká váha na úkor techniky (ISSA)."
+   "Lakte vytočené do strán namiesto smerom dopredu pod zápästia.",
+   "Príliš úzky postoj a malá stabilita.",
+   "Nedotiahnuté vystretie lakťov hore.",
+   "Tlak príliš pred telo alebo za hlavu, záťaž nie je nad stredom tela.",
+   "Prehýbanie v krížoch a záklon trupu.",
+   "Príliš veľká váha na úkor techniky."
   ],
   "safety": [
-   "Záklon trupu alebo prehnutie driekov mení tlak nad hlavu na šikmý tlak a výrazne zaťažuje driekovú chrbticu (Boyle).",
-   "Lakte drž mierne pred telom, nie v polohe \"bránkovej tyče\" do strán, ktorá môže stláčať štruktúry ramena (ACE)."
+   "Záklon trupu alebo prehnutie driekov mení tlak nad hlavu na šikmý tlak a výrazne zaťažuje driekovú chrbticu.",
+   "Lakte drž mierne pred telom, nie v polohe \"bránkovej tyče\" do strán, ktorá môže stláčať štruktúry ramena."
   ],
   "media": {
    "images": [
@@ -3087,16 +3087,16 @@
    "S nádychom ich pomaly spusti späť k ramenám."
   ],
   "commonMistakes": [
-   "Lakte vytočené do strán namiesto smerom dopredu pod zápästia (ISSA).",
-   "Príliš úzky postoj a malá stabilita (ISSA).",
-   "Nedotiahnuté vystretie lakťov hore (ISSA).",
-   "Tlak príliš pred telo alebo za hlavu, záťaž nie je nad stredom tela (ISSA).",
-   "Prehýbanie v krížoch a záklon trupu (ISSA, Boyle).",
-   "Príliš veľká váha na úkor techniky (ISSA)."
+   "Lakte vytočené do strán namiesto smerom dopredu pod zápästia.",
+   "Príliš úzky postoj a malá stabilita.",
+   "Nedotiahnuté vystretie lakťov hore.",
+   "Tlak príliš pred telo alebo za hlavu, záťaž nie je nad stredom tela.",
+   "Prehýbanie v krížoch a záklon trupu.",
+   "Príliš veľká váha na úkor techniky."
   ],
   "safety": [
-   "Záklon trupu alebo prehnutie driekov mení tlak nad hlavu na šikmý tlak a výrazne zaťažuje driekovú chrbticu (Boyle).",
-   "Lakte drž mierne pred telom, nie v polohe \"bránkovej tyče\" do strán, ktorá môže stláčať štruktúry ramena (ACE)."
+   "Záklon trupu alebo prehnutie driekov mení tlak nad hlavu na šikmý tlak a výrazne zaťažuje driekovú chrbticu.",
+   "Lakte drž mierne pred telom, nie v polohe \"bránkovej tyče\" do strán, ktorá môže stláčať štruktúry ramena."
   ],
   "media": {
    "images": [
@@ -3213,16 +3213,16 @@
    "Pomaly ju vráť k ramenu a po sérii vymeň ruky."
   ],
   "commonMistakes": [
-   "Lakte vytočené do strán namiesto smerom dopredu pod zápästia (ISSA).",
-   "Príliš úzky postoj a malá stabilita (ISSA).",
-   "Nedotiahnuté vystretie lakťov hore (ISSA).",
-   "Tlak príliš pred telo alebo za hlavu, záťaž nie je nad stredom tela (ISSA).",
-   "Prehýbanie v krížoch a záklon trupu (ISSA, Boyle).",
-   "Príliš veľká váha na úkor techniky (ISSA)."
+   "Lakte vytočené do strán namiesto smerom dopredu pod zápästia.",
+   "Príliš úzky postoj a malá stabilita.",
+   "Nedotiahnuté vystretie lakťov hore.",
+   "Tlak príliš pred telo alebo za hlavu, záťaž nie je nad stredom tela.",
+   "Prehýbanie v krížoch a záklon trupu.",
+   "Príliš veľká váha na úkor techniky."
   ],
   "safety": [
-   "Záklon trupu alebo prehnutie driekov mení tlak nad hlavu na šikmý tlak a výrazne zaťažuje driekovú chrbticu (Boyle).",
-   "Lakte drž mierne pred telom, nie v polohe \"bránkovej tyče\" do strán, ktorá môže stláčať štruktúry ramena (ACE)."
+   "Záklon trupu alebo prehnutie driekov mení tlak nad hlavu na šikmý tlak a výrazne zaťažuje driekovú chrbticu.",
+   "Lakte drž mierne pred telom, nie v polohe \"bránkovej tyče\" do strán, ktorá môže stláčať štruktúry ramena."
   ],
   "media": {
    "images": [
@@ -3339,16 +3339,16 @@
    "Hore vystri lakte a pri spúšťaní otáčaj dlane späť k sebe."
   ],
   "commonMistakes": [
-   "Lakte vytočené do strán namiesto smerom dopredu pod zápästia (ISSA).",
-   "Príliš úzky postoj a malá stabilita (ISSA).",
-   "Nedotiahnuté vystretie lakťov hore (ISSA).",
-   "Tlak príliš pred telo alebo za hlavu, záťaž nie je nad stredom tela (ISSA).",
-   "Prehýbanie v krížoch a záklon trupu (ISSA, Boyle).",
-   "Príliš veľká váha na úkor techniky (ISSA)."
+   "Lakte vytočené do strán namiesto smerom dopredu pod zápästia.",
+   "Príliš úzky postoj a malá stabilita.",
+   "Nedotiahnuté vystretie lakťov hore.",
+   "Tlak príliš pred telo alebo za hlavu, záťaž nie je nad stredom tela.",
+   "Prehýbanie v krížoch a záklon trupu.",
+   "Príliš veľká váha na úkor techniky."
   ],
   "safety": [
-   "Záklon trupu alebo prehnutie driekov mení tlak nad hlavu na šikmý tlak a výrazne zaťažuje driekovú chrbticu (Boyle).",
-   "Lakte drž mierne pred telom, nie v polohe \"bránkovej tyče\" do strán, ktorá môže stláčať štruktúry ramena (ACE)."
+   "Záklon trupu alebo prehnutie driekov mení tlak nad hlavu na šikmý tlak a výrazne zaťažuje driekovú chrbticu.",
+   "Lakte drž mierne pred telom, nie v polohe \"bránkovej tyče\" do strán, ktorá môže stláčať štruktúry ramena."
   ],
   "media": {
    "images": [
@@ -3471,13 +3471,13 @@
    "Pomaly ich spúšťaj, akoby si ich sťahoval širokým chrbtovým svalom."
   ],
   "commonMistakes": [
-   "Prehnutie v drieku a odlepenie zadku od lavičky (ACE, NSCA).",
-   "Hlava vychádza z neutrálnej polohy (NSCA).",
-   "Ruky, lakte a ramená nie sú v jednej zvislej rovine (NSCA).",
-   "Ohýbanie zápästí (ACE)."
+   "Prehnutie v drieku a odlepenie zadku od lavičky.",
+   "Hlava vychádza z neutrálnej polohy.",
+   "Ruky, lakte a ramená nie sú v jednej zvislej rovine.",
+   "Ohýbanie zápästí."
   ],
   "safety": [
-   "Pri ťažkých sériách použi spotra, ktorý stojí za tebou s rukami pri tvojich zápästiach (ACE)."
+   "Pri ťažkých sériách použi spotra, ktorý stojí za tebou s rukami pri tvojich zápästiach."
   ],
   "media": {
    "images": [
@@ -3588,10 +3588,10 @@
    "Pomaly ich vráť a pri spúšťaní aktívne zapoj široký chrbtový sval."
   ],
   "commonMistakes": [
-   "Prehýbanie v krížoch počas tlaku (ACE)."
+   "Prehýbanie v krížoch počas tlaku."
   ],
   "safety": [
-   "V polohe nad hlavou je rameno menej stabilné; pohyb nadol riaď svalmi, nenechaj váhu padať (ACE)."
+   "V polohe nad hlavou je rameno menej stabilné; pohyb nadol riaď svalmi, nenechaj váhu padať."
   ],
   "media": {
    "images": [
@@ -3682,7 +3682,7 @@
    "note": "Zápästie drž rovno nad lakťom, činka nízko v dlani."
   },
   "restrictions": [],
-  "pelvisNote": "Zadok ostáva na lavičke a driek sa neprehýba (NSCA, chyby pri tlaku v sede).",
+  "pelvisNote": "Zadok ostáva na lavičke a driek sa neprehýba.",
   "technique": [
    "Lavičku s opierkou daj pod tyč tak, aby si tyč dosiahol s takmer vystretými rukami.",
    "Sadni si tak, aby tyč bola tesne pred tvárou, chyť ju a odisti.",
@@ -3690,9 +3690,9 @@
    "Vytlač ju späť nad hlavu."
   ],
   "commonMistakes": [
-   "Zadok sa dvíha z lavičky a driek sa prehýba (NSCA).",
-   "Hlava vychádza z neutrálnej polohy (NSCA).",
-   "Ruky, lakte a ramená nie sú v jednej zvislej rovine (NSCA)."
+   "Zadok sa dvíha z lavičky a driek sa prehýba.",
+   "Hlava vychádza z neutrálnej polohy.",
+   "Ruky, lakte a ramená nie sú v jednej zvislej rovine."
   ],
   "safety": [],
   "media": {
@@ -3788,17 +3788,17 @@
    "Pomaly spusti činku späť ku kľúčnym kostiam."
   ],
   "commonMistakes": [
-   "Lakte vytočené do strán namiesto smerom dopredu pod zápästia (ISSA).",
-   "Príliš úzky postoj a malá stabilita (ISSA).",
-   "Nedotiahnuté vystretie lakťov hore (ISSA).",
-   "Tlak príliš pred telo alebo za hlavu, záťaž nie je nad stredom tela (ISSA).",
-   "Prehýbanie v krížoch a záklon trupu (ISSA, Boyle).",
-   "Príliš veľká váha na úkor techniky (ISSA).",
-   "Záklon hlavy počas tlaku (ISSA)."
+   "Lakte vytočené do strán namiesto smerom dopredu pod zápästia.",
+   "Príliš úzky postoj a malá stabilita.",
+   "Nedotiahnuté vystretie lakťov hore.",
+   "Tlak príliš pred telo alebo za hlavu, záťaž nie je nad stredom tela.",
+   "Prehýbanie v krížoch a záklon trupu.",
+   "Príliš veľká váha na úkor techniky.",
+   "Záklon hlavy počas tlaku."
   ],
   "safety": [
-   "Záklon trupu alebo prehnutie driekov mení tlak nad hlavu na šikmý tlak a výrazne zaťažuje driekovú chrbticu (Boyle).",
-   "Lakte drž mierne pred telom, nie v polohe \"bránkovej tyče\" do strán, ktorá môže stláčať štruktúry ramena (ACE)."
+   "Záklon trupu alebo prehnutie driekov mení tlak nad hlavu na šikmý tlak a výrazne zaťažuje driekovú chrbticu.",
+   "Lakte drž mierne pred telom, nie v polohe \"bránkovej tyče\" do strán, ktorá môže stláčať štruktúry ramena."
   ],
   "media": {
    "images": [
@@ -3911,7 +3911,7 @@
    "handlesOk": false,
    "forearmsOk": false,
    "fistsOk": false,
-   "note": "Štart z činky na ramenách a dynamický výtlak zvyšujú záťaž zápästia v zaklonení; cvik je voliteľný, vynechaj ho, ak striktný tlak nad hlavu nie je bez bolesti (poznámka kurátora)."
+   "note": "Štart z činky na ramenách a dynamický výtlak zvyšujú záťaž zápästia v zaklonení; cvik je voliteľný, vynechaj ho, ak striktný tlak nad hlavu nie je bez bolesti (odporúčanie bez zdroja)."
   },
   "restrictions": [],
   "pelvisNote": "Pri podrepe drž chrbát rovný a pri výtlaku sa neprehýbaj v krížoch.",
@@ -3997,7 +3997,7 @@
    "handlesOk": false,
    "forearmsOk": false,
    "fistsOk": false,
-   "note": "Zápästie rovno, rukoväť šikmo cez dlaň; zápästie ohnuté dozadu pod kettlebellom ho zaťažuje v zaklonení (poznámka kurátora)."
+   "note": "Zápästie rovno, rukoväť šikmo cez dlaň; zápästie ohnuté dozadu pod kettlebellom ho zaťažuje v zaklonení (odporúčanie bez zdroja)."
   },
   "restrictions": [],
   "pelvisNote": "Pri tlaku pevne stiahni zadok, brucho aj široký chrbtový sval; záklon a prehnutie driekov sú najčastejšou chybou tlaku nad hlavu.",
@@ -4009,7 +4009,7 @@
   ],
   "commonMistakes": [],
   "safety": [
-   "Záklon trupu alebo prehnutie driekov mení tlak nad hlavu na šikmý tlak a výrazne zaťažuje driekovú chrbticu (Boyle)."
+   "Záklon trupu alebo prehnutie driekov mení tlak nad hlavu na šikmý tlak a výrazne zaťažuje driekovú chrbticu."
   ],
   "media": {
    "images": [
@@ -4086,7 +4086,7 @@
    "handlesOk": false,
    "forearmsOk": false,
    "fistsOk": false,
-   "note": "Rovnaké pravidlo ako pri striktnom tlaku: zápästie rovno, rukoväť šikmo cez dlaň (poznámka kurátora)."
+   "note": "Rovnaké pravidlo ako pri striktnom tlaku: zápästie rovno, rukoväť šikmo cez dlaň (odporúčanie bez zdroja)."
   },
   "restrictions": [],
   "pelvisNote": "Pri podrepe aj výtlaku drž trup vzpriamený bez prehnutia v drieku.",
@@ -4177,12 +4177,12 @@
    "Pomaly ich vráť k ramenám."
   ],
   "commonMistakes": [
-   "Lakte vytočené do strán namiesto smerom dopredu pod zápästia (ISSA).",
-   "Príliš úzky postoj a malá stabilita (ISSA).",
-   "Nedotiahnuté vystretie lakťov hore (ISSA).",
-   "Tlak príliš pred telo alebo za hlavu, záťaž nie je nad stredom tela (ISSA).",
-   "Prehýbanie v krížoch a záklon trupu (ISSA, Boyle).",
-   "Príliš veľká váha na úkor techniky (ISSA)."
+   "Lakte vytočené do strán namiesto smerom dopredu pod zápästia.",
+   "Príliš úzky postoj a malá stabilita.",
+   "Nedotiahnuté vystretie lakťov hore.",
+   "Tlak príliš pred telo alebo za hlavu, záťaž nie je nad stredom tela.",
+   "Prehýbanie v krížoch a záklon trupu.",
+   "Príliš veľká váha na úkor techniky."
   ],
   "safety": [],
   "media": {
@@ -4272,7 +4272,7 @@
    "handlesOk": true,
    "forearmsOk": false,
    "fistsOk": false,
-   "note": "Úchop bradiel drží zápästie neutrálne ako na podperách, ale nesie celú váhu tela; toleranciu over najprv vzporom na vystretých rukách a variantom s dopomocou (poznámka kurátora)."
+   "note": "Úchop bradiel drží zápästie neutrálne ako na podperách, ale nesie celú váhu tela; toleranciu over najprv vzporom na vystretých rukách a variantom s dopomocou (odporúčanie bez zdroja)."
   },
   "restrictions": [
    {
@@ -4290,13 +4290,13 @@
    "Silou hrudníka sa vytlač späť do vzporu."
   ],
   "commonMistakes": [
-   "Spúšťanie príliš hlboko, ktoré preťažuje hrudník a ramená (ISSA).",
-   "Nedostatočná hĺbka zo slabosti (ISSA).",
-   "Záklon trupu (ISSA).",
-   "Príliš rýchle opakovania (ISSA)."
+   "Spúšťanie príliš hlboko, ktoré preťažuje hrudník a ramená.",
+   "Nedostatočná hĺbka zo slabosti.",
+   "Záklon trupu.",
+   "Príliš rýchle opakovania."
   ],
   "safety": [
-   "Plné dipy začni až po vybudovaní sily s dopomocou alebo negatívnymi opakovaniami; mierny predklon trupu znižuje záťaž ramien (ISSA)."
+   "Plné dipy začni až po vybudovaní sily s dopomocou alebo negatívnymi opakovaniami; mierny predklon trupu znižuje záťaž ramien."
   ],
   "media": {
    "images": [
@@ -4374,7 +4374,7 @@
    "handlesOk": true,
    "forearmsOk": false,
    "fistsOk": false,
-   "note": "Úchop bradiel drží zápästie neutrálne ako na podperách, ale nesie celú váhu tela; toleranciu over najprv vzporom na vystretých rukách a variantom s dopomocou (poznámka kurátora)."
+   "note": "Úchop bradiel drží zápästie neutrálne ako na podperách, ale nesie celú váhu tela; toleranciu over najprv vzporom na vystretých rukách a variantom s dopomocou (odporúčanie bez zdroja)."
   },
   "restrictions": [
    {
@@ -4392,13 +4392,13 @@
    "Silou tricepsu sa vytlač späť hore."
   ],
   "commonMistakes": [
-   "Spúšťanie príliš hlboko, ktoré preťažuje hrudník a ramená (ISSA).",
-   "Nedostatočná hĺbka zo slabosti (ISSA).",
-   "Záklon trupu (ISSA).",
-   "Príliš rýchle opakovania (ISSA)."
+   "Spúšťanie príliš hlboko, ktoré preťažuje hrudník a ramená.",
+   "Nedostatočná hĺbka zo slabosti.",
+   "Záklon trupu.",
+   "Príliš rýchle opakovania."
   ],
   "safety": [
-   "Plné dipy začni až po vybudovaní sily s dopomocou alebo negatívnymi opakovaniami; mierny predklon trupu znižuje záťaž ramien (ISSA)."
+   "Plné dipy začni až po vybudovaní sily s dopomocou alebo negatívnymi opakovaniami; mierny predklon trupu znižuje záťaž ramien."
   ],
   "media": {
    "images": [
@@ -4487,10 +4487,10 @@
    "Pokrč lakte, kým nie sú nadlaktia takmer vodorovne, a vytlač sa späť; ako silnieš, znižuj dopomoc."
   ],
   "commonMistakes": [
-   "Spúšťanie príliš hlboko, ktoré preťažuje hrudník a ramená (ISSA).",
-   "Nedostatočná hĺbka zo slabosti (ISSA).",
-   "Záklon trupu (ISSA).",
-   "Príliš rýchle opakovania (ISSA)."
+   "Spúšťanie príliš hlboko, ktoré preťažuje hrudník a ramená.",
+   "Nedostatočná hĺbka zo slabosti.",
+   "Záklon trupu.",
+   "Príliš rýchle opakovania."
   ],
   "safety": [],
   "media": {
@@ -4570,10 +4570,10 @@
    "Vytlač sa späť; dopomoc postupne znižuj smerom k plným dipom."
   ],
   "commonMistakes": [
-   "Spúšťanie príliš hlboko, ktoré preťažuje hrudník a ramená (ISSA).",
-   "Nedostatočná hĺbka zo slabosti (ISSA).",
-   "Záklon trupu (ISSA).",
-   "Príliš rýchle opakovania (ISSA)."
+   "Spúšťanie príliš hlboko, ktoré preťažuje hrudník a ramená.",
+   "Nedostatočná hĺbka zo slabosti.",
+   "Záklon trupu.",
+   "Príliš rýchle opakovania."
   ],
   "safety": [],
   "media": {
@@ -4652,12 +4652,12 @@
    "Rovnakým oblúkom vráť jednoručky nad hrudník."
   ],
   "commonMistakes": [
-   "Strata mierneho pokrčenia lakťov a ohýbanie zápästí (ACE).",
-   "Strata kontaktu hlavy, ramien, zadku a chodidiel s lavičkou a zemou (ACE)."
+   "Strata mierneho pokrčenia lakťov a ohýbanie zápästí.",
+   "Strata kontaktu hlavy, ramien, zadku a chodidiel s lavičkou a zemou."
   ],
   "safety": [
    "Mierne pokrčené lakte chránia šľachu bicepsu (free-exercise-db).",
-   "Pri ťažkých sériách použi dopomoc spotra, ktorý má ruky blízko tvojich zápästí (ACE)."
+   "Pri ťažkých sériách použi dopomoc spotra, ktorý má ruky blízko tvojich zápästí."
   ],
   "media": {
    "images": [
@@ -4750,8 +4750,8 @@
    "Oblúkom sa vráť nad hrudník."
   ],
   "commonMistakes": [
-   "Strata mierneho pokrčenia lakťov a ohýbanie zápästí (ACE).",
-   "Strata kontaktu hlavy, ramien, zadku a chodidiel s lavičkou a zemou (ACE)."
+   "Strata mierneho pokrčenia lakťov a ohýbanie zápästí.",
+   "Strata kontaktu hlavy, ramien, zadku a chodidiel s lavičkou a zemou."
   ],
   "safety": [],
   "media": {
@@ -5063,10 +5063,10 @@
    "Rovnakým oblúkom spoj ruky pred sebou."
   ],
   "commonMistakes": [
-   "Príliš veľká váha a švih namiesto kontrolovaného napätia (NASM).",
-   "Nedostatočné natiahnutie vo východiskovej polohe zo strachu o rovnováhu (NASM).",
-   "Guľatenie ramien dopredu (NASM).",
-   "Predklon pri príliš ťažkej záťaži, ktorý zvyšuje záťaž ramena (ACE)."
+   "Príliš veľká váha a švih namiesto kontrolovaného napätia.",
+   "Nedostatočné natiahnutie vo východiskovej polohe zo strachu o rovnováhu.",
+   "Guľatenie ramien dopredu.",
+   "Predklon pri príliš ťažkej záťaži, ktorý zvyšuje záťaž ramena."
   ],
   "safety": [],
   "media": {
@@ -5159,12 +5159,12 @@
    "Pomaly spusti jednoručky späť bez hojdania."
   ],
   "commonMistakes": [
-   "Ťažká váha a švih trupom namiesto čistej techniky (ISSA).",
-   "Prehnutie v drieku (ACE).",
-   "Ohýbanie zápästí (ACE)."
+   "Ťažká váha a švih trupom namiesto čistej techniky.",
+   "Prehnutie v drieku.",
+   "Ohýbanie zápästí."
   ],
   "safety": [
-   "Ak rameno pri zdvihu tlačí alebo štípe, zníž váhu a zdvíhaj s palcami mierne nahor (ACE)."
+   "Ak rameno pri zdvihu tlačí alebo štípe, zníž váhu a zdvíhaj s palcami mierne nahor."
   ],
   "media": {
    "images": [
@@ -5278,12 +5278,12 @@
    "Pomaly ju spusti a po sérii vymeň strany."
   ],
   "commonMistakes": [
-   "Ťažká váha a švih trupom namiesto čistej techniky (ISSA).",
-   "Prehnutie v drieku (ACE).",
-   "Ohýbanie zápästí (ACE)."
+   "Ťažká váha a švih trupom namiesto čistej techniky.",
+   "Prehnutie v drieku.",
+   "Ohýbanie zápästí."
   ],
   "safety": [
-   "Ak rameno pri zdvihu tlačí alebo štípe, zníž váhu a zdvíhaj s palcami mierne nahor (ACE)."
+   "Ak rameno pri zdvihu tlačí alebo štípe, zníž váhu a zdvíhaj s palcami mierne nahor."
   ],
   "media": {
    "images": [
@@ -5383,7 +5383,7 @@
   ],
   "commonMistakes": [],
   "safety": [
-   "Ak rameno pri zdvihu tlačí alebo štípe, zníž váhu a zdvíhaj s palcami mierne nahor (ACE)."
+   "Ak rameno pri zdvihu tlačí alebo štípe, zníž váhu a zdvíhaj s palcami mierne nahor."
   ],
   "media": {
    "images": [
@@ -5609,11 +5609,11 @@
    "Pomaly ich spusti."
   ],
   "commonMistakes": [
-   "Prehnutie v drieku a hojdanie trupom (ACE).",
-   "Ohýbanie zápästí (ACE)."
+   "Prehnutie v drieku a hojdanie trupom.",
+   "Ohýbanie zápästí."
   ],
   "safety": [
-   "Mierna vonkajšia rotácia rúk nad 60 až 70 stupňami môže znížiť riziko impingementu v ramene (ACE)."
+   "Mierna vonkajšia rotácia rúk nad 60 až 70 stupňami môže znížiť riziko impingementu v ramene."
   ],
   "media": {
    "images": [
@@ -5703,7 +5703,7 @@
    "Pomaly ju spusti; po sérii vymeň ruky."
   ],
   "commonMistakes": [
-   "Prehnutie v drieku a hojdanie trupom (ACE, verzia s jednoručkami)."
+   "Prehnutie v drieku a hojdanie trupom."
   ],
   "safety": [],
   "media": {
@@ -5864,10 +5864,10 @@
    "Silou tricepsu ich vráť hore."
   ],
   "commonMistakes": [
-   "Nadlaktia sa pri spúšťaní posúvajú dozadu (ACE, verzia s činkou)."
+   "Nadlaktia sa pri spúšťaní posúvajú dozadu."
   ],
   "safety": [
-   "Váhu maj stále pod kontrolou, aby ti nepadla na hlavu (ISSA)."
+   "Váhu maj stále pod kontrolou, aby ti nepadla na hlavu."
   ],
   "media": {
    "images": [
@@ -5955,11 +5955,11 @@
    "Silou tricepsu ju vráť hore a po sérii vymeň ruky."
   ],
   "commonMistakes": [
-   "Pohyb nadlaktia namiesto len predlaktia (ACE).",
-   "Zmena polohy hlavy a trupu počas pohybu (ACE)."
+   "Pohyb nadlaktia namiesto len predlaktia.",
+   "Zmena polohy hlavy a trupu počas pohybu."
   ],
   "safety": [
-   "Pri spúšťaní sa jednoručkou nedotkni zátylku (ACE)."
+   "Pri spúšťaní sa jednoručkou nedotkni zátylku."
   ],
   "media": {
    "images": [
@@ -6125,11 +6125,11 @@
    "Pomaly vráť predlaktie do východiskovej polohy."
   ],
   "commonMistakes": [
-   "Zdvíhanie nadlaktia počas pohybu (ACE).",
-   "Prehnutie v drieku alebo rotácia trupu (ACE)."
+   "Zdvíhanie nadlaktia počas pohybu.",
+   "Prehnutie v drieku alebo rotácia trupu."
   ],
   "safety": [
-   "Správna poloha trupu chráni chrbticu pred zbytočnou záťažou (ACE)."
+   "Správna poloha trupu chráni chrbticu pred zbytočnou záťažou."
   ],
   "media": {
    "images": [
@@ -6285,7 +6285,7 @@
    "Pomaly sa vráť hore, kým sa lakte nezačnú posúvať dopredu."
   ],
   "commonMistakes": [
-   "Lakte sa posúvajú dopredu, čím sa zapája široký chrbtový sval a ubúda práca tricepsu (ACE)."
+   "Lakte sa posúvajú dopredu, čím sa zapája široký chrbtový sval a ubúda práca tricepsu."
   ],
   "safety": [],
   "media": {
@@ -6444,10 +6444,10 @@
    "Silou tricepsu ju vráť hore."
   ],
   "commonMistakes": [
-   "Nadlaktia sa posúvajú dozadu alebo lakte od seba (ACE)."
+   "Nadlaktia sa posúvajú dozadu alebo lakte od seba."
   ],
   "safety": [
-   "Činku maj stále pod kontrolou, aby ti nepadla na hlavu (ISSA)."
+   "Činku maj stále pod kontrolou, aby ti nepadla na hlavu."
   ],
   "media": {
    "images": [
@@ -6538,7 +6538,7 @@
    "Pomaly ju vráť hore."
   ],
   "commonMistakes": [
-   "Lakte sa posúvajú dopredu, čím sa zapája široký chrbtový sval a ubúda práca tricepsu (ACE)."
+   "Lakte sa posúvajú dopredu, čím sa zapája široký chrbtový sval a ubúda práca tricepsu."
   ],
   "safety": [],
   "media": {
@@ -6624,7 +6624,7 @@
    "Pomaly sa vráť hore."
   ],
   "commonMistakes": [
-   "Lakte sa posúvajú dopredu, čím sa zapája široký chrbtový sval a ubúda práca tricepsu (ACE)."
+   "Lakte sa posúvajú dopredu, čím sa zapája široký chrbtový sval a ubúda práca tricepsu."
   ],
   "safety": [],
   "media": {

@@ -3,16 +3,19 @@
 import { type ReactNode, useEffect, useRef, useState } from 'react'
 import { useApp } from '../app/context'
 import { wristNote } from '../core/generator'
-import { MUSCLE_SK } from '../core/text'
+import { MUSCLE_SK, rirSentence } from '../core/text'
 import type { Exercise } from '../core/types'
 import { ExerciseHero } from './ExerciseImage'
-import { Btn, cx, useBackClose } from './kit'
+import { RirHelp } from './Help'
+import { Btn, NoWrapParts, cx, useBackClose } from './kit'
 
 export interface WalkEntry {
   key: string
   ex: Exercise
-  /** prescription line, e.g. "3 × 8-12 · RIR 1-2 · pauza 90 s" */
+  /** prescription line, e.g. "3 × 8-12 · rezerva 1-2 · pauza 90 s" */
   rx: string
+  /** target reserve (RIR), explained in words under the prescription */
+  rir?: [number, number] | null
   /** superset or block label */
   group?: string
   /** note from the plan (e.g. the generator's reason for a choice) */
@@ -21,7 +24,7 @@ export interface WalkEntry {
   status?: string
 }
 
-export function PlanWalkthrough({ entries, start = 0, onClose, actions, finalAction, title = 'Prehľad tréningu' }: {
+export function PlanWalkthrough({ entries, start = 0, onClose, actions, finalAction, banner, title = 'Prehľad tréningu' }: {
   entries: WalkEntry[]
   start?: number
   onClose: () => void
@@ -29,6 +32,8 @@ export function PlanWalkthrough({ entries, start = 0, onClose, actions, finalAct
   actions?: (entry: WalkEntry, index: number) => ReactNode
   /** main button on the last card (e.g. start the workout) */
   finalAction?: ReactNode
+  /** message above the footer buttons (e.g. an undo snackbar of the screen below) */
+  banner?: ReactNode
   title?: string
 }) {
   const { limitations, prefs } = useApp()
@@ -57,7 +62,7 @@ export function PlanWalkthrough({ entries, start = 0, onClose, actions, finalAct
           <span className="min-w-12 text-right text-sm tabular-nums text-slate-500 dark:text-slate-400">{i + 1} / {entries.length}</span>
         </div>
         <div className="mt-2 flex gap-1" aria-hidden="true">
-          {entries.map((x, k) => <button key={x.key} type="button" tabIndex={-1} className={cx('h-2 flex-1 rounded-full', k === i ? 'bg-sky-600' : k < i ? 'bg-sky-300 dark:bg-sky-800' : 'bg-slate-200 dark:bg-slate-800')} onClick={() => setI(k)} />)}
+          {entries.map((x, k) => <button key={x.key} type="button" tabIndex={-1} className={cx('h-2 flex-1 rounded-full', k === i ? 'bg-sky-700 dark:bg-sky-500' : k < i ? 'bg-sky-300 dark:bg-sky-800' : 'bg-slate-200 dark:bg-slate-800')} onClick={() => setI(k)} />)}
         </div>
       </header>
 
@@ -71,10 +76,11 @@ export function PlanWalkthrough({ entries, start = 0, onClose, actions, finalAct
         }}>
         <ExerciseHero key={e.key} ex={e.ex} />
         <div className="mt-3">
-          {e.group && <div className="text-xs font-semibold uppercase tracking-wide text-sky-700 dark:text-sky-300">{e.group}</div>}
+          {e.group && <div className="text-sm font-semibold text-violet-800 dark:text-violet-300">{e.group}</div>}
           <h2 className="text-xl font-bold leading-tight">{e.ex.nameSk}</h2>
           <div className="text-sm text-slate-500 dark:text-slate-400">{e.ex.nameEn}</div>
-          <div className="mt-2 text-lg font-semibold">{e.rx}</div>
+          <div className="mt-2 text-lg font-semibold"><NoWrapParts text={e.rx} /></div>
+          {e.rir && <div className="flex items-center gap-1 text-sm text-slate-600 dark:text-slate-300"><span className="min-w-0">{rirSentence(e.rir)}</span><RirHelp /></div>}
           {e.status && <div className="text-sm text-slate-500 dark:text-slate-400">{e.status}</div>}
         </div>
         <div className="mt-3 space-y-2 text-sm">
@@ -100,6 +106,7 @@ export function PlanWalkthrough({ entries, start = 0, onClose, actions, finalAct
       </div>
 
       <footer className="border-t border-slate-200 bg-white/95 px-4 pb-[calc(0.75rem+env(safe-area-inset-bottom))] pt-3 dark:border-slate-800 dark:bg-slate-900/95">
+        {banner && <div className="mx-auto mb-2 max-w-xl">{banner}</div>}
         <div className="mx-auto flex max-w-xl gap-2">
           <Btn size="lg" variant="secondary" className="w-16" disabled={i === 0} aria-label="Predošlý cvik" onClick={() => go(-1)}>‹</Btn>
           {last ? (finalAction ?? <Btn size="lg" className="flex-1" onClick={onClose}>Hotovo</Btn>) : <Btn size="lg" className="flex-1" onClick={() => go(1)}>Ďalší cvik ›</Btn>}

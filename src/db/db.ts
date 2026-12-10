@@ -60,8 +60,10 @@ export interface Settings {
   onboardingDone: boolean
   disclaimerAcceptedAt: string | null
   carryOver: string[]
+  /** one-time "Všetko je nastavené" card on Today after the setup wizard (with the storage protection result) */
+  welcomePending: boolean
 }
-export const SETTINGS_DEFAULT: Settings = { theme: 'system', fontScale: 1, restSound: true, restVibrate: true, keepScreenOn: true, showImages: true, backupReminderDays: 14, lastBackupAt: null, backupSnoozedUntil: null, persistGranted: null, onboardingDone: false, disclaimerAcceptedAt: null, carryOver: [] }
+export const SETTINGS_DEFAULT: Settings = { theme: 'system', fontScale: 1, restSound: true, restVibrate: true, keepScreenOn: true, showImages: true, backupReminderDays: 14, lastBackupAt: null, backupSnoozedUntil: null, persistGranted: null, onboardingDone: false, disclaimerAcceptedAt: null, carryOver: [], welcomePending: false }
 
 export async function getSetting<K extends keyof Settings>(key: K): Promise<Settings[K]> {
   const row = await db.settings.get(key)

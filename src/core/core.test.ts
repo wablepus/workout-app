@@ -4,7 +4,7 @@ import rulesJson from '../../data/rules.json'
 import type { Exercise, ExercisePref, ExerciseState, Limitation, Rules, Rx } from './types'
 import { defaultGym, defaultHome, defaultLimitations } from '../db/defaults'
 import { dumbbellWeights, loadOptions, nextAvailable, plateLoadedWeights } from './weights'
-import { alternativesFor, buildCorrective, buildPool, estimateSec, generate, inheritTimeCut, prescribe, wristNote, type Focus, type GenInput } from './generator'
+import { alternativesFor, buildCorrective, buildPool, estimateSec, generate, inheritTimeCut, prescribe, wristNote, wristOverlay, type Focus, type GenInput } from './generator'
 import { baseRange, epley, repsAtLoad, updateState, type UpdateArgs } from './progression'
 import { fractionalSets, volumeStatus } from './volume'
 
@@ -376,5 +376,55 @@ describe('corrective block and swaps in a time-limited workout', () => {
     const next = inheritTimeCut(fresh, cut!.rx)
     expect(next.sets).toBe(Math.min(fresh.sets, cut!.rx.sets))
     expect(next.baseSets).toBe(fresh.sets)
+  })
+})
+
+describe('plain-language messages and the wrist overlay', () => {
+  const LOWER_P = new Set(['squat', 'lunge', 'hinge', 'hip_thrust', 'knee_flexion', 'knee_extension', 'calf_raise', 'hip_abduction', 'hip_adduction'])
+  const CORE_P = new Set(['core_flexion', 'core_anti_extension', 'core_rotation', 'core_lateral', 'back_extension'])
+  const region = (p: string) => (LOWER_P.has(p) ? 'Dolná časť' : CORE_P.has(p) ? 'Brucho' : 'Horná časť')
+  const all = () => {
+    const out: ReturnType<typeof generate>[] = []
+    for (const loc of [home, gym]) for (const focus of ['full', 'upper', 'lower', 'push', 'pull', 'legs'] as Focus[]) for (const budget of [20, 30, 45]) out.push(generate(input({ location: loc, focus, budgetMin: budget })))
+    return out
+  }
+  it('generator messages are sentences with a capital letter and without priorities', () => {
+    const ws = all()
+    ws.push(generate(input({ focus: 'full', budgetMin: null, history: [{ endedAt: '2026-12-08T10:00:00Z', locationId: 'home', templateId: 'FB-A', muscleSets: {}, items: [] }] })))
+    let moved = 0
+    for (const w of ws) {
+      for (const m of w.moved) { moved++; expect(m.charAt(0)).toBe(m.charAt(0).toLocaleUpperCase('sk')); expect(m).toMatch(/\.$/) }
+      for (const a of w.applied) expect(a).not.toMatch(/priorit/)
+    }
+    expect(moved).toBeGreaterThan(0)
+  })
+  it('the superset reason names the body parts in the order of the exercises', () => {
+    let checked = 0
+    for (const w of all()) for (const b of w.blocks.filter((x) => x.items.length === 2 && x.why?.includes('každý cvik'))) {
+      checked++
+      const [a, c] = b.items.map((i) => byId.get(i.exerciseId)!.pattern)
+      expect(b.why!.startsWith(region(a))).toBe(true)
+      expect(b.why).toContain(` a ${region(c).toLowerCase()}:`)
+    }
+    expect(checked).toBeGreaterThan(0)
+  })
+  it('the overlay says how to do the exercise only when the wrist limitation changes it', () => {
+    const off = defaultLimitations()
+    expect(wristOverlay(byId.get('pushups')!, limits)).toBe('Opieraj sa o podpery, nie o dlane')
+    expect(wristOverlay(byId.get('pushups')!, off)).toBeNull()
+    expect(wristOverlay(byId.get('bird-dog')!, limits)).toBe('Opieraj sa o podpery alebo predlaktia, nie o dlane')
+    expect(wristOverlay(byId.get('one-arm-dumbbell-row')!, limits)).toBe('Opieraj sa o predlaktia alebo päste, nie o dlane')
+    expect(wristOverlay(byId.get('straight-arm-dumbbell-pullover')!, limits)).toMatch(/rukoväť/)
+    const plain = exercises.find((e) => !e.wrist.palmsOnFloor && !e.restrictions.length)!
+    expect(wristOverlay(plain, limits)).toBeNull()
+  })
+})
+
+describe('time cuts reported as outcomes', () => {
+  it('a superset cut is reported only when a superset is left in the plan', () => {
+    for (const loc of [home, gym]) for (const focus of ['full', 'upper', 'lower', 'push', 'pull'] as Focus[]) for (const budget of [20, 30, 45]) {
+      const w = generate(input({ location: loc, focus, budgetMin: budget }))
+      if (w.applied.some((a) => a.includes('supersér'))) expect(w.blocks.some((b) => b.items.length > 1), `${loc.id}/${focus}/${budget}`).toBe(true)
+    }
   })
 })

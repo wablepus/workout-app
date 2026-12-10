@@ -11,8 +11,17 @@ export function usePath(): string {
   }, [])
   return p
 }
-export const nav = (to: string, replace = false) => { if (replace) location.replace('#' + to); else location.hash = to }
-export const back = () => history.back()
+let pushed = 0 // in-app navigations since the page was loaded: only after one does Back have an app screen to return to
+export const nav = (to: string, replace = false) => { if (replace) location.replace('#' + to); else { pushed++; location.hash = to } }
+/**
+ * Back in history. With a fallback, a screen opened directly (reload, link) goes to the fallback instead of leaving the app.
+ * An overlay entry on top (useBackClose) always goes back, so the overlay can handle it.
+ */
+export const back = (fallback?: string) => {
+  const overlay = (history.state as { overlay?: number } | null)?.overlay != null
+  if (fallback && !pushed && !overlay) nav(fallback, true)
+  else history.back()
+}
 
 /** match('/workout/:id', '/workout/abc') -> { id: 'abc' } */
 export function match(pattern: string, path: string): Record<string, string> | null {

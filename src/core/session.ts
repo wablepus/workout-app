@@ -5,11 +5,14 @@ export interface Target { item: SessionExercise; setNo: number; restSec: number 
 
 const workDone = (sets: SetLog[], id: string) => sets.filter((s) => s.sessionExerciseId === id && s.kind === 'work').length
 const inactive = (it: SessionExercise) => it.status === 'skipped' || it.status === 'swapped'
+const byOrder = (a: SessionExercise, b: SessionExercise) => a.order - b.order
+/** A stand-in for the set that is about to be logged (only the row and the kind matter to the functions below). */
+const pendingSet = (it: SessionExercise): SetLog => ({ id: '', sessionId: it.sessionId, sessionExerciseId: it.id, exerciseId: it.exerciseId, setIndex: 0, kind: 'work', loadKg: null, reps: null, holdSec: null, rir: null, completedAt: '' })
 
 /** Blocks: consecutive items with the same superset form one block. */
 export function blocksOf(items: SessionExercise[]): SessionExercise[][] {
   const blocks: SessionExercise[][] = []
-  for (const it of [...items].sort((a, b) => a.order - b.order)) {
+  for (const it of [...items].sort(byOrder)) {
     if (inactive(it)) continue
     const prev = blocks[blocks.length - 1]
     if (it.supersetGroup && prev && prev[0].supersetGroup === it.supersetGroup) prev.push(it)
@@ -18,13 +21,22 @@ export function blocksOf(items: SessionExercise[]): SessionExercise[][] {
   return blocks
 }
 
+/** Rest after a round of a block: the longest rest of its exercises. The preview shows the same number ("prestávka po kole"). */
+export const roundRestSec = (rxs: Pick<Rx, 'restSec'>[]): number => (rxs.length ? Math.max(...rxs.map((r) => r.restSec)) : 0)
+
+/** Superset letters for the blocks of a plan in order (A, B, C...); null for a block with one exercise. */
+export function supersetLetters(blocks: { items: unknown[] }[]): (string | null)[] {
+  let n = 0
+  return blocks.map((b) => (b.items.length > 1 ? String.fromCharCode(65 + n++) : null))
+}
+
 function nextInBlockList(b: SessionExercise[], sets: SetLog[]): Target | null {
   const max = Math.max(...b.map((i) => i.prescription.sets))
   for (let r = 0; r < max; r++) for (let k = 0; k < b.length; k++) {
     const it = b[k]
     if (r < it.prescription.sets && workDone(sets, it.id) <= r) {
       const lastInRound = !b.slice(k + 1).some((o) => r < o.prescription.sets)
-      return { item: it, setNo: r + 1, restSec: lastInRound ? it.prescription.restSec : 0 }
+      return { item: it, setNo: r + 1, restSec: lastInRound ? roundRestSec(b.map((o) => o.prescription)) : 0 }
     }
   }
   return null
@@ -41,16 +53,73 @@ export function nextInBlock(selectedId: string, items: SessionExercise[], sets: 
   return block ? nextInBlockList(block, sets) : null
 }
 
-/** Rest after logging a set: 0 inside a superset before the last exercise of the round. */
+/**
+ * Rest after logging a set: 0 inside a superset before the last exercise of the round, the round rest after it
+ * (roundRestSec, the same number as in the preview), and 0 after the last set of the whole workout.
+ */
 export function restAfter(itemId: string, items: SessionExercise[], setsBefore: SetLog[]): number {
-  const block = blocksOf(items).find((b) => b.some((i) => i.id === itemId))
   const it = items.find((i) => i.id === itemId)
-  if (!block || !it) return it?.prescription.restSec ?? 0
+  if (!it) return 0
+  if (!nextTarget(items, [...setsBefore, pendingSet(it)])) return 0 // nothing left to do: no rest after the last set
+  const block = blocksOf(items).find((b) => b.some((i) => i.id === itemId))
+  if (!block) return it.prescription.restSec
   const round = workDone(setsBefore, itemId) // round in which the set is being logged (from 0)
   const k = block.findIndex((i) => i.id === itemId)
   const lastInRound = !block.slice(k + 1).some((o) => round < o.prescription.sets)
-  return lastInRound ? it.prescription.restSec : 0
+  return lastInRound ? roundRestSec(block.map((o) => o.prescription)) : 0
 }
+
+/** In a superset: the exercise that follows right away, without a rest, after a set of this one (A2 after A1); otherwise null. */
+export function chainedNext(itemId: string, items: SessionExercise[], setsBefore: SetLog[]): SessionExercise | null {
+  const it = items.find((i) => i.id === itemId)
+  if (!it?.supersetGroup || restAfter(itemId, items, setsBefore) !== 0) return null
+  const t = nextInBlock(itemId, items, [...setsBefore, pendingSet(it)])
+  return t && t.item.id !== itemId ? t.item : null
+}
+
+/** Superset badge such as "A1": the letter and the place of the exercise in the superset (a swapped row is replaced by its new row). */
+export function supersetBadge(items: SessionExercise[], item: SessionExercise): string | null {
+  if (!item.supersetGroup) return null
+  const group = items.filter((i) => i.supersetGroup === item.supersetGroup && i.status !== 'swapped').sort(byOrder)
+  const k = group.findIndex((i) => i.id === item.id)
+  return k >= 0 ? `${item.supersetGroup}${k + 1}` : item.supersetGroup
+}
+
+/**
+ * "Cvik X z Y" in the workout header: positions of the plan, stable during the workout. A swapped row is replaced by its new row,
+ * skipped exercises keep their place and the whole corrective block is one position. at = 0 when the item is not in the plan.
+ */
+export function planPosition(items: SessionExercise[], activeId: string | null | undefined): { at: number; total: number } {
+  const keys: string[] = []
+  let at = 0
+  const onlyCorrective = items.length > 0 && items.every((i) => i.isCorrective) // a standalone corrective block counts its exercises
+  for (const it of [...items].sort(byOrder)) {
+    if (it.status === 'swapped') continue
+    const key = it.isCorrective && !onlyCorrective ? 'corrective' : it.id
+    if (!keys.includes(key)) keys.push(key)
+    if (it.id === activeId) at = keys.indexOf(key) + 1
+  }
+  return { at, total: keys.length }
+}
+
+/**
+ * "Minule" comes from the exercise's progression state, which only work sets on reps of the main part feed. A corrective item
+ * or a hold is another kind of prescription, so the reps of a regular set would mislead there (U-13).
+ */
+export const showsLastTime = (item: Pick<SessionExercise, 'isCorrective' | 'prescription'>): boolean => !item.isCorrective && !!item.prescription.reps && !item.prescription.hold
+
+/** Interval hold timer (e.g. 10 holds of 6 s): holds done and the end of the running hold. */
+export interface HoldRun { done: number; endAt: number | null }
+export const HOLD_IDLE: HoldRun = { done: 0, endAt: null }
+/** Starts the next hold when none is running and some are left; the pause between holds is up to the user (a tap). */
+export const startHold = (r: HoldRun, total: number, holdSec: number, now: number): HoldRun => (r.endAt != null || r.done >= total ? r : { done: r.done, endAt: now + holdSec * 1000 })
+/** At time now: a running hold whose time is up counts as done; ended = it has just ended (sound and vibration). */
+export function tickHold(r: HoldRun, now: number): { run: HoldRun; ended: boolean } {
+  if (r.endAt == null || now < r.endAt) return { run: r, ended: false }
+  return { run: { done: r.done + 1, endAt: null }, ended: true }
+}
+/** Stops the running hold without counting it. */
+export const cancelHold = (r: HoldRun): HoldRun => ({ done: r.done, endAt: null })
 
 export interface ExerciseProgress { item: SessionExercise; done: number; total: number }
 

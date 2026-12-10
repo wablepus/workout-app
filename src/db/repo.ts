@@ -1,10 +1,12 @@
 // Database operations: starting and finishing a workout, logging sets, recomputing derived state, history for the generator.
+import Dexie from 'dexie'
 import { db, setSetting, getSetting, type PersonalRecord } from './db'
 import { updateState, type WorkSet } from '../core/progression'
 import { fractionalSets, type CountedSet } from '../core/volume'
 import { buildPool, type HistorySession } from '../core/generator'
+import { supersetLetters } from '../core/session'
 import { fmtKg, todayStr, uid } from '../core/text'
-import type { CorrectiveItem, Exercise, ExercisePref, ExerciseState, Limitation, Location, Rules, Rx, SessionExercise, SetLog, Workout, WorkoutSession } from '../core/types'
+import type { BanReason, CorrectiveItem, Exercise, ExercisePref, ExerciseState, Limitation, Location, Rules, Rx, SessionExercise, SetLog, Workout, WorkoutSession } from '../core/types'
 
 export async function startSession(w: Workout, byId: Map<string, Exercise>, origin: 'plan' | 'manual'): Promise<string> {
   const id = uid()
@@ -12,13 +14,13 @@ export async function startSession(w: Workout, byId: Map<string, Exercise>, orig
   const session: WorkoutSession = {
     id, date: todayStr(now), startedAt: now.toISOString(), locationId: w.locationId, origin, templateId: w.templateId, focus: w.focus,
     timeBudgetMin: w.budgetMin, status: 'in_progress', warmupGeneral: w.warmupGeneral, corrective: { included: w.corrective.length > 0, done: false },
-    movedPatterns: w.movedPatterns, updatedAt: now.toISOString(),
+    movedPatterns: w.movedPatterns, ...(w.sensitiveWrist ? { sensitiveWrist: true } : {}), updatedAt: now.toISOString(),
   }
   const items: SessionExercise[] = []
   let order = 0
-  let letter = 0
-  for (const b of w.blocks) {
-    const group = b.items.length > 1 ? String.fromCharCode(65 + letter++) : undefined // supersets A, B, C...
+  const letters = supersetLetters(w.blocks) // supersets A, B, C... (the preview shows the same letters)
+  for (const [bi, b] of w.blocks.entries()) {
+    const group = letters[bi] ?? undefined
     b.items.forEach((it, i) => items.push({ id: uid(), sessionId: id, order: order++, exerciseId: it.exerciseId, exerciseNameSk: byId.get(it.exerciseId)?.nameSk ?? it.exerciseId, slotKey: it.slotKey, priority: it.priority, role: it.role, prescription: it.rx, supersetGroup: group, warmupSets: i === 0 ? b.warmupSets : 0, status: 'planned', note: it.note }))
   }
   for (const c of w.corrective) items.push(correctiveToItem(c, id, order++, byId))
@@ -37,10 +39,34 @@ function correctiveToItem(c: CorrectiveItem, sessionId: string, order: number, b
   }
 }
 
-export async function addExerciseToSession(sessionId: string, ex: Exercise, rx: Rx): Promise<void> {
-  const last = await db.sessionExercises.where('sessionId').equals(sessionId).toArray()
-  const order = Math.floor(Math.max(-1, ...last.map((s) => s.order))) + 1
-  await db.sessionExercises.add({ id: uid(), sessionId, order, exerciseId: ex.id, exerciseNameSk: ex.nameSk, slotKey: `extra-${ex.id}`, priority: 2, role: 'accessory', prescription: rx, status: 'planned' })
+/**
+ * Order of an exercise added during a workout: after the main part, before the corrective block at the end (UX-18), so the
+ * block stays last. Between the last main row and the first corrective row; appended when there is no such pair.
+ */
+export function addedOrder(rows: Pick<SessionExercise, 'order' | 'isCorrective'>[]): number {
+  const main = rows.filter((r) => !r.isCorrective).map((r) => r.order)
+  const corr = rows.filter((r) => r.isCorrective).map((r) => r.order)
+  const lastMain = main.length ? Math.max(...main) : null
+  const firstCorr = corr.length ? Math.min(...corr) : null
+  if (lastMain != null && firstCorr != null && firstCorr > lastMain) return (lastMain + firstCorr) / 2
+  return Math.floor(Math.max(-1, ...rows.map((s) => s.order))) + 1
+}
+
+/** Adds an exercise to a running workout (before the corrective block); returns the id of the new row (for undo). */
+export async function addExerciseToSession(sessionId: string, ex: Exercise, rx: Rx): Promise<string> {
+  const order = addedOrder(await db.sessionExercises.where('sessionId').equals(sessionId).toArray())
+  const id = uid()
+  await db.sessionExercises.add({ id, sessionId, order, exerciseId: ex.id, exerciseNameSk: ex.nameSk, slotKey: `extra-${ex.id}`, priority: 2, role: 'accessory', prescription: rx, status: 'planned' })
+  return id
+}
+
+/** Undo of adding an exercise: removes the row, but only while it has no logged sets (returns false otherwise). */
+export async function removeEmptyExercise(seId: string): Promise<boolean> {
+  return db.transaction('rw', db.sessionExercises, db.setLogs, async () => {
+    if (await db.setLogs.where('sessionExerciseId').equals(seId).count()) return false
+    await db.sessionExercises.delete(seId)
+    return true
+  })
 }
 
 /**
@@ -58,6 +84,20 @@ export async function swapExercise(se: SessionExercise, ex: Exercise, rx: Rx, no
     const id = uid()
     await db.sessionExercises.add({ ...se, id, order: se.order + 0.01, exerciseId: ex.id, exerciseNameSk: ex.nameSk, prescription: rx, note, status: 'planned', warmupSets: 0, swappedFromExerciseId: se.exerciseId })
     return id
+  })
+}
+
+/**
+ * Undo of a swap: `before` is the row as it was before swapExercise, `newId` what swapExercise returned. A swap in place puts the old row back,
+ * a swap that created a new row removes it and gives the original row its status back. Refused (false) once a set is logged on the new exercise.
+ */
+export async function revertSwap(before: SessionExercise, newId: string): Promise<boolean> {
+  return db.transaction('rw', db.sessionExercises, db.setLogs, async () => {
+    if (await db.setLogs.where('sessionExerciseId').equals(newId).count()) return false
+    if (newId === before.id) { await db.sessionExercises.put(before); return true }
+    await db.sessionExercises.delete(newId)
+    await db.sessionExercises.update(before.id, { status: before.status })
+    return true
   })
 }
 
@@ -225,7 +265,11 @@ export async function closeStaleSession(sessionId: string, ctx: Omit<ProgressCtx
   return status === 'done' ? 'finished' : 'abandoned'
 }
 
-/** Recomputes progression and records from the whole history (after deleting a workout, after an import, after a rules change). */
+/**
+ * Recomputes progression and records from the whole history (after deleting a workout, after an import, after a rules change,
+ * after editing a finished workout). The summary of each workout (volume, sets per muscle, records) follows the same history;
+ * its duration stays, and the records of a workout at a location that no longer exists are kept as they were.
+ */
 export async function rebuildDerived(ctx: Omit<ProgressCtx, 'limitations' | 'prefs'>): Promise<void> {
   await db.transaction('rw', PROGRESS_TABLES(), async () => {
     const limitations = await db.limitations.toArray()
@@ -239,12 +283,52 @@ export async function rebuildDerived(ctx: Omit<ProgressCtx, 'limitations' | 'pre
     const full: ProgressCtx = { ...ctx, locations, limitations, prefs }
     const states: Record<string, ExerciseState> = {}
     const records: PersonalRecord[] = []
-    for (const s of sessions) records.push(...computeSessionProgress(s, itemsBy.get(s.id) ?? [], setsBy.get(s.id) ?? [], states, full, s.endedAt ?? s.startedAt).records)
+    const changed: WorkoutSession[] = []
+    for (const s of sessions) {
+      const res = computeSessionProgress(s, itemsBy.get(s.id) ?? [], setsBy.get(s.id) ?? [], states, full, s.endedAt ?? s.startedAt)
+      records.push(...res.records)
+      if (!s.summary) continue
+      const located = locations.some((l) => l.id === s.locationId)
+      const summary = { ...s.summary, totalVolumeKg: res.volume, hardSets: res.hardSets, prs: located ? res.prTexts : s.summary.prs }
+      if (JSON.stringify(summary) !== JSON.stringify(s.summary)) changed.push({ ...s, summary, updatedAt: new Date().toISOString() })
+    }
     await db.exerciseState.clear()
     await db.personalRecords.clear()
     await db.exerciseState.bulkPut(Object.values(states))
     await db.personalRecords.bulkAdd(records)
+    if (changed.length) await db.workoutSessions.bulkPut(changed)
   })
+}
+
+/** Corrects a set of a finished workout (history); progression, records and summaries are recomputed in the same transaction. */
+export async function updateFinishedSet(id: string, patch: Partial<Pick<SetLog, 'loadKg' | 'reps' | 'holdSec' | 'rir'>>, ctx: Omit<ProgressCtx, 'limitations' | 'prefs'>): Promise<void> {
+  await db.transaction('rw', PROGRESS_TABLES(), async () => {
+    await db.setLogs.update(id, patch)
+    await rebuildDerived(ctx)
+  })
+}
+
+/** Deletes a set of a finished workout; an exercise left without sets counts as skipped. Then the same recompute. */
+export async function deleteFinishedSet(id: string, ctx: Omit<ProgressCtx, 'limitations' | 'prefs'>): Promise<void> {
+  await db.transaction('rw', PROGRESS_TABLES(), async () => {
+    const s = await db.setLogs.get(id)
+    if (!s) return
+    await db.setLogs.delete(id)
+    const left = await db.setLogs.where('sessionExerciseId').equals(s.sessionExerciseId).count()
+    const se = await db.sessionExercises.get(s.sessionExerciseId)
+    if (!left && se?.status === 'done') await db.sessionExercises.update(se.id, { status: 'skipped' })
+    await rebuildDerived(ctx)
+  })
+}
+
+/** Everything "Moje tréningy" and the summary comparison need for some exercises: their sets, the rows and the workouts. */
+export async function loadExerciseLogData(exerciseIds: string[]): Promise<{ sessions: WorkoutSession[]; items: SessionExercise[]; sets: SetLog[] }> {
+  const sets = (await Promise.all(exerciseIds.map((id) => db.setLogs.where('[exerciseId+completedAt]').between([id, Dexie.minKey], [id, Dexie.maxKey]).toArray()))).flat()
+  const sessionIds = [...new Set(sets.map((s) => s.sessionId))]
+  const rowIds = [...new Set(sets.map((s) => s.sessionExerciseId))]
+  const sessions = (await db.workoutSessions.bulkGet(sessionIds)).filter((s): s is WorkoutSession => !!s)
+  const items = (await db.sessionExercises.bulkGet(rowIds)).filter((s): s is SessionExercise => !!s)
+  return { sessions, items, sets }
 }
 
 export async function deleteSession(id: string, ctx: Omit<ProgressCtx, 'limitations' | 'prefs'>): Promise<void> {
@@ -265,6 +349,52 @@ export async function loadHistory(limit = 30): Promise<HistorySession[]> {
     out.push({ endedAt: s.endedAt!, locationId: s.locationId, templateId: s.templateId, muscleSets: s.summary?.hardSets ?? {}, items: items.filter((i) => !i.isCorrective && i.status !== 'swapped').map((i) => ({ slotKey: i.slotKey, exerciseId: i.exerciseId })) })
   }
   return out
+}
+
+/**
+ * "Neponúkať tento cvik": the exercise is banned (never in a plan or among substitutes) until the user cancels it; the reason
+ * and the date are shown in the list of hidden exercises. Favourite is cleared (a banned exercise cannot be a favourite),
+ * the own note stays. Returns the previous preference, so the change can be undone with restorePref.
+ */
+export async function hideExercise(exerciseId: string, reason?: BanReason): Promise<ExercisePref | undefined> {
+  return db.transaction('rw', db.exercisePrefs, async () => {
+    const prev = await db.exercisePrefs.get(exerciseId)
+    const now = new Date().toISOString()
+    await db.exercisePrefs.put({ exerciseId, favorite: false, banned: true, ...(prev?.note ? { note: prev.note } : {}), ...(reason ? { bannedReason: reason } : {}), bannedAt: now, updatedAt: now })
+    return prev
+  })
+}
+
+/** Cancels hiding: the exercise is offered again (the own note stays). */
+export async function unhideExercise(exerciseId: string): Promise<void> {
+  await db.transaction('rw', db.exercisePrefs, async () => {
+    const prev = await db.exercisePrefs.get(exerciseId)
+    if (!prev) return
+    const { bannedReason: _r, bannedAt: _a, ...rest } = prev
+    void _r; void _a
+    await db.exercisePrefs.put({ ...rest, banned: false, updatedAt: new Date().toISOString() })
+  })
+}
+
+/**
+ * Saves the favourite mark or the own note of an exercise and keeps the rest of the preference (why and since when it is
+ * hidden). Marking a hidden exercise as a favourite offers it again. An empty note is removed.
+ */
+export async function savePref(exerciseId: string, patch: { favorite?: boolean; note?: string }): Promise<void> {
+  await db.transaction('rw', db.exercisePrefs, async () => {
+    const prev = await db.exercisePrefs.get(exerciseId)
+    const next: ExercisePref = { exerciseId, favorite: false, banned: false, ...prev, updatedAt: new Date().toISOString() }
+    if (patch.favorite !== undefined) next.favorite = patch.favorite
+    if (patch.favorite) { next.banned = false; delete next.bannedReason; delete next.bannedAt }
+    if (patch.note !== undefined) { const t = patch.note.trim(); if (t) next.note = t; else delete next.note }
+    await db.exercisePrefs.put(next)
+  })
+}
+
+/** Undo of hideExercise: puts the previous preference back (none = no preference row). */
+export async function restorePref(exerciseId: string, prev: ExercisePref | undefined): Promise<void> {
+  if (prev) await db.exercisePrefs.put(prev)
+  else await db.exercisePrefs.delete(exerciseId)
 }
 
 export async function loadExerciseStates(): Promise<Record<string, ExerciseState>> {

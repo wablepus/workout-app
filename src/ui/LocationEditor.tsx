@@ -1,8 +1,10 @@
 // Location equipment editor. Weights are computed from plates, not entered by hand (spec 4.2).
+// Common home equipment is listed first; gym machines are in a collapsed section (open for a gym or when something there is on).
+import { useState } from 'react'
 import type { EquipmentItem, Location } from '../core/types'
 import { dumbbellWeights } from '../core/weights'
-import { fmtKg } from '../core/text'
-import { Card, Chip, Field, Muted, NumInput, Toggle } from './kit'
+import { count, fmtKg } from '../core/text'
+import { Card, CardTitle, Chip, Field, Muted, NumInput, Toggle } from './kit'
 
 export const TOKEN_LABEL: Record<string, string> = {
   pushup_handles: 'Podpery na kľuky (pevné)', rack: 'Stojan na činku', bench_flat: 'Lavička rovná', bench_adjustable: 'Lavička polohovateľná',
@@ -14,7 +16,11 @@ export const TOKEN_LABEL: Record<string, string> = {
   foam_roller: 'Valec (foam roller)', ab_wheel: 'Koliesko na brucho', bands: 'Odporové gumy', suspension: 'Závesný systém (TRX, kruhy)', jump_rope: 'Švihadlo', backpack: 'Batoh so záťažou',
 }
 // mat and bodyweight are always available, so they are not listed here
-const PLAIN = Object.keys(TOKEN_LABEL).sort((a, b) => TOKEN_LABEL[a].localeCompare(TOKEN_LABEL[b], 'sk'))
+const byLabel = (a: string, b: string) => TOKEN_LABEL[a].localeCompare(TOKEN_LABEL[b], 'sk')
+/** Equipment people commonly have at home; everything else in TOKEN_LABEL is gym equipment and machines. */
+const HOME_TOKENS = ['pushup_handles', 'bench_flat', 'bench_adjustable', 'pullup_bar', 'dip_bars', 'bands', 'suspension', 'exercise_ball', 'medicine_ball', 'foam_roller', 'ab_wheel', 'jump_rope', 'backpack']
+const HOME = HOME_TOKENS.slice().sort(byLabel)
+const GYM = Object.keys(TOKEN_LABEL).filter((t) => !HOME_TOKENS.includes(t)).sort(byLabel)
 
 type DB = Extract<EquipmentItem, { token: 'dumbbells' }>
 const num = (v: string, fallback = 0) => { const n = Number(v.replace(',', '.')); return Number.isFinite(n) ? n : fallback }
@@ -38,17 +44,19 @@ export function LocationEditor({ value, onChange }: { value: Location; onChange:
     else put('dumbbells', { token: 'dumbbells', kind: 'plate_loaded', count: 2, barKg: 3, platesKg: [{ kg: 1.25, count: 4 }, { kg: 2.5, count: 4 }], maxPlatesPerSide: null })
   }
   const plate = db && 'kind' in db && db.kind === 'plate_loaded' ? db : null
+  const gymOn = GYM.filter(has).length + (st ? 1 : 0)
+  const [gymOpen, setGymOpen] = useState(() => value.kind === 'gym' || gymOn > 0)
 
   return (
     <div className="space-y-3">
       <Field label="Názov miesta"><input className="w-full" value={value.name} onChange={(e) => onChange({ ...value, name: e.target.value })} /></Field>
 
       <Card>
-        <h3 className="mb-2 font-semibold">Jednoručky</h3>
-        <div className="mb-2 flex flex-wrap gap-2">
-          <Chip active={mode === 'none'} onClick={() => setMode('none')}>Nemám</Chip>
-          <Chip active={mode === 'plate'} onClick={() => setMode('plate')}>Tyče a kotúče</Chip>
-          <Chip active={mode === 'fixed'} onClick={() => setMode('fixed')}>Pevné váhy (zoznam)</Chip>
+        <CardTitle className="mb-2">Jednoručky</CardTitle>
+        <div className="mb-2 flex flex-wrap gap-2" role="radiogroup" aria-label="Jednoručky">
+          <Chip radio active={mode === 'none'} onClick={() => setMode('none')}>Nemám</Chip>
+          <Chip radio active={mode === 'plate'} onClick={() => setMode('plate')}>Tyče a kotúče</Chip>
+          <Chip radio active={mode === 'fixed'} onClick={() => setMode('fixed')}>Pevné váhy (zoznam)</Chip>
         </div>
         {plate && (
           <div className="space-y-2">
@@ -102,20 +110,27 @@ export function LocationEditor({ value, onChange }: { value: Location; onChange:
       </Card>
 
       <Card>
-        <Toggle label="Stroje a kladky" hint="Spoločný krok a maximum závažia." checked={!!st} onChange={(v) => put('stack', v ? { token: 'stack', stepKg: 5, maxKg: 100 } : null)} />
-        {st && (
-          <div className="grid grid-cols-2 gap-2">
-            <Field label="Krok (kg)"><input type="number" inputMode="decimal" step="0.5" className="w-full" value={st.stepKg} onChange={(e) => put('stack', { ...st, stepKg: Math.max(0.5, num(e.target.value, 5)) })} /></Field>
-            <Field label="Maximum (kg)"><input type="number" inputMode="decimal" className="w-full" value={st.maxKg} onChange={(e) => put('stack', { ...st, maxKg: num(e.target.value) })} /></Field>
-          </div>
-        )}
+        <CardTitle className="mb-1">Ďalšie vybavenie</CardTitle>
+        <Muted className="mb-1">Vlastná váha a karimatka sú vždy k dispozícii.</Muted>
+        {HOME.map((t) => <Toggle key={t} label={TOKEN_LABEL[t]} checked={has(t)} onChange={(v) => put(t, v ? { token: t } : null)} />)}
       </Card>
 
-      <Card>
-        <h3 className="mb-1 font-semibold">Ostatné vybavenie</h3>
-        <Muted className="mb-1">Vlastná váha a karimatka sú vždy k dispozícii.</Muted>
-        {PLAIN.map((t) => <Toggle key={t} label={TOKEN_LABEL[t]} checked={has(t)} onChange={(v) => put(t, v ? { token: t } : null)} />)}
-      </Card>
+      <details className="rounded-2xl bg-white shadow-sm ring-1 ring-slate-200 dark:bg-slate-900 dark:ring-slate-800" open={gymOpen} onToggle={(e) => setGymOpen((e.currentTarget as HTMLDetailsElement).open)}>
+        <summary className="flex min-h-14 cursor-pointer items-center justify-between gap-2 px-4 py-3">
+          <span className="font-semibold">Posilňovňa a stroje</span>
+          <span className="text-sm text-slate-500 dark:text-slate-400">{gymOn ? `zapnuté: ${count(gymOn, 'položka', 'položky', 'položiek')}` : 'nič nezapnuté'}</span>
+        </summary>
+        <div className="px-4 pb-4">
+          <Toggle label="Závažia strojov a kladiek" hint="Spoločný krok a maximum závažia pre všetky stroje a kladky." checked={!!st} onChange={(v) => put('stack', v ? { token: 'stack', stepKg: 5, maxKg: 100 } : null)} />
+          {st && (
+            <div className="mb-2 grid grid-cols-2 gap-2">
+              <Field label="Krok (kg)"><input type="number" inputMode="decimal" step="0.5" className="w-full" value={st.stepKg} onChange={(e) => put('stack', { ...st, stepKg: Math.max(0.5, num(e.target.value, 5)) })} /></Field>
+              <Field label="Maximum (kg)"><input type="number" inputMode="decimal" className="w-full" value={st.maxKg} onChange={(e) => put('stack', { ...st, maxKg: num(e.target.value) })} /></Field>
+            </div>
+          )}
+          {GYM.map((t) => <Toggle key={t} label={TOKEN_LABEL[t]} checked={has(t)} onChange={(v) => put(t, v ? { token: t } : null)} />)}
+        </div>
+      </details>
     </div>
   )
 }

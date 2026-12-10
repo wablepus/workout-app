@@ -15,14 +15,14 @@ import { Settings } from '../ui/screens/Settings'
 const ICON: Record<string, string> = {
   home: 'M3 11l9-8 9 8M5 10v10h5v-6h4v6h5V10',
   play: 'M7 4l13 8-13 8z',
-  list: 'M4 6h16M4 12h16M4 18h16',
+  clock: 'M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18zM12 7v5l3 2',
   dumbbell: 'M3 9v6M6 7v10M6 12h12M18 7v10M21 9v6',
   cog: 'M12 8a4 4 0 100 8 4 4 0 000-8zM19 12l2-1-1-3-2 .5a7 7 0 00-1.5-1L16 5h-3l-.5 2.5a7 7 0 00-1.5 1L8 8 7 11l2 1a7 7 0 000 2l-2 1 1 3 2.5-.5a7 7 0 001.5 1L13 19h3l.5-2.5a7 7 0 001.5-1l2 .5 1-3-2-1a7 7 0 000-2z',
 }
 const NAV = [
   { to: '/', label: 'Dnes', icon: 'home' },
   { to: '/generate', label: 'Tréning', icon: 'play' },
-  { to: '/history', label: 'História', icon: 'list' },
+  { to: '/history', label: 'História', icon: 'clock' },
   { to: '/exercises', label: 'Cviky', icon: 'dumbbell' },
   { to: '/settings', label: 'Viac', icon: 'cog' },
 ]
@@ -50,7 +50,7 @@ export function App() {
 }
 
 function Shell() {
-  const { settings } = useApp()
+  const { settings, activeSession } = useApp()
   const path = usePath()
   const { needRefresh: [needRefresh], updateServiceWorker } = useRegisterSW()
 
@@ -85,10 +85,15 @@ function Shell() {
           <ul className="mx-auto grid max-w-xl grid-cols-5">
             {NAV.map((n) => {
               const on = n.to === '/' ? path === '/' : path.startsWith(n.to)
+              // a workout in progress: "Tréning" goes straight to it (a dot on the icon says so)
+              const running = n.to === '/generate' && activeSession
               return (
                 <li key={n.to}>
-                  <button type="button" onClick={() => nav(n.to)} className={cx('flex h-16 w-full flex-col items-center justify-center gap-0.5 text-xs', on ? 'font-bold text-sky-600 dark:text-sky-300' : 'text-slate-500 dark:text-slate-400')} aria-current={on ? 'page' : undefined}>
-                    <svg viewBox="0 0 24 24" className="h-6 w-6" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden><path d={ICON[n.icon]} /></svg>
+                  <button type="button" onClick={() => nav(running ? `/workout/${running.id}` : n.to)} className={cx('flex h-16 w-full flex-col items-center justify-center gap-0.5 text-xs', on ? 'font-bold text-sky-700 dark:text-sky-300' : 'text-slate-500 dark:text-slate-400')} aria-current={on ? 'page' : undefined} aria-label={running ? `${n.label}, rozpracovaný` : undefined}>
+                    <span className="relative">
+                      <svg viewBox="0 0 24 24" className="h-6 w-6" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden><path d={ICON[n.icon]} /></svg>
+                      {running && <span className="absolute -right-1 -top-0.5 h-2.5 w-2.5 rounded-full bg-emerald-500 ring-2 ring-white dark:ring-slate-900" aria-hidden />}
+                    </span>
                     {n.label}
                   </button>
                 </li>

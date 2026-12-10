@@ -42,7 +42,7 @@
    "note": "Úchop jednoručky alebo rukoväte, zápästie rovné v predĺžení predlaktia, bez opory o dlaň."
   },
   "restrictions": [],
-  "pelvisNote": "Chrbát drž rovný (plochý) počas celého pohybu, predklon z bedier s mierne pokrčenými kolenami (ACE).",
+  "pelvisNote": "Chrbát drž rovný (plochý) počas celého pohybu, predklon z bedier s mierne pokrčenými kolenami.",
   "technique": [
    "Jednoručky v rukách, kolená jemne povoľ a sklop trup z bedier skoro do vodorovnej polohy; chrbát ostáva rovný.",
    "Ruky nechaj visieť pod plecami, pohľad mierne pred seba.",
@@ -50,7 +50,7 @@
    "V hornej polohe krátko pritlač lopatky k sebe a činky pomaly vráť dole."
   ],
   "commonMistakes": [
-   "Strata rovného chrbta počas predklonu a ťahu (ACE, verzia s veľkou činkou)."
+   "Strata rovného chrbta počas predklonu a ťahu."
   ],
   "safety": [],
   "media": {
@@ -130,7 +130,7 @@
    "note": "Úchop jednoručky alebo rukoväte, zápästie rovné v predĺžení predlaktia, bez opory o dlaň."
   },
   "restrictions": [],
-  "pelvisNote": "Chrbát drž rovný (plochý) počas celého pohybu, predklon z bedier s mierne pokrčenými kolenami (ACE).",
+  "pelvisNote": "Chrbát drž rovný (plochý) počas celého pohybu, predklon z bedier s mierne pokrčenými kolenami.",
   "technique": [
    "Uchop jednoručky tak, aby dlane smerovali k sebe, a sklop trup z bedier s rovným chrbtom, kolená mierne pokrčené.",
    "Činky visia pod plecami.",
@@ -138,7 +138,7 @@
    "Na vrchu chvíľu podrž a pod kontrolou spusti."
   ],
   "commonMistakes": [
-   "Strata rovného chrbta počas predklonu a ťahu (ACE, verzia s veľkou činkou)."
+   "Strata rovného chrbta počas predklonu a ťahu."
   ],
   "safety": [],
   "media": {
@@ -234,7 +234,7 @@
     "note": "Opora o predlaktie alebo o päsť s rovným zápästím namiesto dlane."
    }
   ],
-  "pelvisNote": "Spevni stred tela, chrbát plochý, hlava v predĺžení chrbtice, nepreháňaj sa v driekovej časti a nerotuj trupom (ACE).",
+  "pelvisNote": "Spevni stred tela, chrbát plochý, hlava v predĺžení chrbtice, nepreháňaj sa v driekovej časti a nerotuj trupom.",
   "technique": [
    "Jedno koleno a rovnostrannú ruku (predlaktie alebo päsť) daj na lavicu či pevnú stoličku, trup vodorovne, chrbát plochý.",
    "Voľnou rukou zober jednoručku, ruka visí pod plecom.",
@@ -242,12 +242,12 @@
    "Pomaly vystri ruku späť dole a po sérii vymeň stranu."
   ],
   "commonMistakes": [
-   "Rotácia trupu pri ťahu alebo klesnutie pleca pracujúcej ruky k zemi (ACE).",
-   "Prehýbanie v driekovej časti chrbta namiesto rovného chrbta (ACE).",
-   "Ťahanie vyššie, než sa dá bez rotácie trupu (ACE)."
+   "Rotácia trupu pri ťahu alebo klesnutie pleca pracujúcej ruky k zemi.",
+   "Prehýbanie v driekovej časti chrbta namiesto rovného chrbta.",
+   "Ťahanie vyššie, než sa dá bez rotácie trupu."
   ],
   "safety": [
-   "Pri cvičení sa môžeš kontrolovať v zrkadle, či sa nemení poloha chrbta, ramena a či nerotuje trup (ACE)."
+   "Pri cvičení sa môžeš kontrolovať v zrkadle, či sa nemení poloha chrbta, ramena a či nerotuje trup."
   ],
   "media": {
    "images": [
@@ -507,7 +507,7 @@
    "handlesOk": false,
    "forearmsOk": false,
    "fistsOk": false,
-   "note": "Dataset drží jednoručku dlaňami zospodu kotúča, čo zapája zápästie v zaklonení. Drž radšej rukoväť jednoručky oboma rukami s rovným zápästím; pri nastaviteľných jednoručkách skontroluj poistky."
+   "note": "Pri bežnom úchope držíš jednoručku dlaňami zospodu kotúča, čo zapája zápästie v zaklonení. Drž radšej rukoväť jednoručky oboma rukami s rovným zápästím; pri nastaviteľných jednoručkách skontroluj poistky."
   },
   "restrictions": [
    {
@@ -741,19 +741,19 @@
    "handlesOk": true,
    "forearmsOk": false,
    "fistsOk": false,
-   "note": "Neutrálny úchop, zápästia rovné bez ohýbania (ACE)."
+   "note": "Neutrálny úchop, zápästia rovné bez ohýbania."
   },
   "restrictions": [],
-  "pelvisNote": "Trup vzpriamený, bez prehýbania v driekovej časti, stred tela spevnený (ACE).",
+  "pelvisNote": "Trup vzpriamený, bez prehýbania v driekovej časti, stred tela spevnený.",
   "technique": [
    "Stoj vzpriamene, jednoručky visia pri bokoch v neutrálnom úchope.",
    "Plecia vytiahni rovno hore k ušiam bez krčenia lakťov a bez krúženia.",
    "Na vrchu krátko podrž a plecia pomaly spusti."
   ],
   "commonMistakes": [
-   "Krúženie ramenami alebo pokrčovanie lakťov (ACE).",
-   "Prehýbanie v driekovej časti namiesto vzpriameného trupu (ACE).",
-   "Ohýbanie zápästí (ACE)."
+   "Krúženie ramenami alebo pokrčovanie lakťov.",
+   "Prehýbanie v driekovej časti namiesto vzpriameného trupu.",
+   "Ohýbanie zápästí."
   ],
   "safety": [],
   "media": {
@@ -983,24 +983,24 @@
    "handlesOk": false,
    "forearmsOk": false,
    "fistsOk": false,
-   "note": "Zápästie drž rovné; ak sa v dolnej polohe ohýba, zmeň polohu činiek (ACE)."
+   "note": "Zápästie drž rovné; ak sa v dolnej polohe ohýba, zmeň polohu činiek."
   },
   "restrictions": [],
-  "pelvisNote": "Neprehýbaj sa v driekovej časti chrbta (ACE).",
+  "pelvisNote": "Neprehýbaj sa v driekovej časti chrbta.",
   "technique": [
    "Stoj vzpriamene, jednoručky v natiahnutých rukách, dlane dopredu, lakte pri bokoch.",
    "Ohýbaj lakte a dvíhaj činky k pleciam; nadlaktia sa nehýbu.",
    "Hore krátko stiahni biceps a pomaly spúšťaj do vystretia."
   ],
   "commonMistakes": [
-   "Príliš veľká váha, pri ktorej pohyb preberá švih tela (NASM).",
-   "Lakte sa vzďaľujú od tela alebo idú dopredu (NASM, ACE).",
-   "Prehýbanie v driekovej časti chrbta a krčenie pliec počas zdvihu (ACE).",
-   "Ohýbanie zápästí namiesto rovného zápästia (ACE).",
-   "Neúplný rozsah alebo rýchle, nekontrolované spúšťanie (NASM)."
+   "Príliš veľká váha, pri ktorej pohyb preberá švih tela.",
+   "Lakte sa vzďaľujú od tela alebo idú dopredu.",
+   "Prehýbanie v driekovej časti chrbta a krčenie pliec počas zdvihu.",
+   "Ohýbanie zápästí namiesto rovného zápästia.",
+   "Neúplný rozsah alebo rýchle, nekontrolované spúšťanie."
   ],
   "safety": [
-   "Ak pri jednoručkách pri tele v dolnej polohe musíš ohýbať zápästie (stavba lakťa), zvoľ polohu činiek, pri ktorej je zápästie rovné v predĺžení predlaktia (ACE)."
+   "Ak pri jednoručkách pri tele v dolnej polohe musíš ohýbať zápästie (stavba lakťa), zvoľ polohu činiek, pri ktorej je zápästie rovné v predĺžení predlaktia."
   ],
   "media": {
    "images": [
@@ -1086,22 +1086,22 @@
    "handlesOk": true,
    "forearmsOk": false,
    "fistsOk": false,
-   "note": "Neutrálny úchop, zápästie rovné (ACE)."
+   "note": "Neutrálny úchop, zápästie rovné."
   },
   "restrictions": [],
-  "pelvisNote": "Stred tela spevnený, trup vzpriamený, neprehýbaj sa v driekovej časti (ACE).",
+  "pelvisNote": "Stred tela spevnený, trup vzpriamený, neprehýbaj sa v driekovej časti.",
   "technique": [
    "Stoj s jednoručkami pri stehnách, palce smerujú dopredu (dlane k telu).",
    "Ohni lakte a priveď činky k pleciam bez otáčania predlaktia; lakte zostávajú pri tele.",
    "Pomaly vystri ruky späť."
   ],
   "commonMistakes": [
-   "Lakte sa posúvajú dopredu (ACE).",
-   "Prehýbanie v driekovej časti a krčenie pliec (ACE).",
-   "Ohýbanie zápästia namiesto neutrálnej polohy (ACE)."
+   "Lakte sa posúvajú dopredu.",
+   "Prehýbanie v driekovej časti a krčenie pliec.",
+   "Ohýbanie zápästia namiesto neutrálnej polohy."
   ],
   "safety": [
-   "Ak pri jednoručkách pri tele v dolnej polohe musíš ohýbať zápästie (stavba lakťa), zvoľ polohu činiek, pri ktorej je zápästie rovné v predĺžení predlaktia (ACE)."
+   "Ak pri jednoručkách pri tele v dolnej polohe musíš ohýbať zápästie (stavba lakťa), zvoľ polohu činiek, pri ktorej je zápästie rovné v predĺžení predlaktia."
   ],
   "media": {
    "images": [
@@ -1419,7 +1419,7 @@
     "limitation": "wrist_extension_load",
     "effect": "modify",
     "substituteId": null,
-    "note": "Obmedz rozsah: spúšťaj len po neutrálnu polohu zápästia (RBFT NHS začína cvik z neutrálu), ľahká váha, bez bolesti."
+    "note": "Obmedz rozsah: spúšťaj len po neutrálnu polohu zápästia, ľahká váha, bez bolesti."
    }
   ],
   "pelvisNote": null,
@@ -1430,9 +1430,9 @@
   ],
   "commonMistakes": [],
   "safety": [
-   "Posilňovanie zápästia začni podľa pokynov fyzioterapeuta; zápästie začína v neutrálnej polohe a ľahkú váhu pridávaj podľa možností (RBFT NHS).",
-   "Mierny diskomfort je pri cvičení normálny, pracuj však v rámci hranice bolesti (QVH NHS).",
-   "Pri ostrej bolesti zníž intenzitu cvičenia (CUH NHS)."
+   "Posilňovanie zápästia začni podľa pokynov fyzioterapeuta; zápästie začína v neutrálnej polohe a ľahkú váhu pridávaj podľa možností.",
+   "Mierny diskomfort je pri cvičení normálny, pracuj však v rámci hranice bolesti.",
+   "Pri ostrej bolesti zníž intenzitu cvičenia."
   ],
   "media": {
    "images": [
@@ -1531,7 +1531,7 @@
     "limitation": "wrist_extension_load",
     "effect": "modify",
     "substituteId": null,
-    "note": "Ľahká váha, štart z neutrálnej polohy zápästia (RBFT NHS), rozsah len bez bolesti."
+    "note": "Ľahká váha, štart z neutrálnej polohy zápästia, rozsah len bez bolesti."
    }
   ],
   "pelvisNote": null,
@@ -1542,9 +1542,9 @@
   ],
   "commonMistakes": [],
   "safety": [
-   "Posilňovanie zápästia začni podľa pokynov fyzioterapeuta; zápästie začína v neutrálnej polohe a ľahkú váhu pridávaj podľa možností (RBFT NHS).",
-   "Mierny diskomfort je pri cvičení normálny, pracuj však v rámci hranice bolesti (QVH NHS).",
-   "Pri ostrej bolesti zníž intenzitu cvičenia (CUH NHS)."
+   "Posilňovanie zápästia začni podľa pokynov fyzioterapeuta; zápästie začína v neutrálnej polohe a ľahkú váhu pridávaj podľa možností.",
+   "Mierny diskomfort je pri cvičení normálny, pracuj však v rámci hranice bolesti.",
+   "Pri ostrej bolesti zníž intenzitu cvičenia."
   ],
   "media": {
    "images": [
@@ -1643,9 +1643,9 @@
   ],
   "commonMistakes": [],
   "safety": [
-   "Cviky začni podľa pokynov fyzioterapeuta, ľahkú váhu pridávaj podľa možností (RBFT NHS).",
-   "Mierny diskomfort je normálny, pracuj však v rámci hranice bolesti (QVH NHS).",
-   "Pri ostrej bolesti zníž intenzitu cvičenia (CUH NHS)."
+   "Cviky začni podľa pokynov fyzioterapeuta, ľahkú váhu pridávaj podľa možností.",
+   "Mierny diskomfort je normálny, pracuj však v rámci hranice bolesti.",
+   "Pri ostrej bolesti zníž intenzitu cvičenia."
   ],
   "media": {
    "images": [],
@@ -1736,7 +1736,7 @@
    "note": "Ťah v neutrálnom úchope, zápästie rovné."
   },
   "restrictions": [],
-  "pelvisNote": "Trup a chrbticu drž vzpriamene počas chôdze (ACE).",
+  "pelvisNote": "Trup a chrbticu drž vzpriamene počas chôdze.",
   "technique": [
    "Zdvihni jednoručky zo zeme silou nôh, chrbát rovný, činky visia pri bokoch.",
    "Postav sa vzpriamene, plecia dole, pohľad dopredu.",
@@ -1816,7 +1816,7 @@
    "note": "Ťah v pevnom úchope, zápästie rovné."
   },
   "restrictions": [],
-  "pelvisNote": "Chrbát drž rovný počas chôdze (ACE).",
+  "pelvisNote": "Chrbát drž rovný počas chôdze.",
   "technique": [
    "Uchop jednu jednoručku (alebo kettlebell) pevne do jednej ruky.",
    "Ruku nechaj voľne pri boku, záťaž je vedľa bedra.",
@@ -2118,16 +2118,16 @@
    "Pomaly sa spusti do vystretých rúk; bez hojdania."
   ],
   "commonMistakes": [
-   "Hojdanie a švihanie telom (kipping) namiesto kontrolovaného ťahu (NASM, ACE).",
-   "Ťahanie len rukami bez zapojenia chrbta, lopatky nestiahnuté dole a dozadu (NASM, ACE).",
-   "Neúplný rozsah pohybu (NASM).",
-   "Trhané alebo nekontrolované spúšťanie (NASM).",
-   "Uvoľnený stred tela, telo sa odkláňa od zvislice (NASM, ACE)."
+   "Hojdanie a švihanie telom (kipping) namiesto kontrolovaného ťahu.",
+   "Ťahanie len rukami bez zapojenia chrbta, lopatky nestiahnuté dole a dozadu.",
+   "Neúplný rozsah pohybu.",
+   "Trhané alebo nekontrolované spúšťanie.",
+   "Uvoľnený stred tela, telo sa odkláňa od zvislice."
   ],
   "safety": [
-   "Cvik rob tak, aby nezaťažoval rameno: lopatky drž stiahnuté dole a dozadu, zápästia rovné (ACE).",
-   "Trhané spúšťanie zvyšuje riziko zranenia; únava výrazne zhoršuje techniku, kvalita má prednosť pred objemom (NASM).",
-   "Pridávaj objem postupne, aby sa predišlo preťaženiu (napr. podráždeniu šliach pri lakti). Pri pretrvávajúcej bolesti ramena alebo lakťa, necitlivosti alebo mravčení netrénuj cez bolesť a vyhľadaj lekára alebo fyzioterapeuta (NASM)."
+   "Cvik rob tak, aby nezaťažoval rameno: lopatky drž stiahnuté dole a dozadu, zápästia rovné.",
+   "Trhané spúšťanie zvyšuje riziko zranenia; únava výrazne zhoršuje techniku, kvalita má prednosť pred objemom.",
+   "Pridávaj objem postupne, aby sa predišlo preťaženiu (napr. podráždeniu šliach pri lakti). Pri pretrvávajúcej bolesti ramena alebo lakťa, necitlivosti alebo mravčení netrénuj cez bolesť a vyhľadaj lekára alebo fyzioterapeuta."
   ],
   "media": {
    "images": [
@@ -2228,13 +2228,13 @@
    "Vráť sa nohami na oporu a opakuj."
   ],
   "commonMistakes": [
-   "Trhané alebo nekontrolované spúšťanie (NASM).",
-   "Neúplný rozsah, hojdanie a predsúvanie krku (NASM)."
+   "Trhané alebo nekontrolované spúšťanie.",
+   "Neúplný rozsah, hojdanie a predsúvanie krku."
   ],
   "safety": [
-   "Cvik rob tak, aby nezaťažoval rameno: lopatky drž stiahnuté dole a dozadu, zápästia rovné (ACE).",
-   "Trhané spúšťanie zvyšuje riziko zranenia; únava výrazne zhoršuje techniku, kvalita má prednosť pred objemom (NASM).",
-   "Pridávaj objem postupne, aby sa predišlo preťaženiu (napr. podráždeniu šliach pri lakti). Pri pretrvávajúcej bolesti ramena alebo lakťa, necitlivosti alebo mravčení netrénuj cez bolesť a vyhľadaj lekára alebo fyzioterapeuta (NASM)."
+   "Cvik rob tak, aby nezaťažoval rameno: lopatky drž stiahnuté dole a dozadu, zápästia rovné.",
+   "Trhané spúšťanie zvyšuje riziko zranenia; únava výrazne zhoršuje techniku, kvalita má prednosť pred objemom.",
+   "Pridávaj objem postupne, aby sa predišlo preťaženiu (napr. podráždeniu šliach pri lakti). Pri pretrvávajúcej bolesti ramena alebo lakťa, necitlivosti alebo mravčení netrénuj cez bolesť a vyhľadaj lekára alebo fyzioterapeuta."
   ],
   "media": {
    "images": [],
@@ -2312,7 +2312,7 @@
    "note": "Vis s pevným úchopom, zápästie rovné v ťahu, bez záťaže v zaklonení."
   },
   "restrictions": [],
-  "pelvisNote": "Spevni brucho a drž telo zvislo, bez hojdania (ACE).",
+  "pelvisNote": "Spevni brucho a drž telo zvislo, bez hojdania.",
   "technique": [
    "Chyť hrazdu nadhmatom na šírku pliec alebo širšie a zaves sa s vystretými rukami.",
    "Spevni brucho a začni stiahnutím lopatiek dole a dozadu.",
@@ -2320,16 +2320,16 @@
    "Plynulo sa spusti do úplného visu."
   ],
   "commonMistakes": [
-   "Hojdanie a švihanie telom (kipping) namiesto kontrolovaného ťahu (NASM, ACE).",
-   "Ťahanie len rukami bez zapojenia chrbta, lopatky nestiahnuté dole a dozadu (NASM, ACE).",
-   "Neúplný rozsah pohybu (NASM).",
-   "Trhané alebo nekontrolované spúšťanie (NASM).",
-   "Uvoľnený stred tela, telo sa odkláňa od zvislice (NASM, ACE)."
+   "Hojdanie a švihanie telom (kipping) namiesto kontrolovaného ťahu.",
+   "Ťahanie len rukami bez zapojenia chrbta, lopatky nestiahnuté dole a dozadu.",
+   "Neúplný rozsah pohybu.",
+   "Trhané alebo nekontrolované spúšťanie.",
+   "Uvoľnený stred tela, telo sa odkláňa od zvislice."
   ],
   "safety": [
-   "Cvik rob tak, aby nezaťažoval rameno: lopatky drž stiahnuté dole a dozadu, zápästia rovné (ACE).",
-   "Trhané spúšťanie zvyšuje riziko zranenia; únava výrazne zhoršuje techniku, kvalita má prednosť pred objemom (NASM).",
-   "Pridávaj objem postupne, aby sa predišlo preťaženiu (napr. podráždeniu šliach pri lakti). Pri pretrvávajúcej bolesti ramena alebo lakťa, necitlivosti alebo mravčení netrénuj cez bolesť a vyhľadaj lekára alebo fyzioterapeuta (NASM)."
+   "Cvik rob tak, aby nezaťažoval rameno: lopatky drž stiahnuté dole a dozadu, zápästia rovné.",
+   "Trhané spúšťanie zvyšuje riziko zranenia; únava výrazne zhoršuje techniku, kvalita má prednosť pred objemom.",
+   "Pridávaj objem postupne, aby sa predišlo preťaženiu (napr. podráždeniu šliach pri lakti). Pri pretrvávajúcej bolesti ramena alebo lakťa, necitlivosti alebo mravčení netrénuj cez bolesť a vyhľadaj lekára alebo fyzioterapeuta."
   ],
   "media": {
    "images": [
@@ -2431,10 +2431,10 @@
    "handlesOk": true,
    "forearmsOk": false,
    "fistsOk": false,
-   "note": "Zápästia drž rovné (ACE). Ak rovná tyč v podhmate dráždi zápästie alebo lakeť, skús neutrálny úchop (V-Bar Pullup)."
+   "note": "Zápästia drž rovné. Ak rovná tyč v podhmate dráždi zápästie alebo lakeť, skús neutrálny úchop (V-Bar Pullup)."
   },
   "restrictions": [],
-  "pelvisNote": "Spevni brucho a drž telo zvislo, bez hojdania (ACE).",
+  "pelvisNote": "Spevni brucho a drž telo zvislo, bez hojdania.",
   "technique": [
    "Chyť hrazdu podhmatom, ruky asi na šírku pliec alebo užšie.",
    "Vo vise spevni brucho a stiahni lopatky dole.",
@@ -2442,16 +2442,16 @@
    "Pomaly sa spusti do vystretých rúk."
   ],
   "commonMistakes": [
-   "Hojdanie telom a strata zvislej polohy (ACE).",
-   "Ťahanie len rukami bez zapojenia chrbta, lopatky nestiahnuté dole a dozadu (NASM, ACE).",
-   "Neúplný rozsah pohybu (NASM).",
-   "Trhané alebo nekontrolované spúšťanie (NASM).",
-   "Uvoľnený stred tela, telo sa odkláňa od zvislice (NASM, ACE)."
+   "Hojdanie telom a strata zvislej polohy.",
+   "Ťahanie len rukami bez zapojenia chrbta, lopatky nestiahnuté dole a dozadu.",
+   "Neúplný rozsah pohybu.",
+   "Trhané alebo nekontrolované spúšťanie.",
+   "Uvoľnený stred tela, telo sa odkláňa od zvislice."
   ],
   "safety": [
-   "Cvik rob tak, aby nezaťažoval rameno: lopatky drž stiahnuté dole a dozadu, zápästia rovné (ACE).",
-   "Trhané spúšťanie zvyšuje riziko zranenia; únava výrazne zhoršuje techniku, kvalita má prednosť pred objemom (NASM).",
-   "Pridávaj objem postupne, aby sa predišlo preťaženiu (napr. podráždeniu šliach pri lakti). Pri pretrvávajúcej bolesti ramena alebo lakťa, necitlivosti alebo mravčení netrénuj cez bolesť a vyhľadaj lekára alebo fyzioterapeuta (NASM)."
+   "Cvik rob tak, aby nezaťažoval rameno: lopatky drž stiahnuté dole a dozadu, zápästia rovné.",
+   "Trhané spúšťanie zvyšuje riziko zranenia; únava výrazne zhoršuje techniku, kvalita má prednosť pred objemom.",
+   "Pridávaj objem postupne, aby sa predišlo preťaženiu (napr. podráždeniu šliach pri lakti). Pri pretrvávajúcej bolesti ramena alebo lakťa, necitlivosti alebo mravčení netrénuj cez bolesť a vyhľadaj lekára alebo fyzioterapeuta."
   ],
   "media": {
    "images": [
@@ -2558,16 +2558,16 @@
    "Pod kontrolou sa spusti."
   ],
   "commonMistakes": [
-   "Hojdanie a švihanie telom (kipping) namiesto kontrolovaného ťahu (NASM, ACE).",
-   "Ťahanie len rukami bez zapojenia chrbta, lopatky nestiahnuté dole a dozadu (NASM, ACE).",
-   "Neúplný rozsah pohybu (NASM).",
-   "Trhané alebo nekontrolované spúšťanie (NASM).",
-   "Uvoľnený stred tela, telo sa odkláňa od zvislice (NASM, ACE)."
+   "Hojdanie a švihanie telom (kipping) namiesto kontrolovaného ťahu.",
+   "Ťahanie len rukami bez zapojenia chrbta, lopatky nestiahnuté dole a dozadu.",
+   "Neúplný rozsah pohybu.",
+   "Trhané alebo nekontrolované spúšťanie.",
+   "Uvoľnený stred tela, telo sa odkláňa od zvislice."
   ],
   "safety": [
-   "Cvik rob tak, aby nezaťažoval rameno: lopatky drž stiahnuté dole a dozadu, zápästia rovné (ACE).",
-   "Trhané spúšťanie zvyšuje riziko zranenia; únava výrazne zhoršuje techniku, kvalita má prednosť pred objemom (NASM).",
-   "Pridávaj objem postupne, aby sa predišlo preťaženiu (napr. podráždeniu šliach pri lakti). Pri pretrvávajúcej bolesti ramena alebo lakťa, necitlivosti alebo mravčení netrénuj cez bolesť a vyhľadaj lekára alebo fyzioterapeuta (NASM)."
+   "Cvik rob tak, aby nezaťažoval rameno: lopatky drž stiahnuté dole a dozadu, zápästia rovné.",
+   "Trhané spúšťanie zvyšuje riziko zranenia; únava výrazne zhoršuje techniku, kvalita má prednosť pred objemom.",
+   "Pridávaj objem postupne, aby sa predišlo preťaženiu (napr. podráždeniu šliach pri lakti). Pri pretrvávajúcej bolesti ramena alebo lakťa, necitlivosti alebo mravčení netrénuj cez bolesť a vyhľadaj lekára alebo fyzioterapeuta."
   ],
   "media": {
    "images": [
@@ -2662,15 +2662,15 @@
    "Pomaly sa spusti do vystretých rúk."
   ],
   "commonMistakes": [
-   "Hojdanie a švihanie telom (kipping) namiesto kontrolovaného ťahu (NASM, ACE).",
-   "Ťahanie len rukami bez zapojenia chrbta, lopatky nestiahnuté dole a dozadu (NASM, ACE).",
-   "Neúplný rozsah pohybu (NASM).",
-   "Trhané alebo nekontrolované spúšťanie (NASM).",
-   "Uvoľnený stred tela, telo sa odkláňa od zvislice (NASM, ACE)."
+   "Hojdanie a švihanie telom (kipping) namiesto kontrolovaného ťahu.",
+   "Ťahanie len rukami bez zapojenia chrbta, lopatky nestiahnuté dole a dozadu.",
+   "Neúplný rozsah pohybu.",
+   "Trhané alebo nekontrolované spúšťanie.",
+   "Uvoľnený stred tela, telo sa odkláňa od zvislice."
   ],
   "safety": [
-   "Záťaž (opasok) je podľa ACE spôsob, ako zvýšiť intenzitu; trhané spúšťanie zvyšuje riziko zranenia a únava zhoršuje techniku (NASM).",
-   "Pridávaj objem postupne, aby sa predišlo preťaženiu (napr. podráždeniu šliach pri lakti). Pri pretrvávajúcej bolesti ramena alebo lakťa, necitlivosti alebo mravčení netrénuj cez bolesť a vyhľadaj lekára alebo fyzioterapeuta (NASM)."
+   "Záťaž (opasok) je spôsob, ako zvýšiť intenzitu; trhané spúšťanie zvyšuje riziko zranenia a únava zhoršuje techniku.",
+   "Pridávaj objem postupne, aby sa predišlo preťaženiu (napr. podráždeniu šliach pri lakti). Pri pretrvávajúcej bolesti ramena alebo lakťa, necitlivosti alebo mravčení netrénuj cez bolesť a vyhľadaj lekára alebo fyzioterapeuta."
   ],
   "media": {
    "images": [
@@ -3138,7 +3138,7 @@
    "handlesOk": false,
    "forearmsOk": false,
    "fistsOk": false,
-   "note": "Dataset drží činku dlaňami zospodu kotúča (zápästie v zaklonení). Drž radšej rukoväť jednoručky s rovným zápästím."
+   "note": "Pri bežnom úchope držíš činku dlaňami zospodu kotúča (zápästie v zaklonení). Drž radšej rukoväť jednoručky s rovným zápästím."
   },
   "restrictions": [
    {
@@ -3534,8 +3534,8 @@
    "Stiahni hornú časť chrbta a kontrolovane sa spusti späť."
   ],
   "commonMistakes": [
-   "Strata rovnej línie tela (TRX Training).",
-   "Opakovania švihom (TRX Training)."
+   "Strata rovnej línie tela.",
+   "Opakovania švihom."
   ],
   "safety": [],
   "media": {
@@ -3853,13 +3853,13 @@
    "Pomaly a kontrolovane sa spusti rovnou dráhou dole."
   ],
   "commonMistakes": [
-   "Hojdanie a švihanie telom (kipping) namiesto kontrolovaného ťahu (NASM, ACE).",
-   "Ťahanie len rukami bez zapojenia chrbta, lopatky nestiahnuté dole a dozadu (NASM, ACE).",
-   "Neúplný rozsah pohybu (NASM).",
-   "Trhané alebo nekontrolované spúšťanie (NASM)."
+   "Hojdanie a švihanie telom (kipping) namiesto kontrolovaného ťahu.",
+   "Ťahanie len rukami bez zapojenia chrbta, lopatky nestiahnuté dole a dozadu.",
+   "Neúplný rozsah pohybu.",
+   "Trhané alebo nekontrolované spúšťanie."
   ],
   "safety": [
-   "Pridávaj objem postupne, aby sa predišlo preťaženiu (napr. podráždeniu šliach pri lakti). Pri pretrvávajúcej bolesti ramena alebo lakťa, necitlivosti alebo mravčení netrénuj cez bolesť a vyhľadaj lekára alebo fyzioterapeuta (NASM)."
+   "Pridávaj objem postupne, aby sa predišlo preťaženiu (napr. podráždeniu šliach pri lakti). Pri pretrvávajúcej bolesti ramena alebo lakťa, necitlivosti alebo mravčení netrénuj cez bolesť a vyhľadaj lekára alebo fyzioterapeuta."
   ],
   "media": {
    "images": [],
@@ -3947,7 +3947,7 @@
    "note": "Zápästie rovné, ťah v úchope bez zaklonenia."
   },
   "restrictions": [],
-  "pelvisNote": "Spevni brucho, nepreháňaj sa v driekovej časti, mierny záklon najviac asi 30 stupňov a počas ťahu sa ďalej nezakláňaj (ACE).",
+  "pelvisNote": "Spevni brucho, nepreháňaj sa v driekovej časti, mierny záklon najviac asi 30 stupňov a počas ťahu sa ďalej nezakláňaj.",
   "technique": [
    "Sadni si, stehná zaprieť pod opierku a chyť tyč nadhmatom širšie ako plecia.",
    "Mierne sa zakloň, hrudník hore.",
@@ -3955,12 +3955,12 @@
    "Pomaly ju pusti hore do vystretých rúk."
   ],
   "commonMistakes": [
-   "Záklon trupu viac ako asi 30 stupňov alebo ďalší záklon počas ťahu (ACE).",
-   "Prehýbanie v driekovej časti chrbta (ACE).",
-   "Ťahanie ďalej, keď sa lakte už neposúvajú dole, ale idú dozadu (ACE)."
+   "Záklon trupu viac ako asi 30 stupňov alebo ďalší záklon počas ťahu.",
+   "Prehýbanie v driekovej časti chrbta.",
+   "Ťahanie ďalej, keď sa lakte už neposúvajú dole, ale idú dozadu."
   ],
   "safety": [
-   "Ťah ukonči, keď sa lakte prestanú pohybovať nadol; ďalšie ťahanie zvyšuje záťaž ramenného kĺbu. Cvik má byť bez kompromisu pre rameno a driek (ACE)."
+   "Ťah ukonči, keď sa lakte prestanú pohybovať nadol; ďalšie ťahanie zvyšuje záťaž ramenného kĺbu. Cvik má byť bez kompromisu pre rameno a driek."
   ],
   "media": {
    "images": [
@@ -4050,19 +4050,19 @@
    "note": null
   },
   "restrictions": [],
-  "pelvisNote": "Spevni brucho, nepreháňaj sa v driekovej časti, mierny záklon najviac asi 30 stupňov a počas ťahu sa ďalej nezakláňaj (ACE).",
+  "pelvisNote": "Spevni brucho, nepreháňaj sa v driekovej časti, mierny záklon najviac asi 30 stupňov a počas ťahu sa ďalej nezakláňaj.",
   "technique": [
    "Sadni si pod kladku a chyť tyč podhmatom užšie ako plecia.",
    "Mierne sa zakloň a lakte ťahaj dole k bokom, kým tyč nie je pri hrudníku.",
    "Kontrolovane ju vráť hore."
   ],
   "commonMistakes": [
-   "Záklon trupu viac ako asi 30 stupňov alebo ďalší záklon počas ťahu (ACE).",
-   "Prehýbanie v driekovej časti chrbta (ACE).",
-   "Ťahanie ďalej, keď sa lakte už neposúvajú dole, ale idú dozadu (ACE)."
+   "Záklon trupu viac ako asi 30 stupňov alebo ďalší záklon počas ťahu.",
+   "Prehýbanie v driekovej časti chrbta.",
+   "Ťahanie ďalej, keď sa lakte už neposúvajú dole, ale idú dozadu."
   ],
   "safety": [
-   "Ťah ukonči, keď sa lakte prestanú pohybovať nadol; ďalšie ťahanie zvyšuje záťaž ramenného kĺbu. Cvik má byť bez kompromisu pre rameno a driek (ACE)."
+   "Ťah ukonči, keď sa lakte prestanú pohybovať nadol; ďalšie ťahanie zvyšuje záťaž ramenného kĺbu. Cvik má byť bez kompromisu pre rameno a driek."
   ],
   "media": {
    "images": [
@@ -4152,7 +4152,7 @@
    "note": "Neutrálny úchop, šetrný pre zápästie."
   },
   "restrictions": [],
-  "pelvisNote": "Spevni brucho, nepreháňaj sa v driekovej časti, mierny záklon najviac asi 30 stupňov a počas ťahu sa ďalej nezakláňaj (ACE).",
+  "pelvisNote": "Spevni brucho, nepreháňaj sa v driekovej časti, mierny záklon najviac asi 30 stupňov a počas ťahu sa ďalej nezakláňaj.",
   "technique": [
    "Na hornú kladku pripni V-rukoväť, sadni si a zaprieť stehná.",
    "Chyť rukoväť neutrálnym úchopom a mierne sa zakloň.",
@@ -4160,12 +4160,12 @@
    "Pomaly ju pusti hore."
   ],
   "commonMistakes": [
-   "Záklon trupu viac ako asi 30 stupňov alebo ďalší záklon počas ťahu (ACE).",
-   "Prehýbanie v driekovej časti chrbta (ACE).",
-   "Ťahanie ďalej, keď sa lakte už neposúvajú dole, ale idú dozadu (ACE)."
+   "Záklon trupu viac ako asi 30 stupňov alebo ďalší záklon počas ťahu.",
+   "Prehýbanie v driekovej časti chrbta.",
+   "Ťahanie ďalej, keď sa lakte už neposúvajú dole, ale idú dozadu."
   ],
   "safety": [
-   "Ťah ukonči, keď sa lakte prestanú pohybovať nadol; ďalšie ťahanie zvyšuje záťaž ramenného kĺbu. Cvik má byť bez kompromisu pre rameno a driek (ACE)."
+   "Ťah ukonči, keď sa lakte prestanú pohybovať nadol; ďalšie ťahanie zvyšuje záťaž ramenného kĺbu. Cvik má byť bez kompromisu pre rameno a driek."
   ],
   "media": {
    "images": [
@@ -4256,7 +4256,7 @@
    "note": "V-rukoväť s neutrálnym úchopom, zápästie v predĺžení predlaktia."
   },
   "restrictions": [],
-  "pelvisNote": "Chrbát rovný s prirodzeným zakrivením, nezakláňaj sa ani neprehýbaj počas ťahu (ACE, strojová verzia).",
+  "pelvisNote": "Chrbát rovný s prirodzeným zakrivením, nezakláňaj sa ani neprehýbaj počas ťahu.",
   "technique": [
    "Sadni si k dolnej kladke s V-rukoväťou, chodidlá na opierke, kolená jemne pokrčené.",
    "Chyť rukoväť a vzpriam trup, ruky vystreté, hrudník hore.",
@@ -4264,8 +4264,8 @@
    "Pomaly vystri ruky späť."
   ],
   "commonMistakes": [
-   "Záklon trupu alebo prehnutie v driekovej časti počas ťahu (ACE).",
-   "Predsúvanie a zaguľatenie pliec pri návrate (ACE)."
+   "Záklon trupu alebo prehnutie v driekovej časti počas ťahu.",
+   "Predsúvanie a zaguľatenie pliec pri návrate."
   ],
   "safety": [],
   "media": {
@@ -4343,10 +4343,10 @@
    "handlesOk": true,
    "forearmsOk": false,
    "fistsOk": false,
-   "note": "Zápästia drž v predĺžení predlaktí (ACE)."
+   "note": "Zápästia drž v predĺžení predlaktí."
   },
   "restrictions": [],
-  "pelvisNote": "Spevni stred tela, zachovaj prirodzené zakrivenie driekovej chrbtice, hrudník pri opierke (ACE).",
+  "pelvisNote": "Spevni stred tela, zachovaj prirodzené zakrivenie driekovej chrbtice, hrudník pri opierke.",
   "technique": [
    "Nastav sedadlo tak, aby rukoväte boli vo výške hrudníka, a opri sa hrudníkom o podložku.",
    "Chyť rukoväte (neutrálne alebo nadhmatom).",
@@ -4354,8 +4354,8 @@
    "Vráť sa pomaly, záťaž neodkladaj na doraz."
   ],
   "commonMistakes": [
-   "Záklon trupu alebo prehnutie v driekovej časti počas ťahu (ACE).",
-   "Predsúvanie a zaguľatenie pliec pri návrate (ACE)."
+   "Záklon trupu alebo prehnutie v driekovej časti počas ťahu.",
+   "Predsúvanie a zaguľatenie pliec pri návrate."
   ],
   "safety": [],
   "media": {
@@ -4444,10 +4444,10 @@
    "handlesOk": false,
    "forearmsOk": false,
    "fistsOk": false,
-   "note": "Nadhmat, zápästia, lakte a plecia drž v jednej línii (ACE)."
+   "note": "Nadhmat, zápästia, lakte a plecia drž v jednej línii."
   },
   "restrictions": [],
-  "pelvisNote": "Predklon z bedier s mierne pokrčenými kolenami, chrbát rovný a plochý (ACE).",
+  "pelvisNote": "Predklon z bedier s mierne pokrčenými kolenami, chrbát rovný a plochý.",
   "technique": [
    "Činku drž nadhmatom, kolená jemne pokrč a sklop trup z bedier s rovným chrbtom.",
    "Činka visí pod plecami.",
@@ -4455,7 +4455,7 @@
    "Pomaly ju spusti."
   ],
   "commonMistakes": [
-   "Strata rovného chrbta počas ťahu (ACE)."
+   "Strata rovného chrbta počas ťahu."
   ],
   "safety": [],
   "media": {
@@ -4856,11 +4856,11 @@
    "Pomaly vystri ruky a drž plecia dole."
   ],
   "commonMistakes": [
-   "Príliš veľká váha na úkor techniky a rozsahu (NASM).",
-   "Ťahanie rukami namiesto zadných ramien (NASM).",
-   "Nedostatočný rozsah pohybu (NASM).",
-   "Trhaný, nekontrolovaný pohyb (NASM).",
-   "Krčenie pliec (NASM)."
+   "Príliš veľká váha na úkor techniky a rozsahu.",
+   "Ťahanie rukami namiesto zadných ramien.",
+   "Nedostatočný rozsah pohybu.",
+   "Trhaný, nekontrolovaný pohyb.",
+   "Krčenie pliec."
   ],
   "safety": [],
   "media": {
@@ -5214,7 +5214,7 @@
    "handlesOk": false,
    "forearmsOk": false,
    "fistsOk": false,
-   "note": "Poznámka výberu (bez zdroja): rovná tyč v hornej polohe ohýba zápästia do strany; pohodlnejšia býva EZ tyč alebo kladka s lanom."
+   "note": "Odporúčanie bez zdroja: rovná tyč v hornej polohe ohýba zápästia do strany; pohodlnejšia býva EZ tyč alebo kladka s lanom."
   },
   "restrictions": [],
   "pelvisNote": null,
@@ -5368,12 +5368,12 @@
    "Pomaly ju spusti."
   ],
   "commonMistakes": [
-   "Príliš veľká váha, pri ktorej pohyb preberá švih tela (NASM).",
-   "Lakte sa vzďaľujú od tela alebo idú dopredu (NASM, ACE).",
-   "Neúplný rozsah alebo rýchle, nekontrolované spúšťanie (NASM)."
+   "Príliš veľká váha, pri ktorej pohyb preberá švih tela.",
+   "Lakte sa vzďaľujú od tela alebo idú dopredu.",
+   "Neúplný rozsah alebo rýchle, nekontrolované spúšťanie."
   ],
   "safety": [
-   "Zvoľ váhu, ktorú zvládneš kontrolovať, bez švihu v zdvíhaní aj spúšťaní (NASM)."
+   "Zvoľ váhu, ktorú zvládneš kontrolovať, bez švihu v zdvíhaní aj spúšťaní."
   ],
   "media": {
    "images": [
@@ -5456,9 +5456,9 @@
    "Pomaly spusti."
   ],
   "commonMistakes": [
-   "Príliš veľká váha, pri ktorej pohyb preberá švih tela (NASM).",
-   "Lakte sa vzďaľujú od tela alebo idú dopredu (NASM, ACE).",
-   "Neúplný rozsah alebo rýchle, nekontrolované spúšťanie (NASM)."
+   "Príliš veľká váha, pri ktorej pohyb preberá švih tela.",
+   "Lakte sa vzďaľujú od tela alebo idú dopredu.",
+   "Neúplný rozsah alebo rýchle, nekontrolované spúšťanie."
   ],
   "safety": [],
   "media": {
@@ -5676,7 +5676,7 @@
     "limitation": "wrist_extension_load",
     "effect": "modify",
     "substituteId": null,
-    "note": "Rozsah len od neutrálnej polohy zápästia (RBFT NHS), ľahká váha, bez bolesti."
+    "note": "Rozsah len od neutrálnej polohy zápästia, ľahká váha, bez bolesti."
    }
   ],
   "pelvisNote": null,
@@ -5687,9 +5687,9 @@
   ],
   "commonMistakes": [],
   "safety": [
-   "Posilňovanie zápästia začni podľa pokynov fyzioterapeuta; zápästie začína v neutrálnej polohe a ľahkú váhu pridávaj podľa možností (RBFT NHS).",
-   "Mierny diskomfort je pri cvičení normálny, pracuj však v rámci hranice bolesti (QVH NHS).",
-   "Pri ostrej bolesti zníž intenzitu cvičenia (CUH NHS)."
+   "Posilňovanie zápästia začni podľa pokynov fyzioterapeuta; zápästie začína v neutrálnej polohe a ľahkú váhu pridávaj podľa možností.",
+   "Mierny diskomfort je pri cvičení normálny, pracuj však v rámci hranice bolesti.",
+   "Pri ostrej bolesti zníž intenzitu cvičenia."
   ],
   "media": {
    "images": [
@@ -5782,7 +5782,7 @@
     "limitation": "wrist_extension_load",
     "effect": "modify",
     "substituteId": null,
-    "note": "Ľahká váha, štart z neutrálnej polohy zápästia (RBFT NHS), rozsah len bez bolesti."
+    "note": "Ľahká váha, štart z neutrálnej polohy zápästia, rozsah len bez bolesti."
    }
   ],
   "pelvisNote": null,
@@ -5793,9 +5793,9 @@
   ],
   "commonMistakes": [],
   "safety": [
-   "Posilňovanie zápästia začni podľa pokynov fyzioterapeuta; zápästie začína v neutrálnej polohe a ľahkú váhu pridávaj podľa možností (RBFT NHS).",
-   "Mierny diskomfort je pri cvičení normálny, pracuj však v rámci hranice bolesti (QVH NHS).",
-   "Pri ostrej bolesti zníž intenzitu cvičenia (CUH NHS)."
+   "Posilňovanie zápästia začni podľa pokynov fyzioterapeuta; zápästie začína v neutrálnej polohe a ľahkú váhu pridávaj podľa možností.",
+   "Mierny diskomfort je pri cvičení normálny, pracuj však v rámci hranice bolesti.",
+   "Pri ostrej bolesti zníž intenzitu cvičenia."
   ],
   "media": {
    "images": [
@@ -6028,7 +6028,7 @@
    "note": null
   },
   "restrictions": [],
-  "pelvisNote": "Spevni brucho, hlavu drž v predĺžení hrudnej chrbtice a zdvíhaj hlavne plecami, nie prehýbaním v drieku (ACE).",
+  "pelvisNote": "Spevni brucho, hlavu drž v predĺžení hrudnej chrbtice a zdvíhaj hlavne plecami, nie prehýbaním v drieku.",
   "technique": [
    "Ľahni si na bruchu na podložku, ruky aj nohy vystreté, dlane k sebe; spevni brucho a lopatky stiahni dozadu a dole.",
    "Y: s výdychom zdvihni vystreté ruky v uhle asi 45 stupňov od hlavy, krátko vydrž a polož.",
@@ -6037,7 +6037,7 @@
    "Hlava zostáva v predĺžení chrbtice; pohyb vychádza z pliec."
   ],
   "commonMistakes": [
-   "Zdvíhanie prehýbaním v driekovej časti namiesto pohybu z pliec (ACE)."
+   "Zdvíhanie prehýbaním v driekovej časti namiesto pohybu z pliec."
   ],
   "safety": [],
   "media": {

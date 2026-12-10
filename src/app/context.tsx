@@ -17,6 +17,8 @@ export interface AppCtx {
   activeSession: WorkoutSession | null
 }
 const Ctx = createContext<AppCtx | null>(null)
+const THEME_LIGHT = '#f8fafc' // slate-50, the page background
+const THEME_DARK = '#020617' // slate-950
 export const useApp = (): AppCtx => {
   const c = useContext(Ctx)
   if (!c) throw new Error('useApp mimo AppProvider')
@@ -44,7 +46,12 @@ export function AppProvider({ children }: { children: ReactNode }) {
     if (!theme || !scale) return
     const root = document.documentElement
     const mq = matchMedia('(prefers-color-scheme: dark)')
-    const apply = () => { const dark = theme === 'dark' || (theme === 'system' && mq.matches); root.classList.toggle('dark', dark); root.style.colorScheme = dark ? 'dark' : 'light' }
+    const apply = () => {
+      const dark = theme === 'dark' || (theme === 'system' && mq.matches)
+      root.classList.toggle('dark', dark); root.style.colorScheme = dark ? 'dark' : 'light'
+      // status bar colour follows the chosen theme, not only the system one (index.html has a light and a dark tag)
+      document.querySelectorAll('meta[name="theme-color"]').forEach((m) => m.setAttribute('content', dark ? THEME_DARK : THEME_LIGHT))
+    }
     apply()
     root.style.fontSize = `${16 * scale}px`
     mq.addEventListener('change', apply)
@@ -52,7 +59,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
   }, [theme, scale])
 
   if (error) return <div className="p-6 text-red-700">Nepodarilo sa načítať dáta aplikácie: {error}</div>
-  if (!stat || !settings || profile === undefined || active === undefined || locations === undefined) return <div className="grid h-dvh place-items-center text-slate-500">Načítavam…</div>
+  if (!stat || !settings || profile === undefined || active === undefined || locations === undefined) return <div className="grid h-dvh place-items-center text-slate-500 dark:text-slate-400">Načítavam…</div>
 
   const prefs = Object.fromEntries(prefsArr.map((p) => [p.exerciseId, p]))
   return <Ctx.Provider value={{ ...stat, profile, locations, limitations, settings, prefs, activeSession: active }}>{children}</Ctx.Provider>

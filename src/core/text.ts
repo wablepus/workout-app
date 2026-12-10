@@ -1,6 +1,17 @@
 // Text helpers: diacritics-insensitive search, formatting.
 export const norm = (s: string): string => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim()
 
+/**
+ * Search where every word of the query must occur somewhere in the text, in any order, without diacritics and case
+ * ("veslovanie jednoruc" finds "Jednoru\u010dn\u00e9 veslovanie s oporou"). An empty query matches everything.
+ */
+export function matchesWords(text: string, query: string): boolean {
+  const words = norm(query).split(/\s+/).filter(Boolean)
+  if (!words.length) return true
+  const t = norm(text)
+  return words.every((w) => t.includes(w))
+}
+
 export const fmtKg = (kg: number | null): string => (kg == null ? 'vlastná váha' : `${Number.isInteger(kg) ? kg : String(kg).replace('.', ',')} kg`)
 export const fmtNum = (n: number): string => (Number.isInteger(n) ? String(n) : String(Math.round(n * 10) / 10).replace('.', ','))
 
@@ -33,15 +44,87 @@ export const PATTERN_SK: Record<string, string> = {
 export const TIER_SK: Record<string, string> = { home: 'doma', future: 'po dokúpení vybavenia', gym: 'posilňovňa' }
 
 import type { Rx } from './types'
-export function rxText(rx: Rx): string {
+import type { Loading, WarmupSet } from './weights'
+
+/** "8-12", or "10" when both ends are the same. */
+export const fmtRange = (r: readonly [number, number] | readonly number[]): string => (r[0] === r[1] ? `${r[0]}` : `${r[0]}-${r[1]}`)
+
+/** Reps with a hold each (corrective block), e.g. "10 opakovaní, každé s výdržou 6 s". */
+export const repsHoldText = (reps: number, holdSec: number): string => `${count(reps, 'opakovanie', 'opakovania', 'opakovaní')}, každé s výdržou ${holdSec} s`
+
+/** Reserve (RIR) in plain words for prescriptions, e.g. "rezerva 1-2". The "?" help explains the term once. */
+export const rirText = (rir: readonly [number, number]): string => `rezerva ${fmtRange(rir)}`
+
+/** The reserve as an instruction, e.g. "Sériu ukonči, keď cítiš, že zvládneš ešte 1-2 opakovania." */
+export function rirSentence(rir: readonly [number, number]): string {
+  const [lo, hi] = rir
+  const reps = plural(hi, 'opakovanie', 'opakovania', 'opakovaní')
+  if (hi <= 0) return 'Sériu ukonči, keď cítiš, že ďalšie opakovanie už nezvládneš.'
+  if (lo <= 0) return `Sériu ukonči, keď cítiš, že zvládneš ešte najviac ${hi} ${reps}.`
+  return `Sériu ukonči, keď cítiš, že zvládneš ešte ${fmtRange(rir)} ${reps}.`
+}
+
+const SIDE = ' na každú stranu'
+
+/**
+ * Prescription line for the preview and the walkthrough, e.g. "3 × 8-12 na každú stranu · rezerva 1-2 · 8 kg na činku".
+ * Reps with a hold are written out ("10 opakovaní, každé s výdržou 6 s") instead of the ambiguous "1 × 10 × 6 s".
+ */
+export function rxText(rx: Rx, opts: { unilateral?: boolean } = {}): string {
+  const side = opts.unilateral ? SIDE : ''
   const parts: string[] = []
-  if (rx.reps) parts.push(`${rx.sets} × ${rx.reps[0] === rx.reps[1] ? rx.reps[0] : `${rx.reps[0]}-${rx.reps[1]}`}${rx.hold ? ` × ${rx.hold[0]} s` : ''}`)
-  else if (rx.hold) parts.push(`${rx.sets} × výdrž ${rx.hold[0] === rx.hold[1] ? rx.hold[0] : `${rx.hold[0]}-${rx.hold[1]}`} s`)
-  else parts.push(`${rx.sets} sérií`)
-  if (rx.rir) parts.push(`RIR ${rx.rir[0] === rx.rir[1] ? rx.rir[0] : `${rx.rir[0]}-${rx.rir[1]}`}`)
+  if (rx.reps && rx.hold) parts.push(`${rx.sets > 1 ? `${count(rx.sets, 'séria', 'série', 'sérií')}: ` : ''}${repsHoldText(rx.reps[0], rx.hold[0])}${side}`)
+  else if (rx.reps) parts.push(`${rx.sets} × ${fmtRange(rx.reps)}${side}`)
+  else if (rx.hold) parts.push(`${rx.sets} × výdrž ${fmtRange(rx.hold)} s${side}`)
+  else parts.push(count(rx.sets, 'séria', 'série', 'sérií'))
+  if (rx.rir) parts.push(rirText(rx.rir))
   if (rx.loadKg != null) parts.push(fmtKg(rx.loadKg) + (rx.implementsCount === 2 ? ' na činku' : ''))
   return parts.join(' · ')
 }
+
+/** Target of one set during the workout as parts that must not wrap inside, e.g. ["8-12 opak. na každú stranu", "rezerva 1-2"]. */
+export function setTargetParts(rx: Pick<Rx, 'reps' | 'hold' | 'rir'>, opts: { unilateral?: boolean } = {}): string[] {
+  const side = opts.unilateral ? SIDE : ''
+  const parts: string[] = []
+  if (rx.reps && rx.hold) parts.push(`${repsHoldText(rx.reps[0], rx.hold[0])}${side}`)
+  else if (rx.reps) parts.push(`${fmtRange(rx.reps)} opak.${side}`)
+  else if (rx.hold) parts.push(`výdrž ${fmtRange(rx.hold)} s${side}`)
+  if (rx.rir) parts.push(rirText(rx.rir))
+  return parts
+}
+
+/** Dose of a corrective item, e.g. "10 opakovaní, každé s výdržou 6 s", "výdrž 30 s", "2 × 15 opak.". */
+export function doseText(c: { sets: number; reps?: number; holdSec?: number }): string {
+  const many = c.sets > 1
+  if (c.reps && c.holdSec) return `${many ? `${count(c.sets, 'séria', 'série', 'sérií')}: ` : ''}${repsHoldText(c.reps, c.holdSec)}`
+  if (c.reps) return many ? `${c.sets} × ${c.reps} opak.` : count(c.reps, 'opakovanie', 'opakovania', 'opakovaní')
+  if (c.holdSec) return `${many ? `${c.sets} × ` : ''}výdrž ${c.holdSec} s`
+  return count(c.sets, 'séria', 'série', 'sérií')
+}
+
+/** Exact kilograms with a decimal comma (plates of 1,25 kg must not be rounded). */
+const kgExact = (kg: number): string => String(Math.round(kg * 1000) / 1000).replace('.', ',')
+/** Plates as a sum, e.g. "2,5 + 1,25". */
+const plateSum = (kg: number[]): string => kg.map(kgExact).join(' + ')
+
+/** How to load the weight, under the weight, e.g. "Kotúče na každú stranu: 2,5 + 1,25", per dumbbell for a pair, "Na každú stranu tyče: 20 kg". */
+export function loadingText(l: Loading): string {
+  if (l.kind === 'barbell') return l.perSideKg > 0 ? `Na každú stranu tyče: ${kgExact(l.perSideKg)} kg` : 'Len tyč, bez kotúčov'
+  if (!l.perSide.length) return l.pair ? 'Len rukoväte, bez kotúčov' : 'Len rukoväť, bez kotúčov'
+  return `${l.pair ? 'Na každej činke na stranu' : 'Kotúče na každú stranu'}: ${plateSum(l.perSide)}`
+}
+
+/** Short form for a weight chip, e.g. "2,5 + 1,25", "bez kotúčov", "20 na stranu". */
+export function loadingShort(l: Loading): string {
+  if (l.kind === 'barbell') return l.perSideKg > 0 ? `${kgExact(l.perSideKg)} na stranu` : 'len tyč'
+  return l.perSide.length ? plateSum(l.perSide) : 'bez kotúčov'
+}
+
+/** Warm-up sets, e.g. "5,5 kg × 6" or "27,5 kg × 6, potom 47,5 kg × 3-6". */
+export const warmupText = (sets: WarmupSet[]): string => sets.map((s) => `${fmtKg(s.loadKg)} × ${Array.isArray(s.reps) ? fmtRange(s.reps) : s.reps}`).join(', potom ')
+
+/** Load with "na činku" when the exercise uses two dumbbells (the same wording everywhere). */
+export const fmtLoad = (kg: number | null, implementsCount?: 1 | 2 | null): string => fmtKg(kg) + (kg != null && implementsCount === 2 ? ' na činku' : '')
 
 export const weekStart = (d = new Date()): Date => {
   const x = new Date(d.getFullYear(), d.getMonth(), d.getDate())
@@ -50,5 +133,46 @@ export const weekStart = (d = new Date()): Date => {
 }
 export const fmtDate = (iso: string): string => new Date(iso).toLocaleDateString('sk-SK', { weekday: 'short', day: 'numeric', month: 'numeric' })
 
+const WEEKDAY_LONG = ['nedeľa', 'pondelok', 'utorok', 'streda', 'štvrtok', 'piatok', 'sobota']
+/** Full date and time for a title, e.g. "Štvrtok 10. 12. 2026, 18:30" (local time). */
+export function fmtDateTime(iso: string): string {
+  const d = new Date(iso)
+  const p = (n: number) => String(n).padStart(2, '0')
+  return `${cap(WEEKDAY_LONG[d.getDay()])} ${d.getDate()}. ${d.getMonth() + 1}. ${d.getFullYear()}, ${d.getHours()}:${p(d.getMinutes())}`
+}
+
+/**
+ * The best set of a workout in words, e.g. "8 kg na činku × 10", "12 opakovaní" (no load), "výdrž 40 s".
+ * The load is per dumbbell when the exercise uses two (the same wording as everywhere else).
+ */
+export function bestSetText(v: { loadKg: number | null; reps: number | null; holdSec: number | null }, implementsCount?: 1 | 2 | null): string {
+  if (v.reps != null) return v.loadKg != null ? `${fmtLoad(v.loadKg, implementsCount)} × ${v.reps}` : count(v.reps, 'opakovanie', 'opakovania', 'opakovaní')
+  return v.holdSec != null ? `výdrž ${v.holdSec} s` : '-'
+}
+
 /** Slovak plural forms (one / 2-4 / many), e.g. 1 minúta, 2 minúty, 5 minút */
-export const plural = (n: number, one: string, few: string, many: string): string => (n === 1 ? one : n >= 2 && n <= 4 ? few : many)
+export function plural(n: number, one: string, few: string, many: string): string { return n === 1 ? one : n >= 2 && n <= 4 ? few : many }
+
+/** The number with the noun in the right form, e.g. "1 tréning", "3 tréningy", "5 tréningov". */
+export function count(n: number, one: string, few: string, many: string): string { return `${fmtNum(n)} ${plural(n, one, few, many)}` }
+
+/** First letter upper case (generator messages start with a pattern label). */
+export const cap = (s: string): string => (s ? s.charAt(0).toLocaleUpperCase('sk') + s.slice(1) : s)
+
+/** Fixed number of decimals with a decimal comma, e.g. fmtDec(0.14) = "0,1". */
+export const fmtDec = (n: number, digits = 1): string => n.toFixed(digits).replace('.', ',')
+
+/** RIR as shown on the chips (4 means "4 or more"). */
+export const fmtRir = (rir: number): string => (rir >= 4 ? '4+' : String(rir))
+
+/** What a set logs, e.g. "20 kg × 6 · rezerva 2", "8 opak." (no load) or "30 s" (hold). Shown on the main button and on logged sets. */
+export function setSummary(v: { loadKg: number | null; reps: number | null; holdSec: number | null; rir?: number | null }): string {
+  const work = v.reps != null ? (v.loadKg != null ? `${fmtNum(v.loadKg)} kg × ${v.reps}` : `${v.reps} opak.`) : v.holdSec != null ? `${v.holdSec} s` : ''
+  return [work, v.rir != null ? `rezerva ${fmtRir(v.rir)}` : ''].filter(Boolean).join(' · ')
+}
+
+/** Aliases worth showing next to the names: without repeats of the names or of each other (compared without case and diacritics). */
+export function distinctAliases(names: string[], aliases: string[]): string[] {
+  const seen = new Set(names.map(norm))
+  return aliases.filter((a) => { const k = norm(a); if (!k || seen.has(k)) return false; seen.add(k); return true })
+}
