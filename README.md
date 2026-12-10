@@ -6,7 +6,9 @@ A personal strength training app (PWA) for a single user. It runs offline in Chr
 - Profile, limitations (wrist, pelvic tilt) and locations with equipment. Available weights are computed from the plates, and the app never suggests a weight you do not have at the location.
 - A database of 288 exercises with Slovak names, technique, sources and notes on the wrist and pelvic posture.
 - A "right now" workout generator: location, body part and time (20 to 90 min or no limit), supersets, exercise swap, corrective block.
-- A "working out now" screen: log a set with a tap, rest timer, the screen stays on.
+- A walkthrough of the workout before the start: one exercise at a time with a large image (start and end position), prescription, notes and technique.
+- A "working out now" screen built for one hand: progress by exercise, log a set with a tap (with undo), rest timer with a large preview of the next exercise, rare actions in a menu, the screen stays on.
+- Images of the day's exercises are downloaded in advance, so they work offline in the gym.
 - History, a workout summary with records and a suggestion for next time (double progression).
 - Backup export and import as JSON.
 

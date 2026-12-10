@@ -45,6 +45,7 @@ describe('backup', () => {
     const { json } = await exportData()
     await db.setLogs.clear()
     const p = parseBackup(json)
+    expect(p.ok).toBe(true)
     if (p.ok) await importBackup(p.backup, 'merge')
     expect(await db.setLogs.count()).toBe(1)
   })
@@ -53,6 +54,7 @@ describe('backup', () => {
     await seed()
     const b = { app: 'workout-app', schemaVersion: 1, exportedAt: '', tables: { workoutSessions: [] } }
     const p = parseBackup(JSON.stringify(b))
+    expect(p.ok).toBe(true)
     if (p.ok) await importBackup(p.backup, 'replace')
     expect(await db.workoutSessions.count()).toBe(0)
     expect(await db.locations.count()).toBe(2)
@@ -69,6 +71,7 @@ describe('backup', () => {
     await db.workoutSessions.update('s1', { note: 'lokálna zmena', updatedAt: t('12:00') })
     await db.settings.put({ key: 'theme', value: 'light' })
     const p = parseBackup(json)
+    expect(p.ok).toBe(true)
     if (p.ok) await importBackup(p.backup, 'merge')
     expect((await db.workoutSessions.get('s1'))?.note).toBe('lokálna zmena')
     expect((await db.settings.get('theme'))?.value).toBe('light')

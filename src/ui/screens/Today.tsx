@@ -3,7 +3,7 @@ import { useLiveQuery } from 'dexie-react-hooks'
 import { useApp } from '../../app/context'
 import { nav } from '../../app/router'
 import { db, setSetting } from '../../db/db'
-import { finishSession, lastActivity } from '../../db/repo'
+import { closeStaleSession, lastActivity } from '../../db/repo'
 import { fmtDate, fmtKg, fmtNum, todayStr, uid, weekStart } from '../../core/text'
 import { Btn, Card, Muted, Notice, Page } from '../kit'
 
@@ -13,6 +13,7 @@ export function Today() {
   const { settings, activeSession, locations, byId, rules, limitations, profile } = useApp()
   const [kg, setKg] = useState('')
   const [kgError, setKgError] = useState('')
+  const [closeError, setCloseError] = useState('')
   const weights = useLiveQuery(() => db.weightEntries.orderBy('date').reverse().limit(7).toArray(), [], [])
   const done = useLiveQuery(() => db.workoutSessions.where('status').equals('done').toArray(), [], [])
   const corr = useLiveQuery(() => db.correctiveLogs.toArray(), [], [])
@@ -51,9 +52,11 @@ export function Today() {
             <>
               <Muted className="mt-2">Posledná séria bola pred viac ako {STALE_HOURS} hodinami. Ak si tréning zabudol ukončiť, ukonči ho k času poslednej série, aby sedelo jeho trvanie.</Muted>
               <Btn variant="secondary" className="mt-2 w-full" onClick={async () => {
-                if (lastSet) await finishSession(activeSession.id, { byId, rules, locations }, { endedAt: lastSet })
-                else nav(`/workout/${activeSession.id}`)
+                if (!lastSet) { nav(`/workout/${activeSession.id}`); return }
+                setCloseError('')
+                try { await closeStaleSession(activeSession.id, { byId, rules, locations }) } catch (e) { setCloseError(String((e as Error).message ?? e)) }
               }}>Ukončiť k času poslednej série</Btn>
+              {closeError && <Notice tone="danger">{closeError}</Notice>}
             </>
           )}
         </Card>

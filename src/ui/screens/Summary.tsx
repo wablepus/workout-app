@@ -12,11 +12,22 @@ export function Summary({ id }: { id: string }) {
   const session = useLiveQuery(async () => (await db.workoutSessions.get(id)) ?? null, [id], undefined)
   const items = useLiveQuery(() => db.sessionExercises.where('sessionId').equals(id).sortBy('order'), [id], [] as SessionExercise[])
   const states = useLiveQuery(async () => Object.fromEntries((await db.exerciseState.toArray()).map((s) => [s.exerciseId, s])), [], {} as Record<string, ExerciseState>)
+  // rows with at least one work set in this workout (skipped exercises get no "next time" line)
+  const performed = useLiveQuery(async () => new Set((await db.setLogs.where('sessionId').equals(id).toArray()).filter((l) => l.kind === 'work').map((l) => l.sessionExerciseId)), [id], new Set<string>())
   const [note, setNote] = useState<string | null>(null)
   if (session === undefined) return null
   if (!session?.summary) return <Page title="Súhrn" onBack>Tréning nemá súhrn.</Page>
   const s = session.summary
   const hard = Object.entries(s.hardSets).sort((a, b) => b[1] - a[1])
+  const seen = new Set<string>()
+  const next = items.flatMap((i) => {
+    if (i.isCorrective || !performed.has(i.id) || seen.has(i.exerciseId)) return []
+    const st = states[i.exerciseId]
+    const n = st?.byLocation?.[session.locationId] ?? st?.nextSuggestion // suggestion for the location of this workout
+    if (!n) return []
+    seen.add(i.exerciseId)
+    return [{ item: i, n }]
+  })
   return (
     <Page title="Hotovo, dobrá práca">
       <div className="grid grid-cols-3 gap-2">
@@ -33,8 +44,7 @@ export function Summary({ id }: { id: string }) {
       <Card>
         <h2 className="mb-1 font-semibold">Nabudúce</h2>
         <ul className="space-y-1 text-sm">
-          {items.filter((i) => !i.isCorrective && states[i.exerciseId]?.nextSuggestion).map((i) => {
-            const n = states[i.exerciseId].nextSuggestion!
+          {next.map(({ item: i, n }) => {
             const v = n.variantId ? byId.get(n.variantId)?.nameSk : null
             return <li key={i.id}><b>{i.exerciseNameSk}:</b> {n.loadKg != null ? `${fmtKg(n.loadKg)}, ` : ''}{n.repMin}-{n.repMax} opak.{n.sets ? `, ${n.sets} série` : ''}{v ? `. Skús ťažší variant: ${v}` : ''}{n.note ? `. ${n.note}` : ''}</li>
           })}

@@ -1,6 +1,6 @@
 // First-run wizard: profile, limitations, equipment, consent and persistent storage. Everything can be changed later.
 // Personal data is not prefilled (the repository is public); entered values stay only on this phone.
-import { useState } from 'react'
+import { useRef, useState } from 'react'
 import { useApp } from '../../app/context'
 import { db, setSetting } from '../../db/db'
 import { defaultGym, defaultHome, defaultLimitations, defaultProfile } from '../../db/defaults'
@@ -25,12 +25,20 @@ export function Onboarding() {
   const [lims, setLims] = useState<Limitation[]>(() => defaultLimitations())
   const [home, setHome] = useState<Location>(() => defaultHome(rules))
   const [persistMsg, setPersistMsg] = useState('')
+  const [saving, setSaving] = useState(false)
+  const savingRef = useRef(false) // a double tap must not create two weight entries
   const wrist = lims.find((l) => l.code === 'wrist_extension_load')!
   const pelvis = lims.find((l) => l.code === 'pelvic_tilt')!
   const setLim = (id: string, patch: Partial<Limitation>) => setLims((l) => l.map((x) => (x.id === id ? { ...x, ...patch } : x)))
   const profileOk = !!profile.sex && profile.ageYears >= 10 && profile.heightCm >= 100 && weight != null && weight >= 20
 
   async function finish() {
+    if (savingRef.current) return
+    savingRef.current = true; setSaving(true)
+    try { await save() } finally { savingRef.current = false; setSaving(false) }
+  }
+
+  async function save() {
     const granted = (await navigator.storage?.persist?.().catch(() => false)) ?? false
     setPersistMsg(granted ? 'Úložisko je chránené pred automatickým mazaním.' : 'Prehliadač zatiaľ nepotvrdil trvalé úložisko. Pravidelne si rob zálohu.')
     const t = new Date().toISOString()
@@ -116,7 +124,7 @@ export function Onboarding() {
           <Notice>Skontroluj vybavenie doma. Aplikácia ponúkne len váhy, ktoré z toho vieš zložiť. Posilňovňa je predvyplnená bežným vybavením a upravíš ju v nastaveniach.</Notice>
           <LocationEditor value={home} onChange={setHome} />
           {persistMsg && <Notice>{persistMsg}</Notice>}
-          <div className="flex gap-2"><Btn variant="secondary" size="lg" onClick={() => setStep(2)}>Späť</Btn><Btn size="lg" className="flex-1" onClick={finish}>Dokončiť</Btn></div>
+          <div className="flex gap-2"><Btn variant="secondary" size="lg" onClick={() => setStep(2)}>Späť</Btn><Btn size="lg" className="flex-1" disabled={saving} onClick={finish}>Dokončiť</Btn></div>
           <Muted>Pri dokončení požiada prehliadač o trvalé úložisko, aby sa dáta nemazali pri nedostatku miesta.</Muted>
         </>
       )}

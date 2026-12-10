@@ -27,8 +27,12 @@ export interface UpdateArgs {
   workSets: WorkSet[]
   location: Location
   rules: Rules
-  /** target from the prescription; sets = number of sets before the time cut (baseSets) */
-  target: { repMin: number; repMax: number; rirHigh: number; sets: number }
+  /**
+   * Target from the prescription. sets = number of sets before the time cut (baseSets), used for the stored suggestion;
+   * todaySets = sets prescribed today (after a time cut or a long-workout extra set). Completion and the top/low checks
+   * use the first min(todaySets, sets) work sets, so a time-cut exercise can still progress and an extra set does not raise the bar.
+   */
+  target: { repMin: number; repMax: number; rirHigh: number; sets: number; todaySets?: number }
   nowIso: string
   /** is the exercise (harder variant) available and allowed at this location? */
   isAvailable: (exerciseId: string) => boolean
@@ -68,10 +72,13 @@ export function updateState(a: UpdateArgs): { state: ExerciseState; prs: ('load'
   if (load == null && (st.bestReps == null || maxReps > st.bestReps)) st.bestReps = maxReps
   st.stallCount = improved ? 0 : st.stallCount + 1
 
-  // advance only for a completed exercise: all prescribed sets at the top of the range at the target RIR
-  const complete = rep.length >= target.sets
-  const allTop = complete && rep.every((s) => s.reps >= target.repMax && (s.rir == null || s.rir <= target.rirHigh))
-  const anyLow = rep.some((s) => s.reps < target.repMin)
+  // advance only for a completed exercise: all sets prescribed today (at most baseSets) at the top of the range at the target RIR;
+  // sets beyond that (an extra set from a long workout or added by the user) count neither for the top nor as low
+  const need = Math.max(1, Math.min(target.todaySets ?? target.sets, target.sets))
+  const counted = rep.slice(0, need)
+  const complete = rep.length >= need
+  const allTop = complete && counted.every((s) => s.reps >= target.repMax && (s.rir == null || s.rir <= target.rirHigh))
+  const anyLow = counted.some((s) => s.reps < target.repMin)
   st.lowStreak = anyLow ? st.lowStreak + 1 : 0
   const weights = loadOptions(ex, a.location).weights
 
@@ -83,7 +90,9 @@ export function updateState(a: UpdateArgs): { state: ExerciseState; prs: ('load'
   } else if (!allTop) {
     st.nextSuggestion = keep
   } else {
-    st.nextSuggestion = onTop(a, load, weights, [baseMin, baseMax], topSets, st)
+    // the jump estimate also uses only the counted sets (a weaker extra set does not block the jump)
+    const countedTop = load == null ? counted : counted.filter((s) => s.loadKg === load)
+    st.nextSuggestion = onTop(a, load, weights, [baseMin, baseMax], countedTop.length ? countedTop : topSets, st)
   }
   st.repMin = st.nextSuggestion.repMin
   st.repMax = st.nextSuggestion.repMax

@@ -42,19 +42,47 @@ export function Notice({ tone = 'info', children }: { tone?: 'info' | 'warn' | '
   return <div className={cx('rounded-xl p-3 text-sm ring-1', t)}>{children}</div>
 }
 
+// Overlays (sheets, image viewer, walkthrough) add a history entry, so the Android back gesture closes the overlay instead of leaving the screen.
+let pendingBack: ReturnType<typeof setTimeout> | null = null
+let overlaySeq = 0
+export function useBackClose(open: boolean, onClose: () => void): void {
+  const close = useRef(onClose)
+  useEffect(() => { close.current = onClose })
+  const token = useRef(0)
+  if (!token.current) token.current = ++overlaySeq
+  useEffect(() => {
+    if (!open) return
+    const me = token.current
+    // an overlay that just closed in the same commit (switching sheets, StrictMode) hands its entry over instead of going back
+    if (pendingBack) { clearTimeout(pendingBack); pendingBack = null; history.replaceState({ overlay: me }, '') }
+    else history.pushState({ overlay: me }, '')
+    const onPop = (e: PopStateEvent) => { if ((e.state as { overlay?: number } | null)?.overlay !== me) close.current() }
+    window.addEventListener('popstate', onPop)
+    return () => {
+      window.removeEventListener('popstate', onPop)
+      if ((history.state as { overlay?: number } | null)?.overlay !== me) return // closed by the back gesture or replaced by navigation
+      pendingBack = setTimeout(() => { pendingBack = null; if ((history.state as { overlay?: number } | null)?.overlay === me) history.back() }, 0)
+    }
+  }, [open])
+}
+
 export function Sheet({ open, onClose, title, children }: { open: boolean; onClose: () => void; title?: string; children: ReactNode }) {
   const titleId = useId()
   const ref = useRef<HTMLDivElement>(null)
+  const close = useRef(onClose)
+  useEffect(() => { close.current = onClose })
+  useBackClose(open, onClose)
+  // depends only on open: a new onClose on every render must not steal focus from a text field inside the sheet
   useEffect(() => {
     if (!open) return
     const prevFocus = document.activeElement as HTMLElement | null
     const overflow = document.body.style.overflow
     document.body.style.overflow = 'hidden' // the background does not scroll
     ref.current?.focus()
-    const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') onClose() }
+    const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') close.current() }
     document.addEventListener('keydown', onKey)
     return () => { document.removeEventListener('keydown', onKey); document.body.style.overflow = overflow; prevFocus?.focus?.() }
-  }, [open, onClose])
+  }, [open])
   if (!open) return null
   return (
     <div className="fixed inset-0 z-50 flex items-end bg-black/50" onClick={onClose}>
@@ -118,6 +146,7 @@ export function NumInput({ value, onChange, className, step, min, max, placehold
   useEffect(() => { const n = Number(text.replace(',', '.')); if (value !== (text === '' ? null : n)) setText(value == null || value === 0 ? '' : String(value).replace('.', ',')) }, [value]) // eslint-disable-line react-hooks/exhaustive-deps
   return (
     <input inputMode={step && step < 1 ? 'decimal' : 'numeric'} className={className} placeholder={placeholder} aria-label={ariaLabel} value={text}
+      onBlur={() => setText(value == null || value === 0 ? '' : String(value).replace('.', ','))}
       onChange={(e) => {
         const t = e.target.value.replace(/[^0-9.,]/g, '')
         setText(t)
@@ -125,5 +154,20 @@ export function NumInput({ value, onChange, className, step, min, max, placehold
         const n = Number(t.replace(',', '.'))
         if (Number.isFinite(n) && (min == null || n >= min) && (max == null || n <= max)) onChange(n)
       }} />
+  )
+}
+
+/** Short message above the bottom bar with an optional action (e.g. undo). Disappears after `ms`. */
+export function Snackbar({ text, action, onAction, onDone, ms = 5000 }: { text: string; action?: string; onAction?: () => void; onDone: () => void; ms?: number }) {
+  const done = useRef(onDone)
+  useEffect(() => { done.current = onDone })
+  useEffect(() => { const t = setTimeout(() => done.current(), ms); return () => clearTimeout(t) }, [text, ms])
+  return (
+    <div className="fixed inset-x-0 bottom-[calc(7rem+env(safe-area-inset-bottom))] z-30 px-4" role="status" aria-live="polite">
+      <div className="mx-auto flex max-w-xl items-center gap-3 rounded-xl bg-slate-900 py-1 pl-4 pr-1 text-white shadow-lg dark:bg-slate-100 dark:text-slate-900">
+        <span className="min-w-0 flex-1 truncate text-sm">{text}</span>
+        {action && <button type="button" className="min-h-12 rounded-lg px-4 font-semibold text-sky-300 active:bg-white/10 dark:text-sky-700 dark:active:bg-black/10" onClick={onAction}>{action}</button>}
+      </div>
+    </div>
   )
 }

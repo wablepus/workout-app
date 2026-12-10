@@ -1,66 +1,38 @@
-// "Working out now" screen: log a set with one or two taps, rest timer, the screen stays on.
-// The main button is in a fixed bottom bar, the rest timer in a fixed-height strip at the top (content does not jump).
-import { useEffect, useMemo, useRef, useState, type RefObject } from 'react'
+// "Working out now" screen, laid out for one-handed use on a phone:
+// progress by exercise and the rest timer at the top, the current exercise with its image, weight and reps in one row, the main button in a fixed bottom bar.
+// Rare actions (swap, variants, skip, add) are in the ⋯ menu. Logging a set or skipping an exercise can be undone for a few seconds.
+import { useEffect, useMemo, useRef, useState } from 'react'
 import { useLiveQuery } from 'dexie-react-hooks'
 import { useApp } from '../../app/context'
 import { nav } from '../../app/router'
-import { alternativesFor, buildPool, prescribe, wristNote } from '../../core/generator'
-import { nextInBlock, nextTarget, restAfter } from '../../core/session'
-import { fmtDuration, fmtKg, norm, rxText } from '../../core/text'
+import { alternativesFor, buildPool, inheritTimeCut, prescribe, wristNote } from '../../core/generator'
+import { nextInBlock, nextTarget, prefillFor, progressOf, restAfter } from '../../core/session'
+import { fmtKg, fmtNum, norm, rxText } from '../../core/text'
 import { loadOptions } from '../../core/weights'
-import type { Exercise, SetLog } from '../../core/types'
+import type { Exercise, Rx, SessionExercise, SetLog } from '../../core/types'
 import { db } from '../../db/db'
-import { abandonSession, addExerciseToSession, deleteSet, finishSession, logSet, skipExercise, swapExercise, updateSet } from '../../db/repo'
-import { beep, useWakeLock, vibrate } from '../../hooks/device'
+import { abandonSession, addExerciseToSession, deleteSet, finishSession, logSet, restoreExercise, skipExercise, swapExercise, updateSet } from '../../db/repo'
+import { useWakeLock } from '../../hooks/device'
+import { ExerciseHero, ExerciseThumb, prefetchImages } from '../ExerciseImage'
+import { ExercisePicker } from '../ExercisePicker'
 import { ExerciseView } from '../ExerciseView'
-import { Btn, Card, Chip, Muted, Notice, Redirect, Sheet, Stepper, cx } from '../kit'
+import { PlanWalkthrough, type WalkEntry } from '../PlanWalkthrough'
+import { Btn, Card, Chip, Muted, Notice, Redirect, Sheet, Snackbar, Stepper, cx } from '../kit'
+import { Clock, Countdown, HalfStepper, HoldTimer, type NoteItem, NoteChips, ProgressSegments, RestStrip } from '../workout/parts'
 
-type SheetKind = null | 'weight' | 'swap' | 'wrist' | 'add' | 'detail' | 'finish' | 'list' | 'edit'
+type SheetKind = null | 'actions' | 'weight' | 'swap' | 'wrist' | 'add' | 'detail' | 'finish' | 'list' | 'edit'
+const LOG_LOCK_MS = 800 // a second tap right after logging a set is ignored (double tap)
 
-function Clock({ since }: { since: string }) {
-  const [now, setNow] = useState(Date.now())
-  useEffect(() => { const t = setInterval(() => setNow(Date.now()), 1000); return () => clearInterval(t) }, [])
-  return <>{fmtDuration(Math.max(0, Math.floor((now - new Date(since).getTime()) / 1000)))}</>
+const range = (r: [number, number]) => (r[0] === r[1] ? `${r[0]}` : `${r[0]}-${r[1]}`)
+/** Target of one set, e.g. "8-12 opak. · RIR 1-2". */
+function targetText(rx: Rx): string {
+  const parts: string[] = []
+  if (rx.reps) parts.push(`${range(rx.reps)} opak.`)
+  if (rx.hold) parts.push(`výdrž ${range(rx.hold)} s`)
+  if (rx.rir) parts.push(`RIR ${range(rx.rir)}`)
+  return parts.join(' · ')
 }
-
-/** Rest strip: its own timer (re-renders only itself), sound and vibration at the end, fixed height. */
-function RestBar({ restEnd, setRestEnd, nextLabel, sound, vibration, audio }: { restEnd: number | null; setRestEnd: (v: number | null) => void; nextLabel: string; sound: boolean; vibration: boolean; audio: RefObject<AudioContext | null> }) {
-  const [now, setNow] = useState(Date.now())
-  const alerted = useRef<number | null>(null)
-  useEffect(() => { if (!restEnd) return; const t = setInterval(() => setNow(Date.now()), 250); return () => clearInterval(t) }, [restEnd])
-  const remaining = restEnd ? Math.max(0, Math.ceil((restEnd - now) / 1000)) : 0
-  useEffect(() => {
-    if (restEnd && now >= restEnd && alerted.current !== restEnd) {
-      alerted.current = restEnd
-      if (now - restEnd < 20000) { if (vibration) vibrate([250, 120, 250]); if (sound && audio.current) beep(audio.current) }
-    }
-  }, [now, restEnd, sound, vibration, audio])
-  const running = !!restEnd && remaining > 0
-  return (
-    <div className={cx('mt-2 flex h-16 items-center gap-2 rounded-xl px-3', running ? 'bg-sky-100 dark:bg-sky-950' : restEnd ? 'bg-emerald-100 dark:bg-emerald-950' : 'bg-slate-100 dark:bg-slate-900')}>
-      {running ? (
-        <>
-          <div className="text-4xl font-bold tabular-nums" aria-label="Zostávajúca prestávka">{fmtDuration(remaining)}</div>
-          <div className="min-w-0 flex-1 truncate text-xs text-slate-600 dark:text-slate-300">{nextLabel}</div>
-          <Btn size="sm" variant="secondary" aria-label="Skrátiť o 15 sekúnd" onClick={() => setRestEnd((restEnd ?? Date.now()) - 15000)}>-15</Btn>
-          <Btn size="sm" variant="secondary" aria-label="Predĺžiť o 15 sekúnd" onClick={() => setRestEnd(Math.max(restEnd ?? 0, Date.now()) + 15000)}>+15</Btn>
-          <Btn size="sm" onClick={() => setRestEnd(null)}>Ďalej</Btn>
-        </>
-      ) : (
-        <div className="min-w-0 flex-1 truncate text-sm" aria-live="polite">{restEnd ? 'Prestávka skončila. ' : ''}{nextLabel}</div>
-      )}
-    </div>
-  )
-}
-
-function HoldTimer({ onStop }: { onStop: (sec: number) => void }) {
-  const [start, setStart] = useState<number | null>(null)
-  const [now, setNow] = useState(Date.now())
-  useEffect(() => { if (!start) return; const t = setInterval(() => setNow(Date.now()), 200); return () => clearInterval(t) }, [start])
-  if (!start) return <Btn variant="secondary" className="mt-2 w-full" onClick={() => { setStart(Date.now()); setNow(Date.now()) }}>Spustiť časovač výdrže</Btn>
-  const sec = Math.floor((now - start) / 1000)
-  return <Btn className="mt-2 w-full" onClick={() => { onStop(Math.max(1, sec)); setStart(null) }}>Stop · {sec} s</Btn>
-}
+const setText = (s: SetLog) => `${s.loadKg != null ? `${fmtNum(s.loadKg)} kg × ` : ''}${s.reps ?? (s.holdSec ? `${s.holdSec} s` : '-')}`
 
 export function Workout({ id }: { id: string }) {
   const { byId, rules, locations, settings, limitations, prefs, exercises } = useApp()
@@ -75,6 +47,7 @@ export function Workout({ id }: { id: string }) {
   const [rir, setRir] = useState<number | null>(null)
   const [sheet, setSheet] = useState<SheetKind>(null)
   const [detailId, setDetailId] = useState<string | null>(null)
+  const [walkAt, setWalkAt] = useState<string | null>(null)
   const [editing, setEditing] = useState<SetLog | null>(null)
   const [deleteArmed, setDeleteArmed] = useState(false)
   const [discardArmed, setDiscardArmed] = useState(false)
@@ -82,11 +55,28 @@ export function Workout({ id }: { id: string }) {
   const [warmDone, setWarmDone] = useState(false)
   const [busy, setBusy] = useState(false)
   const [msg, setMsg] = useState('')
+  const [undo, setUndo] = useState<{ text: string; run: () => Promise<void> } | null>(null)
   const [restEnd, setRestEndState] = useState<number | null>(() => { const v = localStorage.getItem(`rest:${id}`); return v ? Number(v) : null })
+  const [, rerender] = useState(0)
   const audio = useRef<AudioContext | null>(null)
   const busyRef = useRef(false)
+  const lockUntil = useRef(0)
 
   useWakeLock(settings.keepScreenOn)
+  // the end-of-rest sound needs an AudioContext unlocked by a tap; after a reload the first tap anywhere unlocks it
+  useEffect(() => {
+    if (!settings.restSound) return
+    const unlock = () => { audio.current ??= new AudioContext(); void audio.current.resume() }
+    window.addEventListener('pointerdown', unlock, { once: true })
+    return () => window.removeEventListener('pointerdown', unlock)
+  }, [settings.restSound])
+  // re-render once when the rest ends (the large "next exercise" view switches back to the compact one)
+  useEffect(() => {
+    const ms = restEnd ? restEnd - Date.now() : 0
+    if (ms <= 0) return
+    const t = setTimeout(() => rerender((x) => x + 1), ms + 50)
+    return () => clearTimeout(t)
+  }, [restEnd])
 
   const location = locations.find((l) => l.id === session?.locationId)
   const next = useMemo(() => (items && sets ? nextTarget(items, sets) : null), [items, sets])
@@ -100,22 +90,18 @@ export function Workout({ id }: { id: string }) {
   const showWeight = options.length > 0 && !isHold
   const sug = state ? state.byLocation?.[location?.id ?? ''] ?? state.nextSuggestion : null
 
-  // prefill: last set in this workout, else the suggestion for this location, else the previous workout, else the prescription; RIR is not carried over
+  // prefill (pure logic in core/session.ts): last set of this workout, suggestion for this location, previous workout, prescription
   const mineCount = mine.length
   useEffect(() => {
     if (!active || !ex) return
-    const last = mine[mine.length - 1]
-    const rx = active.prescription
-    const want = last ? last.loadKg : rx.loadKg ?? sug?.loadKg ?? state?.lastLoadKg ?? null
-    if (showWeight) {
-      const nums = options.filter((o): o is number => o != null)
-      setLoad(want == null ? (opt?.includeBodyweight ? null : nums[0]) : options.includes(want) ? want : nums.reduce((b, w) => (Math.abs(w - want) < Math.abs(b - want) ? w : b), nums[0]))
-    } else setLoad(null)
-    setReps(last?.reps ?? state?.lastReps?.[mineCount] ?? rx.reps?.[0] ?? 10)
-    setHold(last?.holdSec ?? (rx.hold ? Math.round((rx.hold[0] + rx.hold[1]) / 2) : 30))
-    setRir(null)
+    const p = prefillFor({ rx: active.prescription, lastInSession: mine[mine.length - 1] ?? null, suggestedLoad: sug?.loadKg, lastLoadKg: state?.lastLoadKg, lastReps: state?.lastReps, setIndex: mineCount, options: showWeight ? options : [], includeBodyweight: !!opt?.includeBodyweight })
+    setLoad(p.load); setReps(p.reps); setHold(p.hold); setRir(null)
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [active?.id, mineCount, state?.exerciseId, location?.id])
+
+  // images of today's exercises are downloaded in advance, so they are there in a gym without signal
+  const itemIds = items?.map((i) => i.exerciseId).join(',')
+  useEffect(() => { if (items && settings.showImages) prefetchImages(items.map((i) => byId.get(i.exerciseId))) }, [itemIds, settings.showImages]) // eslint-disable-line react-hooks/exhaustive-deps
 
   const setRestEnd = (v: number | null) => { setRestEndState(v); if (v) localStorage.setItem(`rest:${id}`, String(v)); else localStorage.removeItem(`rest:${id}`) }
   const startRest = (sec: number) => setRestEnd(sec > 0 ? Date.now() + sec * 1000 : null)
@@ -127,27 +113,52 @@ export function Workout({ id }: { id: string }) {
   if (session.status === 'done') return <Redirect to={`/summary/${id}`} />
   if (session.status !== 'in_progress') return <Redirect to="/" />
 
-  const live = items.filter((i) => i.status !== 'skipped' && i.status !== 'swapped')
-  const totalSets = live.reduce((s, i) => s + i.prescription.sets, 0)
-  const doneSets = sets.filter((s) => s.kind === 'work').length
-  const sourceKg = opt?.kind === 'dumbbells' || opt?.kind === 'kettlebell'
+  const prog = progressOf(items, sets)
+  const live = prog.list.map((p) => p.item)
+  const activeIdx = active ? live.findIndex((i) => i.id === active.id) : -1
   const isCorr = !!active?.isCorrective
   const wn = ex ? wristNote(ex, limitations) : null
-  const nextAfter = next ? `Ďalej: ${next.item.exerciseNameSk} · séria ${next.setNo}/${next.item.prescription.sets}` : 'Všetky série sú hotové'
+  const resting = restEnd != null && Date.now() < restEnd
+  const upNext = resting && mine.length === 0 // a new exercise comes after this rest: show it large
+  const sourceKg = opt?.kind === 'dumbbells' || opt?.kind === 'kettlebell'
+  const weightLabel = opt?.kind === 'backpack' ? 'Batoh (voliteľné)' : sourceKg && opt?.implementsCount === 2 ? 'Váha 1 činky' : sourceKg && opt?.implementsCount === 1 ? 'Váha (1 činka)' : 'Váha'
 
-  const done = () => guard(async () => {
-    if (!active) return
-    audio.current ??= new AudioContext()
-    void audio.current.resume()
-    const rest = restAfter(active.id, items, sets)
-    const log = await logSet(active, {
-      loadKg: showWeight ? load : null,
-      reps: isCorr ? active.prescription.reps?.[0] ?? null : isHold ? null : reps,
-      holdSec: isCorr ? active.prescription.hold?.[0] ?? null : isHold ? hold : null,
-      rir: isCorr || isHold ? null : rir,
+  const notes: NoteItem[] = []
+  if (active && ex) {
+    if (!mine.length && (active.warmupSets ?? 0) > 0) notes.push({ key: 'warm', label: 'Rozcvička', text: `Najprv ${active.warmupSets} rozcvičková séria s menšou váhou (asi 6 opakovaní so 40 až 50 % pracovnej váhy). Do záznamu sa nepočíta.`, tone: 'info', important: true })
+    if (!mine.length && !state?.lastReps?.length && showWeight) notes.push({ key: 'first', label: 'Prvýkrát', text: 'Vyber váhu, s ktorou zvládneš horný okraj rozsahu pri cieľovom RIR.', tone: 'info', important: true })
+    if (wn) notes.push({ key: 'wrist', label: 'Zápästie', text: wn, tone: 'warn', important: true })
+    if (active.note) notes.push({ key: 'plan', label: 'Poznámka', text: active.note, tone: 'warn', important: true })
+    if (sug?.note) notes.push({ key: 'sug', label: 'Návrh', text: sug.note, tone: 'info' })
+    if (ex.pelvisNote) notes.push({ key: 'pelvis', label: 'Panva a trup', text: ex.pelvisNote, tone: 'info' })
+    const own = prefs[ex.id]?.note
+    if (own) notes.push({ key: 'own', label: 'Moja poznámka', text: own, tone: 'info' })
+  }
+
+  const done = () => {
+    if (Date.now() < lockUntil.current) return
+    void guard(async () => {
+      if (!active) return
+      if (settings.restSound) { audio.current ??= new AudioContext(); void audio.current.resume() }
+      const rest = restAfter(active.id, items, sets)
+      const prevSelected = selected, prevRest = restEnd
+      const log = await logSet(active, {
+        loadKg: showWeight ? load : null,
+        reps: isCorr ? active.prescription.reps?.[0] ?? null : isHold ? null : reps,
+        holdSec: isCorr ? active.prescription.hold?.[0] ?? null : isHold ? hold : null,
+        rir: isCorr || isHold ? null : rir,
+      })
+      lockUntil.current = Date.now() + LOG_LOCK_MS
+      if (selected) { const t = nextInBlock(selected, items, [...sets, log]); setSelected(t ? t.item.id : null) } // stay in the block of the manually selected exercise
+      startRest(isCorr ? Math.min(30, rest) : rest)
+      setUndo({ text: isCorr ? 'Zapísané' : `Séria ${log.setIndex} zapísaná`, run: async () => { await deleteSet(log.id); setSelected(prevSelected); setRestEnd(prevRest) } })
     })
-    if (selected) { const t = nextInBlock(selected, items, [...sets, log]); setSelected(t ? t.item.id : null) } // stay in the block of the manually selected exercise
-    startRest(isCorr ? Math.min(30, rest) : rest)
+  }
+
+  const skip = (it: SessionExercise, hadSets: boolean) => guard(async () => {
+    await skipExercise(it.id)
+    setSheet(null); setSelected(null)
+    setUndo({ text: hadSets ? 'Cvik ukončený' : 'Cvik preskočený', run: async () => { await restoreExercise(it.id); setSelected(it.id) } })
   })
 
   const exclude = live.map((i) => i.exerciseId)
@@ -159,14 +170,16 @@ export function Workout({ id }: { id: string }) {
   const applySwap = (e: Exercise) => guard(async () => {
     if (!active || !location) return
     const st = await db.exerciseState.get(e.id)
-    await swapExercise(active, e, prescribe(e, location, st, rules))
-    setSheet(null); setSelected(null)
+    let rx = prescribe(e, location, st, rules)
+    if (session.timeBudgetMin != null) rx = inheritTimeCut(rx, active.prescription) // a swap must not make a time-limited workout longer
+    const nid = await swapExercise(active, e, rx)
+    setSheet(null); setSelected(selected ? nid : null)
   })
   const variant = (kind: 'easier' | 'harder') => {
     if (!active || !ex || !location) return
     const vid = ex.progression[kind]
     const entry = vid ? buildPool(exercises, location, limitations, prefs, rules).find((p) => p.ex.id === vid) : null
-    if (!entry) { flash(vid ? 'Tento variant sa na tomto mieste nedá urobiť alebo ho máš zakázaný.' : kind === 'harder' ? 'Ťažší variant tento cvik nemá.' : 'Ľahší variant tento cvik nemá.'); return }
+    if (!entry) { setSheet(null); flash(vid ? 'Tento variant sa na tomto mieste nedá urobiť alebo ho máš zakázaný.' : kind === 'harder' ? 'Ťažší variant tento cvik nemá.' : 'Ľahší variant tento cvik nemá.'); return }
     void applySwap(entry.ex)
   }
   const finish = () => guard(async () => {
@@ -176,121 +189,156 @@ export function Workout({ id }: { id: string }) {
   })
   const discard = () => guard(async () => { await abandonSession(id); setRestEnd(null); nav('/', true) })
   const closeSheet = () => { setSheet(null); setDiscardArmed(false); setDeleteArmed(false) }
+  const openWalk = (itemId: string | undefined) => { setSheet(null); setWalkAt(itemId ?? live[0]?.id ?? null) }
+
+  const walkEntries: WalkEntry[] = live.flatMap((it) => {
+    const e = byId.get(it.exerciseId)
+    if (!e) return []
+    const n = sets.filter((s) => s.sessionExerciseId === it.id && s.kind === 'work').length
+    return [{ key: it.id, ex: e, rx: `${rxText({ ...it.prescription, loadKg: null })} · pauza ${it.prescription.restSec} s`, group: it.supersetGroup ? `Superséria ${it.supersetGroup}` : it.isCorrective ? 'Korekčný blok' : undefined, note: it.note, status: n ? `Hotové série: ${n} z ${it.prescription.sets}` : undefined }]
+  })
 
   return (
     <div className="mx-auto flex min-h-dvh w-full max-w-xl flex-col">
       <header className="sticky top-0 z-20 bg-slate-50/95 px-4 pb-2 pt-3 backdrop-blur dark:bg-slate-950/95">
-        <div className="flex items-center justify-between gap-2 text-sm">
-          <div className="min-w-0 truncate"><b>{location?.name}</b> · <Clock since={session.startedAt} /><span className="text-slate-500 dark:text-slate-400"> · {doneSets}/{totalSets} sérií</span></div>
-          <div className="flex shrink-0 gap-1"><Btn size="sm" variant="secondary" onClick={() => setSheet('list')}>Plán</Btn><Btn size="sm" variant="danger" onClick={() => setSheet('finish')}>Ukončiť</Btn></div>
+        <div className="flex items-center justify-between gap-2">
+          <div className="min-w-0 truncate text-sm">
+            <b className="text-base">{activeIdx >= 0 ? `Cvik ${activeIdx + 1} z ${live.length}` : 'Hotovo'}</b>
+            <span className="text-slate-500 dark:text-slate-400"> · <Clock since={session.startedAt} /> · {location?.name}</span>
+          </div>
+          <div className="flex shrink-0 gap-1">
+            <Btn size="sm" variant="secondary" onClick={() => setSheet('list')}>Plán</Btn>
+            <Btn size="sm" variant="secondary" onClick={() => setSheet('finish')}>Ukončiť</Btn>
+          </div>
         </div>
-        <div className="mt-2 h-2 overflow-hidden rounded-full bg-slate-200 dark:bg-slate-800"><div className="h-full bg-sky-500 transition-all" style={{ width: `${totalSets ? Math.min(100, (doneSets / totalSets) * 100) : 0}%` }} /></div>
-        <RestBar restEnd={restEnd} setRestEnd={setRestEnd} nextLabel={nextAfter} sound={settings.restSound} vibration={settings.restVibrate} audio={audio} />
+        <ProgressSegments list={prog.list} activeId={active?.id} />
+        {restEnd != null && <RestStrip restEnd={restEnd} setRestEnd={(v) => setRestEnd(v)} sound={settings.restSound} vibration={settings.restVibrate} audio={audio} />}
       </header>
 
-      <main className="flex-1 space-y-3 px-4 pb-40 pt-1">
+      <main className="flex-1 space-y-3 px-4 pb-44 pt-1">
         {msg && <Notice tone="warn">{msg}</Notice>}
-        {!doneSets && session.warmupGeneral && !warmDone && (
-          <Card><b>Rozcvička (5 min)</b><Muted>Ľahká aktivita: chôdza, krúženie kĺbov, ľahké série prvého cviku.</Muted><Btn className="mt-2 w-full" variant="secondary" onClick={() => setWarmDone(true)}>Rozcvička hotová</Btn></Card>
+        {!prog.doneSets && (
+          <Card>
+            <div className="flex items-center justify-between gap-3">
+              <div className="min-w-0"><b>Pred začatím</b><Muted>Pozri si cviky s obrázkami a technikou.</Muted></div>
+              <Btn size="sm" variant="secondary" className="shrink-0" onClick={() => openWalk(live[0]?.id)}>Prehľad cvikov</Btn>
+            </div>
+            {session.warmupGeneral && !warmDone && (
+              <div className="mt-3 border-t border-slate-200 pt-3 dark:border-slate-800">
+                <b>Rozcvička (5 min)</b><Muted>Ľahká aktivita: chôdza, krúženie kĺbov, ľahké série prvého cviku.</Muted>
+                <Btn className="mt-2 w-full" variant="secondary" onClick={() => setWarmDone(true)}>Rozcvička hotová</Btn>
+              </div>
+            )}
+          </Card>
         )}
 
         {!active && <Card className="text-center"><div className="text-xl font-semibold">Všetky série sú hotové</div><Muted>Tréning ukonči tlačidlom dole.</Muted></Card>}
 
         {active && !ex && (
-          <Card><b>{active.exerciseNameSk}</b><Muted>Tento cvik sa v databáze aplikácie nenašiel (mohol byť premenovaný).</Muted><Btn className="mt-2" variant="secondary" onClick={() => void skipExercise(active.id).then(() => setSelected(null))}>Preskočiť</Btn></Card>
+          <Card><b>{active.exerciseNameSk}</b><Muted>Tento cvik sa v databáze aplikácie nenašiel (mohol byť premenovaný).</Muted><Btn className="mt-2" variant="secondary" onClick={() => void skip(active, mine.length > 0)}>Preskočiť</Btn></Card>
         )}
 
         {active && ex && (
           <>
             <Card>
-              <div className="flex items-start justify-between gap-2">
-                <div className="min-w-0">
-                  {active.supersetGroup && <div className="text-xs font-semibold uppercase text-sky-700 dark:text-sky-300">Superséria {active.supersetGroup}</div>}
-                  <div className="text-xl font-bold leading-tight">{ex.nameSk}</div>
+              {upNext ? (
+                <>
+                  <div className="mb-2 text-xs font-semibold uppercase tracking-wide text-sky-700 dark:text-sky-300">Ďalej{active.supersetGroup ? ` · superséria ${active.supersetGroup}` : ''}</div>
+                  <ExerciseHero ex={ex} />
+                  <button type="button" className="mt-2 block text-left text-xl font-bold leading-tight" onClick={() => openWalk(active.id)}>{ex.nameSk}</button>
                   <div className="text-xs text-slate-500 dark:text-slate-400">{ex.nameEn}</div>
+                </>
+              ) : (
+                <div className="flex items-start gap-3">
+                  <ExerciseThumb ex={ex} onClick={() => openWalk(active.id)} />
+                  <div className="min-w-0 flex-1">
+                    {active.supersetGroup && <div className="text-xs font-semibold uppercase text-sky-700 dark:text-sky-300">Superséria {active.supersetGroup}</div>}
+                    {isCorr && <div className="text-xs font-semibold uppercase text-sky-700 dark:text-sky-300">Korekčný blok</div>}
+                    <button type="button" className="block text-left text-lg font-bold leading-tight" onClick={() => openWalk(active.id)}>{ex.nameSk}</button>
+                    <div className="truncate text-xs text-slate-500 dark:text-slate-400">{ex.nameEn}</div>
+                  </div>
                 </div>
-                <Btn size="sm" variant="secondary" onClick={() => { setDetailId(ex.id); setSheet('detail') }}>Detail</Btn>
-              </div>
-              <div className="mt-2 text-base"><b>Séria {Math.min(mine.length + 1, Math.max(active.prescription.sets, mine.length + 1))} / {active.prescription.sets}</b> · {rxText({ ...active.prescription, loadKg: null })}</div>
-              {state?.lastReps?.length ? <Muted>Minule: {state.lastLoadKg != null ? `${fmtKg(state.lastLoadKg)} × ` : ''}{state.lastReps.join(', ')}</Muted> : !mine.length && showWeight ? <Muted>Prvýkrát: vyber váhu, s ktorou zvládneš horný okraj rozsahu pri cieľovom RIR.</Muted> : null}
-              {sug?.note && <Muted>{sug.note}</Muted>}
-              {!mine.length && (active.warmupSets ?? 0) > 0 && <Muted>Najprv {active.warmupSets} rozcvičková séria s menšou váhou (asi 6 opakovaní so 40 až 50 % pracovnej váhy). Do záznamu sa nepočíta.</Muted>}
-              {wn && <p className="mt-1 text-sm text-amber-700 dark:text-amber-300">Zápästie: {wn}</p>}
-              {active.note && <p className="mt-1 text-sm text-amber-700 dark:text-amber-300">{active.note}</p>}
-              {ex.pelvisNote && <p className="mt-1 text-sm text-slate-600 dark:text-slate-400">Panva a trup: {ex.pelvisNote}</p>}
-              {active.supersetGroup && next?.item.id === active.id && next.restSec === 0 && <Muted>Po tejto sérii ide hneď druhý cvik, prestávka až po ňom.</Muted>}
+              )}
+              <div className="mt-2 text-base"><b>Séria {mine.length + 1} z {active.prescription.sets}</b>{targetText(active.prescription) ? ` · ${targetText(active.prescription)}` : ''}</div>
+              {state?.lastReps?.length ? <Muted>Minule: {state.lastLoadKg != null ? `${fmtKg(state.lastLoadKg)} × ` : ''}{state.lastReps.join(', ')}</Muted> : null}
+              <NoteChips key={active.id} notes={notes} expanded={!mine.length} />
+              {active.supersetGroup && next?.item.id === active.id && next.restSec === 0 && <Muted className="mt-1">Po tejto sérii ide hneď druhý cvik, prestávka až po ňom.</Muted>}
             </Card>
-
-            {!isCorr && showWeight && (
-              <Card>
-                <div className="mb-1 text-sm font-medium text-slate-600 dark:text-slate-300">{opt?.kind === 'backpack' ? 'Záťaž v batohu (voliteľné)' : `Váha${sourceKg && opt?.implementsCount === 2 ? ' jednej činky' : ''}${sourceKg && opt?.implementsCount === 1 ? ' (jedna činka)' : ''}`}</div>
-                <div className="flex items-center gap-2">
-                  <button type="button" aria-label="Nižšia váha" className="h-16 w-16 rounded-xl bg-slate-200 text-3xl font-bold active:bg-slate-300 dark:bg-slate-700" onClick={() => { const i = options.indexOf(load); if (i > 0) setLoad(options[i - 1]) }}>-</button>
-                  <button type="button" className={cx('h-16 flex-1 rounded-xl bg-slate-100 font-semibold tabular-nums dark:bg-slate-800', load == null ? 'text-lg' : 'text-3xl')} onClick={() => setSheet('weight')} aria-label="Vybrať váhu">{load == null ? (opt?.kind === 'backpack' ? 'Bez batohu' : 'Bez záťaže') : fmtKg(load)}</button>
-                  <button type="button" aria-label="Vyššia váha" className="h-16 w-16 rounded-xl bg-slate-200 text-3xl font-bold active:bg-slate-300 dark:bg-slate-700" onClick={() => { const i = options.indexOf(load); if (i >= 0 && i < options.length - 1) setLoad(options[i + 1]) }}>+</button>
-                </div>
-                {load != null && options.indexOf(load) === options.length - 1 && <Muted className="mt-1">Toto je najťažšia váha, ktorú tu máš.{ex.progression.harder ? ' Po dosiahnutí horného okraja skús ťažší variant.' : ''}</Muted>}
-              </Card>
-            )}
-            {!isCorr && !showWeight && !isHold && <Muted>{ex.loadType === 'bodyweight' ? 'Vlastná váha.' : 'Bez zadanej váhy (napr. odporová guma).'}</Muted>}
 
             {!isCorr && (
               <Card>
                 {isHold ? (
                   <>
-                    <div className="mb-1 text-sm font-medium text-slate-600 dark:text-slate-300">Výdrž (s)</div>
+                    <div className="mb-1 text-xs font-medium text-slate-600 dark:text-slate-300">Výdrž (s)</div>
                     <Stepper big label="Výdrž v sekundách" value={hold} onChange={setHold} step={5} min={5} max={600} />
                     <HoldTimer onStop={setHold} />
                   </>
                 ) : (
-                  <>
-                    <div className="mb-1 text-sm font-medium text-slate-600 dark:text-slate-300">Opakovania</div>
-                    <Stepper big label="Počet opakovaní" value={reps} onChange={setReps} min={0} max={100} />
-                    {active.prescription.rir && (
-                      <div className="mt-3">
-                        <div className="mb-1 text-sm font-medium text-slate-600 dark:text-slate-300">Koľko opakovaní ti ešte zostalo (RIR), voliteľné</div>
-                        <div className="flex gap-2">{[0, 1, 2, 3, 4].map((r) => <Chip key={r} active={rir === r} onClick={() => setRir(rir === r ? null : r)} className="flex-1 justify-center px-0">{r === 4 ? '4+' : r}</Chip>)}</div>
-                      </div>
+                  <div className="flex gap-3">
+                    {showWeight && (
+                      <HalfStepper label={weightLabel} value={load == null ? 'Bez' : fmtNum(load)} unit={load == null ? (opt?.kind === 'backpack' ? 'batohu' : 'záťaže') : 'kg'}
+                        minusLabel="Nižšia váha" plusLabel="Vyššia váha" onValue={() => setSheet('weight')}
+                        onMinus={() => { const i = options.indexOf(load); if (i > 0) setLoad(options[i - 1]) }}
+                        onPlus={() => { const i = options.indexOf(load); if (i >= 0 && i < options.length - 1) setLoad(options[i + 1]) }} />
                     )}
-                  </>
+                    <HalfStepper label="Opakovania" value={reps} minusLabel="Menej opakovaní" plusLabel="Viac opakovaní" onMinus={() => setReps(Math.max(0, reps - 1))} onPlus={() => setReps(Math.min(100, reps + 1))} />
+                  </div>
+                )}
+                {!isHold && !showWeight && <Muted className="mt-1">{ex.loadType === 'bodyweight' ? 'Vlastná váha.' : 'Bez zadanej váhy (napr. odporová guma).'}</Muted>}
+                {showWeight && load != null && options.indexOf(load) === options.length - 1 && <Muted className="mt-1">Toto je najťažšia váha, ktorú tu máš.{ex.progression.harder ? ' Po dosiahnutí horného okraja skús ťažší variant.' : ''}</Muted>}
+                {!isHold && active.prescription.rir && (
+                  <div className="mt-3">
+                    <div className="mb-1 text-xs font-medium text-slate-600 dark:text-slate-300">Koľko opakovaní ešte zostalo (RIR), voliteľné</div>
+                    <div className="flex gap-2">{[0, 1, 2, 3, 4].map((r) => <Chip key={r} active={rir === r} onClick={() => setRir(rir === r ? null : r)} className="flex-1 justify-center px-0">{r === 4 ? '4+' : r}</Chip>)}</div>
+                  </div>
                 )}
               </Card>
             )}
+            {isCorr && active.prescription.hold && <Card><Muted>Výdrž {active.prescription.hold[0]} s, potom ťukni Hotovo.</Muted><Countdown key={`${active.id}-${mine.length}`} sec={active.prescription.hold[0]} sound={settings.restSound} vibration={settings.restVibrate} audio={audio} /></Card>}
 
             {mine.length > 0 && (
-              <ul className="space-y-1 text-sm" aria-label="Hotové série">
+              <div className="flex flex-wrap items-center gap-2" aria-label="Hotové série">
                 {mine.map((s) => (
-                  <li key={s.id}>
-                    <button type="button" className="flex min-h-12 w-full items-center justify-between rounded-lg bg-slate-100 px-3 text-left active:bg-slate-200 dark:bg-slate-800 dark:active:bg-slate-700" onClick={() => { setEditing(s); setDeleteArmed(false); setSheet('edit') }}>
-                      <span>{s.setIndex}. {s.loadKg != null ? `${fmtKg(s.loadKg)} × ` : ''}{s.reps ?? (s.holdSec ? `${s.holdSec} s` : '-')}{s.rir != null ? ` · RIR ${s.rir}` : ''}</span>
-                      <span className="text-xs text-slate-500 dark:text-slate-400">upraviť</span>
-                    </button>
-                  </li>
+                  <button key={s.id} type="button" className="min-h-12 rounded-xl bg-slate-100 px-3 text-sm tabular-nums active:bg-slate-200 dark:bg-slate-800 dark:active:bg-slate-700" onClick={() => { setEditing(s); setDeleteArmed(false); setSheet('edit') }} aria-label={`Upraviť sériu ${s.setIndex}`}>
+                    <b>{s.setIndex}.</b> {setText(s)}{s.rir != null ? <span className="text-slate-500 dark:text-slate-400"> · RIR {s.rir}</span> : null}
+                  </button>
                 ))}
-              </ul>
+                <span className="text-xs text-slate-500 dark:text-slate-400">ťuknutím upravíš</span>
+              </div>
             )}
-
-            <div className="grid grid-cols-3 gap-2">
-              <Btn variant="secondary" onClick={() => setSheet('swap')}>Vymeniť</Btn>
-              <Btn variant="secondary" onClick={() => void skipExercise(active.id).then(() => setSelected(null))}>{mine.length ? 'Ukončiť cvik' : 'Preskočiť'}</Btn>
-              <Btn variant="secondary" onClick={() => setSheet('add')}>+ Cvik</Btn>
-              <Btn variant="secondary" onClick={() => variant('easier')}>Ľahší</Btn>
-              <Btn variant="secondary" onClick={() => variant('harder')}>Ťažší</Btn>
-              <Btn variant="secondary" onClick={() => setSheet('wrist')}>Bolí zápästie</Btn>
-            </div>
           </>
         )}
       </main>
 
       <div className="fixed inset-x-0 bottom-0 z-20 border-t border-slate-200 bg-white/95 px-4 pb-[calc(0.75rem+env(safe-area-inset-bottom))] pt-3 backdrop-blur dark:border-slate-800 dark:bg-slate-900/95">
-        <div className="mx-auto max-w-xl">
+        <div className="mx-auto flex max-w-xl gap-2">
           {active && ex ? (
-            <Btn size="xl" className="h-20 w-full text-2xl" disabled={busy} onClick={done}>{isCorr ? '✓ Hotovo' : '✓ Séria hotová'}</Btn>
+            <>
+              <Btn size="xl" variant="secondary" className="h-20 w-16 shrink-0 px-0 text-3xl" aria-label="Ďalšie možnosti cviku" onClick={() => setSheet('actions')}>⋯</Btn>
+              <Btn size="xl" className="h-20 flex-1 text-2xl" disabled={busy} onClick={done}>{isCorr ? '✓ Hotovo' : '✓ Séria hotová'}</Btn>
+            </>
           ) : (
             <Btn size="xl" className="h-20 w-full text-2xl" onClick={() => setSheet('finish')}>Ukončiť tréning</Btn>
           )}
         </div>
       </div>
+
+      {undo && <Snackbar text={undo.text} action="Späť" onAction={() => { const u = undo; setUndo(null); void guard(u.run) }} onDone={() => setUndo(null)} />}
+
+      <Sheet open={sheet === 'actions'} onClose={closeSheet} title={ex?.nameSk ?? 'Možnosti cviku'}>
+        {active && ex && (
+          <div className="grid grid-cols-2 gap-2">
+            <Btn size="lg" variant="secondary" className="col-span-2" onClick={() => openWalk(active.id)}>Ako sa robí (obrázok a technika)</Btn>
+            <Btn size="lg" variant="secondary" onClick={() => variant('easier')}>Ľahší variant</Btn>
+            <Btn size="lg" variant="secondary" onClick={() => variant('harder')}>Ťažší variant</Btn>
+            <Btn size="lg" variant="secondary" onClick={() => setSheet('swap')}>Vymeniť cvik</Btn>
+            <Btn size="lg" variant="secondary" onClick={() => setSheet('wrist')}>Bolí zápästie</Btn>
+            <Btn size="lg" variant="secondary" onClick={() => void skip(active, mine.length > 0)}>{mine.length ? 'Ukončiť cvik' : 'Preskočiť cvik'}</Btn>
+            <Btn size="lg" variant="secondary" onClick={() => { setQuery(''); setSheet('add') }}>Pridať cvik</Btn>
+            <Btn variant="ghost" className="col-span-2" onClick={() => { setDetailId(ex.id); setSheet('detail') }}>Celý detail cviku a zdroje</Btn>
+          </div>
+        )}
+      </Sheet>
 
       <Sheet open={sheet === 'weight'} onClose={closeSheet} title="Vyber váhu">
         <div className="grid grid-cols-3 gap-2">
@@ -302,14 +350,14 @@ export function Workout({ id }: { id: string }) {
       <Sheet open={sheet === 'edit'} onClose={closeSheet} title={editing ? `Upraviť sériu ${editing.setIndex}` : 'Upraviť sériu'}>
         {editing && (
           <div className="space-y-3">
-            {editing.loadKg != null && options.length > 0 && (
-              <div className="grid grid-cols-3 gap-2">{options.filter((o): o is number => o != null).map((w) => <Chip key={w} active={editing.loadKg === w} className="justify-center" onClick={() => setEditing({ ...editing, loadKg: w })}>{fmtKg(w)}</Chip>)}</div>
+            {editing.reps != null && options.length > 0 && (
+              <div className="grid grid-cols-3 gap-2">{options.map((w) => <Chip key={String(w)} active={editing.loadKg === w} className="justify-center" onClick={() => setEditing({ ...editing, loadKg: w })}>{w == null ? 'Bez' : fmtKg(w)}</Chip>)}</div>
             )}
             {editing.reps != null && <Stepper label="Opakovania" value={editing.reps} onChange={(v) => setEditing({ ...editing, reps: v })} min={0} max={100} />}
             {editing.holdSec != null && <Stepper label="Výdrž" value={editing.holdSec} onChange={(v) => setEditing({ ...editing, holdSec: v })} step={5} min={1} max={600} format={(v) => `${v} s`} />}
             {editing.reps != null && <div className="flex gap-2">{[0, 1, 2, 3, 4].map((r) => <Chip key={r} active={editing.rir === r} onClick={() => setEditing({ ...editing, rir: editing.rir === r ? null : r })} className="flex-1 justify-center px-0">{r === 4 ? '4+' : r}</Chip>)}</div>}
-            <Btn size="lg" className="w-full" onClick={async () => { await updateSet(editing.id, { loadKg: editing.loadKg, reps: editing.reps, holdSec: editing.holdSec, rir: editing.rir }); closeSheet() }}>Uložiť</Btn>
-            <Btn size="lg" variant="danger" className="w-full" onClick={async () => { if (!deleteArmed) { setDeleteArmed(true); return } await deleteSet(editing.id); closeSheet() }}>{deleteArmed ? 'Naozaj zmazať sériu?' : 'Zmazať sériu'}</Btn>
+            <Btn size="lg" className="w-full" onClick={() => void guard(async () => { await updateSet(editing.id, { loadKg: editing.loadKg, reps: editing.reps, holdSec: editing.holdSec, rir: editing.rir }); closeSheet() })}>Uložiť</Btn>
+            <Btn size="lg" variant="danger" className="w-full" onClick={() => { if (!deleteArmed) { setDeleteArmed(true); return } void guard(async () => { await deleteSet(editing.id); closeSheet() }) }}>{deleteArmed ? 'Naozaj zmazať sériu?' : 'Zmazať sériu'}</Btn>
           </div>
         )}
       </Sheet>
@@ -317,27 +365,12 @@ export function Workout({ id }: { id: string }) {
       <Sheet open={sheet === 'swap' || sheet === 'wrist'} onClose={closeSheet} title={sheet === 'wrist' ? 'Bolí ma zápästie' : 'Vymeniť cvik'}>
         {sheet === 'wrist' && <Notice tone="warn">Cvik ukonči a vyber náhradu bez opory o dlane. Ak bolesť pretrváva alebo sa vracia, obráť sa na fyzioterapeuta alebo lekára.</Notice>}
         {mine.length > 0 && <Muted className="mt-2">Zapísané série ostanú pri pôvodnom cviku.</Muted>}
-        <ul className="mt-2 space-y-1">
-          {alts.map((a) => (
-            <li key={a.ex.id}><button type="button" className="w-full rounded-xl p-3 text-left active:bg-slate-100 dark:active:bg-slate-800" onClick={() => void applySwap(a.ex)}>
-              <div className="font-medium">{a.ex.nameSk}{prefs[a.ex.id]?.favorite ? ' ★' : ''}</div><div className="text-xs text-slate-500 dark:text-slate-400">{a.ex.nameEn}</div>
-              {a.note && <div className="text-xs text-amber-700 dark:text-amber-300">Zápästie: {a.note}</div>}
-            </button></li>
-          ))}
-          {!alts.length && <li className="text-sm text-slate-500 dark:text-slate-400">Žiadna vhodná náhrada.</li>}
-        </ul>
+        <div className="mt-2"><ExercisePicker list={alts} onPick={(e) => void applySwap(e)} /></div>
       </Sheet>
 
       <Sheet open={sheet === 'add'} onClose={closeSheet} title="Pridať cvik">
         <input className="mb-2 w-full" placeholder="Hľadať cvik" value={query} onChange={(e) => setQuery(e.target.value)} aria-label="Hľadať cvik" />
-        <ul className="space-y-1">
-          {addList.map((p) => (
-            <li key={p.ex.id}><button type="button" className="w-full rounded-xl p-3 text-left active:bg-slate-100 dark:active:bg-slate-800" onClick={() => guard(async () => { if (!location) return; const st = await db.exerciseState.get(p.ex.id); await addExerciseToSession(id, p.ex, prescribe(p.ex, location, st, rules)); setSheet(null); setQuery('') })}>
-              <div className="font-medium">{p.ex.nameSk}{prefs[p.ex.id]?.favorite ? ' ★' : ''}</div><div className="text-xs text-slate-500 dark:text-slate-400">{p.ex.nameEn}</div>
-              {p.note && <div className="text-xs text-amber-700 dark:text-amber-300">Zápästie: {p.note}</div>}
-            </button></li>
-          ))}
-        </ul>
+        <ExercisePicker list={addList} empty="Nič sa nenašlo." onPick={(e) => void guard(async () => { if (!location) return; const st = await db.exerciseState.get(e.id); await addExerciseToSession(id, e, prescribe(e, location, st, rules)); setSheet(null); setQuery('') })} />
       </Sheet>
 
       <Sheet open={sheet === 'detail'} onClose={closeSheet} title="Detail cviku">
@@ -345,28 +378,41 @@ export function Workout({ id }: { id: string }) {
       </Sheet>
 
       <Sheet open={sheet === 'list'} onClose={closeSheet} title="Plán tréningu">
+        <Btn variant="secondary" className="mb-2 w-full" onClick={() => openWalk(active?.id)}>Prehľad cvikov s obrázkami</Btn>
         <ul className="space-y-1">
           {items.map((i) => {
             const n = sets.filter((s) => s.sessionExerciseId === i.id && s.kind === 'work').length
-            const off = i.status === 'skipped' || i.status === 'swapped'
+            const e = byId.get(i.exerciseId)
+            const swapped = i.status === 'swapped', skipped = i.status === 'skipped'
             return (
-              <li key={i.id}><button type="button" disabled={off} className={cx('flex min-h-12 w-full items-center justify-between rounded-xl p-3 text-left active:bg-slate-100 dark:active:bg-slate-800', i.id === active?.id && 'bg-sky-50 dark:bg-sky-950')} onClick={() => { setSelected(i.id); setSheet(null) }}>
-                <span className={cx(off && !n && 'text-slate-400 line-through')}>{i.supersetGroup ? `${i.supersetGroup}: ` : ''}{i.exerciseNameSk}{i.isCorrective ? ' (korekcia)' : ''}{i.status === 'swapped' ? ' (vymenené)' : i.status === 'skipped' && n ? ' (ukončené)' : ''}</span>
-                <span className="text-sm tabular-nums text-slate-500 dark:text-slate-400">{n}/{i.prescription.sets}</span>
-              </button></li>
+              <li key={i.id} className={cx('flex items-center gap-2 rounded-xl p-1', i.id === active?.id && 'bg-sky-50 dark:bg-sky-950')}>
+                <button type="button" disabled={swapped || skipped} className="flex min-h-12 min-w-0 flex-1 items-center gap-3 rounded-lg p-1 text-left active:bg-slate-100 dark:active:bg-slate-800" onClick={() => { setSelected(i.id); setSheet(null) }}>
+                  {e ? <ExerciseThumb ex={e} size="sm" /> : <span className="h-14 w-14 shrink-0" />}
+                  <span className="min-w-0 flex-1">
+                    <span className={cx('block truncate', (swapped || skipped) && !n && 'text-slate-400 line-through')}>{i.supersetGroup ? `${i.supersetGroup}: ` : ''}{i.exerciseNameSk}</span>
+                    <span className="block text-xs text-slate-500 dark:text-slate-400">{i.isCorrective ? 'korekcia · ' : ''}{swapped ? 'vymenené' : skipped ? (n ? 'ukončené' : 'preskočené') : `${n} z ${i.prescription.sets} sérií`}</span>
+                  </span>
+                </button>
+                {skipped && <Btn size="sm" variant="secondary" onClick={() => void guard(async () => { await restoreExercise(i.id); setSelected(i.id); setSheet(null) })}>Vrátiť</Btn>}
+              </li>
             )
           })}
         </ul>
       </Sheet>
 
       <Sheet open={sheet === 'finish'} onClose={closeSheet} title="Ukončiť tréning">
-        <p className="mb-3">Hotových sérií: <b>{doneSets}</b> z {totalSets}.</p>
+        <p className="mb-3">Hotových sérií: <b>{prog.doneSets}</b> z {prog.totalSets}.</p>
         <div className="space-y-2">
-          {doneSets > 0 ? <Btn size="lg" className="w-full" disabled={busy} onClick={finish}>Ukončiť a uložiť</Btn> : <Muted>Zatiaľ nie je zapísaná žiadna séria.</Muted>}
+          {prog.doneSets > 0 ? <Btn size="lg" className="w-full" disabled={busy} onClick={finish}>Ukončiť a uložiť</Btn> : <Muted>Zatiaľ nie je zapísaná žiadna séria.</Muted>}
           <Btn size="lg" variant="secondary" className="w-full" onClick={closeSheet}>Pokračovať v tréningu</Btn>
-          <Btn size="lg" variant="danger" className="w-full" disabled={busy} onClick={() => { if (doneSets > 0 && !discardArmed) { setDiscardArmed(true); return } void discard() }}>{discardArmed ? `Naozaj zahodiť? ${doneSets} sérií sa nezapočíta` : 'Zahodiť tréning'}</Btn>
+          <Btn size="lg" variant="danger" className="w-full" disabled={busy} onClick={() => { if (prog.doneSets > 0 && !discardArmed) { setDiscardArmed(true); return } void discard() }}>{discardArmed ? `Naozaj zahodiť? ${prog.doneSets} sérií sa nezapočíta` : 'Zahodiť tréning'}</Btn>
         </div>
       </Sheet>
+
+      {walkAt != null && walkEntries.length > 0 && (
+        <PlanWalkthrough title="Prehľad cvikov" entries={walkEntries} start={Math.max(0, walkEntries.findIndex((w) => w.key === walkAt))} onClose={() => setWalkAt(null)}
+          actions={(w) => w.key !== active?.id ? <Btn variant="secondary" className="flex-1" onClick={() => { setSelected(w.key); setWalkAt(null) }}>Robiť tento cvik teraz</Btn> : null} />
+      )}
     </div>
   )
 }

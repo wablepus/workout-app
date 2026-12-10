@@ -163,6 +163,14 @@ export function prescribe(ex: Exercise, location: Location, state: ExerciseState
   return { sets, baseSets: sets, reps: [repMin, repMax], rir, ...base, loadKg }
 }
 
+/**
+ * Swap or easier/harder variant in a time-limited workout: the new prescription keeps the time cut of the old one
+ * (no more sets and no longer rest), while baseSets stays the new exercise's own, so its progression is not affected.
+ */
+export function inheritTimeCut(rx: Rx, old: Rx): Rx {
+  return { ...rx, sets: Math.min(rx.sets, old.sets), restSec: Math.min(rx.restSec, old.restSec), baseSets: rx.baseSets ?? rx.sets }
+}
+
 // ---------- time (docs/04, section 6)
 const holdWork = (rx: Rx, rules: Rules) => (rx.hold ? (rx.hold[0] + rx.hold[1]) / 2 + 10 : rules.time.workSecDefault)
 export function correctiveSec(items: CorrectiveItem[]): number {
@@ -257,13 +265,26 @@ function extendLong(w: Draft, budgetMin: number | null, rules: Rules): void {
 }
 
 // ---------- corrective block (R09)
-type CorrDef = { exercise: string; sets?: number; reps?: number; holdSec?: number; restSec?: number; note?: string }
-export function buildCorrective(rules: Rules, limitations: Limitation[], exercises: Exercise[], location: Location, prefs: Record<string, ExercisePref>): CorrectiveItem[] {
+/** alternatives: optional other exercises for the same item (same dose), used when the main one is unavailable or already in the workout */
+type CorrDef = { exercise: string; alternatives?: string[]; sets?: number; reps?: number; holdSec?: number; restSec?: number; note?: string }
+/**
+ * Corrective block for the pelvic tilt type. excludeIds = exercises already in the main part of the workout: such an item
+ * is replaced by its first usable alternative from the block data, otherwise it is left out (no exercise twice in a workout).
+ */
+export function buildCorrective(rules: Rules, limitations: Limitation[], exercises: Exercise[], location: Location, prefs: Record<string, ExercisePref>, excludeIds: Iterable<string> = []): CorrectiveItem[] {
   const blocks = rules.corrective.blocks as Record<string, CorrDef[]>
   const tilt = limitations.find((l) => l.code === 'pelvic_tilt' && l.status === 'active')?.pelvicTiltType ?? 'unknown'
   const list = tilt === 'posterior' ? blocks.posterior : tilt === 'anterior' ? [...blocks.core, ...blocks.anteriorExtra] : blocks.core
   const allowed = new Set(buildPool(exercises, location, limitations, prefs, rules, { includeNonTraining: true }).map((p) => p.ex.id))
-  return list.filter((c) => allowed.has(c.exercise)).map((c) => ({ exerciseId: c.exercise, sets: c.sets ?? 1, reps: c.reps, holdSec: c.holdSec, restSec: c.restSec ?? 15, note: c.note }))
+  const used = new Set(excludeIds)
+  const out: CorrectiveItem[] = []
+  for (const c of list) {
+    const id = [c.exercise, ...(c.alternatives ?? [])].find((x) => allowed.has(x) && !used.has(x))
+    if (!id) continue
+    used.add(id)
+    out.push({ exerciseId: id, sets: c.sets ?? 1, reps: c.reps, holdSec: c.holdSec, restSec: c.restSec ?? 15, note: c.note })
+  }
+  return out
 }
 
 // ---------- templates by focus
@@ -333,9 +354,15 @@ export function generate(inp: GenInput): Workout {
     blocks.push({ items: [{ exerciseId: pick.id, slotKey: slot.key, priority, role: slot.role, rx, alternatives: scored.slice(1, 6).map((x) => x.c.ex.id), note: notes || undefined }], warmupSets })
   }
 
-  const corrective = inp.corrective ? buildCorrective(inp.rules, inp.limitations, inp.exercises, inp.location, inp.prefs) : []
-  const draft: Draft = { locationId: inp.location.id, focus: inp.focus, templateId, budgetMin: inp.budgetMin, blocks, warmupGeneral: inp.warmupGeneral, corrective, estimateSec: 0, moved, movedPatterns: [...new Set(movedPatterns)], applied: [], dropped: [], removed: [] }
+  // the corrective block skips exercises already in the main part (e.g. a glute bridge chosen for the hip thrust slot)
+  const correctiveFor = (mainIds: Iterable<string>) => (inp.corrective ? buildCorrective(inp.rules, inp.limitations, inp.exercises, inp.location, inp.prefs, mainIds) : [])
+  const draft: Draft = { locationId: inp.location.id, focus: inp.focus, templateId, budgetMin: inp.budgetMin, blocks, warmupGeneral: inp.warmupGeneral, corrective: correctiveFor(chosen), estimateSec: 0, moved, movedPatterns: [...new Set(movedPatterns)], applied: [], dropped: [], removed: [] }
   const w = fit(draft, inp.budgetMin, ex, inp.rules)
+  if (inp.corrective) {
+    // a main exercise dropped for time goes back to the corrective block if it still fits
+    const full = correctiveFor(w.blocks.flatMap((b) => b.items.map((it) => it.exerciseId)))
+    if (full.length > w.corrective.length && (inp.budgetMin == null || estimateSec({ ...w, corrective: full }, inp.rules) <= inp.budgetMin * 60)) w.corrective = full
+  }
   const { removed: _removed, ...out } = w
   void _removed
   out.estimateSec = estimateSec(out, inp.rules)

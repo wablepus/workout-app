@@ -1,11 +1,11 @@
 import { describe, expect, it } from 'vitest'
 import exercisesJson from '../../data/exercises.json'
 import rulesJson from '../../data/rules.json'
-import type { Exercise, ExercisePref, ExerciseState, Limitation, Rules } from './types'
+import type { Exercise, ExercisePref, ExerciseState, Limitation, Rules, Rx } from './types'
 import { defaultGym, defaultHome, defaultLimitations } from '../db/defaults'
 import { dumbbellWeights, loadOptions, nextAvailable, plateLoadedWeights } from './weights'
-import { alternativesFor, buildPool, estimateSec, generate, prescribe, wristNote, type Focus, type GenInput } from './generator'
-import { baseRange, epley, repsAtLoad, updateState } from './progression'
+import { alternativesFor, buildCorrective, buildPool, estimateSec, generate, inheritTimeCut, prescribe, wristNote, type Focus, type GenInput } from './generator'
+import { baseRange, epley, repsAtLoad, updateState, type UpdateArgs } from './progression'
 import { fractionalSets, volumeStatus } from './volume'
 
 const exercises = (exercisesJson as unknown as { exercises: Exercise[] }).exercises
@@ -249,7 +249,8 @@ describe('fixes after code review', () => {
     const w = generate(input({ focus: 'full', budgetMin: 20 }))
     const cut = w.blocks.flatMap((b) => b.items).filter((i) => i.rx.sets < (i.rx.baseSets ?? i.rx.sets))
     expect(cut.length).toBeGreaterThan(0)
-    for (const i of w.blocks.flatMap((b) => b.items)) expect(i.rx.baseSets).toBeGreaterThanOrEqual(i.rx.sets > 3 ? 3 : i.rx.sets)
+    // baseSets is the set count prescribed before the cut (no state, so the class default from prescribe)
+    for (const i of w.blocks.flatMap((b) => b.items)) expect(i.rx.baseSets, i.exerciseId).toBe(prescribe(byId.get(i.exerciseId)!, home, undefined, rules).sets)
   })
   it('at 90 min or with no limit, main exercises get an extra set (at most 4)', () => {
     const w = generate(input({ location: gym, focus: 'full', budgetMin: null }))
@@ -296,11 +297,11 @@ describe('progression after review', () => {
     expect(no?.variantId).toBeUndefined()
     expect(no?.note).toBeTruthy()
     const exWithHarder = exercises.find((e) => e.progression.harder && e.implements === 1 && e.tier === 'home')
-    if (exWithHarder) {
-      const m = Math.max(...loadOptions(exWithHarder, home).weights!)
-      const r = updateState({ exercise: exWithHarder, state: undefined, workSets: mk(m, [30, 30, 30]), location: home, rules, target: t, nowIso: '2026-12-10T10:00:00Z', isAvailable: () => true })
-      expect(r.state.nextSuggestion?.variantId).toBe(exWithHarder.progression.harder)
-    }
+    expect(exWithHarder, 'data has a one-dumbbell home exercise with a harder variant').toBeTruthy()
+    const weights = loadOptions(exWithHarder!, home).weights
+    expect(weights?.length).toBeGreaterThan(0)
+    const r = updateState({ exercise: exWithHarder!, state: undefined, workSets: mk(Math.max(...weights!), [30, 30, 30]), location: home, rules, target: t, nowIso: '2026-12-10T10:00:00Z', isAvailable: () => true })
+    expect(r.state.nextSuggestion?.variantId).toBe(exWithHarder!.progression.harder)
   })
   it('suggestions are stored per location: a home workout does not change the gym suggestion', () => {
     const atGym = run(undefined, mk(30, [10, 10, 10]), { repMin: 8, repMax: 15, rirHigh: 2, sets: 3 }, () => true, gym).state
@@ -308,5 +309,72 @@ describe('progression after review', () => {
     expect(atHome.byLocation?.gym?.loadKg).toBe(30)
     expect(prescribe(ex, gym, atHome, rules).loadKg).toBe(30)
     expect(prescribe(ex, home, atHome, rules).loadKg).toBe(18)
+  })
+})
+
+describe('progression with time cuts and extra sets', () => {
+  const ex = exercises.find((e) => e.id === 'one-arm-dumbbell-row')!
+  const mk = (load: number, reps: number[], rir = 1) => reps.map((r) => ({ loadKg: load, reps: r, holdSec: null, rir }))
+  const run = (state: ExerciseState | undefined, sets: ReturnType<typeof mk>, target: UpdateArgs['target']) =>
+    updateState({ exercise: ex, state, workSets: sets, location: home, rules, target, nowIso: '2026-12-10T10:00:00Z', isAvailable: () => true })
+
+  it('2 of 2 time-cut sets at the top of the range advance (baseSets 3) and the suggestion keeps 3 sets', () => {
+    const { state } = run(undefined, mk(8, [20, 20]), { repMin: 8, repMax: 20, rirHigh: 2, sets: 3, todaySets: 2 })
+    expect(state.nextSuggestion?.loadKg).toBe(10.5)
+    expect(state.nextSuggestion?.sets).toBe(3)
+  })
+  it('1 of 2 time-cut sets keeps the weight and the range', () => {
+    const { state } = run(undefined, mk(8, [20]), { repMin: 8, repMax: 20, rirHigh: 2, sets: 3, todaySets: 2 })
+    expect(state.nextSuggestion).toMatchObject({ loadKg: 8, repMin: 8, repMax: 20, sets: 3 })
+  })
+  it('an extra 4th set from a long workout (baseSets 3) neither blocks the increase nor counts as low', () => {
+    const t = { repMin: 8, repMax: 20, rirHigh: 2, sets: 3, todaySets: 4 }
+    const top = run(undefined, mk(8, [20, 20, 20, 5]), t).state
+    expect(top.nextSuggestion?.loadKg).toBe(10.5)
+    expect(top.lowStreak).toBe(0)
+    // one weak workout before: a low 4th set must not make it the second weak workout in a row (which drops the weight)
+    const weak = run(undefined, mk(8, [5, 5, 5]), { repMin: 8, repMax: 20, rirHigh: 2, sets: 3 }).state
+    expect(weak.lowStreak).toBe(1)
+    const after = run(weak, mk(8, [12, 12, 12, 5]), t).state
+    expect(after.lowStreak).toBe(0)
+    expect(after.nextSuggestion?.loadKg).toBe(8)
+  })
+})
+
+describe('corrective block and swaps in a time-limited workout', () => {
+  it('the corrective block never repeats an exercise from the main part', () => {
+    let overlapsWithoutExclusion = 0
+    for (const loc of [home, gym]) for (const focus of ['full', 'lower', 'legs', 'upper'] as Focus[]) for (const budget of [30, 45, null]) {
+      const w = generate(input({ location: loc, focus, budgetMin: budget, corrective: true }))
+      const main = new Set(ids(w))
+      if (buildCorrective(rules, limits, exercises, loc, noPrefs).some((c) => main.has(c.exerciseId))) overlapsWithoutExclusion++
+      for (const c of w.corrective) expect(main.has(c.exerciseId), `${loc.id}/${focus}/${budget}: ${c.exerciseId}`).toBe(false)
+      expect(w.corrective.length).toBeGreaterThan(0)
+    }
+    expect(overlapsWithoutExclusion, 'some workouts pick a corrective exercise for the main part').toBeGreaterThan(0)
+  })
+  it('an excluded corrective item is replaced by its alternative from the block data, otherwise dropped', () => {
+    const blocks = { ...(rules.corrective.blocks as Record<string, unknown>), core: [{ exercise: 'gluteus-mostik', alternatives: ['pelvic-tilt-into-bridge'], sets: 1, reps: 5, holdSec: 15, restSec: 15 }, { exercise: 'plank', sets: 3, holdSec: 30, restSec: 30 }] }
+    const custom: Rules = { ...rules, corrective: { blocks } }
+    expect(buildCorrective(custom, limits, exercises, home, noPrefs).map((c) => c.exerciseId)).toEqual(['gluteus-mostik', 'plank'])
+    const out = buildCorrective(custom, limits, exercises, home, noPrefs, ['gluteus-mostik', 'plank'])
+    expect(out).toEqual([{ exerciseId: 'pelvic-tilt-into-bridge', sets: 1, reps: 5, holdSec: 15, restSec: 15, note: undefined }])
+  })
+  it('inheritTimeCut keeps the time cut of the replaced exercise but the new exercise\'s own baseSets', () => {
+    const old: Rx = { sets: 2, baseSets: 3, reps: [8, 15], rir: [1, 3], restSec: 90, loadKg: 8, implementsCount: 1 }
+    const rx: Rx = { sets: 4, baseSets: 4, reps: [6, 12], rir: [1, 3], restSec: 120, loadKg: 20, implementsCount: 2 }
+    expect(inheritTimeCut(rx, old)).toEqual({ ...rx, sets: 2, restSec: 90, baseSets: 4 })
+    expect(rx.sets).toBe(4) // input not mutated
+    const lighter: Rx = { ...rx, sets: 2, restSec: 60, baseSets: undefined }
+    expect(inheritTimeCut(lighter, old)).toMatchObject({ sets: 2, restSec: 60, baseSets: 2 })
+    // with a real generated workout: a cut accessory swapped for its first alternative
+    const w = generate(input({ focus: 'full', budgetMin: 30 }))
+    const cut = w.blocks.flatMap((b) => b.items).find((i) => i.rx.sets < (i.rx.baseSets ?? i.rx.sets) && i.alternatives.length)
+    expect(cut, 'a 30 min workout has a time-cut exercise with alternatives').toBeTruthy()
+    const alt = byId.get(cut!.alternatives[0])!
+    const fresh = prescribe(alt, home, undefined, rules)
+    const next = inheritTimeCut(fresh, cut!.rx)
+    expect(next.sets).toBe(Math.min(fresh.sets, cut!.rx.sets))
+    expect(next.baseSets).toBe(fresh.sets)
   })
 })
