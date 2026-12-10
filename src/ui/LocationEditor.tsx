@@ -2,10 +2,10 @@
 import type { EquipmentItem, Location } from '../core/types'
 import { dumbbellWeights } from '../core/weights'
 import { fmtKg } from '../core/text'
-import { Card, Chip, Field, Muted, Toggle } from './kit'
+import { Card, Chip, Field, Muted, NumInput, Toggle } from './kit'
 
 export const TOKEN_LABEL: Record<string, string> = {
-  mat: 'Karimatka', pushup_handles: 'Podpery na kľuky (pevné)', rack: 'Stojan na činku', bench_flat: 'Lavička rovná', bench_adjustable: 'Lavička polohovateľná',
+  pushup_handles: 'Podpery na kľuky (pevné)', rack: 'Stojan na činku', bench_flat: 'Lavička rovná', bench_adjustable: 'Lavička polohovateľná',
   preacher_bench: 'Lavica na bicepsové zdvihy', pullup_bar: 'Hrazda', dip_bars: 'Bradlá', cable: 'Kladky', lat_pulldown: 'Stiahnutie zhora (lat pulldown)',
   leg_press: 'Leg press', leg_extension: 'Predkopávanie (stroj)', leg_curl_machine: 'Zakopávanie (stroj)', hack_squat: 'Hack drep', smith_machine: 'Multipress (Smith)',
   chest_press_machine: 'Stroj na tlak hrudníka', pec_deck: 'Pec deck', shoulder_press_machine: 'Stroj na tlak ramien', row_machine: 'Stroj na veslovanie',
@@ -13,7 +13,8 @@ export const TOKEN_LABEL: Record<string, string> = {
   assisted_pullup_machine: 'Stroj na asistované zhyby', trap_bar: 'Trap bar (šesťhranná činka)', ez_bar: 'EZ tyč', exercise_ball: 'Fitlopta', medicine_ball: 'Medicinbal',
   foam_roller: 'Valec (foam roller)', ab_wheel: 'Koliesko na brucho', bands: 'Odporové gumy', suspension: 'Závesný systém (TRX, kruhy)', jump_rope: 'Švihadlo', backpack: 'Batoh so záťažou',
 }
-const PLAIN = Object.keys(TOKEN_LABEL)
+// karimatka a vlastná váha sú vždy k dispozícii, preto tu nie sú
+const PLAIN = Object.keys(TOKEN_LABEL).sort((a, b) => TOKEN_LABEL[a].localeCompare(TOKEN_LABEL[b], 'sk'))
 
 type DB = Extract<EquipmentItem, { token: 'dumbbells' }>
 const num = (v: string, fallback = 0) => { const n = Number(v.replace(',', '.')); return Number.isFinite(n) ? n : fallback }
@@ -52,21 +53,21 @@ export function LocationEditor({ value, onChange }: { value: Location; onChange:
         {plate && (
           <div className="space-y-2">
             <div className="grid grid-cols-2 gap-2">
-              <Field label="Počet jednoručiek"><input type="number" inputMode="numeric" min={1} max={4} className="w-full" value={plate.count} onChange={(e) => put('dumbbells', { ...plate, count: Math.max(1, Math.round(num(e.target.value, 1))) })} /></Field>
-              <Field label="Hmotnosť jednej tyče (kg)" hint="Odváž ju, nech sú váhy presné."><input type="number" inputMode="decimal" step="0.1" min={0} className="w-full" value={plate.barKg} onChange={(e) => put('dumbbells', { ...plate, barKg: num(e.target.value) })} /></Field>
+              <Field label="Počet jednoručiek"><NumInput className="w-full" min={1} max={4} value={plate.count} onChange={(v) => v != null && put('dumbbells', { ...plate, count: Math.round(v) })} ariaLabel="Počet jednoručiek" /></Field>
+              <Field label="Hmotnosť jednej tyče (kg)" hint="Odváž ju, nech sú váhy presné."><NumInput className="w-full" step={0.1} min={0} max={50} value={plate.barKg} onChange={(v) => v != null && put('dumbbells', { ...plate, barKg: v })} ariaLabel="Hmotnosť tyče v kg" /></Field>
             </div>
             <div>
               <span className="mb-1 block text-sm font-medium text-slate-600 dark:text-slate-300">Kotúče (kusov spolu na všetky jednoručky)</span>
               {plate.platesKg.map((p, i) => (
                 <div key={i} className="mb-2 flex items-center gap-2">
-                  <input type="number" inputMode="decimal" step="0.25" className="w-24" aria-label="Hmotnosť kotúča (kg)" value={p.kg} onChange={(e) => put('dumbbells', { ...plate, platesKg: plate.platesKg.map((x, j) => (j === i ? { ...x, kg: num(e.target.value) } : x)) })} />
+                  <NumInput className="w-24" step={0.25} min={0.25} max={50} ariaLabel="Hmotnosť kotúča (kg)" value={p.kg} onChange={(v) => v != null && put('dumbbells', { ...plate, platesKg: plate.platesKg.map((x, j) => (j === i ? { ...x, kg: v } : x)) })} />
                   <span className="text-sm">kg ×</span>
-                  <input type="number" inputMode="numeric" className="w-20" aria-label="Počet kusov" value={p.count} onChange={(e) => put('dumbbells', { ...plate, platesKg: plate.platesKg.map((x, j) => (j === i ? { ...x, count: Math.max(0, Math.round(num(e.target.value))) } : x)) })} />
+                  <NumInput className="w-20" min={0} max={40} ariaLabel="Počet kusov" value={p.count} onChange={(v) => v != null && put('dumbbells', { ...plate, platesKg: plate.platesKg.map((x, j) => (j === i ? { ...x, count: Math.round(v) } : x)) })} />
                   <span className="text-sm">ks</span>
-                  <button type="button" className="ml-auto h-10 w-10 rounded-lg bg-slate-200 dark:bg-slate-700" aria-label="Odstrániť kotúč" onClick={() => put('dumbbells', { ...plate, platesKg: plate.platesKg.filter((_, j) => j !== i) })}>×</button>
+                  <button type="button" className="ml-auto h-12 w-12 rounded-lg bg-slate-200 dark:bg-slate-700" aria-label="Odstrániť kotúč" onClick={() => put('dumbbells', { ...plate, platesKg: plate.platesKg.filter((_, j) => j !== i) })}>×</button>
                 </div>
               ))}
-              <button type="button" className="h-10 rounded-lg bg-slate-200 px-3 text-sm dark:bg-slate-700" onClick={() => put('dumbbells', { ...plate, platesKg: [...plate.platesKg, { kg: 5, count: 2 }] })}>+ Pridať kotúč</button>
+              <button type="button" className="h-12 rounded-lg bg-slate-200 px-3 text-sm dark:bg-slate-700" onClick={() => put('dumbbells', { ...plate, platesKg: [...plate.platesKg, { kg: 5, count: 2 }] })}>+ Pridať kotúč</button>
             </div>
             <Field label="Najviac kotúčov na jednu stranu tyče" hint="0 = bez obmedzenia. Zadaj, koľko sa ich reálne zmestí.">
               <input type="number" inputMode="numeric" min={0} className="w-24" value={plate.maxPlatesPerSide ?? 0} onChange={(e) => put('dumbbells', { ...plate, maxPlatesPerSide: Math.round(num(e.target.value)) || null })} />

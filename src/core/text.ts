@@ -49,3 +49,6 @@ export const weekStart = (d = new Date()): Date => {
   return x
 }
 export const fmtDate = (iso: string): string => new Date(iso).toLocaleDateString('sk-SK', { weekday: 'short', day: 'numeric', month: 'numeric' })
+
+/** 1 minúta, 2 minúty, 5 minút */
+export const plural = (n: number, one: string, few: string, many: string): string => (n === 1 ? one : n >= 2 && n <= 4 ? few : many)

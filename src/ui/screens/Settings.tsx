@@ -5,9 +5,11 @@ import { useApp } from '../../app/context'
 import { nav } from '../../app/router'
 import { db, setSetting } from '../../db/db'
 import { downloadFile, exportData, importBackup, markBackupDone, parseBackup, type Backup } from '../../db/backup'
-import { fmtDate, uid } from '../../core/text'
+import { fmtDate, todayStr, uid } from '../../core/text'
+import { patternLabel } from '../../core/generator'
+import { rebuildDerived } from '../../db/repo'
 import type { Limitation, Location, Profile } from '../../core/types'
-import { Btn, Card, Chip, Field, Muted, Notice, Page, Toggle } from '../kit'
+import { Btn, Card, Chip, Field, Muted, Notice, NumInput, Page, Toggle } from '../kit'
 import { LocationEditor } from '../LocationEditor'
 
 const SECTIONS = [
@@ -45,15 +47,17 @@ export function Settings({ section }: { section?: string }) {
 function ProfileSection() {
   const { profile } = useApp()
   const [p, setP] = useState<Profile | null>(profile)
+  const weight = useLiveQuery(async () => (await db.weightEntries.orderBy('date').last())?.kg, [], undefined)
+  const saveWeight = async (kg: number) => { const date = todayStr(); const ex = await db.weightEntries.where('date').equals(date).first(); await db.weightEntries.put({ id: ex?.id ?? uid(), date, kg, updatedAt: new Date().toISOString() }) }
   if (!p) return null
   const save = (next: Profile) => { setP(next); void db.profile.put({ ...next, updatedAt: new Date().toISOString() }) }
   return (
     <Card className="space-y-3">
       <div className="flex gap-2"><Chip active={p.sex === 'male'} onClick={() => save({ ...p, sex: 'male' })}>Muž</Chip><Chip active={p.sex === 'female'} onClick={() => save({ ...p, sex: 'female' })}>Žena</Chip></div>
       <div className="grid grid-cols-3 gap-2">
-        <Field label="Vek"><input type="number" inputMode="numeric" className="w-full" value={p.ageYears} onChange={(e) => save({ ...p, ageYears: Number(e.target.value) })} /></Field>
-        <Field label="Výška (cm)"><input type="number" inputMode="numeric" className="w-full" value={p.heightCm} onChange={(e) => save({ ...p, heightCm: Number(e.target.value) })} /></Field>
-        <Field label="Hmotnosť (kg)"><input type="number" inputMode="decimal" className="w-full" value={p.weightKg} onChange={(e) => save({ ...p, weightKg: Number(e.target.value) })} /></Field>
+        <Field label="Vek"><NumInput className="w-full" min={10} max={100} value={p.ageYears} onChange={(v) => v != null && save({ ...p, ageYears: v })} /></Field>
+        <Field label="Výška (cm)"><NumInput className="w-full" min={100} max={250} value={p.heightCm} onChange={(v) => v != null && save({ ...p, heightCm: v })} /></Field>
+        <Field label="Hmotnosť (kg)" hint="Uloží sa ako dnešný záznam."><NumInput className="w-full" step={0.1} min={20} max={400} value={weight ?? null} onChange={(v) => { if (v != null) void saveWeight(v) }} /></Field>
       </div>
       <div><span className="mb-1 block text-sm font-medium">Tréningov týždenne</span><div className="flex gap-2">{([2, 3, 4] as const).map((n) => <Chip key={n} active={p.plannedSessionsPerWeek === n} onClick={() => save({ ...p, plannedSessionsPerWeek: n })}>{n}</Chip>)}</div></div>
       <div>
@@ -80,7 +84,12 @@ function LimitationsSection() {
           {l.code === 'pelvic_tilt' && (
             <div className="flex flex-wrap gap-2">{([['unknown', 'Neviem'], ['anterior', 'Predný'], ['posterior', 'Zadný']] as const).map(([v, t]) => <Chip key={v} active={l.pelvicTiltType === v} onClick={() => void upd(l, { pelvicTiltType: v })}>{t}</Chip>)}</div>
           )}
-          {l.code === 'wrist_extension_load' && <Muted>Pri aktívnom obmedzení sa nikdy neponúkne cvik s oporou o dlane na rovnej podlahe. Kľuky idú len na podperách, plank na predlaktiach.</Muted>}
+          {l.code === 'wrist_extension_load' && (
+            <>
+              <Muted>Pri aktívnom obmedzení sa nikdy neponúkne cvik s oporou o dlane na rovnej podlahe. Kľuky idú len na podperách, plank na predlaktiach.</Muted>
+              <Toggle label="Kľak na štyroch na predlaktiach alebo päsťach zvládam bez bolesti" hint="Až potom sa ponúknu bird dog a mačka-krava. Klinický zdroj pre tieto varianty sa nenašiel, rozhoduješ ty." checked={!!l.quadrupedOk} onChange={(v) => void upd(l, { quadrupedOk: v })} />
+            </>
+          )}
           {l.code === 'custom' && <Btn variant="ghost" size="sm" onClick={() => void db.limitations.delete(l.id)}>Zmazať</Btn>}
         </Card>
       ))}
@@ -130,7 +139,7 @@ function TrainingSection() {
       <Toggle label="Zobrazovať obrázky cvikov" hint="Obrázky sa načítajú z free-exercise-db a uložia do cache prehliadača." checked={settings.showImages} onChange={(v) => void setSetting('showImages', v)} />
       <Notice tone="warn">Časovač upozorní spoľahlivo len pri otvorenej aplikácii a zapnutom displeji. Na pozadí ho Chrome spomaľuje a bez servera sa upozornenie naplánovať nedá. Zvyšný čas sa po návrate vždy prepočíta správne.</Notice>
       {settings.carryOver.length > 0 && (
-        <div className="mt-3 text-sm"><b>Čaká na tréning v posilňovni:</b> {settings.carryOver.join(', ')} <Btn size="sm" variant="ghost" onClick={() => void setSetting('carryOver', [])}>Vymazať</Btn></div>
+        <div className="mt-3 text-sm"><b>Čaká na tréning v posilňovni:</b> {settings.carryOver.map(patternLabel).join(', ')} <Btn size="sm" variant="ghost" onClick={() => void setSetting('carryOver', [])}>Vymazať</Btn></div>
       )}
     </Card>
   )
@@ -147,14 +156,14 @@ function LookSection() {
 }
 
 function BackupSection() {
-  const { settings } = useApp()
+  const { settings, byId, rules, locations } = useApp()
   const fileRef = useRef<HTMLInputElement>(null)
   const [pending, setPending] = useState<{ backup: Backup; counts: Record<string, number> } | null>(null)
   const [msg, setMsg] = useState<{ tone: 'info' | 'warn' | 'danger'; text: string } | null>(null)
   const est = useLiveQuery(async () => { try { const e = await navigator.storage?.estimate?.(); return e ? { used: e.usage ?? 0, quota: e.quota ?? 0 } : null } catch { return null } }, [], null)
 
   async function doExport() {
-    const { json, filename, counts } = await exportData()
+    const { json, filename, counts } = await exportData(rules.meta?.version)
     const file = new File([json], filename, { type: 'application/json' })
     if (navigator.canShare?.({ files: [file] })) {
       try { await navigator.share({ files: [file], title: filename }); await markBackupDone(); setMsg({ tone: 'info', text: 'Záloha odoslaná cez zdieľanie.' }); return } catch { /* zrušené, uložíme súbor */ }
@@ -172,6 +181,7 @@ function BackupSection() {
   async function doImport(mode: 'replace' | 'merge') {
     if (!pending) return
     await importBackup(pending.backup, mode)
+    await rebuildDerived({ byId, rules, locations }) // návrhy a rekordy z importovanej histórie
     setPending(null)
     setMsg({ tone: 'info', text: mode === 'replace' ? 'Záloha je obnovená.' : 'Záloha je zlúčená s existujúcimi dátami.' })
   }
@@ -193,14 +203,15 @@ function BackupSection() {
           <div className="space-y-2 rounded-xl bg-slate-100 p-3 text-sm dark:bg-slate-800">
             <div>V zálohe ({new Date(pending.backup.exportedAt).toLocaleString('sk-SK')}): {pending.counts.workoutSessions} tréningov, {pending.counts.setLogs} sérií, {pending.counts.locations} miest.</div>
             <div className="flex gap-2"><Btn variant="danger" className="flex-1" onClick={() => void doImport('replace')}>Nahradiť všetko</Btn><Btn className="flex-1" onClick={() => void doImport('merge')}>Zlúčiť</Btn></div>
-            <Muted>Nahradiť zmaže súčasné dáta v aplikácii. Zlúčiť pridá chýbajúce a pri rovnakom zázname nechá novší.</Muted>
+            <Muted>Nahradiť zmaže súčasné dáta v tabuľkách, ktoré sú v zálohe. Zlúčiť pridá chýbajúce a pri rovnakom zázname nechá novší.</Muted>
+            <Notice tone="warn">Pred nahradením si najprv exportuj súčasné dáta (tlačidlo vyššie), aby sa dalo vrátiť späť.</Notice>
             <Btn variant="ghost" size="sm" onClick={() => setPending(null)}>Zrušiť</Btn>
           </div>
         )}
       </Card>
       <Card className="space-y-2">
         <h3 className="font-semibold">Pripomienka zálohy</h3>
-        <div className="flex gap-2">{[7, 14, 30, 0].map((d) => <Chip key={d} active={settings.backupReminderDays === d} onClick={() => void setSetting('backupReminderDays', d)}>{d ? `${d} dní` : 'Vypnúť'}</Chip>)}</div>
+        <div className="flex flex-wrap gap-2">{[7, 14, 30, 0].map((d) => <Chip key={d} active={settings.backupReminderDays === d} onClick={() => void setSetting('backupReminderDays', d)}>{d ? `${d} dní` : 'Vypnutá'}</Chip>)}</div>
       </Card>
       <Card className="space-y-2">
         <h3 className="font-semibold">Trvalé úložisko</h3>
@@ -212,16 +223,18 @@ function BackupSection() {
 }
 
 function AboutSection() {
+  const { rules } = useApp()
   return (
     <>
       <Card className="space-y-2 text-sm">
         <p>Workout App je osobná aplikácia pre jedného používateľa. Beží offline, dáta sú len v prehliadači a nikam sa neposielajú.</p>
+        <p className="text-slate-500 dark:text-slate-400">Verzia {__APP_VERSION__} · dáta cvikov {rules.meta?.version}</p>
         <p><b>Upozornenie:</b> aplikácia dáva všeobecné informácie o tréningu. Nie je to lekárska ani výživová rada, nediagnostikuje a nesľubuje nápravu zápästia ani držania tela. Pri bolesti cvičenie preruš a obráť sa na fyzioterapeuta alebo lekára. Výstupy generátora sú návrh, rozhoduješ ty.</p>
       </Card>
       <Card className="space-y-2 text-sm">
         <h3 className="font-semibold">Zdroje a licencie</h3>
         <ul className="list-disc space-y-1 pl-5">
-          <li>Štruktúrované údaje o cvikoch: <a className="text-sky-700 underline dark:text-sky-300" href="https://github.com/yuhonas/free-exercise-db" target="_blank" rel="noreferrer">free-exercise-db</a> (Unlicense). Popisy techniky sú vlastné, s citovanými zdrojmi pri každom cviku.</li>
+          <li>Údaje o cvikoch: <a className="text-sky-700 underline dark:text-sky-300" href="https://github.com/yuhonas/free-exercise-db" target="_blank" rel="noreferrer">free-exercise-db</a> (Unlicense). Pri 110 cvikoch je technika vlastný popis podľa citovaných zdrojov, pri ostatných skrátený preklad inštrukcií datasetu (pri cviku je to uvedené v zdrojoch).</li>
           <li>Obrázky cvikov sa načítajú z free-exercise-db ako odkazy. Ich pôvod nie je overený.</li>
           <li>Pravidlá tréningu: ACSM 2026 a citované metaanalýzy, zdroje sú v dokumentácii projektu.</li>
         </ul>

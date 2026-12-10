@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { useLiveQuery } from 'dexie-react-hooks'
 import { useApp } from '../../app/context'
 import { nav } from '../../app/router'
-import { MUSCLE_SK, fmtKg } from '../../core/text'
+import { MUSCLE_SK, fmtKg, fmtNum, plural } from '../../core/text'
 import type { ExerciseState, SessionExercise } from '../../core/types'
 import { db } from '../../db/db'
 import { Btn, Card, Muted, Page } from '../kit'
@@ -18,17 +18,17 @@ export function Summary({ id }: { id: string }) {
   const s = session.summary
   const hard = Object.entries(s.hardSets).sort((a, b) => b[1] - a[1])
   return (
-    <Page title="Hotovo, dobrá práca" >
+    <Page title="Hotovo, dobrá práca">
       <div className="grid grid-cols-3 gap-2">
-        <Card><div className="text-2xl font-bold">{s.durationMin}</div><Muted>minút</Muted></Card>
+        <Card><div className="text-2xl font-bold">{s.durationMin}</div><Muted>{plural(s.durationMin, 'minúta', 'minúty', 'minút')}</Muted></Card>
         <Card><div className="text-2xl font-bold">{s.totalVolumeKg}</div><Muted>kg objem</Muted></Card>
-        <Card><div className="text-2xl font-bold">{Math.round(hard.reduce((t, [, v]) => t + v, 0) * 10) / 10}</div><Muted>sérií (frakčne)</Muted></Card>
+        <Card><div className="text-2xl font-bold">{fmtNum(hard.reduce((t, [, v]) => t + v, 0))}</div><Muted>sérií (frakčne)</Muted></Card>
       </div>
       {s.prs.length > 0 && <Card><h2 className="mb-1 font-semibold">Osobné rekordy</h2><ul className="list-disc pl-5">{s.prs.map((p) => <li key={p}>{p}</li>)}</ul></Card>}
       <Card>
         <h2 className="mb-1 font-semibold">Tvrdé série na sval</h2>
-        <ul className="space-y-1 text-sm">{hard.map(([m, v]) => <li key={m} className="flex justify-between"><span>{MUSCLE_SK[m] ?? m}</span><span className="tabular-nums">{v}</span></li>)}</ul>
-        <Muted className="mt-1">Hlavný sval 1,0 série, pomocný 0,5. Rozcvičky, izometrie a série s RIR 4 a viac sa nepočítajú.</Muted>
+        <ul className="space-y-1 text-sm">{hard.map(([m, v]) => <li key={m} className="flex justify-between"><span>{MUSCLE_SK[m] ?? m}</span><span className="tabular-nums">{fmtNum(v)}</span></li>)}</ul>
+        <Muted className="mt-1">Hlavný sval 1,0 série, pomocný 0,5. Rozcvičky, izometrie, kontrolné cviky a série s RIR 4 a viac sa nepočítajú. Objem = váha × opakovania, pri dvoch jednoručkách obe činky.</Muted>
       </Card>
       <Card>
         <h2 className="mb-1 font-semibold">Nabudúce</h2>

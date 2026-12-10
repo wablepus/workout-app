@@ -1,6 +1,6 @@
 // Typy zdieľané jadrom, databázou a obrazovkami. Tvar statických dát: docs/07-datovy-model.md, data/exercises.json.
 
-export type RepProfile = 'compound_main' | 'compound_accessory' | 'isolation' | 'bodyweight_reps' | 'isometric_hold' | 'mobility'
+export type RepProfile = 'compound_main' | 'compound_accessory' | 'isolation' | 'bodyweight_reps' | 'isometric_hold' | 'mobility' | 'motor_control'
 export type Tier = 'home' | 'future' | 'gym'
 export type LimitationCode = 'wrist_extension_load' | 'pelvic_tilt' | 'custom'
 
@@ -38,7 +38,7 @@ export interface Exercise {
 export interface Rules {
   repProfiles: Record<RepProfile, {
     sets?: number; setsRange?: number[]; hypertrophyReps?: number[]; strengthReps?: number[] | null
-    restHypertrophySec?: number; restStrengthSec?: number; restSec?: number; rir?: number[]; holdSec?: number[]
+    restHypertrophySec?: number; restStrengthSec?: number; restSec?: number; rir?: number[] | null; holdSec?: number[]
   }>
   lightLoad: { repsAbove: number; rirAbove: number[]; rirAtOrBelow: number[]; repCeiling: number }
   volume: { directSet: number; indirectSet: number; hardSetMaxRir: number; weeklyTarget: number[]; weeklyMinimum: number; perSessionSoftCap: number }
@@ -46,12 +46,12 @@ export interface Rules {
   time: { workSecDefault: number; transitionSec: number; generalWarmupSec: number }
   progression: { stepPctMax: number; maxSets: number; dropAfterLowSessions: number; plateauSessions: number }
   supersets: { antagonistPairs: string[][]; allowUpperLower: boolean }
-  corrective: { blocks: { core: { exercise: string; reps?: number; sets?: number; holdSec?: number; restSec?: number }[] } }
+  wrist: { quadrupedExercises: string[] }
+  meta: { version: string }
+  corrective: { blocks: Record<string, unknown> }
   nutrition: Record<string, unknown>
-  defaultProfile: {
-    sex: 'male' | 'female'; ageYears: number; heightCm: number; weightKg: number; plannedSessionsPerWeek: number
-    homeEquipment: Record<string, unknown>[]
-  }
+  defaultHomeEquipment: Record<string, unknown>[]
+  defaults: { plannedSessionsPerWeek: number }
 }
 
 // ---------- vybavenie miesta (dátový model 2.3)
@@ -80,6 +80,7 @@ export interface Limitation {
   cannot: string
   can: string
   pelvicTiltType: 'anterior' | 'posterior' | 'unknown' | null
+  quadrupedOk?: boolean // zápästie: kľak na štyroch na predlaktiach alebo päsťach potvrdený používateľom
   status: 'active' | 'resolved'
   createdAt: string
   resolvedAt?: string
@@ -91,7 +92,8 @@ export interface Profile {
   sex: 'male' | 'female' | null
   ageYears: number
   heightCm: number
-  weightKg: number
+  /** zastarané: hmotnosť je vo weightEntries (docs/07); ponechané kvôli starším dátam */
+  weightKg?: number
   plannedSessionsPerWeek: 2 | 3 | 4
   activityLevel: 'sedentary' | 'default' | 'active' | 'veryActive'
   createdAt: string
@@ -103,6 +105,8 @@ export interface ExercisePref { exerciseId: string; favorite: boolean; banned: b
 // ---------- tréning
 export interface Rx {
   sets: number
+  /** počet sérií pred skrátením kvôli času; z neho počíta progresia */
+  baseSets?: number
   reps?: [number, number]
   hold?: [number, number]
   rir: [number, number] | null
@@ -122,7 +126,7 @@ export interface PlanItem {
 }
 export interface PlanBlock { items: PlanItem[]; warmupSets: number; why?: string }
 
-export interface CorrectiveItem { exerciseId: string; sets: number; reps?: number; holdSec?: number; restSec: number }
+export interface CorrectiveItem { exerciseId: string; sets: number; reps?: number; holdSec?: number; restSec: number; note?: string }
 
 export interface Workout {
   locationId: string
@@ -153,8 +157,11 @@ export interface ExerciseState {
   bestLoadKg: number | null
   bestReps: number | null
   lastPerformedAt: string
-  nextSuggestion: { loadKg: number | null; repMin: number; repMax: number; sets?: number; variantId?: string; note?: string } | null
+  nextSuggestion: Suggestion | null
+  /** posledný návrh podľa miesta, aby domáci tréning nemenil návrh pre posilňovňu a naopak */
+  byLocation?: Record<string, Suggestion>
 }
+export interface Suggestion { loadKg: number | null; repMin: number; repMax: number; sets?: number; variantId?: string; note?: string }
 
 export interface SetLog {
   id: string
@@ -200,6 +207,7 @@ export interface SessionExercise {
   role: string
   prescription: Rx
   supersetGroup?: string
+  warmupSets?: number
   status: 'planned' | 'done' | 'skipped' | 'swapped'
   isCorrective?: boolean
   note?: string

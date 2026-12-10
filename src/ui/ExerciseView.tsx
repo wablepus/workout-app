@@ -2,15 +2,14 @@
 import { useState } from 'react'
 import { useApp } from '../app/context'
 import { MUSCLE_SK, PATTERN_SK, TIER_SK } from '../core/text'
-import { wristActive } from '../core/generator'
+import { wristNote } from '../core/generator'
 import type { Exercise } from '../core/types'
 import { Btn, Muted, Notice } from './kit'
 
 export function ExerciseView({ ex, onOpen }: { ex: Exercise; onOpen?: (id: string) => void }) {
   const { settings, limitations, byId } = useApp()
   const [broken, setBroken] = useState<Record<string, boolean>>({})
-  const wrist = wristActive(limitations)
-  const restricted = ex.restrictions.find((r) => r.limitation === 'wrist_extension_load')
+  const wn = wristNote(ex, limitations)
   const muscles = (m: string[]) => m.map((x) => MUSCLE_SK[x] ?? x).join(', ')
   const imgs = settings.showImages ? ex.media.images.filter((u) => !broken[u]).slice(0, 2) : []
   const link = (id: string | null, label: string) => {
@@ -21,16 +20,16 @@ export function ExerciseView({ ex, onOpen }: { ex: Exercise; onOpen?: (id: strin
     <div className="space-y-3">
       <div>
         <div className="text-lg font-bold">{ex.nameSk}</div>
-        <div className="text-sm text-slate-500">{ex.nameEn}{ex.aliases.length ? ` · ${ex.aliases.slice(0, 3).join(', ')}` : ''}</div>
+        <div className="text-sm text-slate-500 dark:text-slate-400">{ex.nameEn}{ex.aliases.length ? ` · ${ex.aliases.slice(0, 3).join(', ')}` : ''}</div>
         <div className="mt-1 flex flex-wrap gap-1 text-xs">
           {[PATTERN_SK[ex.pattern] ?? ex.pattern, ex.mechanic === 'compound' ? 'viackĺbový' : 'izolovaný', TIER_SK[ex.tier], ex.unilateral ? 'jednostranný' : ''].filter(Boolean).map((t) => <span key={t} className="rounded-full bg-slate-200 px-2 py-0.5 dark:bg-slate-700">{t}</span>)}
         </div>
       </div>
-      {wrist && (ex.wrist.note || restricted) && <Notice tone="warn"><b>Zápästie:</b> {ex.wrist.note ?? restricted?.note}{ex.wrist.palmsOnFloor ? ' Nikdy nie s dlaňami na rovnej podlahe.' : ''}</Notice>}
+      {wn && <Notice tone="warn"><b>Zápästie:</b> {wn}{ex.wrist.palmsOnFloor ? ' Nikdy nie s dlaňami na rovnej podlahe.' : ''}</Notice>}
       {ex.pelvisNote && <Notice><b>Panva a trup:</b> {ex.pelvisNote}</Notice>}
       {imgs.length > 0 && (
         <div className="flex gap-2 overflow-x-auto">
-          {imgs.map((u) => <img key={u} src={u} alt={`${ex.nameSk}: ukážka`} loading="lazy" className="h-40 rounded-xl bg-slate-200 object-cover" onError={() => setBroken((b) => ({ ...b, [u]: true }))} />)}
+          {imgs.map((u) => <img key={u} src={u} alt={`${ex.nameSk}: ukážka`} loading="lazy" crossOrigin="anonymous" className="h-40 rounded-xl bg-slate-200 object-cover" onError={() => setBroken((b) => ({ ...b, [u]: true }))} />)}
         </div>
       )}
       <div className="text-sm"><b>Hlavné svaly:</b> {muscles(ex.primaryMuscles) || '-'}<br /><b>Pomocné:</b> {muscles(ex.secondaryMuscles) || '-'}</div>

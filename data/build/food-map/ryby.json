@@ -65,11 +65,11 @@
   "group": "ryby",
   "subcategory": "údené a marinované ryby",
   "state": "as_sold",
-  "source": "needs_off",
-  "fdcId": null,
-  "usdaDescription": null,
-  "matchQuality": null,
-  "matchNote": "USDA má len údeného lososa čavyča (chinook, fdcId 173687), ktorý je výrazne chudší než chovaný atlantický losos, z ktorého sa vyrába údený losos predávaný na Slovensku; preto hodnoty z etikety (OFF).",
+  "source": "usda_sr_legacy",
+  "fdcId": 171985,
+  "usdaDescription": "Fish, salmon, chinook, smoked, (lox), regular",
+  "matchQuality": "close",
+  "matchNote": "USDA záznam pre údený losos (chinook, lox). Slovenské balenia bývajú z lososa atlantického, tučnota sa môže líšiť.",
   "portions": [],
   "offSearch": {
    "terms": [
@@ -93,7 +93,8 @@
    "údený losos plátky",
    "smoked salmon"
   ],
-  "note": ""
+  "note": "",
+  "barcode": null
  },
  {
   "id": "tuniak-vo-vlastnej-stave-konzerva",

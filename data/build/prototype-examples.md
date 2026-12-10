@@ -1,4 +1,4 @@
-### Príklad 1: doma, jednoručky do 11 kg, podpery na kľuky, karimatka, horná časť, 30 minút
+### Príklad 1: doma, nakladacie jednoručky (pár do 10,5 kg, jedna do 18 kg), podpery na kľuky, karimatka, horná časť, 30 minút
 
 #### Výstup
 
@@ -9,12 +9,12 @@ Miesto: Doma · šablóna UP-A · čas 30 min · **odhad 28 min**
 | 1 | Kľuk so širokým úchopom (Push-Up Wide) | 3 × 8-30, RIR 0-1 | 90 s | zápästie: Podpery postav široko, Rob na podperách s rovným zápästím (zápästie v predĺžení predlaktia), dlane neklaď na zem. |
 | 2 | Jednoručné veslovanie s oporou (One-Arm Dumbbell Row) | 3 × 6-12, RIR 1-3 | 120 s | 1 rozcvičková séria; zápästie: Voľnú ruku neopieraj dlaňou so zakloneným zápästím; opri sa predlaktím (napr. o operadlo či stehno) alebo päsťou s rovným zápästím.; panva: Spevni stred tela, chrbát plochý, hlava v predĺžení chrbtice, nepreháňaj sa v driekovej časti a nerotuj trupom (ACE). |
 | 3 | Tlak jednou jednoručkou nad hlavu (Dumbbell One-Arm Shoulder Press) | 3 × 8-15, RIR 1-2 | 90 s | panva: Rebrá drž dole a driek neutrálny: neprehýbaj sa v krížoch a nezakláňaj trup (tlak by sa zmenil na šikmý a zaťažil driek). Spevni brucho a stiahni zadok; ak sa prehýbaš, tlač v sede s opierkou alebo v kľaku na jednom kolene. |
-| 4 | Jednoručné veslovanie v predklone bez opory (One-Arm Kettlebell Row) | 2 × 8-15, RIR 1-2 | 90 s | panva: Chrbát drž rovný, predklon z bedier s mierne pokrčenými kolenami. |
+| 4 | Jednoručné veslovanie v predklone bez opory (One-Arm Bent-Over Row (no support)) | 2 × 8-15, RIR 1-2 | 90 s | panva: Chrbát drž rovný, predklon z bedier s mierne pokrčenými kolenami. |
 | 5 | Upažovanie jednou rukou s oporou (One-Arm Side Laterals) | 2 × 10-20, RIR 0-1 | 90 s |  |
 
 Skrátenie: bez všeobecnej rozcvičky, superserie doplnkových cvikov, 2 série pri prioritách 2-3, vynechané sloty priority 3.
 Vynechané kvôli času: Koncentrovaný bicepsový zdvih, Tricepsový tlak jednou rukou nad hlavou.
-Upozornenie: vertical_pull sa tu nedá urobiť, náhrada pullover/horizontal_pull; vzor presunúť do posilňovne.
+Upozornenie: ťah zhora: tu sa nedá urobiť, zaradená náhrada (pullover / ťah vodorovne), presunie sa do posilňovne.
 Váha: pri prvom použití ju aplikácia nenavrhuje; používateľ zvolí takú, s ktorou zvládne horný okraj rozsahu s cieľovým RIR.
 
 ### Príklad 2: posilňovňa, nohy, 60 minút
@@ -55,5 +55,5 @@ Miesto: Doma · šablóna FB-B · čas 45 min · **odhad 38 min**
 | 8 | Bočný plank na predlaktí s unožením vrchnej nohy (Forearm Side Plank with Top-Leg Raise) | 2 × výdrž 20-60 s | 60 s |  |
 
 Skrátenie: bez všeobecnej rozcvičky, superserie doplnkových cvikov, 2 série pri prioritách 2-3.
-Upozornenie: vertical_pull sa tu nedá urobiť, náhrada pullover/horizontal_pull; vzor presunúť do posilňovne.
+Upozornenie: ťah zhora: tu sa nedá urobiť, zaradená náhrada (pullover / ťah vodorovne), presunie sa do posilňovne.
 Váha: pri prvom použití ju aplikácia nenavrhuje; používateľ zvolí takú, s ktorou zvládne horný okraj rozsahu s cieľovým RIR.

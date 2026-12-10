@@ -6,7 +6,7 @@ export interface CountedSet { exercise: Exercise; rir: number | null; kind: 'war
 /** Tvrdá séria: pracovná séria s RIR <= 3 (alebo bez zapísaného RIR). Izometrické výdrže a mobilita sa nepočítajú. */
 export function isHardSet(s: CountedSet, rules: Rules): boolean {
   if (s.kind !== 'work' || s.isHold) return false
-  if (s.exercise.repProfile === 'isometric_hold' || s.exercise.repProfile === 'mobility') return false
+  if (['isometric_hold', 'mobility', 'motor_control'].includes(s.exercise.repProfile)) return false
   return s.rir == null || s.rir <= rules.volume.hardSetMaxRir
 }
 

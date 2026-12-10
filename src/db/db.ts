@@ -55,12 +55,13 @@ export interface Settings {
   showImages: boolean
   backupReminderDays: number
   lastBackupAt: string | null
+  backupSnoozedUntil: string | null
   persistGranted: boolean | null
   onboardingDone: boolean
   disclaimerAcceptedAt: string | null
   carryOver: string[]
 }
-export const SETTINGS_DEFAULT: Settings = { theme: 'system', fontScale: 1, restSound: true, restVibrate: true, keepScreenOn: true, showImages: true, backupReminderDays: 14, lastBackupAt: null, persistGranted: null, onboardingDone: false, disclaimerAcceptedAt: null, carryOver: [] }
+export const SETTINGS_DEFAULT: Settings = { theme: 'system', fontScale: 1, restSound: true, restVibrate: true, keepScreenOn: true, showImages: true, backupReminderDays: 14, lastBackupAt: null, backupSnoozedUntil: null, persistGranted: null, onboardingDone: false, disclaimerAcceptedAt: null, carryOver: [] }
 
 export async function getSetting<K extends keyof Settings>(key: K): Promise<Settings[K]> {
   const row = await db.settings.get(key)

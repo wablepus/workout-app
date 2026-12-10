@@ -36,6 +36,6 @@ Názov repozitára (`workout-app`) je súčasťou adresy a `vite.config.ts` (`BA
 Aplikácia dáva všeobecné informácie o tréningu. Nie je to lekárska ani výživová rada, nediagnostikuje a nesľubuje nápravu zápästia ani držania tela. Pri bolesti cvičenie preruš a obráť sa na fyzioterapeuta alebo lekára. Výstupy generátora sú návrh.
 
 ## Zdroje a licencie
-- Štruktúrované údaje o cvikoch: [free-exercise-db](https://github.com/yuhonas/free-exercise-db) (Unlicense). Popisy techniky sú vlastné, so zdrojmi pri každom cviku. Obrázky sa načítajú z free-exercise-db ako odkazy a nie sú súčasťou repozitára.
+- Štruktúrované údaje o cvikoch: [free-exercise-db](https://github.com/yuhonas/free-exercise-db) (Unlicense). Popisy techniky: 110 cvikov má vlastný popis podľa citovaných zdrojov; pri 178 cvikoch je technika skrátený preklad inštrukcií free-exercise-db (pôvod textov nie je overený, pravdepodobne bodybuilding.com), čo je uvedené v zdrojoch pri cviku. Prepísanie týchto textov je otvorená úloha. Obrázky sa načítajú z free-exercise-db ako odkazy a nie sú súčasťou repozitára.
 - Potraviny: USDA FoodData Central, SR Legacy (verejná doména), a Open Food Facts (ODbL) v samostatnom súbore.
 - Kód a vlastné dáta: pre osobné použitie, licencia nie je zvolená.

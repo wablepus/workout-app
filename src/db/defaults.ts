@@ -1,13 +1,14 @@
-// Predvolené nastavenie z údajov používateľa (zadanie 2.1, 2.2). Všetko sa dá v aplikácii zmeniť.
-// POZOR: tento súbor a data/rules.json obsahujú osobné údaje (vek, výška, hmotnosť, obmedzenia). Repozitár pre GitHub Pages je verejný.
+// Predvolené nastavenie. Osobné údaje (vek, výška, hmotnosť, pohlavie, obmedzenia) tu zámerne nie sú:
+// repozitár je verejný, používateľ ich zadá v sprievodcovi a ostanú len v IndexedDB telefónu.
 import type { EquipmentItem, Limitation, Location, Profile, Rules } from '../core/types'
 
 const now = () => new Date().toISOString()
 
 export function defaultHome(rules: Rules): Location {
-  const d = rules.defaultProfile.homeEquipment.find((e) => e.token === 'dumbbells') as { barKg: number; platesKg: { kg: number; count: number }[]; maxPlatesPerSide: number | null; count: number } | undefined
+  const items = rules.defaultHomeEquipment as Record<string, unknown>[]
+  const d = items.find((e) => e.token === 'dumbbells') as { barKg?: number; platesKg?: { kg: number; count: number }[]; maxPlatesPerSide?: number | null; count?: number } | undefined
   const equipment: EquipmentItem[] = [
-    { token: 'dumbbells', kind: 'plate_loaded', count: d?.count ?? 2, barKg: d?.barKg ?? 3, platesKg: d?.platesKg ?? [{ kg: 1.25, count: 4 }, { kg: 2.5, count: 4 }], maxPlatesPerSide: d?.maxPlatesPerSide ?? 4 },
+    { token: 'dumbbells', kind: 'plate_loaded', count: d?.count ?? 2, barKg: d?.barKg ?? 3, platesKg: d?.platesKg ?? [{ kg: 1.25, count: 4 }, { kg: 2.5, count: 4 }], maxPlatesPerSide: d?.maxPlatesPerSide ?? null },
     { token: 'pushup_handles', note: 'pevné, bez rotácie' },
     { token: 'mat' },
   ]
@@ -26,16 +27,16 @@ export function defaultGym(): Location {
   return { id: 'gym', name: 'Posilňovňa', kind: 'gym', equipment, archived: false, updatedAt: now() }
 }
 
+/** Obe obmedzenia existujú, ale sú vypnuté, kým ich používateľ v sprievodcovi nezapne. */
 export function defaultLimitations(): Limitation[] {
   const t = now()
   return [
-    { id: 'lim-wrist', code: 'wrist_extension_load', bodyPart: 'zápästie', cannot: 'Opora o dlane na rovnej podlahe (kľuky, plank na dlaniach, angličáky), zápästie je pod záťažou ohnuté dozadu.', can: 'Kľuky na pevných podperách s rovným zápästím, opora na predlaktiach, jednoručky v neutrálnom úchope.', pelvicTiltType: null, status: 'active', createdAt: t, updatedAt: t },
-    { id: 'lim-pelvis', code: 'pelvic_tilt', bodyPart: 'panva', cannot: 'Nič konkrétne. Mierny náklon panvy, typ zatiaľ neznámy.', can: 'Korekčný blok: mobilita a posilnenie trupu a sedacích svalov.', pelvicTiltType: 'unknown', status: 'active', createdAt: t, updatedAt: t },
+    { id: 'lim-wrist', code: 'wrist_extension_load', bodyPart: 'zápästie', cannot: 'Opora o dlane na rovnej podlahe (kľuky, plank na dlaniach, horolezec), zápästie je pod záťažou ohnuté dozadu.', can: 'Kľuky na pevných podperách s rovným zápästím, opora na predlaktiach, jednoručky v neutrálnom úchope.', pelvicTiltType: null, quadrupedOk: false, status: 'resolved', createdAt: t, updatedAt: t },
+    { id: 'lim-pelvis', code: 'pelvic_tilt', bodyPart: 'panva', cannot: 'Nič konkrétne. Mierny náklon panvy.', can: 'Korekčný blok: mobilita a posilnenie trupu a sedacích svalov.', pelvicTiltType: 'unknown', status: 'resolved', createdAt: t, updatedAt: t },
   ]
 }
 
 export function defaultProfile(rules: Rules): Profile {
-  const p = rules.defaultProfile
   const t = now()
-  return { id: 'me', sex: p.sex, ageYears: p.ageYears, heightCm: p.heightCm, weightKg: p.weightKg, plannedSessionsPerWeek: p.plannedSessionsPerWeek as 2 | 3 | 4, activityLevel: 'default', createdAt: t, updatedAt: t }
+  return { id: 'me', sex: null, ageYears: 0, heightCm: 0, plannedSessionsPerWeek: (rules.defaults?.plannedSessionsPerWeek ?? 3) as 2 | 3 | 4, activityLevel: 'default', createdAt: t, updatedAt: t }
 }

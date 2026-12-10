@@ -15,6 +15,7 @@ const PROFILES = {
   bodyweight_reps: { sets: 3, reps: [8, 30], rir: [0, 2], rest: 90 },
   isometric_hold: { sets: 3, hold: [20, 60], rest: 60 },
   mobility: { sets: 2, hold: [10, 30], rest: 15 },
+  motor_control: { sets: 2, reps: [8, 15], rir: null, rest: 45 },
 };
 const T = { workSec: 40, transitionSec: 60, holdWorkSec: 40 };
 const IMPLICIT = ['bodyweight', 'elevated_surface', 'wall', 'towel'];
@@ -44,8 +45,11 @@ function available(loc, wristActive = true) {
     if (!sets.some((s) => s.every((t) => tokens.has(t)))) continue;
     if (['stretch_mobility', 'neck', 'other'].includes(ex.pattern)) continue;
     const r = (ex.restrictions || []).find((x) => x.limitation === 'wrist_extension_load');
+    if (wristActive && ['bird-dog', 'cat-cow'].includes(ex.id)) continue; // kľak na štyroch až po potvrdení (predpoklad: nepotvrdené)
     if (wristActive && (ex.wrist?.palmsOnFloor || r)) {
-      if (r?.effect === 'modify' && ((ex.wrist?.handlesOk && tokens.has('pushup_handles')) || ex.wrist?.forearmsOk)) { out.push({ ...ex, _note: ex.wrist?.note || r.note }); continue; }
+      const usable = (ex.wrist?.handlesOk && tokens.has('pushup_handles')) || ex.wrist?.forearmsOk;
+      const techniqueOnly = !ex.wrist?.palmsOnFloor && r?.effect === 'modify'; // zmena úchopu (pullover)
+      if (r?.effect === 'modify' && (usable || techniqueOnly)) { out.push({ ...ex, _note: ex.wrist?.note || r.note }); continue; }
       continue; // category A
     }
     out.push(ex);
@@ -57,7 +61,9 @@ function available(loc, wristActive = true) {
 function pick(slot, pool, loc, chosen) {
   const tryPatterns = (patterns) => pool.filter((ex) => patterns.includes(ex.pattern) && !chosen.has(ex.id));
   let cands = tryPatterns(slot.patterns); let moved = null;
-  if (!cands.length && slot.fallback) { cands = tryPatterns(slot.fallback); moved = `${slot.patterns.join('/')} sa tu nedá urobiť, náhrada ${slot.fallback.join('/')}; vzor presunúť do posilňovne`; }
+  const SK = { vertical_pull: 'ťah zhora', pullover: 'pullover', horizontal_pull: 'ťah vodorovne' };
+  const lab = (ps) => ps.map((p) => SK[p] ?? p).join(' / ');
+  if (!cands.length && slot.fallback) { cands = tryPatterns(slot.fallback); moved = `${lab(slot.patterns)}: tu sa nedá urobiť, zaradená náhrada (${lab(slot.fallback)}), presunie sa do posilňovne`; }
   if (!cands.length) return { moved: `${slot.patterns.join('/')}: na tomto mieste nie je dostupný cvik`, slot };
   const score = (ex) => {
     let s = 0;
@@ -82,7 +88,7 @@ function pick(slot, pool, loc, chosen) {
 function prescribe(ex) {
   const p = PROFILES[ex.repProfile] || PROFILES.compound_accessory;
   if (p.hold) return { sets: p.sets, hold: p.hold, rest: p.rest, rir: null };
-  const rir = p.reps[1] > 15 ? [0, 1] : p.rir;
+  const rir = p.rir === null ? null : p.reps[1] > 15 ? [0, 1] : p.rir;
   return { sets: p.sets, reps: [...p.reps], rir, rest: p.rest };
 }
 
@@ -177,7 +183,7 @@ function generate({ location, template, budgetMin, warmupGeneral = true, carry =
 function volume(workouts) {
   const v = {};
   for (const w of workouts) for (const b of w.blocks) for (const it of b.items) {
-    if (it.rx.hold) continue;
+    if (it.rx.hold || it.ex.repProfile === 'motor_control') continue;
     for (const m of it.ex.primaryMuscles) v[m] = (v[m] || 0) + it.rx.sets;
     for (const m of it.ex.secondaryMuscles || []) v[m] = (v[m] || 0) + 0.5 * it.rx.sets;
   }
@@ -185,7 +191,7 @@ function volume(workouts) {
 }
 
 // ---- markdown
-const fmtRx = (rx) => rx.hold ? `${rx.sets} × výdrž ${rx.hold[0]}-${rx.hold[1]} s` : `${rx.sets} × ${rx.reps[0]}-${rx.reps[1]}, RIR ${rx.rir[0]}-${rx.rir[1]}`;
+const fmtRx = (rx) => rx.hold ? `${rx.sets} × výdrž ${rx.hold[0]}-${rx.hold[1]} s` : `${rx.sets} × ${rx.reps[0]}-${rx.reps[1]}${rx.rir ? `, RIR ${rx.rir[0]}-${rx.rir[1]}` : ', kontrolovane, bez RIR'}`;
 function md(w, title) {
   const L = [`#### ${title}`, '', `Miesto: ${LOCATIONS[w.location].name} · šablóna ${w.template} · čas ${w.budgetMin ?? 'bez obmedzenia'} min · **odhad ${w.estimateMin} min**${w.warmupGeneral ? ' (vrátane 5 min všeobecnej rozcvičky)' : ''}`, '', '| # | Cvik | Predpis | Prestávka | Poznámka |', '|---|---|---|---|---|'];
   let n = 0;
@@ -201,7 +207,7 @@ function md(w, title) {
   if (w.applied.length) L.push(`Skrátenie: ${w.applied.join(', ')}.`);
   if (w.dropped.length) L.push(`Vynechané kvôli času: ${w.dropped.join(', ')}.`);
   if (w.moved.length) L.push(`Upozornenie: ${w.moved.join('; ')}.`);
-  if (w.carried?.length) L.push(`Prenesené z domáceho tréningu (doma sa nedá): ${w.carried.join(', ')}.`);
+  if (w.carried?.length) L.push(`Prenesené z domáceho tréningu (doma sa nedá): ${w.carried.map((p) => ({ vertical_pull: 'ťah zhora' })[p] ?? p).join(', ')}.`);
   if (w.warning) L.push(`**${w.warning}**`);
   L.push('Váha: pri prvom použití ju aplikácia nenavrhuje; používateľ zvolí takú, s ktorou zvládne horný okraj rozsahu s cieľovým RIR.', '');
   return L.join('\n');
@@ -209,7 +215,7 @@ function md(w, title) {
 
 // ---- focus template for manual generation "upper" and "legs"
 const out = [];
-out.push('### Príklad 1: doma, jednoručky do 11 kg, podpery na kľuky, karimatka, horná časť, 30 minút', '', md(generate({ location: 'home', template: 'UP-A', budgetMin: 30 }), 'Výstup'));
+out.push('### Príklad 1: doma, nakladacie jednoručky (pár do 10,5 kg, jedna do 18 kg), podpery na kľuky, karimatka, horná časť, 30 minút', '', md(generate({ location: 'home', template: 'UP-A', budgetMin: 30 }), 'Výstup'));
 out.push('### Príklad 2: posilňovňa, nohy, 60 minút', '', md(generate({ location: 'gym', template: 'LO-A', budgetMin: 60 }), 'Výstup'));
 out.push('### Príklad 3: doma, celé telo B, 45 minút (ukážka presunu vzoru)', '', md(generate({ location: 'home', template: 'FB-B', budgetMin: 45 }), 'Výstup'));
 
@@ -234,8 +240,8 @@ for (const [label, byCount] of Object.entries(WEEKS)) for (const n of [2, 3, 4])
   ws.forEach((w, i) => weekOut.push(md(w, `Tréning ${i + 1}: ${w.template}, ${LOCATIONS[w.location].name}, ${w.budgetMin} min`)));
   const v = volume(ws);
   const muscles = ['chest', 'shoulders', 'triceps', 'lats', 'middle back', 'biceps', 'quadriceps', 'glutes', 'hamstrings', 'calves', 'abdominals'];
-  weekOut.push('Týždenný objem (frakčné série; cieľ 10-20, minimum 4):', '', '| Sval | Série | Stav |', '|---|---|---|');
-  for (const m of muscles) { const s = Math.round((v[m] || 0) * 10) / 10; weekOut.push(`| ${m} | ${s} | ${s >= 10 ? 'v cieli' : s >= 4 ? 'nad minimom, pod cieľom' : 'pod minimom'} |`); }
+  weekOut.push('Týždenný objem (frakčné série; cieľ 10-20, minimum 4, strop 20; kontrolné cviky a výdrže sa nepočítajú):', '', '| Sval | Série | Stav |', '|---|---|---|');
+  for (const m of muscles) { const s = Math.round((v[m] || 0) * 10) / 10; weekOut.push(`| ${m} | ${String(s).replace('.', ',')} | ${s > 20 ? 'nad stropom 20' : s >= 10 ? 'v cieli' : s >= 4 ? 'nad minimom, pod cieľom' : 'pod minimom'} |`); }
   weekOut.push('');
 }
 const exampleBlock = out.join('\n');

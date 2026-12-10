@@ -1491,20 +1491,23 @@
   "group": "ovocie-orechy",
   "subcategory": "zmesi orechov a sušeného ovocia",
   "state": "as_sold",
-  "source": "not_found",
+  "source": "usda_sr_legacy",
   "barcode": null,
   "offProductName": null,
   "offBrand": null,
   "offCountries": [],
   "alternates": [],
-  "matchNote": "",
+  "matchNote": "USDA trail mix (orechy, hrozienka, semená). Slovenská študentská zmes má podobné zloženie, pomer orechov a ovocia sa líši podľa výrobcu.",
   "portions": [],
   "aliasesSk": [
    "študentská zmes",
    "zmes orechov s hrozienkami",
    "trail mix"
   ],
-  "note": "Nenájdené: v Open Food Facts pre Slovensko ani Česko nie je študentská zmes orechov a hrozienok; výsledky „Studentská“ sú čokolády Orion."
+  "note": "",
+  "fdcId": 167561,
+  "usdaDescription": "Snacks, trail mix, regular",
+  "matchQuality": "close"
  },
  {
   "id": "chlieb-psenicno-razny-konzumny",
@@ -1915,13 +1918,13 @@
   "group": "ryby",
   "subcategory": "údené a marinované ryby",
   "state": "as_sold",
-  "source": "not_found",
+  "source": "usda_sr_legacy",
   "barcode": null,
   "offProductName": null,
   "offBrand": null,
   "offCountries": [],
   "alternates": [],
-  "matchNote": "",
+  "matchNote": "USDA záznam pre údený losos (chinook, lox). Slovenské balenia bývajú z lososa atlantického, tučnota sa môže líšiť.",
   "portions": [],
   "aliasesSk": [
    "údený losos",
@@ -1930,7 +1933,10 @@
    "údený losos plátky",
    "smoked salmon"
   ],
-  "note": "Nenájdené: jediné záznamy údeného lososa (Gran Mare 8594009065150) nemajú uvedené sacharidy a Fine Life 8594071035051 má zjavne chybnú energiu (814 kcal)."
+  "note": "",
+  "fdcId": 171985,
+  "usdaDescription": "Fish, salmon, chinook, smoked, (lox), regular",
+  "matchQuality": "close"
  },
  {
   "id": "makrela-udena",

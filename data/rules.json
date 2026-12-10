@@ -118,6 +118,21 @@
    "minDaysPerWeek": 2,
    "evidence": "M",
    "source": "R03, R09"
+  },
+  "motor_control": {
+   "sets": 2,
+   "setsRange": [
+    2,
+    3
+   ],
+   "hypertrophyReps": [
+    8,
+    15
+   ],
+   "restHypertrophySec": 45,
+   "rir": null,
+   "evidence": "P",
+   "source": "R09 (dead bug 15 opakovaní), prax: kontrolované opakovania, nie do zlyhania"
   }
  },
  "lightLoad": {
@@ -151,7 +166,8 @@
   "perSessionSoftCap": 11,
   "minSetsPerExercise": 2,
   "evidence": "M/W",
-  "source": "R03, R04"
+  "source": "R03, R04",
+  "weeklyCapNote": "Strop sa v MVP nevynucuje (týždenný plán je etapa 2); vzorové týždne ho označujú stavom nad stropom."
  },
  "recovery": {
   "minHoursSameMuscle": 48,
@@ -320,7 +336,12 @@
   "allowHandles": true,
   "allowForearms": true,
   "suggestDumbbellsAsHandles": false,
-  "source": "R08"
+  "source": "R08",
+  "quadrupedExercises": [
+   "bird-dog",
+   "cat-cow"
+  ],
+  "quadrupedNote": "Kľak na štyroch sa ponúkne až po potvrdení v obmedzení zápästia (docs/02, R09: klinický zdroj pre variant na päsťach alebo predlaktiach sa nenašiel)."
  },
  "corrective": {
   "frequencyPerWeek": [
@@ -374,13 +395,6 @@
      "restSec": 15
     },
     {
-     "exercise": "lower-back-curl",
-     "sets": 1,
-     "reps": 9,
-     "holdSec": 7,
-     "restSec": 15
-    },
-    {
      "exercise": "gluteus-mostik",
      "sets": 1,
      "reps": 5,
@@ -401,7 +415,7 @@
      "restSec": 30
     }
    ],
-   "note": "Dávkovanie: prax podľa R09 (strečing spolu 60 s na cvik, posilňovanie 2-3x týždenne). Typ náklonu neznámy = jadro (core)."
+   "note": "Dávkovanie: prax podľa R09 (strečing spolu 60 s na cvik, posilňovanie 2-3x týždenne). Typ náklonu neznámy = jadro (core). Extenzia driekovej chrbtice na predlaktiach (R09) v databáze cvikov chýba, preto nie je v bloku B."
   },
   "note": "Id cvikov v blokoch treba pri implementácii namapovať na id v data/exercises.json (pole corrective). Dávkovanie: prax podľa R09.",
   "source": "R09"
@@ -466,71 +480,6 @@
   },
   "source": "R07"
  },
- "defaultProfile": {
-  "sex": "male",
-  "ageYears": 26,
-  "heightCm": 198,
-  "weightKg": 95,
-  "activityLevel": "default",
-  "plannedSessionsPerWeek": 3,
-  "pelvicTiltType": "unknown",
-  "correctiveBlock": "core",
-  "limitations": [
-   "wrist_extension_load",
-   "pelvic_tilt"
-  ],
-  "homeEquipment": [
-   {
-    "token": "dumbbells",
-    "kind": "plate_loaded",
-    "count": 2,
-    "barKg": 3,
-    "barKgNote": "predpoklad používateľa (neodvážené), opraviť po odvážení",
-    "platesKg": [
-     {
-      "kg": 1.25,
-      "count": 4
-     },
-     {
-      "kg": 2.5,
-      "count": 4
-     }
-    ],
-    "maxPlatesPerSide": 4,
-    "maxPlatesPerSideNote": "predpoklad používateľa (neoverené)"
-   },
-   {
-    "token": "pushup_handles",
-    "fixed": true,
-    "deficitCm": 8,
-    "deficitNote": "hĺbka pod úroveň dlaní, predpoklad používateľa"
-   },
-   {
-    "token": "mat"
-   }
-  ],
-  "showExerciseImages": true,
-  "note": "Údaje od používateľa z 2026-12-10; hmotnosť tyče, počet kotúčov na stranu a hĺbka podpier sú predpoklady.",
-  "dumbbellLoadsKg": {
-   "pair": [
-    3,
-    5.5,
-    8,
-    10.5
-   ],
-   "single": [
-    3,
-    5.5,
-    8,
-    10.5,
-    13,
-    15.5,
-    18
-   ],
-   "note": "vypočítané zo symetrického nakladania pri tyči 3 kg"
-  },
-  "activityNote": "Sedavá práca pri počítači, väčšinou z domu, plus 2-4 tréningy: PAL 1,55 podľa popisu úrovní v R07. Práca z domu znamená menej chôdze, preto ak hmotnosť po 2 týždňoch nerastie, adaptívna úprava pridá kalórie."
- },
  "microBreak": {
   "optional": true,
   "durationMin": [
@@ -542,5 +491,41 @@
   "countsAsHardSets": false,
   "evidence": "P",
   "note": "Rozloženie strečingu do viacerých kratších výdrží zodpovedá ACSM (spolu 60 s na cvik, 2-4 opakovania, R03/R09). Účinok krátkych \"cvičebných prestávok\" na rast svalov sa nerešeršoval, preto sa nepočítajú do objemu."
+ },
+ "defaultHomeEquipment": [
+  {
+   "token": "dumbbells",
+   "kind": "plate_loaded",
+   "count": 2,
+   "barKg": 3,
+   "barKgNote": "predpoklad používateľa (neodvážené), opraviť po odvážení",
+   "platesKg": [
+    {
+     "kg": 1.25,
+     "count": 4
+    },
+    {
+     "kg": 2.5,
+     "count": 4
+    }
+   ],
+   "maxPlatesPerSide": 4,
+   "maxPlatesPerSideNote": "predpoklad používateľa (neoverené)"
+  },
+  {
+   "token": "pushup_handles",
+   "fixed": true,
+   "deficitCm": 8,
+   "deficitNote": "hĺbka pod úroveň dlaní, predpoklad používateľa"
+  },
+  {
+   "token": "mat"
+  }
+ ],
+ "defaults": {
+  "plannedSessionsPerWeek": 3,
+  "activityLevel": "default",
+  "showExerciseImages": true,
+  "note": "Osobné údaje (vek, výška, hmotnosť, pohlavie, obmedzenia) sa zadávajú v sprievodcovi a ukladajú len v telefóne. Repozitár je verejný."
  }
 }

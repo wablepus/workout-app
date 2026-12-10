@@ -8,9 +8,9 @@ const dir = 'data/build/exercises';
 const MUSCLES = new Set(['abdominals', 'abductors', 'adductors', 'biceps', 'calves', 'chest', 'forearms', 'glutes', 'hamstrings', 'lats', 'lower back', 'middle back', 'neck', 'quadriceps', 'shoulders', 'traps', 'triceps']);
 const TOKENS = new Set('bodyweight mat dumbbells pushup_handles elevated_surface wall backpack towel barbell ez_bar trap_bar rack bench_flat bench_adjustable preacher_bench pullup_bar dip_bars kettlebell bands suspension cable lat_pulldown leg_press leg_extension leg_curl_machine hack_squat smith_machine chest_press_machine pec_deck shoulder_press_machine row_machine calf_machine hip_abduction_machine hip_adduction_machine back_extension_bench assisted_pullup_machine ab_wheel exercise_ball medicine_ball foam_roller jump_rope'.split(' '));
 const PATTERNS = new Set('squat lunge hinge hip_thrust knee_flexion knee_extension calf_raise hip_abduction hip_adduction horizontal_push vertical_push dip chest_fly horizontal_pull vertical_pull pullover rear_delt_fly lateral_raise front_raise shrug upright_row elbow_flexion elbow_extension wrist_forearm carry core_flexion core_anti_extension core_rotation core_lateral back_extension neck stretch_mobility other'.split(' '));
-const REP_PROFILES = new Set(['compound_main', 'compound_accessory', 'isolation', 'bodyweight_reps', 'isometric_hold', 'mobility']);
+const REP_PROFILES = new Set(['compound_main', 'compound_accessory', 'isolation', 'bodyweight_reps', 'isometric_hold', 'mobility', 'motor_control']);
 const LIMITS = new Set(['wrist_extension_load', 'pelvic_tilt_anterior', 'pelvic_tilt_posterior']);
-const DASH = /[–—]/;
+const DASH = /[\u2013\u2014]/;
 
 const errors = []; const warnings = [];
 const all = [];
@@ -41,6 +41,7 @@ for (const e of all) {
   if (e.wrist?.palmsOnFloor && !(e.restrictions || []).some((r) => r.limitation === 'wrist_extension_load')) errors.push(`${at} palmsOnFloor without wrist_extension_load restriction`);
   if (e.wrist?.palmsOnFloor && (e.restrictions || []).some((r) => r.limitation === 'wrist_extension_load' && r.effect === 'modify') && !(e.wrist.handlesOk || e.wrist.forearmsOk || e.wrist.fistsOk)) errors.push(`${at} wrist restriction "modify" but no handles/forearms/fists variant`);
   if (![null, 1, 2].includes(e.implements ?? null)) errors.push(`${at} implements must be 1, 2 or null`);
+  if ((e.restrictions || []).some((r) => r.limitation === 'wrist_extension_load' && r.effect === 'modify') && !e.wrist?.palmsOnFloor && !(e.wrist?.handlesOk || e.wrist?.forearmsOk) && !(e.wrist?.note || '').trim()) errors.push(`${at} wrist modify (zmena techniky) bez poznámky`);
   if (!(e.technique || []).length) errors.push(`${at} no technique steps`);
   if (!(e.sources || []).length) errors.push(`${at} no sources`);
   if (!e.sourceId && !(e.sources || []).some((s) => /^https?:/.test(s.url || '') && !/free-exercise-db/.test(s.url))) errors.push(`${at} authored exercise without an external cited source`);
@@ -50,7 +51,7 @@ for (const e of all) {
 
 // cleanup + derived fields
 const out = all.map(({ _part, ...e }) => {
-  const c = JSON.parse(JSON.stringify(e).replace(/[–—]/g, '-'));
+  const c = JSON.parse(JSON.stringify(e).replace(/[\u2013\u2014]/g, '-'));
   for (const k of ['easier', 'harder']) if (c.progression && c.progression[k] && !ids.has(c.progression[k])) c.progression[k] = null;
   for (const r of c.restrictions || []) if (r.substituteId && !ids.has(r.substituteId)) r.substituteId = null;
   return c;

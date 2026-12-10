@@ -227,34 +227,6 @@
   "note": ""
  },
  {
-  "id": "prepustene-maslo-ghee",
-  "nameSk": "Prepustené maslo (ghee)",
-  "nameEn": "Clarified butter (ghee)",
-  "group": "tuky-ochucovadla-sladkosti",
-  "subcategory": "tuky",
-  "state": "as_sold",
-  "source": "usda_sr_legacy",
-  "fdcId": 173412,
-  "usdaDescription": "Butter oil, anhydrous",
-  "matchQuality": "exact",
-  "matchNote": "",
-  "portions": [
-   {
-    "labelSk": "1 lyžica",
-    "grams": 12.8,
-    "usdaPortion": "1 tbsp"
-   }
-  ],
-  "offSearch": null,
-  "aliasesSk": [
-   "ghee",
-   "ghí",
-   "maslový olej",
-   "prepustené maslo"
-  ],
-  "note": ""
- },
- {
   "id": "majoneza",
   "nameSk": "Majonéza plnotučná",
   "nameEn": "Mayonnaise, regular",

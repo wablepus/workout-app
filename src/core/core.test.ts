@@ -4,8 +4,8 @@ import rulesJson from '../../data/rules.json'
 import type { Exercise, ExercisePref, ExerciseState, Limitation, Rules } from './types'
 import { defaultGym, defaultHome, defaultLimitations } from '../db/defaults'
 import { dumbbellWeights, loadOptions, nextAvailable, plateLoadedWeights } from './weights'
-import { alternativesFor, buildPool, estimateSec, generate, type Focus, type GenInput } from './generator'
-import { epley, updateState } from './progression'
+import { alternativesFor, buildPool, estimateSec, generate, prescribe, wristNote, type Focus, type GenInput } from './generator'
+import { baseRange, epley, repsAtLoad, updateState } from './progression'
 import { fractionalSets, volumeStatus } from './volume'
 
 const exercises = (exercisesJson as unknown as { exercises: Exercise[] }).exercises
@@ -13,7 +13,8 @@ const rules = rulesJson as unknown as Rules
 const byId = new Map(exercises.map((e) => [e.id, e]))
 const home = defaultHome(rules)
 const gym = defaultGym()
-const limits = defaultLimitations()
+// v testoch sú obmedzenia zapnuté (predvolene sú vypnuté, kým ich používateľ nezapne)
+const limits: Limitation[] = defaultLimitations().map((l) => ({ ...l, status: 'active' }))
 const noPrefs: Record<string, ExercisePref> = {}
 
 const input = (over: Partial<GenInput> = {}): GenInput => ({ exercises, rules, location: home, focus: 'upper', budgetMin: 30, warmupGeneral: true, corrective: false, limitations: limits, prefs: noPrefs, states: {}, history: [], now: new Date('2026-12-10T12:00:00Z'), ...over })
@@ -45,7 +46,7 @@ describe('váhy jednoručiek (nakladacie, kotúče symetricky)', () => {
 
 describe('filter cvikov: vybavenie a zápästie', () => {
   it('pri aktívnom zápästí nikdy cvik s oporou o dlane bez šetrného variantu', () => {
-    for (const loc of [home, gym]) for (const p of buildPool(exercises, loc, limits, noPrefs)) {
+    for (const loc of [home, gym]) for (const p of buildPool(exercises, loc, limits, noPrefs, rules)) {
       if (p.ex.wrist.palmsOnFloor) {
         expect(p.ex.restrictions.some((r) => r.limitation === 'wrist_extension_load' && r.effect === 'modify')).toBe(true)
         expect(p.ex.wrist.handlesOk || p.ex.wrist.forearmsOk).toBe(true)
@@ -55,11 +56,11 @@ describe('filter cvikov: vybavenie a zápästie', () => {
   })
   it('vyriešené obmedzenie zápästia neovplyvňuje filter', () => {
     const resolved: Limitation[] = limits.map((l) => (l.code === 'wrist_extension_load' ? { ...l, status: 'resolved' } : l))
-    expect(buildPool(exercises, home, resolved, noPrefs).length).toBeGreaterThan(buildPool(exercises, home, limits, noPrefs).length)
+    expect(buildPool(exercises, home, resolved, noPrefs, rules).length).toBeGreaterThan(buildPool(exercises, home, limits, noPrefs, rules).length)
   })
   it('doma sa neponúka nič, na čo chýba vybavenie (hrazda, lavička, stroje)', () => {
     const forbidden = ['pullup_bar', 'bench_flat', 'bench_adjustable', 'barbell', 'cable', 'leg_press', 'dip_bars', 'bands']
-    for (const p of buildPool(exercises, home, limits, noPrefs)) {
+    for (const p of buildPool(exercises, home, limits, noPrefs, rules)) {
       const sets = [p.ex.equipment.required, ...p.ex.equipment.alternatives]
       expect(sets.some((s) => s.every((t) => !forbidden.includes(t))), p.ex.id).toBe(true)
     }
@@ -92,7 +93,7 @@ describe('generátor', () => {
     const w = generate(input({ location: gym, focus: 'full', budgetMin: 60 }))
     const list = ids(w)
     expect(new Set(list).size).toBe(list.length)
-    const pool = new Set(buildPool(exercises, gym, limits, noPrefs).map((p) => p.ex.id))
+    const pool = new Set(buildPool(exercises, gym, limits, noPrefs, rules).map((p) => p.ex.id))
     list.forEach((id) => expect(pool.has(id)).toBe(true))
   })
   it('predpísaná váha vždy patrí do dostupných váh miesta', () => {
@@ -120,7 +121,8 @@ describe('generátor', () => {
     const recent = { endedAt: '2026-12-10T06:00:00Z', locationId: 'gym', templateId: 'UP-A', muscleSets: { chest: 6, triceps: 3 }, items: [] }
     const w = generate(input({ location: gym, focus: 'push', budgetMin: null, history: [recent] }))
     const chest = w.blocks.flatMap((b) => b.items).find((i) => byId.get(i.exerciseId)!.primaryMuscles.includes('chest'))
-    if (chest) expect(chest.note ?? '').toContain('48 h')
+    expect(chest, 'tréning tlaku má cvik na hrudník').toBeTruthy()
+    expect(chest!.note ?? '').toContain('48 h')
   })
   it('superserie: nikdy rovnaký hlavný sval', () => {
     for (const focus of focuses) for (const loc of [home, gym]) {
@@ -154,13 +156,13 @@ describe('generátor', () => {
 describe('progresia (dvojitá, so stropom záťaže)', () => {
   const ex = exercises.find((e) => e.id === 'one-arm-dumbbell-row')!
   const mk = (load: number, reps: number[], rir = 1) => reps.map((r) => ({ loadKg: load, reps: r, holdSec: null, rir }))
-  const run = (state: ExerciseState | undefined, sets: ReturnType<typeof mk>, target = { repMin: 6, repMax: 12, rirHigh: 3, sets: 3 }) => updateState({ exercise: ex, state, workSets: sets, location: home, rules, target, nowIso: '2026-12-10T10:00:00Z' })
+  const run = (state: ExerciseState | undefined, sets: ReturnType<typeof mk>, target = { repMin: 6, repMax: 12, rirHigh: 3, sets: 3 }) => updateState({ exercise: ex, state, workSets: sets, location: home, rules, target, nowIso: '2026-12-10T10:00:00Z', isAvailable: () => true })
 
   it('pokiaľ nie sú všetky série na hornom okraji, váha ostáva', () => {
     const { state } = run(undefined, mk(8, [12, 12, 9]))
     expect(state.nextSuggestion?.loadKg).toBe(8)
   })
-  it('veľký skok (8 -> 13 kg, +62 %): najprv viac opakovaní, nie nová váha', () => {
+  it('veľký skok (8 -> 10,5 kg, +31 %): pri 12 opakovaniach ešte nie, najprv viac opakovaní', () => {
     const { state } = run(undefined, mk(8, [12, 12, 12]))
     expect(state.nextSuggestion?.loadKg).toBe(8)
     expect(state.nextSuggestion?.repMax).toBeGreaterThan(12)
@@ -204,5 +206,107 @@ describe('objem', () => {
     expect(v.triceps).toBe(1)
     expect(volumeStatus(3, rules)).toBe('under_min')
     expect(volumeStatus(12, rules)).toBe('in_target')
+  })
+})
+
+describe('opravy po code review', () => {
+  const findEx = (id: string) => byId.get(id)!
+  it('poznámka k zápästiu sa počíta z cviku (aj po výmene alebo pridaní)', () => {
+    const pushups = findEx('pushups')
+    expect(wristNote(pushups, limits)).toBeTruthy()
+    const resolved: Limitation[] = limits.map((l) => ({ ...l, status: 'resolved' }))
+    expect(wristNote(pushups, resolved)).toBeNull()
+    // generátor ju nedáva do poznámky položky, obrazovky ju počítajú samy
+    const w = generate(input({ focus: 'push', budgetMin: null }))
+    for (const it of w.blocks.flatMap((b) => b.items)) expect(it.note ?? '').not.toContain('Zápästie')
+  })
+  it('jednoručky nie sú podpery: miesto bez podpier neponúkne kľuky s oporou o dlane', () => {
+    const noHandles = { ...home, id: 'x', equipment: home.equipment.filter((e) => e.token !== 'pushup_handles') }
+    const pool = buildPool(exercises, noHandles, limits, noPrefs, rules)
+    expect(pool.some((p) => p.ex.wrist.palmsOnFloor && p.ex.pattern === 'horizontal_push')).toBe(false)
+  })
+  it('po vyriešení obmedzenia zápästia idú kľuky aj bez podpier (F-25)', () => {
+    const noHandles = { ...home, id: 'x', equipment: home.equipment.filter((e) => e.token !== 'pushup_handles') }
+    const resolved: Limitation[] = limits.map((l) => ({ ...l, status: 'resolved' }))
+    expect(buildPool(exercises, noHandles, resolved, noPrefs, rules).some((p) => p.ex.id === 'pushups')).toBe(true)
+  })
+  it('kľak na štyroch (bird dog) len po potvrdení', () => {
+    expect(buildPool(exercises, home, limits, noPrefs, rules).some((p) => p.ex.id === 'bird-dog')).toBe(false)
+    const ok: Limitation[] = limits.map((l) => (l.code === 'wrist_extension_load' ? { ...l, quadrupedOk: true } : l))
+    expect(buildPool(exercises, home, ok, noPrefs, rules).some((p) => p.ex.id === 'bird-dog')).toBe(true)
+  })
+  it('pullover (zmena úchopu, bez opory o dlane) ostáva v ponuke s poznámkou', () => {
+    const p = buildPool(exercises, home, limits, noPrefs, rules).find((x) => x.ex.id === 'straight-arm-dumbbell-pullover')
+    expect(p).toBeTruthy()
+    expect(p!.note).toBeTruthy()
+  })
+  it('kontrolné cviky (motor_control) nemajú RIR a nejdú do zlyhania', () => {
+    const rx = prescribe(findEx('dead-bug'), home, undefined, rules)
+    expect(rx.rir).toBeNull()
+    expect(rx.reps).toEqual([8, 15])
+  })
+  it('skrátenie kvôli času nemení baseSets (progresia ráta s pôvodným počtom sérií)', () => {
+    const w = generate(input({ focus: 'full', budgetMin: 20 }))
+    const cut = w.blocks.flatMap((b) => b.items).filter((i) => i.rx.sets < (i.rx.baseSets ?? i.rx.sets))
+    expect(cut.length).toBeGreaterThan(0)
+    for (const i of w.blocks.flatMap((b) => b.items)) expect(i.rx.baseSets).toBeGreaterThanOrEqual(i.rx.sets > 3 ? 3 : i.rx.sets)
+  })
+  it('pri 90 min alebo bez limitu dostanú hlavné cviky sériu navyše (najviac 4)', () => {
+    const w = generate(input({ location: gym, focus: 'full', budgetMin: null }))
+    const main = w.blocks.flatMap((b) => b.items).filter((i) => i.priority === 1 && i.rx.reps)
+    expect(main.every((i) => i.rx.sets === 4)).toBe(true)
+  })
+  it('nikdy dva ťažké voľné viackĺbové cviky v superséria', () => {
+    for (const focus of ['full', 'lower', 'legs', 'upper'] as Focus[]) for (const budget of [20, 30]) {
+      const w = generate(input({ location: gym, focus, budgetMin: budget }))
+      for (const b of w.blocks.filter((x) => x.items.length === 2)) {
+        const heavy = b.items.map((i) => byId.get(i.exerciseId)!).filter((e) => e.repProfile === 'compound_main' && (e.equipment.required.includes('barbell') || e.equipment.required.includes('trap_bar')))
+        expect(heavy.length).toBeLessThan(2)
+      }
+    }
+  })
+  it('anglické názvy vzorov sa nezobrazujú v upozorneniach', () => {
+    const w = generate(input({ focus: 'full', budgetMin: null, history: [{ endedAt: '2026-12-08T10:00:00Z', locationId: 'home', templateId: 'FB-A', muscleSets: {}, items: [] }] }))
+    for (const m of w.moved) expect(m).not.toMatch(/[a-z]+_[a-z]+/)
+  })
+})
+
+describe('progresia po review', () => {
+  const ex = exercises.find((e) => e.id === 'one-arm-dumbbell-row')!
+  const mk = (load: number, reps: number[], rir = 1) => reps.map((r) => ({ loadKg: load, reps: r, holdSec: null, rir }))
+  const run = (state: ExerciseState | undefined, sets: ReturnType<typeof mk>, target = { repMin: 8, repMax: 15, rirHigh: 2, sets: 3 }, isAvailable: (id: string) => boolean = () => true, location = home) =>
+    updateState({ exercise: ex, state, workSets: sets, location, rules, target, nowIso: '2026-12-10T10:00:00Z', isAvailable })
+
+  it('neúplný cvik (1 séria z 3) nespustí zvýšenie', () => {
+    const { state } = run(undefined, mk(8, [15]))
+    expect(state.nextSuggestion?.loadKg).toBe(8)
+    expect(state.nextSuggestion?.repMax).toBe(15)
+  })
+  it('nové pravidlo skoku: 8 -> 10,5 kg pri spodnom okraji 8 skočí pri 20 opakovaniach', () => {
+    expect(repsAtLoad(8, 20, 10.5)).toBeGreaterThanOrEqual(8)
+    expect(repsAtLoad(8, 19, 10.5)).toBeLessThan(8)
+    const { state } = run(undefined, mk(8, [20, 20, 20]), { repMin: 8, repMax: 20, rirHigh: 2, sets: 3 })
+    expect(state.nextSuggestion?.loadKg).toBe(10.5)
+    expect(state.nextSuggestion?.repMin).toBe(baseRange(ex, rules)[0]) // základný spodný okraj triedy cviku
+  })
+  it('ťažší variant sa navrhne len keď je na mieste dostupný', () => {
+    const max = Math.max(...loadOptions(ex, home).weights!)
+    const t = { repMin: 8, repMax: 30, rirHigh: 2, sets: 3 }
+    const no = run(undefined, mk(max, [30, 30, 30]), t, () => false).state.nextSuggestion
+    expect(no?.variantId).toBeUndefined()
+    expect(no?.note).toBeTruthy()
+    const exWithHarder = exercises.find((e) => e.progression.harder && e.implements === 1 && e.tier === 'home')
+    if (exWithHarder) {
+      const m = Math.max(...loadOptions(exWithHarder, home).weights!)
+      const r = updateState({ exercise: exWithHarder, state: undefined, workSets: mk(m, [30, 30, 30]), location: home, rules, target: t, nowIso: '2026-12-10T10:00:00Z', isAvailable: () => true })
+      expect(r.state.nextSuggestion?.variantId).toBe(exWithHarder.progression.harder)
+    }
+  })
+  it('návrh sa ukladá podľa miesta: domáci tréning nezmení návrh pre posilňovňu', () => {
+    const atGym = run(undefined, mk(30, [10, 10, 10]), { repMin: 8, repMax: 15, rirHigh: 2, sets: 3 }, () => true, gym).state
+    const atHome = run(atGym, mk(18, [12, 12, 12]), { repMin: 8, repMax: 15, rirHigh: 2, sets: 3 }, () => true, home).state
+    expect(atHome.byLocation?.gym?.loadKg).toBe(30)
+    expect(prescribe(ex, gym, atHome, rules).loadKg).toBe(30)
+    expect(prescribe(ex, home, atHome, rules).loadKg).toBe(18)
   })
 })

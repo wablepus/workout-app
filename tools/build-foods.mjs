@@ -87,7 +87,7 @@ for (const id of order) {
       if (!(usdaPortions[key] || []).some((g) => Math.abs(g - Number(p.grams)) < 0.051)) { flags.push({ id, flag: `portion "${p.labelSk}" ${p.grams} g is not a USDA portion of this record - dropped` }); continue; }
       portions.push({ labelSk: p.labelSk, grams: Number(p.grams), source: `USDA: ${p.usdaPortion || ''}`.trim() });
     }
-    usdaOut.push({ ...base(e), per100g: n, portions, matchQuality: e.matchQuality || null, matchNote: e.matchNote || '',
+    usdaOut.push({ ...base(e), per100: 'g', per100g: n, portions, matchQuality: e.matchQuality || null, matchNote: e.matchNote || '',
       source: { type: 'usda_sr_legacy', fdcId: Number(e.fdcId), description: usdaFood[key], url: `https://fdc.nal.usda.gov/food-details/${e.fdcId}/nutrients` } });
   } else if (e.source === 'open_food_facts') {
     if (!e.barcode) { problems.push({ id, problem: 'open_food_facts entry without barcode' }); continue; }
@@ -99,7 +99,9 @@ for (const id of order) {
     checkValues(e, n);
     const portions = (e.portions || []).filter((p) => Number(p.grams) > 0).map((p) => ({ labelSk: p.labelSk, grams: Number(p.grams), source: `Open Food Facts: ${p.offField || 'product data'}` }));
     const brand = Array.isArray(j.product.brands) ? j.product.brands.join(', ') : (j.product.brands || e.offBrand || null);
-    offOut.push({ ...base(e), per100g: n, portions, matchQuality: 'product', matchNote: e.matchNote || '',
+    const per100 = /\d\s*(ml|l)\b/i.test(String(j.product.quantity || '')) || j.product.nutrition_data_per === '100ml' ? 'ml' : 'g'
+    if (per100 === 'ml') flags.push({ id, flag: 'values per 100 ml (drink)' })
+    offOut.push({ ...base(e), per100, per100g: n, portions, matchQuality: 'product', matchNote: e.matchNote || '',
       source: { type: 'open_food_facts', barcode: String(e.barcode), productName: j.product.product_name_sk || j.product.product_name || e.offProductName || null, brand, countries: j.product.countries_tags || [], alternates: e.alternates || [], url: `https://world.openfoodfacts.org/product/${e.barcode}` } });
   } else if (e.source === 'not_found') notFound.push({ id, nameSk: e.nameSk, group: e.group, note: e.note || e.matchNote || '' });
   else if (e.source === 'needs_off') stillNeedsOff.push({ id, nameSk: e.nameSk, group: e.group, offSearch: e.offSearch || null });
@@ -114,10 +116,10 @@ for (const [k, ids] of Object.entries(byRec)) if (ids.length > 1) flags.push({ i
 
 const today = new Date().toISOString().slice(0, 10);
 fs.writeFileSync(path.join(root, 'data', 'foods.usda.json'), JSON.stringify({
-  meta: { generated: today, unit: 'values per 100 g of edible portion', source: 'U.S. Department of Agriculture, Agricultural Research Service. FoodData Central, SR Legacy (April 2018 release). fdc.nal.usda.gov', licence: 'Public domain (CC0 1.0); citation requested by USDA', note: 'Slovak names and the mapping of Slovak foods to USDA records are our own work. Values copied from the dataset by fdcId, not edited.' },
+  meta: { generated: today, unit: 'values per 100 g of edible portion', carbsDefinition: 'carbohydrate by difference (USDA nutrient 1005), INCLUDES dietary fibre; available carbs = carbs - fiber', source: 'U.S. Department of Agriculture, Agricultural Research Service. FoodData Central, SR Legacy (April 2018 release). fdc.nal.usda.gov', licence: 'Public domain (CC0 1.0); citation requested by USDA', note: 'Slovak names and the mapping of Slovak foods to USDA records are our own work. Values copied from the dataset by fdcId, not edited.' },
   foods: usdaOut }, null, 1));
 fs.writeFileSync(path.join(root, 'data', 'foods.off.json'), JSON.stringify({
-  meta: { generated: today, unit: 'values per 100 g as declared for the product', source: 'Open Food Facts, openfoodfacts.org', licence: 'Open Database License (ODbL) 1.0 for the database, Database Contents License (DbCL) 1.0 for contents', note: 'Each entry is one real product chosen as a representative of the food. Values copied from the product record by barcode, not edited. Crowd-sourced data: may contain errors.' },
+  meta: { generated: today, unit: 'values per 100 g or 100 ml as declared for the product (see per100 field)', carbsDefinition: 'EU label carbohydrate, EXCLUDES dietary fibre', source: 'Open Food Facts, openfoodfacts.org', licence: 'Open Database License (ODbL) 1.0 for the database, Database Contents License (DbCL) 1.0 for contents', note: 'Each entry is one real product chosen as a representative of the food. Values copied from the product record by barcode, not edited. Crowd-sourced data: may contain errors.' },
   foods: offOut }, null, 1));
 const groups = {};
 for (const f of [...usdaOut, ...offOut]) groups[f.category] = (groups[f.category] || 0) + 1;

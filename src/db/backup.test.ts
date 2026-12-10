@@ -1,7 +1,7 @@
 import 'fake-indexeddb/auto'
 import { beforeEach, describe, expect, it } from 'vitest'
 import { db } from './db'
-import { exportData, importBackup, parseBackup } from './backup'
+import { EXCLUDED_TABLES, backupTables, exportData, importBackup, parseBackup } from './backup'
 import { defaultGym, defaultHome, defaultLimitations } from './defaults'
 import type { Rules } from '../core/types'
 import rulesJson from '../../data/rules.json'
@@ -32,6 +32,35 @@ describe('záloha', () => {
     expect((await db.setLogs.get('l1'))?.reps).toBe(12)
     expect((await db.locations.get('home'))?.name).toBe('Doma')
     expect((await db.settings.get('theme'))?.value).toBe('dark')
+  })
+
+  it('záloha obsahuje každú tabuľku databázy (alebo je výslovne vylúčená)', async () => {
+    const { counts } = await exportData()
+    for (const t of db.tables.map((x) => x.name)) expect(t in counts || EXCLUDED_TABLES.includes(t), t).toBe(true)
+    expect(backupTables().length).toBe(db.tables.length - EXCLUDED_TABLES.length)
+  })
+
+  it('zlúčenie pridá chýbajúce záznamy', async () => {
+    await seed()
+    const { json } = await exportData()
+    await db.setLogs.clear()
+    const p = parseBackup(json)
+    if (p.ok) await importBackup(p.backup, 'merge')
+    expect(await db.setLogs.count()).toBe(1)
+  })
+
+  it('nahradiť čistí len tabuľky obsiahnuté v súbore', async () => {
+    await seed()
+    const b = { app: 'workout-app', schemaVersion: 1, exportedAt: '', tables: { workoutSessions: [] } }
+    const p = parseBackup(JSON.stringify(b))
+    if (p.ok) await importBackup(p.backup, 'replace')
+    expect(await db.workoutSessions.count()).toBe(0)
+    expect(await db.locations.count()).toBe(2)
+    expect(await db.settings.count()).toBe(1)
+  })
+
+  it('odmietne záznam bez kľúča', () => {
+    expect(parseBackup(JSON.stringify({ app: 'workout-app', schemaVersion: 1, tables: { setLogs: [{ reps: 1 }] } })).ok).toBe(false)
   })
 
   it('zlúčenie: novší záznam vyhráva, lokálne nastavenia ostávajú', async () => {

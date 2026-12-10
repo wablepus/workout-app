@@ -25,7 +25,7 @@ export function dumbbellWeights(items: EquipmentItem[], implementsCount: 1 | 2):
   for (const it of items) {
     if (it.token !== 'dumbbells') continue
     if ('kind' in it && it.kind === 'fixed') out.push(...it.weightsKg)
-    else if ('kind' in it && it.kind === 'plate_loaded') out.push(...plateLoadedWeights(it.barKg, it.platesKg, it.count, implementsCount, it.maxPlatesPerSide))
+    else if ('kind' in it && it.kind === 'plate_loaded' && it.count >= implementsCount) out.push(...plateLoadedWeights(it.barKg, it.platesKg, it.count, implementsCount, it.maxPlatesPerSide))
   }
   return uniqSorted(out)
 }
@@ -81,7 +81,11 @@ export function loadOptions(ex: Exercise, loc: Location): LoadOptions {
     const s = loc.equipment.find((e): e is Extract<EquipmentItem, { token: 'stack' }> => e.token === 'stack')
     weights = s ? stepped(s.stepKg, s.stepKg, s.maxKg) : null
   }
-  if (ex.loadType === 'bodyweight') return { kind: kind === 'none' ? 'none' : kind, weights: null, includeBodyweight: true, implementsCount: null }
+  if (ex.loadType === 'bodyweight') {
+    // vlastná váha: voliteľne záťaž v batohu, ak ho miesto má (docs/08)
+    if (locationTokens(loc).has('backpack')) return { kind: 'backpack', weights: stepped(2.5, 2.5, 30), includeBodyweight: true, implementsCount: null }
+    return { kind: 'none', weights: null, includeBodyweight: true, implementsCount: null }
+  }
   if (!weights || !weights.length) return { kind, weights: null, includeBodyweight: ex.loadType === 'bodyweight_plus_external', implementsCount: kind === 'dumbbells' || kind === 'kettlebell' ? impl : null }
   return { kind, weights, includeBodyweight: ex.loadType === 'bodyweight_plus_external', implementsCount: kind === 'dumbbells' || kind === 'kettlebell' ? impl : null }
 }

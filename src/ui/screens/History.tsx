@@ -30,7 +30,7 @@ export function History() {
 }
 
 export function HistoryDetail({ id }: { id: string }) {
-  const { locations } = useApp()
+  const { locations, byId, rules } = useApp()
   const session = useLiveQuery(async () => (await db.workoutSessions.get(id)) ?? null, [id], undefined)
   const items = useLiveQuery(() => db.sessionExercises.where('sessionId').equals(id).sortBy('order'), [id], [] as SessionExercise[])
   const sets = useLiveQuery(() => db.setLogs.where('sessionId').equals(id).sortBy('completedAt'), [id], [] as SetLog[])
@@ -49,16 +49,17 @@ export function HistoryDetail({ id }: { id: string }) {
         const mine = sets.filter((s) => s.sessionExerciseId === i.id)
         return (
           <Card key={i.id}>
-            <b className={i.status === 'skipped' ? 'text-slate-400 line-through' : ''}>{i.exerciseNameSk}</b>
-            {i.swappedFromExerciseId && <Muted>vymenené</Muted>}
+            <b className={i.status === 'skipped' && !mine.length ? 'text-slate-400 line-through' : ''}>{i.exerciseNameSk}</b>
+            {i.status === 'swapped' && <Muted>vymenené za iný cvik</Muted>}
+            {i.status === 'skipped' && mine.length > 0 && <Muted>ukončené predčasne</Muted>}
             <ul className="mt-1 space-y-0.5 text-sm">{mine.map((s) => <li key={s.id}>{s.kind === 'warmup' ? 'rozcvička ' : ''}{s.setIndex}. {s.loadKg != null ? `${fmtKg(s.loadKg)} × ` : ''}{s.reps ?? (s.holdSec ? `${s.holdSec} s` : '-')}{s.rir != null ? ` · RIR ${s.rir}` : ''}</li>)}{!mine.length && <li className="text-slate-400">bez sérií</li>}</ul>
           </Card>
         )
       })}
       <Btn variant="danger" className="w-full" onClick={() => setConfirm(true)}>Zmazať tréning</Btn>
       <Sheet open={confirm} onClose={() => setConfirm(false)} title="Zmazať tréning?">
-        <p className="mb-3">Tréning a jeho série sa trvalo zmažú. Návrhy váh a rekordy sa spätne nemenia.</p>
-        <div className="flex gap-2"><Btn variant="secondary" className="flex-1" onClick={() => setConfirm(false)}>Nie</Btn><Btn variant="danger" className="flex-1" onClick={async () => { await deleteSession(id); nav('/history', true) }}>Zmazať</Btn></div>
+        <p className="mb-3">Tréning a jeho série sa trvalo zmažú. Návrhy váh a rekordy sa prepočítajú zo zvyšnej histórie.</p>
+        <div className="flex gap-2"><Btn variant="secondary" className="flex-1" onClick={() => setConfirm(false)}>Nie</Btn><Btn variant="danger" className="flex-1" onClick={async () => { await deleteSession(id, { byId, rules, locations }); nav('/history', true) }}>Zmazať</Btn></div>
       </Sheet>
     </Page>
   )

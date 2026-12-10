@@ -1,5 +1,5 @@
 // Spoločné prvky rozhraní: veľké dotykové tlačidlá, karty, spodný panel, prepínače.
-import { type ButtonHTMLAttributes, type ReactNode } from 'react'
+import { type ButtonHTMLAttributes, type ReactNode, useEffect, useId, useRef, useState } from 'react'
 import { back } from '../app/router'
 
 export const cx = (...a: (string | false | null | undefined)[]) => a.filter(Boolean).join(' ')
@@ -12,7 +12,7 @@ export function Btn({ variant = 'primary', size = 'md', className, ...p }: BtnPr
     danger: 'bg-red-600 text-white active:bg-red-700',
     ghost: 'text-sky-700 active:bg-slate-200/70 dark:text-sky-300 dark:active:bg-slate-800',
   }[variant]
-  const s = { sm: 'h-9 px-3 text-sm', md: 'h-12 px-4 text-base', lg: 'h-14 px-5 text-lg', xl: 'h-16 px-6 text-xl' }[size]
+  const s = { sm: 'min-h-12 px-3 text-sm', md: 'min-h-12 px-4 text-base', lg: 'min-h-14 px-5 text-lg', xl: 'min-h-16 px-6 text-xl' }[size] // aspoň 48 px (docs/08)
   return <button type="button" {...p} className={cx('select-none rounded-xl font-semibold transition-colors disabled:opacity-60', v, s, className)} />
 }
 
@@ -43,12 +43,24 @@ export function Notice({ tone = 'info', children }: { tone?: 'info' | 'warn' | '
 }
 
 export function Sheet({ open, onClose, title, children }: { open: boolean; onClose: () => void; title?: string; children: ReactNode }) {
+  const titleId = useId()
+  const ref = useRef<HTMLDivElement>(null)
+  useEffect(() => {
+    if (!open) return
+    const prevFocus = document.activeElement as HTMLElement | null
+    const overflow = document.body.style.overflow
+    document.body.style.overflow = 'hidden' // pozadie sa neposúva
+    ref.current?.focus()
+    const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') onClose() }
+    document.addEventListener('keydown', onKey)
+    return () => { document.removeEventListener('keydown', onKey); document.body.style.overflow = overflow; prevFocus?.focus?.() }
+  }, [open, onClose])
   if (!open) return null
   return (
     <div className="fixed inset-0 z-50 flex items-end bg-black/50" onClick={onClose}>
-      <div className="max-h-[88vh] w-full overflow-y-auto rounded-t-2xl bg-white p-4 pb-[calc(1rem+env(safe-area-inset-bottom))] dark:bg-slate-900" onClick={(e) => e.stopPropagation()} role="dialog" aria-modal="true">
+      <div ref={ref} tabIndex={-1} className="max-h-[88vh] w-full overflow-y-auto rounded-t-2xl bg-white p-4 pb-[calc(1rem+env(safe-area-inset-bottom))] outline-none dark:bg-slate-900" onClick={(e) => e.stopPropagation()} role="dialog" aria-modal="true" aria-labelledby={titleId}>
         <div className="mb-3 flex items-center justify-between gap-2">
-          <h2 className="text-lg font-semibold">{title}</h2>
+          <h2 id={titleId} className="text-lg font-semibold">{title}</h2>
           <Btn variant="ghost" size="sm" onClick={onClose}>Zavrieť</Btn>
         </div>
         {children}
@@ -76,7 +88,7 @@ export function Stepper({ value, onChange, step = 1, min = 0, max = 999, format,
   return (
     <div className="flex items-center gap-2" role="group" aria-label={label}>
       <button type="button" aria-label="Menej" className={cx(b, 'rounded-xl bg-slate-200 font-bold active:bg-slate-300 dark:bg-slate-700')} onClick={() => set(value - step)}>-</button>
-      <div className={cx('min-w-16 flex-1 text-center font-semibold tabular-nums', big ? 'text-3xl' : 'text-xl')}>{format ? format(value) : value}</div>
+      <div className={cx('min-w-16 flex-1 text-center font-semibold tabular-nums', big ? 'text-3xl' : 'text-xl')} aria-live="polite" aria-label={label}>{format ? format(value) : value}</div>
       <button type="button" aria-label="Viac" className={cx(b, 'rounded-xl bg-slate-200 font-bold active:bg-slate-300 dark:bg-slate-700')} onClick={() => set(value + step)}>+</button>
     </div>
   )
@@ -94,9 +106,24 @@ export function Field({ label, children, hint }: { label: string; children: Reac
 
 export const Muted = ({ children, className }: { children: ReactNode; className?: string }) => <p className={cx('text-sm text-slate-500 dark:text-slate-400', className)}>{children}</p>
 
-import { useEffect } from 'react'
 import { nav } from '../app/router'
 export function Redirect({ to }: { to: string }) {
   useEffect(() => { nav(to, true) }, [to])
   return null
+}
+
+/** Číselné pole, ktoré sa dá počas písania vymazať (hodnota sa potvrdí pri platnom čísle). Podporuje desatinnú čiarku. */
+export function NumInput({ value, onChange, className, step, min, max, placeholder, ariaLabel }: { value: number | null; onChange: (v: number | null) => void; className?: string; step?: number; min?: number; max?: number; placeholder?: string; ariaLabel?: string }) {
+  const [text, setText] = useState(value == null || value === 0 ? '' : String(value).replace('.', ','))
+  useEffect(() => { const n = Number(text.replace(',', '.')); if (value !== (text === '' ? null : n)) setText(value == null || value === 0 ? '' : String(value).replace('.', ',')) }, [value]) // eslint-disable-line react-hooks/exhaustive-deps
+  return (
+    <input inputMode={step && step < 1 ? 'decimal' : 'numeric'} className={className} placeholder={placeholder} aria-label={ariaLabel} value={text}
+      onChange={(e) => {
+        const t = e.target.value.replace(/[^0-9.,]/g, '')
+        setText(t)
+        if (t === '') return onChange(null)
+        const n = Number(t.replace(',', '.'))
+        if (Number.isFinite(n) && (min == null || n >= min) && (max == null || n <= max)) onChange(n)
+      }} />
+  )
 }

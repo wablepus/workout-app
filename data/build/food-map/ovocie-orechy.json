@@ -2242,11 +2242,11 @@
   "group": "ovocie-orechy",
   "subcategory": "zmesi orechov a sušeného ovocia",
   "state": "as_sold",
-  "source": "needs_off",
-  "fdcId": null,
-  "usdaDescription": null,
-  "matchQuality": null,
-  "matchNote": "USDA má len americký trail mix (fdcId 167561) bez údajov o vláknine a cukroch; zloženie študentskej zmesi sa líši podľa výrobcu, preto treba hodnoty z etikety.",
+  "source": "usda_sr_legacy",
+  "fdcId": 167561,
+  "usdaDescription": "Snacks, trail mix, regular",
+  "matchQuality": "close",
+  "matchNote": "USDA trail mix (orechy, hrozienka, semená). Slovenská študentská zmes má podobné zloženie, pomer orechov a ovocia sa líši podľa výrobcu.",
   "portions": [],
   "offSearch": {
    "terms": [
@@ -2268,6 +2268,7 @@
    "zmes orechov s hrozienkami",
    "trail mix"
   ],
-  "note": ""
+  "note": "",
+  "barcode": null
  }
 ]

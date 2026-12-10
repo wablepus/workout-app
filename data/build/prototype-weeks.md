@@ -13,7 +13,7 @@ Miesto: Doma · šablóna FB-A · čas 60 min · **odhad 57 min** (vrátane 5 mi
 | 5 | Tlak jednou jednoručkou nad hlavu (Dumbbell One-Arm Shoulder Press) | 3 × 8-15, RIR 1-2 | 90 s | panva: Rebrá drž dole a driek neutrálny: neprehýbaj sa v krížoch a nezakláňaj trup (tlak by sa zmenil na šikmý a zaťažil driek). Spevni brucho a stiahni zadok; ak sa prehýbaš, tlač v sede s opierkou alebo v kľaku na jednom kolene. |
 | 6 | Koncentrovaný bicepsový zdvih (Concentration Curls) | 3 × 10-20, RIR 0-1 | 90 s |  |
 | 7 | Tricepsový tlak jednou rukou nad hlavou (Standing One-Arm Dumbbell Triceps Extension) | 3 × 10-20, RIR 0-1 | 90 s |  |
-| 8 | Bird dog na podperách alebo predlaktiach (Bird Dog) | 3 × 8-30, RIR 0-1 | 90 s | zápästie: Štandardne na dlaniach so zápästím v záklone. Rob na podperách na kľuky s rovným zápästím alebo s oporou o predlaktia.; panva: Chrbtica ostáva neutrálna, boky sú vodorovne a nerotujú; ak sa driek začne prehýbať, zdvíhaj končatiny len do výšky, ktorú udržíš. |
+| 8 | Plank na predlaktiach so zdvihom panvy (butt-ups) (Butt-Ups) | 3 × 8-30, RIR 0-1 | 90 s |  |
 
 Váha: pri prvom použití ju aplikácia nenavrhuje; používateľ zvolí takú, s ktorou zvládne horný okraj rozsahu s cieľovým RIR.
 
@@ -32,24 +32,24 @@ Miesto: Doma · šablóna FB-B · čas 60 min · **odhad 55 min** (vrátane 5 mi
 | 7 | Sklz päty na uteráku v ľahu (boky na zemi) (Platform Hamstring Slides) | 3 × 10-20, RIR 0-1 | 90 s |  |
 | 8 | Bočný plank na predlaktí s unožením vrchnej nohy (Forearm Side Plank with Top-Leg Raise) | 3 × výdrž 20-60 s | 60 s |  |
 
-Upozornenie: vertical_pull sa tu nedá urobiť, náhrada pullover/horizontal_pull; vzor presunúť do posilňovne.
+Upozornenie: ťah zhora: tu sa nedá urobiť, zaradená náhrada (pullover / ťah vodorovne), presunie sa do posilňovne.
 Váha: pri prvom použití ju aplikácia nenavrhuje; používateľ zvolí takú, s ktorou zvládne horný okraj rozsahu s cieľovým RIR.
 
-Týždenný objem (frakčné série; cieľ 10-20, minimum 4):
+Týždenný objem (frakčné série; cieľ 10-20, minimum 4, strop 20; kontrolné cviky a výdrže sa nepočítajú):
 
 | Sval | Série | Stav |
 |---|---|---|
 | chest | 6 | nad minimom, pod cieľom |
-| shoulders | 13.5 | v cieli |
-| triceps | 7.5 | nad minimom, pod cieľom |
+| shoulders | 12 | v cieli |
+| triceps | 7,5 | nad minimom, pod cieľom |
 | lats | 3 | pod minimom |
 | middle back | 6 | nad minimom, pod cieľom |
 | biceps | 6 | nad minimom, pod cieľom |
 | quadriceps | 6 | nad minimom, pod cieľom |
-| glutes | 16.5 | v cieli |
-| hamstrings | 10.5 | v cieli |
+| glutes | 13,5 | v cieli |
+| hamstrings | 10,5 | v cieli |
 | calves | 3 | pod minimom |
-| abdominals | 4.5 | nad minimom, pod cieľom |
+| abdominals | 4,5 | nad minimom, pod cieľom |
 
 ### 3 tréningy týždenne, iba doma
 
@@ -66,7 +66,7 @@ Miesto: Doma · šablóna FB-A · čas 60 min · **odhad 57 min** (vrátane 5 mi
 | 5 | Tlak jednou jednoručkou nad hlavu (Dumbbell One-Arm Shoulder Press) | 3 × 8-15, RIR 1-2 | 90 s | panva: Rebrá drž dole a driek neutrálny: neprehýbaj sa v krížoch a nezakláňaj trup (tlak by sa zmenil na šikmý a zaťažil driek). Spevni brucho a stiahni zadok; ak sa prehýbaš, tlač v sede s opierkou alebo v kľaku na jednom kolene. |
 | 6 | Koncentrovaný bicepsový zdvih (Concentration Curls) | 3 × 10-20, RIR 0-1 | 90 s |  |
 | 7 | Tricepsový tlak jednou rukou nad hlavou (Standing One-Arm Dumbbell Triceps Extension) | 3 × 10-20, RIR 0-1 | 90 s |  |
-| 8 | Bird dog na podperách alebo predlaktiach (Bird Dog) | 3 × 8-30, RIR 0-1 | 90 s | zápästie: Štandardne na dlaniach so zápästím v záklone. Rob na podperách na kľuky s rovným zápästím alebo s oporou o predlaktia.; panva: Chrbtica ostáva neutrálna, boky sú vodorovne a nerotujú; ak sa driek začne prehýbať, zdvíhaj končatiny len do výšky, ktorú udržíš. |
+| 8 | Plank na predlaktiach so zdvihom panvy (butt-ups) (Butt-Ups) | 3 × 8-30, RIR 0-1 | 90 s |  |
 
 Váha: pri prvom použití ju aplikácia nenavrhuje; používateľ zvolí takú, s ktorou zvládne horný okraj rozsahu s cieľovým RIR.
 
@@ -85,7 +85,7 @@ Miesto: Doma · šablóna FB-B · čas 60 min · **odhad 55 min** (vrátane 5 mi
 | 7 | Sklz päty na uteráku v ľahu (boky na zemi) (Platform Hamstring Slides) | 3 × 10-20, RIR 0-1 | 90 s |  |
 | 8 | Bočný plank na predlaktí s unožením vrchnej nohy (Forearm Side Plank with Top-Leg Raise) | 3 × výdrž 20-60 s | 60 s |  |
 
-Upozornenie: vertical_pull sa tu nedá urobiť, náhrada pullover/horizontal_pull; vzor presunúť do posilňovne.
+Upozornenie: ťah zhora: tu sa nedá urobiť, zaradená náhrada (pullover / ťah vodorovne), presunie sa do posilňovne.
 Váha: pri prvom použití ju aplikácia nenavrhuje; používateľ zvolí takú, s ktorou zvládne horný okraj rozsahu s cieľovým RIR.
 
 #### Tréning 3: FB-A, Doma, 60 min
@@ -101,23 +101,23 @@ Miesto: Doma · šablóna FB-A · čas 60 min · **odhad 57 min** (vrátane 5 mi
 | 5 | Tlak jednou jednoručkou nad hlavu (Dumbbell One-Arm Shoulder Press) | 3 × 8-15, RIR 1-2 | 90 s | panva: Rebrá drž dole a driek neutrálny: neprehýbaj sa v krížoch a nezakláňaj trup (tlak by sa zmenil na šikmý a zaťažil driek). Spevni brucho a stiahni zadok; ak sa prehýbaš, tlač v sede s opierkou alebo v kľaku na jednom kolene. |
 | 6 | Koncentrovaný bicepsový zdvih (Concentration Curls) | 3 × 10-20, RIR 0-1 | 90 s |  |
 | 7 | Tricepsový tlak jednou rukou nad hlavou (Standing One-Arm Dumbbell Triceps Extension) | 3 × 10-20, RIR 0-1 | 90 s |  |
-| 8 | Bird dog na podperách alebo predlaktiach (Bird Dog) | 3 × 8-30, RIR 0-1 | 90 s | zápästie: Štandardne na dlaniach so zápästím v záklone. Rob na podperách na kľuky s rovným zápästím alebo s oporou o predlaktia.; panva: Chrbtica ostáva neutrálna, boky sú vodorovne a nerotujú; ak sa driek začne prehýbať, zdvíhaj končatiny len do výšky, ktorú udržíš. |
+| 8 | Plank na predlaktiach so zdvihom panvy (butt-ups) (Butt-Ups) | 3 × 8-30, RIR 0-1 | 90 s |  |
 
 Váha: pri prvom použití ju aplikácia nenavrhuje; používateľ zvolí takú, s ktorou zvládne horný okraj rozsahu s cieľovým RIR.
 
-Týždenný objem (frakčné série; cieľ 10-20, minimum 4):
+Týždenný objem (frakčné série; cieľ 10-20, minimum 4, strop 20; kontrolné cviky a výdrže sa nepočítajú):
 
 | Sval | Série | Stav |
 |---|---|---|
-| chest | 10.5 | v cieli |
-| shoulders | 22.5 | v cieli |
-| triceps | 13.5 | v cieli |
-| lats | 4.5 | nad minimom, pod cieľom |
+| chest | 10,5 | v cieli |
+| shoulders | 19,5 | v cieli |
+| triceps | 13,5 | v cieli |
+| lats | 4,5 | nad minimom, pod cieľom |
 | middle back | 9 | nad minimom, pod cieľom |
-| biceps | 10.5 | v cieli |
+| biceps | 10,5 | v cieli |
 | quadriceps | 9 | nad minimom, pod cieľom |
-| glutes | 25.5 | v cieli |
-| hamstrings | 13.5 | v cieli |
+| glutes | 19,5 | v cieli |
+| hamstrings | 13,5 | v cieli |
 | calves | 3 | pod minimom |
 | abdominals | 9 | nad minimom, pod cieľom |
 
@@ -136,7 +136,7 @@ Miesto: Doma · šablóna FB-A · čas 60 min · **odhad 57 min** (vrátane 5 mi
 | 5 | Tlak jednou jednoručkou nad hlavu (Dumbbell One-Arm Shoulder Press) | 3 × 8-15, RIR 1-2 | 90 s | panva: Rebrá drž dole a driek neutrálny: neprehýbaj sa v krížoch a nezakláňaj trup (tlak by sa zmenil na šikmý a zaťažil driek). Spevni brucho a stiahni zadok; ak sa prehýbaš, tlač v sede s opierkou alebo v kľaku na jednom kolene. |
 | 6 | Koncentrovaný bicepsový zdvih (Concentration Curls) | 3 × 10-20, RIR 0-1 | 90 s |  |
 | 7 | Tricepsový tlak jednou rukou nad hlavou (Standing One-Arm Dumbbell Triceps Extension) | 3 × 10-20, RIR 0-1 | 90 s |  |
-| 8 | Bird dog na podperách alebo predlaktiach (Bird Dog) | 3 × 8-30, RIR 0-1 | 90 s | zápästie: Štandardne na dlaniach so zápästím v záklone. Rob na podperách na kľuky s rovným zápästím alebo s oporou o predlaktia.; panva: Chrbtica ostáva neutrálna, boky sú vodorovne a nerotujú; ak sa driek začne prehýbať, zdvíhaj končatiny len do výšky, ktorú udržíš. |
+| 8 | Plank na predlaktiach so zdvihom panvy (butt-ups) (Butt-Ups) | 3 × 8-30, RIR 0-1 | 90 s |  |
 
 Váha: pri prvom použití ju aplikácia nenavrhuje; používateľ zvolí takú, s ktorou zvládne horný okraj rozsahu s cieľovým RIR.
 
@@ -155,7 +155,7 @@ Miesto: Doma · šablóna FB-B · čas 60 min · **odhad 55 min** (vrátane 5 mi
 | 7 | Sklz päty na uteráku v ľahu (boky na zemi) (Platform Hamstring Slides) | 3 × 10-20, RIR 0-1 | 90 s |  |
 | 8 | Bočný plank na predlaktí s unožením vrchnej nohy (Forearm Side Plank with Top-Leg Raise) | 3 × výdrž 20-60 s | 60 s |  |
 
-Upozornenie: vertical_pull sa tu nedá urobiť, náhrada pullover/horizontal_pull; vzor presunúť do posilňovne.
+Upozornenie: ťah zhora: tu sa nedá urobiť, zaradená náhrada (pullover / ťah vodorovne), presunie sa do posilňovne.
 Váha: pri prvom použití ju aplikácia nenavrhuje; používateľ zvolí takú, s ktorou zvládne horný okraj rozsahu s cieľovým RIR.
 
 #### Tréning 3: FB-A, Doma, 60 min
@@ -171,7 +171,7 @@ Miesto: Doma · šablóna FB-A · čas 60 min · **odhad 57 min** (vrátane 5 mi
 | 5 | Tlak jednou jednoručkou nad hlavu (Dumbbell One-Arm Shoulder Press) | 3 × 8-15, RIR 1-2 | 90 s | panva: Rebrá drž dole a driek neutrálny: neprehýbaj sa v krížoch a nezakláňaj trup (tlak by sa zmenil na šikmý a zaťažil driek). Spevni brucho a stiahni zadok; ak sa prehýbaš, tlač v sede s opierkou alebo v kľaku na jednom kolene. |
 | 6 | Koncentrovaný bicepsový zdvih (Concentration Curls) | 3 × 10-20, RIR 0-1 | 90 s |  |
 | 7 | Tricepsový tlak jednou rukou nad hlavou (Standing One-Arm Dumbbell Triceps Extension) | 3 × 10-20, RIR 0-1 | 90 s |  |
-| 8 | Bird dog na podperách alebo predlaktiach (Bird Dog) | 3 × 8-30, RIR 0-1 | 90 s | zápästie: Štandardne na dlaniach so zápästím v záklone. Rob na podperách na kľuky s rovným zápästím alebo s oporou o predlaktia.; panva: Chrbtica ostáva neutrálna, boky sú vodorovne a nerotujú; ak sa driek začne prehýbať, zdvíhaj končatiny len do výšky, ktorú udržíš. |
+| 8 | Plank na predlaktiach so zdvihom panvy (butt-ups) (Butt-Ups) | 3 × 8-30, RIR 0-1 | 90 s |  |
 
 Váha: pri prvom použití ju aplikácia nenavrhuje; používateľ zvolí takú, s ktorou zvládne horný okraj rozsahu s cieľovým RIR.
 
@@ -190,22 +190,22 @@ Miesto: Doma · šablóna FB-B · čas 60 min · **odhad 55 min** (vrátane 5 mi
 | 7 | Sklz päty na uteráku v ľahu (boky na zemi) (Platform Hamstring Slides) | 3 × 10-20, RIR 0-1 | 90 s |  |
 | 8 | Bočný plank na predlaktí s unožením vrchnej nohy (Forearm Side Plank with Top-Leg Raise) | 3 × výdrž 20-60 s | 60 s |  |
 
-Upozornenie: vertical_pull sa tu nedá urobiť, náhrada pullover/horizontal_pull; vzor presunúť do posilňovne.
+Upozornenie: ťah zhora: tu sa nedá urobiť, zaradená náhrada (pullover / ťah vodorovne), presunie sa do posilňovne.
 Váha: pri prvom použití ju aplikácia nenavrhuje; používateľ zvolí takú, s ktorou zvládne horný okraj rozsahu s cieľovým RIR.
 
-Týždenný objem (frakčné série; cieľ 10-20, minimum 4):
+Týždenný objem (frakčné série; cieľ 10-20, minimum 4, strop 20; kontrolné cviky a výdrže sa nepočítajú):
 
 | Sval | Série | Stav |
 |---|---|---|
 | chest | 12 | v cieli |
-| shoulders | 27 | v cieli |
+| shoulders | 24 | nad stropom 20 |
 | triceps | 15 | v cieli |
 | lats | 6 | nad minimom, pod cieľom |
 | middle back | 12 | v cieli |
 | biceps | 12 | v cieli |
 | quadriceps | 12 | v cieli |
-| glutes | 33 | v cieli |
-| hamstrings | 21 | v cieli |
+| glutes | 27 | nad stropom 20 |
+| hamstrings | 21 | nad stropom 20 |
 | calves | 6 | nad minimom, pod cieľom |
 | abdominals | 9 | nad minimom, pod cieľom |
 
@@ -228,7 +228,7 @@ Miesto: Posilňovňa · šablóna FB-A · čas 60 min · **odhad 58 min**
 
 Skrátenie: bez všeobecnej rozcvičky, superserie doplnkových cvikov, 2 série pri prioritách 2-3, vynechané sloty priority 3.
 Vynechané kvôli času: Hollow hold (výdrž v kolíske na chrbte).
-Prenesené z domáceho tréningu (doma sa nedá): vertical_pull.
+Prenesené z domáceho tréningu (doma sa nedá): ťah zhora.
 Váha: pri prvom použití ju aplikácia nenavrhuje; používateľ zvolí takú, s ktorou zvládne horný okraj rozsahu s cieľovým RIR.
 
 #### Tréning 2: FB-B, Doma, 60 min
@@ -246,23 +246,23 @@ Miesto: Doma · šablóna FB-B · čas 60 min · **odhad 55 min** (vrátane 5 mi
 | 7 | Sklz päty na uteráku v ľahu (boky na zemi) (Platform Hamstring Slides) | 3 × 10-20, RIR 0-1 | 90 s |  |
 | 8 | Bočný plank na predlaktí s unožením vrchnej nohy (Forearm Side Plank with Top-Leg Raise) | 3 × výdrž 20-60 s | 60 s |  |
 
-Upozornenie: vertical_pull sa tu nedá urobiť, náhrada pullover/horizontal_pull; vzor presunúť do posilňovne.
+Upozornenie: ťah zhora: tu sa nedá urobiť, zaradená náhrada (pullover / ťah vodorovne), presunie sa do posilňovne.
 Váha: pri prvom použití ju aplikácia nenavrhuje; používateľ zvolí takú, s ktorou zvládne horný okraj rozsahu s cieľovým RIR.
 
-Týždenný objem (frakčné série; cieľ 10-20, minimum 4):
+Týždenný objem (frakčné série; cieľ 10-20, minimum 4, strop 20; kontrolné cviky a výdrže sa nepočítajú):
 
 | Sval | Série | Stav |
 |---|---|---|
-| chest | 4.5 | nad minimom, pod cieľom |
+| chest | 4,5 | nad minimom, pod cieľom |
 | shoulders | 11 | v cieli |
 | triceps | 6 | nad minimom, pod cieľom |
 | lats | 6 | nad minimom, pod cieľom |
-| middle back | 7.5 | nad minimom, pod cieľom |
-| biceps | 6.5 | nad minimom, pod cieľom |
+| middle back | 7,5 | nad minimom, pod cieľom |
+| biceps | 6,5 | nad minimom, pod cieľom |
 | quadriceps | 6 | nad minimom, pod cieľom |
-| glutes | 12.5 | v cieli |
+| glutes | 12,5 | v cieli |
 | hamstrings | 10 | v cieli |
-| calves | 5.5 | nad minimom, pod cieľom |
+| calves | 5,5 | nad minimom, pod cieľom |
 | abdominals | 0 | pod minimom |
 
 ### 3 tréningy týždenne, doma + posilňovňa
@@ -300,7 +300,7 @@ Miesto: Doma · šablóna FB-B · čas 60 min · **odhad 55 min** (vrátane 5 mi
 | 7 | Sklz päty na uteráku v ľahu (boky na zemi) (Platform Hamstring Slides) | 3 × 10-20, RIR 0-1 | 90 s |  |
 | 8 | Bočný plank na predlaktí s unožením vrchnej nohy (Forearm Side Plank with Top-Leg Raise) | 3 × výdrž 20-60 s | 60 s |  |
 
-Upozornenie: vertical_pull sa tu nedá urobiť, náhrada pullover/horizontal_pull; vzor presunúť do posilňovne.
+Upozornenie: ťah zhora: tu sa nedá urobiť, zaradená náhrada (pullover / ťah vodorovne), presunie sa do posilňovne.
 Váha: pri prvom použití ju aplikácia nenavrhuje; používateľ zvolí takú, s ktorou zvládne horný okraj rozsahu s cieľovým RIR.
 
 #### Tréning 3: FB-A, Posilňovňa, 60 min
@@ -320,23 +320,23 @@ Miesto: Posilňovňa · šablóna FB-A · čas 60 min · **odhad 58 min**
 
 Skrátenie: bez všeobecnej rozcvičky, superserie doplnkových cvikov, 2 série pri prioritách 2-3, vynechané sloty priority 3.
 Vynechané kvôli času: Hollow hold (výdrž v kolíske na chrbte).
-Prenesené z domáceho tréningu (doma sa nedá): vertical_pull.
+Prenesené z domáceho tréningu (doma sa nedá): ťah zhora.
 Váha: pri prvom použití ju aplikácia nenavrhuje; používateľ zvolí takú, s ktorou zvládne horný okraj rozsahu s cieľovým RIR.
 
-Týždenný objem (frakčné série; cieľ 10-20, minimum 4):
+Týždenný objem (frakčné série; cieľ 10-20, minimum 4, strop 20; kontrolné cviky a výdrže sa nepočítajú):
 
 | Sval | Série | Stav |
 |---|---|---|
-| chest | 7.5 | nad minimom, pod cieľom |
+| chest | 7,5 | nad minimom, pod cieľom |
 | shoulders | 17 | v cieli |
 | triceps | 12 | v cieli |
-| lats | 7.5 | nad minimom, pod cieľom |
-| middle back | 10.5 | v cieli |
+| lats | 7,5 | nad minimom, pod cieľom |
+| middle back | 10,5 | v cieli |
 | biceps | 11 | v cieli |
 | quadriceps | 9 | nad minimom, pod cieľom |
-| glutes | 18.5 | v cieli |
+| glutes | 18,5 | v cieli |
 | hamstrings | 13 | v cieli |
-| calves | 8.5 | nad minimom, pod cieľom |
+| calves | 8,5 | nad minimom, pod cieľom |
 | abdominals | 0 | pod minimom |
 
 ### 4 tréningy týždenne, doma + posilňovňa
@@ -358,7 +358,7 @@ Miesto: Posilňovňa · šablóna FB-A · čas 60 min · **odhad 58 min**
 
 Skrátenie: bez všeobecnej rozcvičky, superserie doplnkových cvikov, 2 série pri prioritách 2-3, vynechané sloty priority 3.
 Vynechané kvôli času: Hollow hold (výdrž v kolíske na chrbte).
-Prenesené z domáceho tréningu (doma sa nedá): vertical_pull.
+Prenesené z domáceho tréningu (doma sa nedá): ťah zhora.
 Váha: pri prvom použití ju aplikácia nenavrhuje; používateľ zvolí takú, s ktorou zvládne horný okraj rozsahu s cieľovým RIR.
 
 #### Tréning 2: FB-B, Doma, 60 min
@@ -376,7 +376,7 @@ Miesto: Doma · šablóna FB-B · čas 60 min · **odhad 55 min** (vrátane 5 mi
 | 7 | Sklz päty na uteráku v ľahu (boky na zemi) (Platform Hamstring Slides) | 3 × 10-20, RIR 0-1 | 90 s |  |
 | 8 | Bočný plank na predlaktí s unožením vrchnej nohy (Forearm Side Plank with Top-Leg Raise) | 3 × výdrž 20-60 s | 60 s |  |
 
-Upozornenie: vertical_pull sa tu nedá urobiť, náhrada pullover/horizontal_pull; vzor presunúť do posilňovne.
+Upozornenie: ťah zhora: tu sa nedá urobiť, zaradená náhrada (pullover / ťah vodorovne), presunie sa do posilňovne.
 Váha: pri prvom použití ju aplikácia nenavrhuje; používateľ zvolí takú, s ktorou zvládne horný okraj rozsahu s cieľovým RIR.
 
 #### Tréning 3: FB-A, Posilňovňa, 60 min
@@ -396,7 +396,7 @@ Miesto: Posilňovňa · šablóna FB-A · čas 60 min · **odhad 58 min**
 
 Skrátenie: bez všeobecnej rozcvičky, superserie doplnkových cvikov, 2 série pri prioritách 2-3, vynechané sloty priority 3.
 Vynechané kvôli času: Hollow hold (výdrž v kolíske na chrbte).
-Prenesené z domáceho tréningu (doma sa nedá): vertical_pull.
+Prenesené z domáceho tréningu (doma sa nedá): ťah zhora.
 Váha: pri prvom použití ju aplikácia nenavrhuje; používateľ zvolí takú, s ktorou zvládne horný okraj rozsahu s cieľovým RIR.
 
 #### Tréning 4: FB-B, Doma, 60 min
@@ -414,21 +414,21 @@ Miesto: Doma · šablóna FB-B · čas 60 min · **odhad 55 min** (vrátane 5 mi
 | 7 | Sklz päty na uteráku v ľahu (boky na zemi) (Platform Hamstring Slides) | 3 × 10-20, RIR 0-1 | 90 s |  |
 | 8 | Bočný plank na predlaktí s unožením vrchnej nohy (Forearm Side Plank with Top-Leg Raise) | 3 × výdrž 20-60 s | 60 s |  |
 
-Upozornenie: vertical_pull sa tu nedá urobiť, náhrada pullover/horizontal_pull; vzor presunúť do posilňovne.
+Upozornenie: ťah zhora: tu sa nedá urobiť, zaradená náhrada (pullover / ťah vodorovne), presunie sa do posilňovne.
 Váha: pri prvom použití ju aplikácia nenavrhuje; používateľ zvolí takú, s ktorou zvládne horný okraj rozsahu s cieľovým RIR.
 
-Týždenný objem (frakčné série; cieľ 10-20, minimum 4):
+Týždenný objem (frakčné série; cieľ 10-20, minimum 4, strop 20; kontrolné cviky a výdrže sa nepočítajú):
 
 | Sval | Série | Stav |
 |---|---|---|
 | chest | 9 | nad minimom, pod cieľom |
-| shoulders | 22 | v cieli |
+| shoulders | 22 | nad stropom 20 |
 | triceps | 12 | v cieli |
 | lats | 12 | v cieli |
 | middle back | 15 | v cieli |
 | biceps | 13 | v cieli |
 | quadriceps | 12 | v cieli |
-| glutes | 25 | v cieli |
+| glutes | 25 | nad stropom 20 |
 | hamstrings | 20 | v cieli |
 | calves | 11 | v cieli |
 | abdominals | 0 | pod minimom |

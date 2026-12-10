@@ -65,6 +65,12 @@
    },
    "sources": [
     {
+     "what": "technique",
+     "title": "free-exercise-db: inštrukcie datasetu, skrátene preložené do slovenčiny (pôvod textov nie je overený, pravdepodobne bodybuilding.com)",
+     "url": "https://github.com/yuhonas/free-exercise-db",
+     "licence": "Unlicense deklarovaná, pôvod textov neistý"
+    },
+    {
      "what": "exercise",
      "title": "free-exercise-db (štruktúrované polia, Unlicense)",
      "url": "https://github.com/yuhonas/free-exercise-db",
@@ -152,6 +158,12 @@
     "video": "https://www.youtube.com/results?search_query=Superman%20technique"
    },
    "sources": [
+    {
+     "what": "technique",
+     "title": "free-exercise-db: inštrukcie datasetu, skrátene preložené do slovenčiny (pôvod textov nie je overený, pravdepodobne bodybuilding.com)",
+     "url": "https://github.com/yuhonas/free-exercise-db",
+     "licence": "Unlicense deklarovaná, pôvod textov neistý"
+    },
     {
      "what": "exercise",
      "title": "free-exercise-db (štruktúrované polia, Unlicense)",
@@ -249,6 +261,12 @@
    },
    "sources": [
     {
+     "what": "technique",
+     "title": "free-exercise-db: inštrukcie datasetu, skrátene preložené do slovenčiny (pôvod textov nie je overený, pravdepodobne bodybuilding.com)",
+     "url": "https://github.com/yuhonas/free-exercise-db",
+     "licence": "Unlicense deklarovaná, pôvod textov neistý"
+    },
+    {
      "what": "exercise",
      "title": "free-exercise-db (štruktúrované polia, Unlicense)",
      "url": "https://github.com/yuhonas/free-exercise-db",
@@ -333,6 +351,12 @@
    },
    "sources": [
     {
+     "what": "technique",
+     "title": "free-exercise-db: inštrukcie datasetu, skrátene preložené do slovenčiny (pôvod textov nie je overený, pravdepodobne bodybuilding.com)",
+     "url": "https://github.com/yuhonas/free-exercise-db",
+     "licence": "Unlicense deklarovaná, pôvod textov neistý"
+    },
+    {
      "what": "exercise",
      "title": "free-exercise-db (štruktúrované polia, Unlicense)",
      "url": "https://github.com/yuhonas/free-exercise-db",
@@ -413,6 +437,12 @@
    },
    "sources": [
     {
+     "what": "technique",
+     "title": "free-exercise-db: inštrukcie datasetu, skrátene preložené do slovenčiny (pôvod textov nie je overený, pravdepodobne bodybuilding.com)",
+     "url": "https://github.com/yuhonas/free-exercise-db",
+     "licence": "Unlicense deklarovaná, pôvod textov neistý"
+    },
+    {
      "what": "exercise",
      "title": "free-exercise-db (štruktúrované polia, Unlicense)",
      "url": "https://github.com/yuhonas/free-exercise-db",
@@ -462,7 +492,7 @@
     "harder": "hollow-body-hold"
    },
    "loadType": "bodyweight",
-   "repProfile": "bodyweight_reps",
+   "repProfile": "motor_control",
    "wrist": {
     "palmsOnFloor": false,
     "handlesOk": false,
@@ -495,6 +525,12 @@
     "video": "https://www.youtube.com/results?search_query=Dead%20Bug%20technique"
    },
    "sources": [
+    {
+     "what": "technique",
+     "title": "free-exercise-db: inštrukcie datasetu, skrátene preložené do slovenčiny (pôvod textov nie je overený, pravdepodobne bodybuilding.com)",
+     "url": "https://github.com/yuhonas/free-exercise-db",
+     "licence": "Unlicense deklarovaná, pôvod textov neistý"
+    },
     {
      "what": "exercise",
      "title": "free-exercise-db (štruktúrované polia, Unlicense)",
@@ -708,7 +744,7 @@
     "Prehnutie drieku (hyperextenzia) v predĺženej polohe."
    ],
    "safety": [
-    "Choď len tak ďaleko, ako udržíš trup bez prehnutia; pri výške 198 cm je páka dlhá, začni krátkym rozsahom."
+    "Choď len tak ďaleko, ako udržíš trup bez prehnutia; pri vysokej postave je páka dlhá, začni krátkym rozsahom."
    ],
    "media": {
     "images": [
@@ -719,6 +755,12 @@
     "video": "https://www.youtube.com/results?search_query=Ab%20Roller%20technique"
    },
    "sources": [
+    {
+     "what": "technique",
+     "title": "free-exercise-db: inštrukcie datasetu, skrátene preložené do slovenčiny (pôvod textov nie je overený, pravdepodobne bodybuilding.com)",
+     "url": "https://github.com/yuhonas/free-exercise-db",
+     "licence": "Unlicense deklarovaná, pôvod textov neistý"
+    },
     {
      "what": "exercise",
      "title": "free-exercise-db (štruktúrované polia, Unlicense)",
@@ -812,6 +854,12 @@
    },
    "sources": [
     {
+     "what": "technique",
+     "title": "free-exercise-db: inštrukcie datasetu, skrátene preložené do slovenčiny (pôvod textov nie je overený, pravdepodobne bodybuilding.com)",
+     "url": "https://github.com/yuhonas/free-exercise-db",
+     "licence": "Unlicense deklarovaná, pôvod textov neistý"
+    },
+    {
      "what": "exercise",
      "title": "free-exercise-db (štruktúrované polia, Unlicense)",
      "url": "https://github.com/yuhonas/free-exercise-db",
@@ -898,6 +946,12 @@
     "video": "https://www.youtube.com/results?search_query=Barbell%20Ab%20Rollout%20-%20On%20Knees%20technique"
    },
    "sources": [
+    {
+     "what": "technique",
+     "title": "free-exercise-db: inštrukcie datasetu, skrátene preložené do slovenčiny (pôvod textov nie je overený, pravdepodobne bodybuilding.com)",
+     "url": "https://github.com/yuhonas/free-exercise-db",
+     "licence": "Unlicense deklarovaná, pôvod textov neistý"
+    },
     {
      "what": "exercise",
      "title": "free-exercise-db (štruktúrované polia, Unlicense)",
@@ -993,6 +1047,12 @@
     "video": "https://www.youtube.com/results?search_query=Crunches%20technique"
    },
    "sources": [
+    {
+     "what": "technique",
+     "title": "free-exercise-db: inštrukcie datasetu, skrátene preložené do slovenčiny (pôvod textov nie je overený, pravdepodobne bodybuilding.com)",
+     "url": "https://github.com/yuhonas/free-exercise-db",
+     "licence": "Unlicense deklarovaná, pôvod textov neistý"
+    },
     {
      "what": "exercise",
      "title": "free-exercise-db (štruktúrované polia, Unlicense)",
@@ -1099,6 +1159,12 @@
    },
    "sources": [
     {
+     "what": "technique",
+     "title": "free-exercise-db: inštrukcie datasetu, skrátene preložené do slovenčiny (pôvod textov nie je overený, pravdepodobne bodybuilding.com)",
+     "url": "https://github.com/yuhonas/free-exercise-db",
+     "licence": "Unlicense deklarovaná, pôvod textov neistý"
+    },
+    {
      "what": "exercise",
      "title": "free-exercise-db (štruktúrované polia, Unlicense)",
      "url": "https://github.com/yuhonas/free-exercise-db",
@@ -1186,6 +1252,12 @@
    },
    "sources": [
     {
+     "what": "technique",
+     "title": "free-exercise-db: inštrukcie datasetu, skrátene preložené do slovenčiny (pôvod textov nie je overený, pravdepodobne bodybuilding.com)",
+     "url": "https://github.com/yuhonas/free-exercise-db",
+     "licence": "Unlicense deklarovaná, pôvod textov neistý"
+    },
+    {
      "what": "exercise",
      "title": "free-exercise-db (štruktúrované polia, Unlicense)",
      "url": "https://github.com/yuhonas/free-exercise-db",
@@ -1266,6 +1338,12 @@
     "video": "https://www.youtube.com/results?search_query=Janda%20Sit-Up%20technique"
    },
    "sources": [
+    {
+     "what": "technique",
+     "title": "free-exercise-db: inštrukcie datasetu, skrátene preložené do slovenčiny (pôvod textov nie je overený, pravdepodobne bodybuilding.com)",
+     "url": "https://github.com/yuhonas/free-exercise-db",
+     "licence": "Unlicense deklarovaná, pôvod textov neistý"
+    },
     {
      "what": "exercise",
      "title": "free-exercise-db (štruktúrované polia, Unlicense)",
@@ -1353,6 +1431,12 @@
     "video": "https://www.youtube.com/results?search_query=Leg%20Pull-In%20technique"
    },
    "sources": [
+    {
+     "what": "technique",
+     "title": "free-exercise-db: inštrukcie datasetu, skrátene preložené do slovenčiny (pôvod textov nie je overený, pravdepodobne bodybuilding.com)",
+     "url": "https://github.com/yuhonas/free-exercise-db",
+     "licence": "Unlicense deklarovaná, pôvod textov neistý"
+    },
     {
      "what": "exercise",
      "title": "free-exercise-db (štruktúrované polia, Unlicense)",
@@ -1544,6 +1628,12 @@
    },
    "sources": [
     {
+     "what": "technique",
+     "title": "free-exercise-db: inštrukcie datasetu, skrátene preložené do slovenčiny (pôvod textov nie je overený, pravdepodobne bodybuilding.com)",
+     "url": "https://github.com/yuhonas/free-exercise-db",
+     "licence": "Unlicense deklarovaná, pôvod textov neistý"
+    },
+    {
      "what": "exercise",
      "title": "free-exercise-db (štruktúrované polia, Unlicense)",
      "url": "https://github.com/yuhonas/free-exercise-db",
@@ -1637,6 +1727,12 @@
    },
    "sources": [
     {
+     "what": "technique",
+     "title": "free-exercise-db: inštrukcie datasetu, skrátene preložené do slovenčiny (pôvod textov nie je overený, pravdepodobne bodybuilding.com)",
+     "url": "https://github.com/yuhonas/free-exercise-db",
+     "licence": "Unlicense deklarovaná, pôvod textov neistý"
+    },
+    {
      "what": "exercise",
      "title": "free-exercise-db (štruktúrované polia, Unlicense)",
      "url": "https://github.com/yuhonas/free-exercise-db",
@@ -1728,6 +1824,12 @@
     "video": "https://www.youtube.com/results?search_query=Hanging%20Leg%20Raise%20technique"
    },
    "sources": [
+    {
+     "what": "technique",
+     "title": "free-exercise-db: inštrukcie datasetu, skrátene preložené do slovenčiny (pôvod textov nie je overený, pravdepodobne bodybuilding.com)",
+     "url": "https://github.com/yuhonas/free-exercise-db",
+     "licence": "Unlicense deklarovaná, pôvod textov neistý"
+    },
     {
      "what": "exercise",
      "title": "free-exercise-db (štruktúrované polia, Unlicense)",
@@ -1826,6 +1928,12 @@
    },
    "sources": [
     {
+     "what": "technique",
+     "title": "free-exercise-db: inštrukcie datasetu, skrátene preložené do slovenčiny (pôvod textov nie je overený, pravdepodobne bodybuilding.com)",
+     "url": "https://github.com/yuhonas/free-exercise-db",
+     "licence": "Unlicense deklarovaná, pôvod textov neistý"
+    },
+    {
      "what": "exercise",
      "title": "free-exercise-db (štruktúrované polia, Unlicense)",
      "url": "https://github.com/yuhonas/free-exercise-db",
@@ -1914,6 +2022,12 @@
    },
    "sources": [
     {
+     "what": "technique",
+     "title": "free-exercise-db: inštrukcie datasetu, skrátene preložené do slovenčiny (pôvod textov nie je overený, pravdepodobne bodybuilding.com)",
+     "url": "https://github.com/yuhonas/free-exercise-db",
+     "licence": "Unlicense deklarovaná, pôvod textov neistý"
+    },
+    {
      "what": "exercise",
      "title": "free-exercise-db (štruktúrované polia, Unlicense)",
      "url": "https://github.com/yuhonas/free-exercise-db",
@@ -1993,6 +2107,12 @@
     "video": "https://www.youtube.com/results?search_query=Decline%20Crunch%20technique"
    },
    "sources": [
+    {
+     "what": "technique",
+     "title": "free-exercise-db: inštrukcie datasetu, skrátene preložené do slovenčiny (pôvod textov nie je overený, pravdepodobne bodybuilding.com)",
+     "url": "https://github.com/yuhonas/free-exercise-db",
+     "licence": "Unlicense deklarovaná, pôvod textov neistý"
+    },
     {
      "what": "exercise",
      "title": "free-exercise-db (štruktúrované polia, Unlicense)",
@@ -2075,6 +2195,12 @@
     "video": "https://www.youtube.com/results?search_query=Knee%2FHip%20Raise%20On%20Parallel%20Bars%20technique"
    },
    "sources": [
+    {
+     "what": "technique",
+     "title": "free-exercise-db: inštrukcie datasetu, skrátene preložené do slovenčiny (pôvod textov nie je overený, pravdepodobne bodybuilding.com)",
+     "url": "https://github.com/yuhonas/free-exercise-db",
+     "licence": "Unlicense deklarovaná, pôvod textov neistý"
+    },
     {
      "what": "exercise",
      "title": "free-exercise-db (štruktúrované polia, Unlicense)",
@@ -2162,6 +2288,12 @@
    },
    "sources": [
     {
+     "what": "technique",
+     "title": "free-exercise-db: inštrukcie datasetu, skrátene preložené do slovenčiny (pôvod textov nie je overený, pravdepodobne bodybuilding.com)",
+     "url": "https://github.com/yuhonas/free-exercise-db",
+     "licence": "Unlicense deklarovaná, pôvod textov neistý"
+    },
+    {
      "what": "exercise",
      "title": "free-exercise-db (štruktúrované polia, Unlicense)",
      "url": "https://github.com/yuhonas/free-exercise-db",
@@ -2237,6 +2369,12 @@
     "video": "https://www.youtube.com/results?search_query=Oblique%20Crunches%20-%20On%20The%20Floor%20technique"
    },
    "sources": [
+    {
+     "what": "technique",
+     "title": "free-exercise-db: inštrukcie datasetu, skrátene preložené do slovenčiny (pôvod textov nie je overený, pravdepodobne bodybuilding.com)",
+     "url": "https://github.com/yuhonas/free-exercise-db",
+     "licence": "Unlicense deklarovaná, pôvod textov neistý"
+    },
     {
      "what": "exercise",
      "title": "free-exercise-db (štruktúrované polia, Unlicense)",
@@ -2650,6 +2788,12 @@
    },
    "sources": [
     {
+     "what": "technique",
+     "title": "free-exercise-db: inštrukcie datasetu, skrátene preložené do slovenčiny (pôvod textov nie je overený, pravdepodobne bodybuilding.com)",
+     "url": "https://github.com/yuhonas/free-exercise-db",
+     "licence": "Unlicense deklarovaná, pôvod textov neistý"
+    },
+    {
      "what": "exercise",
      "title": "free-exercise-db (štruktúrované polia, Unlicense)",
      "url": "https://github.com/yuhonas/free-exercise-db",
@@ -2805,6 +2949,12 @@
    },
    "sources": [
     {
+     "what": "technique",
+     "title": "free-exercise-db: inštrukcie datasetu, skrátene preložené do slovenčiny (pôvod textov nie je overený, pravdepodobne bodybuilding.com)",
+     "url": "https://github.com/yuhonas/free-exercise-db",
+     "licence": "Unlicense deklarovaná, pôvod textov neistý"
+    },
+    {
      "what": "exercise",
      "title": "free-exercise-db (štruktúrované polia, Unlicense)",
      "url": "https://github.com/yuhonas/free-exercise-db",
@@ -2897,6 +3047,12 @@
    },
    "sources": [
     {
+     "what": "technique",
+     "title": "free-exercise-db: inštrukcie datasetu, skrátene preložené do slovenčiny (pôvod textov nie je overený, pravdepodobne bodybuilding.com)",
+     "url": "https://github.com/yuhonas/free-exercise-db",
+     "licence": "Unlicense deklarovaná, pôvod textov neistý"
+    },
+    {
      "what": "exercise",
      "title": "free-exercise-db (štruktúrované polia, Unlicense)",
      "url": "https://github.com/yuhonas/free-exercise-db",
@@ -2971,6 +3127,12 @@
     "video": "https://www.youtube.com/results?search_query=Spell%20Caster%20technique"
    },
    "sources": [
+    {
+     "what": "technique",
+     "title": "free-exercise-db: inštrukcie datasetu, skrátene preložené do slovenčiny (pôvod textov nie je overený, pravdepodobne bodybuilding.com)",
+     "url": "https://github.com/yuhonas/free-exercise-db",
+     "licence": "Unlicense deklarovaná, pôvod textov neistý"
+    },
     {
      "what": "exercise",
      "title": "free-exercise-db (štruktúrované polia, Unlicense)",
@@ -3052,6 +3214,12 @@
     "video": "https://www.youtube.com/results?search_query=Pallof%20Press%20technique"
    },
    "sources": [
+    {
+     "what": "technique",
+     "title": "free-exercise-db: inštrukcie datasetu, skrátene preložené do slovenčiny (pôvod textov nie je overený, pravdepodobne bodybuilding.com)",
+     "url": "https://github.com/yuhonas/free-exercise-db",
+     "licence": "Unlicense deklarovaná, pôvod textov neistý"
+    },
     {
      "what": "exercise",
      "title": "free-exercise-db (štruktúrované polia, Unlicense)",
@@ -3205,6 +3373,12 @@
    },
    "sources": [
     {
+     "what": "technique",
+     "title": "free-exercise-db: inštrukcie datasetu, skrátene preložené do slovenčiny (pôvod textov nie je overený, pravdepodobne bodybuilding.com)",
+     "url": "https://github.com/yuhonas/free-exercise-db",
+     "licence": "Unlicense deklarovaná, pôvod textov neistý"
+    },
+    {
      "what": "exercise",
      "title": "free-exercise-db (štruktúrované polia, Unlicense)",
      "url": "https://github.com/yuhonas/free-exercise-db",
@@ -3335,7 +3509,7 @@
     "harder": null
    },
    "loadType": "bodyweight",
-   "repProfile": "bodyweight_reps",
+   "repProfile": "motor_control",
    "wrist": {
     "palmsOnFloor": true,
     "handlesOk": true,
@@ -3649,6 +3823,12 @@
    },
    "sources": [
     {
+     "what": "technique",
+     "title": "free-exercise-db: inštrukcie datasetu, skrátene preložené do slovenčiny (pôvod textov nie je overený, pravdepodobne bodybuilding.com)",
+     "url": "https://github.com/yuhonas/free-exercise-db",
+     "licence": "Unlicense deklarovaná, pôvod textov neistý"
+    },
+    {
      "what": "exercise",
      "title": "free-exercise-db (štruktúrované polia, Unlicense)",
      "url": "https://github.com/yuhonas/free-exercise-db",
@@ -3728,6 +3908,12 @@
     "video": "https://www.youtube.com/results?search_query=Standing%20Pelvic%20Tilt%20technique"
    },
    "sources": [
+    {
+     "what": "technique",
+     "title": "free-exercise-db: inštrukcie datasetu, skrátene preložené do slovenčiny (pôvod textov nie je overený, pravdepodobne bodybuilding.com)",
+     "url": "https://github.com/yuhonas/free-exercise-db",
+     "licence": "Unlicense deklarovaná, pôvod textov neistý"
+    },
     {
      "what": "exercise",
      "title": "free-exercise-db (štruktúrované polia, Unlicense)",
@@ -3892,6 +4078,12 @@
    },
    "sources": [
     {
+     "what": "technique",
+     "title": "free-exercise-db: inštrukcie datasetu, skrátene preložené do slovenčiny (pôvod textov nie je overený, pravdepodobne bodybuilding.com)",
+     "url": "https://github.com/yuhonas/free-exercise-db",
+     "licence": "Unlicense deklarovaná, pôvod textov neistý"
+    },
+    {
      "what": "exercise",
      "title": "free-exercise-db (štruktúrované polia, Unlicense)",
      "url": "https://github.com/yuhonas/free-exercise-db",
@@ -3974,6 +4166,12 @@
    },
    "sources": [
     {
+     "what": "technique",
+     "title": "free-exercise-db: inštrukcie datasetu, skrátene preložené do slovenčiny (pôvod textov nie je overený, pravdepodobne bodybuilding.com)",
+     "url": "https://github.com/yuhonas/free-exercise-db",
+     "licence": "Unlicense deklarovaná, pôvod textov neistý"
+    },
+    {
      "what": "exercise",
      "title": "free-exercise-db (štruktúrované polia, Unlicense)",
      "url": "https://github.com/yuhonas/free-exercise-db",
@@ -4048,6 +4246,12 @@
    },
    "sources": [
     {
+     "what": "technique",
+     "title": "free-exercise-db: inštrukcie datasetu, skrátene preložené do slovenčiny (pôvod textov nie je overený, pravdepodobne bodybuilding.com)",
+     "url": "https://github.com/yuhonas/free-exercise-db",
+     "licence": "Unlicense deklarovaná, pôvod textov neistý"
+    },
+    {
      "what": "exercise",
      "title": "free-exercise-db (štruktúrované polia, Unlicense)",
      "url": "https://github.com/yuhonas/free-exercise-db",
@@ -4120,6 +4324,12 @@
     "video": "https://www.youtube.com/results?search_query=External%20Rotation%20with%20Cable%20technique"
    },
    "sources": [
+    {
+     "what": "technique",
+     "title": "free-exercise-db: inštrukcie datasetu, skrátene preložené do slovenčiny (pôvod textov nie je overený, pravdepodobne bodybuilding.com)",
+     "url": "https://github.com/yuhonas/free-exercise-db",
+     "licence": "Unlicense deklarovaná, pôvod textov neistý"
+    },
     {
      "what": "exercise",
      "title": "free-exercise-db (štruktúrované polia, Unlicense)",
@@ -4194,6 +4404,12 @@
    },
    "sources": [
     {
+     "what": "technique",
+     "title": "free-exercise-db: inštrukcie datasetu, skrátene preložené do slovenčiny (pôvod textov nie je overený, pravdepodobne bodybuilding.com)",
+     "url": "https://github.com/yuhonas/free-exercise-db",
+     "licence": "Unlicense deklarovaná, pôvod textov neistý"
+    },
+    {
      "what": "exercise",
      "title": "free-exercise-db (štruktúrované polia, Unlicense)",
      "url": "https://github.com/yuhonas/free-exercise-db",
@@ -4265,6 +4481,12 @@
     "video": "https://www.youtube.com/results?search_query=90%2F90%20Hamstring%20technique"
    },
    "sources": [
+    {
+     "what": "technique",
+     "title": "free-exercise-db: inštrukcie datasetu, skrátene preložené do slovenčiny (pôvod textov nie je overený, pravdepodobne bodybuilding.com)",
+     "url": "https://github.com/yuhonas/free-exercise-db",
+     "licence": "Unlicense deklarovaná, pôvod textov neistý"
+    },
     {
      "what": "exercise",
      "title": "free-exercise-db (štruktúrované polia, Unlicense)",
@@ -4350,6 +4572,12 @@
     "video": "https://www.youtube.com/results?search_query=Leg-Up%20Hamstring%20Stretch%20technique"
    },
    "sources": [
+    {
+     "what": "technique",
+     "title": "free-exercise-db: inštrukcie datasetu, skrátene preložené do slovenčiny (pôvod textov nie je overený, pravdepodobne bodybuilding.com)",
+     "url": "https://github.com/yuhonas/free-exercise-db",
+     "licence": "Unlicense deklarovaná, pôvod textov neistý"
+    },
     {
      "what": "exercise",
      "title": "free-exercise-db (štruktúrované polia, Unlicense)",
@@ -4437,6 +4665,12 @@
    },
    "sources": [
     {
+     "what": "technique",
+     "title": "free-exercise-db: inštrukcie datasetu, skrátene preložené do slovenčiny (pôvod textov nie je overený, pravdepodobne bodybuilding.com)",
+     "url": "https://github.com/yuhonas/free-exercise-db",
+     "licence": "Unlicense deklarovaná, pôvod textov neistý"
+    },
+    {
      "what": "exercise",
      "title": "free-exercise-db (štruktúrované polia, Unlicense)",
      "url": "https://github.com/yuhonas/free-exercise-db",
@@ -4503,6 +4737,12 @@
     "video": "https://www.youtube.com/results?search_query=Calf%20Stretch%20Elbows%20Against%20Wall%20technique"
    },
    "sources": [
+    {
+     "what": "technique",
+     "title": "free-exercise-db: inštrukcie datasetu, skrátene preložené do slovenčiny (pôvod textov nie je overený, pravdepodobne bodybuilding.com)",
+     "url": "https://github.com/yuhonas/free-exercise-db",
+     "licence": "Unlicense deklarovaná, pôvod textov neistý"
+    },
     {
      "what": "exercise",
      "title": "free-exercise-db (štruktúrované polia, Unlicense)",
@@ -4571,6 +4811,12 @@
     "video": "https://www.youtube.com/results?search_query=Dynamic%20Chest%20Stretch%20technique"
    },
    "sources": [
+    {
+     "what": "technique",
+     "title": "free-exercise-db: inštrukcie datasetu, skrátene preložené do slovenčiny (pôvod textov nie je overený, pravdepodobne bodybuilding.com)",
+     "url": "https://github.com/yuhonas/free-exercise-db",
+     "licence": "Unlicense deklarovaná, pôvod textov neistý"
+    },
     {
      "what": "exercise",
      "title": "free-exercise-db (štruktúrované polia, Unlicense)",
@@ -4641,6 +4887,12 @@
     "video": "https://www.youtube.com/results?search_query=Elbows%20Back%20technique"
    },
    "sources": [
+    {
+     "what": "technique",
+     "title": "free-exercise-db: inštrukcie datasetu, skrátene preložené do slovenčiny (pôvod textov nie je overený, pravdepodobne bodybuilding.com)",
+     "url": "https://github.com/yuhonas/free-exercise-db",
+     "licence": "Unlicense deklarovaná, pôvod textov neistý"
+    },
     {
      "what": "exercise",
      "title": "free-exercise-db (štruktúrované polia, Unlicense)",
@@ -4802,6 +5054,12 @@
     "video": "https://www.youtube.com/results?search_query=Child's%20Pose%20technique"
    },
    "sources": [
+    {
+     "what": "technique",
+     "title": "free-exercise-db: inštrukcie datasetu, skrátene preložené do slovenčiny (pôvod textov nie je overený, pravdepodobne bodybuilding.com)",
+     "url": "https://github.com/yuhonas/free-exercise-db",
+     "licence": "Unlicense deklarovaná, pôvod textov neistý"
+    },
     {
      "what": "exercise",
      "title": "free-exercise-db (štruktúrované polia, Unlicense)",
@@ -4979,6 +5237,12 @@
    },
    "sources": [
     {
+     "what": "technique",
+     "title": "free-exercise-db: inštrukcie datasetu, skrátene preložené do slovenčiny (pôvod textov nie je overený, pravdepodobne bodybuilding.com)",
+     "url": "https://github.com/yuhonas/free-exercise-db",
+     "licence": "Unlicense deklarovaná, pôvod textov neistý"
+    },
+    {
      "what": "exercise",
      "title": "free-exercise-db (štruktúrované polia, Unlicense)",
      "url": "https://github.com/yuhonas/free-exercise-db",
@@ -5072,6 +5336,12 @@
    },
    "sources": [
     {
+     "what": "technique",
+     "title": "free-exercise-db: inštrukcie datasetu, skrátene preložené do slovenčiny (pôvod textov nie je overený, pravdepodobne bodybuilding.com)",
+     "url": "https://github.com/yuhonas/free-exercise-db",
+     "licence": "Unlicense deklarovaná, pôvod textov neistý"
+    },
+    {
      "what": "exercise",
      "title": "free-exercise-db (štruktúrované polia, Unlicense)",
      "url": "https://github.com/yuhonas/free-exercise-db",
@@ -5155,6 +5425,12 @@
    },
    "sources": [
     {
+     "what": "technique",
+     "title": "free-exercise-db: inštrukcie datasetu, skrátene preložené do slovenčiny (pôvod textov nie je overený, pravdepodobne bodybuilding.com)",
+     "url": "https://github.com/yuhonas/free-exercise-db",
+     "licence": "Unlicense deklarovaná, pôvod textov neistý"
+    },
+    {
      "what": "exercise",
      "title": "free-exercise-db (štruktúrované polia, Unlicense)",
      "url": "https://github.com/yuhonas/free-exercise-db",
@@ -5229,6 +5505,12 @@
     "video": "https://www.youtube.com/results?search_query=Wrist%20Circles%20technique"
    },
    "sources": [
+    {
+     "what": "technique",
+     "title": "free-exercise-db: inštrukcie datasetu, skrátene preložené do slovenčiny (pôvod textov nie je overený, pravdepodobne bodybuilding.com)",
+     "url": "https://github.com/yuhonas/free-exercise-db",
+     "licence": "Unlicense deklarovaná, pôvod textov neistý"
+    },
     {
      "what": "exercise",
      "title": "free-exercise-db (štruktúrované polia, Unlicense)",
@@ -5447,6 +5729,12 @@
    },
    "sources": [
     {
+     "what": "technique",
+     "title": "free-exercise-db: inštrukcie datasetu, skrátene preložené do slovenčiny (pôvod textov nie je overený, pravdepodobne bodybuilding.com)",
+     "url": "https://github.com/yuhonas/free-exercise-db",
+     "licence": "Unlicense deklarovaná, pôvod textov neistý"
+    },
+    {
      "what": "exercise",
      "title": "free-exercise-db (štruktúrované polia, Unlicense)",
      "url": "https://github.com/yuhonas/free-exercise-db",
@@ -5515,6 +5803,12 @@
    },
    "sources": [
     {
+     "what": "technique",
+     "title": "free-exercise-db: inštrukcie datasetu, skrátene preložené do slovenčiny (pôvod textov nie je overený, pravdepodobne bodybuilding.com)",
+     "url": "https://github.com/yuhonas/free-exercise-db",
+     "licence": "Unlicense deklarovaná, pôvod textov neistý"
+    },
+    {
      "what": "exercise",
      "title": "free-exercise-db (štruktúrované polia, Unlicense)",
      "url": "https://github.com/yuhonas/free-exercise-db",
@@ -5571,7 +5865,7 @@
     "Chyť hrazdu nadhmatom a zaves sa.",
     "Pred zdvihom spevni spodnú časť brucha podsadením panvy k rebrám a zľahka zapoj sedacie svaly (nie príliš, inak kolená nezdvihneš).",
     "So spevneným trupom zdvihni kolená k hrudníku.",
-    "Nohy pomaly spusti do východiskovej polohy a opakuj. Pri výške 198 cm na hrazde v zárubni treba mať kolená pokrčené."
+    "Nohy pomaly spusti do východiskovej polohy a opakuj. Pri vysokej postave na hrazde v zárubni treba mať kolená pokrčené."
    ],
    "commonMistakes": [
     "Prehnutie drieku bez zapojenia spodného brucha a sedacích svalov; práca sa presúva na flexory bedra.",
@@ -5987,6 +6281,12 @@
    },
    "sources": [
     {
+     "what": "technique",
+     "title": "free-exercise-db: inštrukcie datasetu, skrátene preložené do slovenčiny (pôvod textov nie je overený, pravdepodobne bodybuilding.com)",
+     "url": "https://github.com/yuhonas/free-exercise-db",
+     "licence": "Unlicense deklarovaná, pôvod textov neistý"
+    },
+    {
      "what": "exercise",
      "title": "free-exercise-db (štruktúrované polia, Unlicense)",
      "url": "https://github.com/yuhonas/free-exercise-db",
@@ -6121,6 +6421,12 @@
    },
    "sources": [
     {
+     "what": "technique",
+     "title": "free-exercise-db: inštrukcie datasetu, skrátene preložené do slovenčiny (pôvod textov nie je overený, pravdepodobne bodybuilding.com)",
+     "url": "https://github.com/yuhonas/free-exercise-db",
+     "licence": "Unlicense deklarovaná, pôvod textov neistý"
+    },
+    {
      "what": "exercise",
      "title": "free-exercise-db (štruktúrované polia, Unlicense)",
      "url": "https://github.com/yuhonas/free-exercise-db",
@@ -6220,7 +6526,7 @@
    "safety": [
     "Najprv zvládni drep a techniku dopadu, až potom skoky; začni malými výskokmi.",
     "Pri dopade nezamykaj kolená, prijmi náraz bedrami a kolenami.",
-    "Skontroluj výšku stropu (pri výške 198 cm zvlášť)."
+    "Skontroluj výšku stropu (pri vysokej postave zvlášť)."
    ],
    "media": {
     "images": [
@@ -6453,6 +6759,12 @@
     "video": "https://www.youtube.com/results?search_query=Squats%20-%20With%20Bands%20technique"
    },
    "sources": [
+    {
+     "what": "technique",
+     "title": "free-exercise-db: inštrukcie datasetu, skrátene preložené do slovenčiny (pôvod textov nie je overený, pravdepodobne bodybuilding.com)",
+     "url": "https://github.com/yuhonas/free-exercise-db",
+     "licence": "Unlicense deklarovaná, pôvod textov neistý"
+    },
     {
      "what": "exercise",
      "title": "free-exercise-db (štruktúrované polia, Unlicense)",
@@ -6726,6 +7038,12 @@
    },
    "sources": [
     {
+     "what": "technique",
+     "title": "free-exercise-db: inštrukcie datasetu, skrátene preložené do slovenčiny (pôvod textov nie je overený, pravdepodobne bodybuilding.com)",
+     "url": "https://github.com/yuhonas/free-exercise-db",
+     "licence": "Unlicense deklarovaná, pôvod textov neistý"
+    },
+    {
      "what": "exercise",
      "title": "free-exercise-db (štruktúrované polia, Unlicense)",
      "url": "https://github.com/yuhonas/free-exercise-db",
@@ -6838,6 +7156,12 @@
     "video": "https://www.youtube.com/results?search_query=Smith%20Machine%20Squat%20technique"
    },
    "sources": [
+    {
+     "what": "technique",
+     "title": "free-exercise-db: inštrukcie datasetu, skrátene preložené do slovenčiny (pôvod textov nie je overený, pravdepodobne bodybuilding.com)",
+     "url": "https://github.com/yuhonas/free-exercise-db",
+     "licence": "Unlicense deklarovaná, pôvod textov neistý"
+    },
     {
      "what": "exercise",
      "title": "free-exercise-db (štruktúrované polia, Unlicense)",
@@ -6952,6 +7276,12 @@
     "video": "https://www.youtube.com/results?search_query=Hack%20Squat%20technique"
    },
    "sources": [
+    {
+     "what": "technique",
+     "title": "free-exercise-db: inštrukcie datasetu, skrátene preložené do slovenčiny (pôvod textov nie je overený, pravdepodobne bodybuilding.com)",
+     "url": "https://github.com/yuhonas/free-exercise-db",
+     "licence": "Unlicense deklarovaná, pôvod textov neistý"
+    },
     {
      "what": "exercise",
      "title": "free-exercise-db (štruktúrované polia, Unlicense)",
@@ -7616,6 +7946,12 @@
    },
    "sources": [
     {
+     "what": "technique",
+     "title": "free-exercise-db: inštrukcie datasetu, skrátene preložené do slovenčiny (pôvod textov nie je overený, pravdepodobne bodybuilding.com)",
+     "url": "https://github.com/yuhonas/free-exercise-db",
+     "licence": "Unlicense deklarovaná, pôvod textov neistý"
+    },
+    {
      "what": "exercise",
      "title": "free-exercise-db (štruktúrované polia, Unlicense)",
      "url": "https://github.com/yuhonas/free-exercise-db",
@@ -7824,6 +8160,12 @@
     "video": "https://www.youtube.com/results?search_query=Single-Leg%20High%20Box%20Squat%20technique"
    },
    "sources": [
+    {
+     "what": "technique",
+     "title": "free-exercise-db: inštrukcie datasetu, skrátene preložené do slovenčiny (pôvod textov nie je overený, pravdepodobne bodybuilding.com)",
+     "url": "https://github.com/yuhonas/free-exercise-db",
+     "licence": "Unlicense deklarovaná, pôvod textov neistý"
+    },
     {
      "what": "exercise",
      "title": "free-exercise-db (štruktúrované polia, Unlicense)",
@@ -8178,6 +8520,12 @@
    },
    "sources": [
     {
+     "what": "technique",
+     "title": "free-exercise-db: inštrukcie datasetu, skrátene preložené do slovenčiny (pôvod textov nie je overený, pravdepodobne bodybuilding.com)",
+     "url": "https://github.com/yuhonas/free-exercise-db",
+     "licence": "Unlicense deklarovaná, pôvod textov neistý"
+    },
+    {
      "what": "exercise",
      "title": "free-exercise-db (štruktúrované polia, Unlicense)",
      "url": "https://github.com/yuhonas/free-exercise-db",
@@ -8385,6 +8733,12 @@
    },
    "sources": [
     {
+     "what": "technique",
+     "title": "free-exercise-db: inštrukcie datasetu, skrátene preložené do slovenčiny (pôvod textov nie je overený, pravdepodobne bodybuilding.com)",
+     "url": "https://github.com/yuhonas/free-exercise-db",
+     "licence": "Unlicense deklarovaná, pôvod textov neistý"
+    },
+    {
      "what": "exercise",
      "title": "free-exercise-db (štruktúrované polia, Unlicense)",
      "url": "https://github.com/yuhonas/free-exercise-db",
@@ -8583,6 +8937,12 @@
    },
    "sources": [
     {
+     "what": "technique",
+     "title": "free-exercise-db: inštrukcie datasetu, skrátene preložené do slovenčiny (pôvod textov nie je overený, pravdepodobne bodybuilding.com)",
+     "url": "https://github.com/yuhonas/free-exercise-db",
+     "licence": "Unlicense deklarovaná, pôvod textov neistý"
+    },
+    {
      "what": "exercise",
      "title": "free-exercise-db (štruktúrované polia, Unlicense)",
      "url": "https://github.com/yuhonas/free-exercise-db",
@@ -8679,6 +9039,12 @@
     "video": "https://www.youtube.com/results?search_query=Smith%20Single-Leg%20Split%20Squat%20technique"
    },
    "sources": [
+    {
+     "what": "technique",
+     "title": "free-exercise-db: inštrukcie datasetu, skrátene preložené do slovenčiny (pôvod textov nie je overený, pravdepodobne bodybuilding.com)",
+     "url": "https://github.com/yuhonas/free-exercise-db",
+     "licence": "Unlicense deklarovaná, pôvod textov neistý"
+    },
     {
      "what": "exercise",
      "title": "free-exercise-db (štruktúrované polia, Unlicense)",
@@ -9118,6 +9484,12 @@
    },
    "sources": [
     {
+     "what": "technique",
+     "title": "free-exercise-db: inštrukcie datasetu, skrátene preložené do slovenčiny (pôvod textov nie je overený, pravdepodobne bodybuilding.com)",
+     "url": "https://github.com/yuhonas/free-exercise-db",
+     "licence": "Unlicense deklarovaná, pôvod textov neistý"
+    },
+    {
      "what": "exercise",
      "title": "free-exercise-db (štruktúrované polia, Unlicense)",
      "url": "https://github.com/yuhonas/free-exercise-db",
@@ -9318,6 +9690,12 @@
     "video": "https://www.youtube.com/results?search_query=Band%20Good%20Morning%20technique"
    },
    "sources": [
+    {
+     "what": "technique",
+     "title": "free-exercise-db: inštrukcie datasetu, skrátene preložené do slovenčiny (pôvod textov nie je overený, pravdepodobne bodybuilding.com)",
+     "url": "https://github.com/yuhonas/free-exercise-db",
+     "licence": "Unlicense deklarovaná, pôvod textov neistý"
+    },
     {
      "what": "exercise",
      "title": "free-exercise-db (štruktúrované polia, Unlicense)",
@@ -9735,6 +10113,12 @@
    },
    "sources": [
     {
+     "what": "technique",
+     "title": "free-exercise-db: inštrukcie datasetu, skrátene preložené do slovenčiny (pôvod textov nie je overený, pravdepodobne bodybuilding.com)",
+     "url": "https://github.com/yuhonas/free-exercise-db",
+     "licence": "Unlicense deklarovaná, pôvod textov neistý"
+    },
+    {
      "what": "exercise",
      "title": "free-exercise-db (štruktúrované polia, Unlicense)",
      "url": "https://github.com/yuhonas/free-exercise-db",
@@ -10092,6 +10476,12 @@
    },
    "sources": [
     {
+     "what": "technique",
+     "title": "free-exercise-db: inštrukcie datasetu, skrátene preložené do slovenčiny (pôvod textov nie je overený, pravdepodobne bodybuilding.com)",
+     "url": "https://github.com/yuhonas/free-exercise-db",
+     "licence": "Unlicense deklarovaná, pôvod textov neistý"
+    },
+    {
      "what": "exercise",
      "title": "free-exercise-db (štruktúrované polia, Unlicense)",
      "url": "https://github.com/yuhonas/free-exercise-db",
@@ -10206,6 +10596,12 @@
     "video": "https://www.youtube.com/results?search_query=Sumo%20Deadlift%20technique"
    },
    "sources": [
+    {
+     "what": "technique",
+     "title": "free-exercise-db: inštrukcie datasetu, skrátene preložené do slovenčiny (pôvod textov nie je overený, pravdepodobne bodybuilding.com)",
+     "url": "https://github.com/yuhonas/free-exercise-db",
+     "licence": "Unlicense deklarovaná, pôvod textov neistý"
+    },
     {
      "what": "exercise",
      "title": "free-exercise-db (štruktúrované polia, Unlicense)",
@@ -10443,6 +10839,12 @@
     "video": "https://www.youtube.com/results?search_query=Pull%20Through%20technique"
    },
    "sources": [
+    {
+     "what": "technique",
+     "title": "free-exercise-db: inštrukcie datasetu, skrátene preložené do slovenčiny (pôvod textov nie je overený, pravdepodobne bodybuilding.com)",
+     "url": "https://github.com/yuhonas/free-exercise-db",
+     "licence": "Unlicense deklarovaná, pôvod textov neistý"
+    },
     {
      "what": "exercise",
      "title": "free-exercise-db (štruktúrované polia, Unlicense)",
@@ -11155,6 +11557,12 @@
    },
    "sources": [
     {
+     "what": "technique",
+     "title": "free-exercise-db: inštrukcie datasetu, skrátene preložené do slovenčiny (pôvod textov nie je overený, pravdepodobne bodybuilding.com)",
+     "url": "https://github.com/yuhonas/free-exercise-db",
+     "licence": "Unlicense deklarovaná, pôvod textov neistý"
+    },
+    {
      "what": "exercise",
      "title": "free-exercise-db (štruktúrované polia, Unlicense)",
      "url": "https://github.com/yuhonas/free-exercise-db",
@@ -11270,6 +11678,12 @@
     "video": "https://www.youtube.com/results?search_query=Physioball%20Hip%20Bridge%20technique"
    },
    "sources": [
+    {
+     "what": "technique",
+     "title": "free-exercise-db: inštrukcie datasetu, skrátene preložené do slovenčiny (pôvod textov nie je overený, pravdepodobne bodybuilding.com)",
+     "url": "https://github.com/yuhonas/free-exercise-db",
+     "licence": "Unlicense deklarovaná, pôvod textov neistý"
+    },
     {
      "what": "exercise",
      "title": "free-exercise-db (štruktúrované polia, Unlicense)",
@@ -11606,6 +12020,12 @@
    },
    "sources": [
     {
+     "what": "technique",
+     "title": "free-exercise-db: inštrukcie datasetu, skrátene preložené do slovenčiny (pôvod textov nie je overený, pravdepodobne bodybuilding.com)",
+     "url": "https://github.com/yuhonas/free-exercise-db",
+     "licence": "Unlicense deklarovaná, pôvod textov neistý"
+    },
+    {
      "what": "exercise",
      "title": "free-exercise-db (štruktúrované polia, Unlicense)",
      "url": "https://github.com/yuhonas/free-exercise-db",
@@ -11684,6 +12104,12 @@
     "video": "https://www.youtube.com/results?search_query=Platform%20Hamstring%20Slides%20technique"
    },
    "sources": [
+    {
+     "what": "technique",
+     "title": "free-exercise-db: inštrukcie datasetu, skrátene preložené do slovenčiny (pôvod textov nie je overený, pravdepodobne bodybuilding.com)",
+     "url": "https://github.com/yuhonas/free-exercise-db",
+     "licence": "Unlicense deklarovaná, pôvod textov neistý"
+    },
     {
      "what": "exercise",
      "title": "free-exercise-db (štruktúrované polia, Unlicense)",
@@ -11888,6 +12314,12 @@
     "video": "https://www.youtube.com/results?search_query=Nordic%20hamstring%20curl%20technique"
    },
    "sources": [
+    {
+     "what": "technique",
+     "title": "free-exercise-db: inštrukcie datasetu, skrátene preložené do slovenčiny (pôvod textov nie je overený, pravdepodobne bodybuilding.com)",
+     "url": "https://github.com/yuhonas/free-exercise-db",
+     "licence": "Unlicense deklarovaná, pôvod textov neistý"
+    },
     {
      "what": "exercise",
      "title": "free-exercise-db (štruktúrované polia, Unlicense)",
@@ -12158,6 +12590,12 @@
    },
    "sources": [
     {
+     "what": "technique",
+     "title": "free-exercise-db: inštrukcie datasetu, skrátene preložené do slovenčiny (pôvod textov nie je overený, pravdepodobne bodybuilding.com)",
+     "url": "https://github.com/yuhonas/free-exercise-db",
+     "licence": "Unlicense deklarovaná, pôvod textov neistý"
+    },
+    {
      "what": "exercise",
      "title": "free-exercise-db (štruktúrované polia, Unlicense)",
      "url": "https://github.com/yuhonas/free-exercise-db",
@@ -12347,6 +12785,12 @@
    },
    "sources": [
     {
+     "what": "technique",
+     "title": "free-exercise-db: inštrukcie datasetu, skrátene preložené do slovenčiny (pôvod textov nie je overený, pravdepodobne bodybuilding.com)",
+     "url": "https://github.com/yuhonas/free-exercise-db",
+     "licence": "Unlicense deklarovaná, pôvod textov neistý"
+    },
+    {
      "what": "exercise",
      "title": "free-exercise-db (štruktúrované polia, Unlicense)",
      "url": "https://github.com/yuhonas/free-exercise-db",
@@ -12440,6 +12884,12 @@
     "video": "https://www.youtube.com/results?search_query=Natural%20Glute%20Ham%20Raise%20technique"
    },
    "sources": [
+    {
+     "what": "technique",
+     "title": "free-exercise-db: inštrukcie datasetu, skrátene preložené do slovenčiny (pôvod textov nie je overený, pravdepodobne bodybuilding.com)",
+     "url": "https://github.com/yuhonas/free-exercise-db",
+     "licence": "Unlicense deklarovaná, pôvod textov neistý"
+    },
     {
      "what": "exercise",
      "title": "free-exercise-db (štruktúrované polia, Unlicense)",
@@ -12605,6 +13055,12 @@
    },
    "sources": [
     {
+     "what": "technique",
+     "title": "free-exercise-db: inštrukcie datasetu, skrátene preložené do slovenčiny (pôvod textov nie je overený, pravdepodobne bodybuilding.com)",
+     "url": "https://github.com/yuhonas/free-exercise-db",
+     "licence": "Unlicense deklarovaná, pôvod textov neistý"
+    },
+    {
      "what": "exercise",
      "title": "free-exercise-db (štruktúrované polia, Unlicense)",
      "url": "https://github.com/yuhonas/free-exercise-db",
@@ -12674,6 +13130,12 @@
     "video": "https://www.youtube.com/results?search_query=Leg%20Extensions%20technique"
    },
    "sources": [
+    {
+     "what": "technique",
+     "title": "free-exercise-db: inštrukcie datasetu, skrátene preložené do slovenčiny (pôvod textov nie je overený, pravdepodobne bodybuilding.com)",
+     "url": "https://github.com/yuhonas/free-exercise-db",
+     "licence": "Unlicense deklarovaná, pôvod textov neistý"
+    },
     {
      "what": "exercise",
      "title": "free-exercise-db (štruktúrované polia, Unlicense)",
@@ -12831,6 +13293,12 @@
    },
    "sources": [
     {
+     "what": "technique",
+     "title": "free-exercise-db: inštrukcie datasetu, skrátene preložené do slovenčiny (pôvod textov nie je overený, pravdepodobne bodybuilding.com)",
+     "url": "https://github.com/yuhonas/free-exercise-db",
+     "licence": "Unlicense deklarovaná, pôvod textov neistý"
+    },
+    {
      "what": "exercise",
      "title": "free-exercise-db (štruktúrované polia, Unlicense)",
      "url": "https://github.com/yuhonas/free-exercise-db",
@@ -12906,6 +13374,12 @@
    },
    "sources": [
     {
+     "what": "technique",
+     "title": "free-exercise-db: inštrukcie datasetu, skrátene preložené do slovenčiny (pôvod textov nie je overený, pravdepodobne bodybuilding.com)",
+     "url": "https://github.com/yuhonas/free-exercise-db",
+     "licence": "Unlicense deklarovaná, pôvod textov neistý"
+    },
+    {
      "what": "exercise",
      "title": "free-exercise-db (štruktúrované polia, Unlicense)",
      "url": "https://github.com/yuhonas/free-exercise-db",
@@ -12978,6 +13452,12 @@
     "video": "https://www.youtube.com/results?search_query=Calf%20Raises%20-%20With%20Bands%20technique"
    },
    "sources": [
+    {
+     "what": "technique",
+     "title": "free-exercise-db: inštrukcie datasetu, skrátene preložené do slovenčiny (pôvod textov nie je overený, pravdepodobne bodybuilding.com)",
+     "url": "https://github.com/yuhonas/free-exercise-db",
+     "licence": "Unlicense deklarovaná, pôvod textov neistý"
+    },
     {
      "what": "exercise",
      "title": "free-exercise-db (štruktúrované polia, Unlicense)",
@@ -13052,6 +13532,12 @@
    },
    "sources": [
     {
+     "what": "technique",
+     "title": "free-exercise-db: inštrukcie datasetu, skrátene preložené do slovenčiny (pôvod textov nie je overený, pravdepodobne bodybuilding.com)",
+     "url": "https://github.com/yuhonas/free-exercise-db",
+     "licence": "Unlicense deklarovaná, pôvod textov neistý"
+    },
+    {
      "what": "exercise",
      "title": "free-exercise-db (štruktúrované polia, Unlicense)",
      "url": "https://github.com/yuhonas/free-exercise-db",
@@ -13124,6 +13610,12 @@
     "video": "https://www.youtube.com/results?search_query=Seated%20Calf%20Raise%20technique"
    },
    "sources": [
+    {
+     "what": "technique",
+     "title": "free-exercise-db: inštrukcie datasetu, skrátene preložené do slovenčiny (pôvod textov nie je overený, pravdepodobne bodybuilding.com)",
+     "url": "https://github.com/yuhonas/free-exercise-db",
+     "licence": "Unlicense deklarovaná, pôvod textov neistý"
+    },
     {
      "what": "exercise",
      "title": "free-exercise-db (štruktúrované polia, Unlicense)",
@@ -13386,6 +13878,12 @@
    },
    "sources": [
     {
+     "what": "technique",
+     "title": "free-exercise-db: inštrukcie datasetu, skrátene preložené do slovenčiny (pôvod textov nie je overený, pravdepodobne bodybuilding.com)",
+     "url": "https://github.com/yuhonas/free-exercise-db",
+     "licence": "Unlicense deklarovaná, pôvod textov neistý"
+    },
+    {
      "what": "exercise",
      "title": "free-exercise-db (štruktúrované polia, Unlicense)",
      "url": "https://github.com/yuhonas/free-exercise-db",
@@ -13457,6 +13955,12 @@
     "video": "https://www.youtube.com/results?search_query=Monster%20Walk%20technique"
    },
    "sources": [
+    {
+     "what": "technique",
+     "title": "free-exercise-db: inštrukcie datasetu, skrátene preložené do slovenčiny (pôvod textov nie je overený, pravdepodobne bodybuilding.com)",
+     "url": "https://github.com/yuhonas/free-exercise-db",
+     "licence": "Unlicense deklarovaná, pôvod textov neistý"
+    },
     {
      "what": "exercise",
      "title": "free-exercise-db (štruktúrované polia, Unlicense)",
@@ -13530,6 +14034,12 @@
     "video": "https://www.youtube.com/results?search_query=Thigh%20Abductor%20technique"
    },
    "sources": [
+    {
+     "what": "technique",
+     "title": "free-exercise-db: inštrukcie datasetu, skrátene preložené do slovenčiny (pôvod textov nie je overený, pravdepodobne bodybuilding.com)",
+     "url": "https://github.com/yuhonas/free-exercise-db",
+     "licence": "Unlicense deklarovaná, pôvod textov neistý"
+    },
     {
      "what": "exercise",
      "title": "free-exercise-db (štruktúrované polia, Unlicense)",
@@ -13925,6 +14435,12 @@
    },
    "sources": [
     {
+     "what": "technique",
+     "title": "free-exercise-db: inštrukcie datasetu, skrátene preložené do slovenčiny (pôvod textov nie je overený, pravdepodobne bodybuilding.com)",
+     "url": "https://github.com/yuhonas/free-exercise-db",
+     "licence": "Unlicense deklarovaná, pôvod textov neistý"
+    },
+    {
      "what": "exercise",
      "title": "free-exercise-db (štruktúrované polia, Unlicense)",
      "url": "https://github.com/yuhonas/free-exercise-db",
@@ -14002,6 +14518,12 @@
     "video": "https://www.youtube.com/results?search_query=Bent%20Over%20Two-Dumbbell%20Row%20technique"
    },
    "sources": [
+    {
+     "what": "technique",
+     "title": "free-exercise-db: inštrukcie datasetu, skrátene preložené do slovenčiny (pôvod textov nie je overený, pravdepodobne bodybuilding.com)",
+     "url": "https://github.com/yuhonas/free-exercise-db",
+     "licence": "Unlicense deklarovaná, pôvod textov neistý"
+    },
     {
      "what": "exercise",
      "title": "free-exercise-db (štruktúrované polia, Unlicense)",
@@ -14098,6 +14620,12 @@
     "video": "https://www.youtube.com/results?search_query=Bent%20Over%20Two-Dumbbell%20Row%20With%20Palms%20In%20technique"
    },
    "sources": [
+    {
+     "what": "technique",
+     "title": "free-exercise-db: inštrukcie datasetu, skrátene preložené do slovenčiny (pôvod textov nie je overený, pravdepodobne bodybuilding.com)",
+     "url": "https://github.com/yuhonas/free-exercise-db",
+     "licence": "Unlicense deklarovaná, pôvod textov neistý"
+    },
     {
      "what": "exercise",
      "title": "free-exercise-db (štruktúrované polia, Unlicense)",
@@ -14215,6 +14743,12 @@
    },
    "sources": [
     {
+     "what": "technique",
+     "title": "free-exercise-db: inštrukcie datasetu, skrátene preložené do slovenčiny (pôvod textov nie je overený, pravdepodobne bodybuilding.com)",
+     "url": "https://github.com/yuhonas/free-exercise-db",
+     "licence": "Unlicense deklarovaná, pôvod textov neistý"
+    },
+    {
      "what": "exercise",
      "title": "free-exercise-db (štruktúrované polia, Unlicense)",
      "url": "https://github.com/yuhonas/free-exercise-db",
@@ -14259,10 +14793,11 @@
    "id": "one-arm-kettlebell-row",
    "sourceId": "One-Arm_Kettlebell_Row",
    "nameSk": "Jednoručné veslovanie v predklone bez opory",
-   "nameEn": "One-Arm Kettlebell Row",
+   "nameEn": "One-Arm Bent-Over Row (no support)",
    "aliases": [
     "veslovanie jednou rukou bez opory",
-    "One-Arm Bent-Over Row"
+    "One-Arm Bent-Over Row",
+    "One-Arm Kettlebell Row"
    ],
    "primaryMuscles": [
     "middle back"
@@ -14319,6 +14854,12 @@
     "video": "https://www.youtube.com/results?search_query=One-Arm%20Kettlebell%20Row%20technique"
    },
    "sources": [
+    {
+     "what": "technique",
+     "title": "free-exercise-db: inštrukcie datasetu, skrátene preložené do slovenčiny (pôvod textov nie je overený, pravdepodobne bodybuilding.com)",
+     "url": "https://github.com/yuhonas/free-exercise-db",
+     "licence": "Unlicense deklarovaná, pôvod textov neistý"
+    },
     {
      "what": "exercise",
      "title": "free-exercise-db (štruktúrované polia, Unlicense)",
@@ -14418,6 +14959,12 @@
    },
    "sources": [
     {
+     "what": "technique",
+     "title": "free-exercise-db: inštrukcie datasetu, skrátene preložené do slovenčiny (pôvod textov nie je overený, pravdepodobne bodybuilding.com)",
+     "url": "https://github.com/yuhonas/free-exercise-db",
+     "licence": "Unlicense deklarovaná, pôvod textov neistý"
+    },
+    {
      "what": "exercise",
      "title": "free-exercise-db (štruktúrované polia, Unlicense)",
      "url": "https://github.com/yuhonas/free-exercise-db",
@@ -14515,6 +15062,12 @@
    },
    "sources": [
     {
+     "what": "technique",
+     "title": "free-exercise-db: inštrukcie datasetu, skrátene preložené do slovenčiny (pôvod textov nie je overený, pravdepodobne bodybuilding.com)",
+     "url": "https://github.com/yuhonas/free-exercise-db",
+     "licence": "Unlicense deklarovaná, pôvod textov neistý"
+    },
+    {
      "what": "exercise",
      "title": "free-exercise-db (štruktúrované polia, Unlicense)",
      "url": "https://github.com/yuhonas/free-exercise-db",
@@ -14589,6 +15142,12 @@
     "video": "https://www.youtube.com/results?search_query=Bent%20Over%20Dumbbell%20Rear%20Delt%20Raise%20With%20Head%20On%20Bench%20technique"
    },
    "sources": [
+    {
+     "what": "technique",
+     "title": "free-exercise-db: inštrukcie datasetu, skrátene preložené do slovenčiny (pôvod textov nie je overený, pravdepodobne bodybuilding.com)",
+     "url": "https://github.com/yuhonas/free-exercise-db",
+     "licence": "Unlicense deklarovaná, pôvod textov neistý"
+    },
     {
      "what": "exercise",
      "title": "free-exercise-db (štruktúrované polia, Unlicense)",
@@ -14674,6 +15233,12 @@
    },
    "sources": [
     {
+     "what": "technique",
+     "title": "free-exercise-db: inštrukcie datasetu, skrátene preložené do slovenčiny (pôvod textov nie je overený, pravdepodobne bodybuilding.com)",
+     "url": "https://github.com/yuhonas/free-exercise-db",
+     "licence": "Unlicense deklarovaná, pôvod textov neistý"
+    },
+    {
      "what": "exercise",
      "title": "free-exercise-db (štruktúrované polia, Unlicense)",
      "url": "https://github.com/yuhonas/free-exercise-db",
@@ -14755,6 +15320,12 @@
     "video": "https://www.youtube.com/results?search_query=Dumbbell%20Shrug%20technique"
    },
    "sources": [
+    {
+     "what": "technique",
+     "title": "free-exercise-db: inštrukcie datasetu, skrátene preložené do slovenčiny (pôvod textov nie je overený, pravdepodobne bodybuilding.com)",
+     "url": "https://github.com/yuhonas/free-exercise-db",
+     "licence": "Unlicense deklarovaná, pôvod textov neistý"
+    },
     {
      "what": "exercise",
      "title": "free-exercise-db (štruktúrované polia, Unlicense)",
@@ -14846,6 +15417,12 @@
    },
    "sources": [
     {
+     "what": "technique",
+     "title": "free-exercise-db: inštrukcie datasetu, skrátene preložené do slovenčiny (pôvod textov nie je overený, pravdepodobne bodybuilding.com)",
+     "url": "https://github.com/yuhonas/free-exercise-db",
+     "licence": "Unlicense deklarovaná, pôvod textov neistý"
+    },
+    {
      "what": "exercise",
      "title": "free-exercise-db (štruktúrované polia, Unlicense)",
      "url": "https://github.com/yuhonas/free-exercise-db",
@@ -14915,6 +15492,12 @@
     "video": "https://www.youtube.com/results?search_query=Dumbbell%20One-Arm%20Upright%20Row%20technique"
    },
    "sources": [
+    {
+     "what": "technique",
+     "title": "free-exercise-db: inštrukcie datasetu, skrátene preložené do slovenčiny (pôvod textov nie je overený, pravdepodobne bodybuilding.com)",
+     "url": "https://github.com/yuhonas/free-exercise-db",
+     "licence": "Unlicense deklarovaná, pôvod textov neistý"
+    },
     {
      "what": "exercise",
      "title": "free-exercise-db (štruktúrované polia, Unlicense)",
@@ -14993,6 +15576,12 @@
     "video": "https://www.youtube.com/results?search_query=Dumbbell%20Bicep%20Curl%20technique"
    },
    "sources": [
+    {
+     "what": "technique",
+     "title": "free-exercise-db: inštrukcie datasetu, skrátene preložené do slovenčiny (pôvod textov nie je overený, pravdepodobne bodybuilding.com)",
+     "url": "https://github.com/yuhonas/free-exercise-db",
+     "licence": "Unlicense deklarovaná, pôvod textov neistý"
+    },
     {
      "what": "exercise",
      "title": "free-exercise-db (štruktúrované polia, Unlicense)",
@@ -15101,6 +15690,12 @@
    },
    "sources": [
     {
+     "what": "technique",
+     "title": "free-exercise-db: inštrukcie datasetu, skrátene preložené do slovenčiny (pôvod textov nie je overený, pravdepodobne bodybuilding.com)",
+     "url": "https://github.com/yuhonas/free-exercise-db",
+     "licence": "Unlicense deklarovaná, pôvod textov neistý"
+    },
+    {
      "what": "exercise",
      "title": "free-exercise-db (štruktúrované polia, Unlicense)",
      "url": "https://github.com/yuhonas/free-exercise-db",
@@ -15204,6 +15799,12 @@
    },
    "sources": [
     {
+     "what": "technique",
+     "title": "free-exercise-db: inštrukcie datasetu, skrátene preložené do slovenčiny (pôvod textov nie je overený, pravdepodobne bodybuilding.com)",
+     "url": "https://github.com/yuhonas/free-exercise-db",
+     "licence": "Unlicense deklarovaná, pôvod textov neistý"
+    },
+    {
      "what": "exercise",
      "title": "free-exercise-db (štruktúrované polia, Unlicense)",
      "url": "https://github.com/yuhonas/free-exercise-db",
@@ -15283,6 +15884,12 @@
    },
    "sources": [
     {
+     "what": "technique",
+     "title": "free-exercise-db: inštrukcie datasetu, skrátene preložené do slovenčiny (pôvod textov nie je overený, pravdepodobne bodybuilding.com)",
+     "url": "https://github.com/yuhonas/free-exercise-db",
+     "licence": "Unlicense deklarovaná, pôvod textov neistý"
+    },
+    {
      "what": "exercise",
      "title": "free-exercise-db (štruktúrované polia, Unlicense)",
      "url": "https://github.com/yuhonas/free-exercise-db",
@@ -15361,6 +15968,12 @@
     "video": "https://www.youtube.com/results?search_query=Zottman%20Curl%20technique"
    },
    "sources": [
+    {
+     "what": "technique",
+     "title": "free-exercise-db: inštrukcie datasetu, skrátene preložené do slovenčiny (pôvod textov nie je overený, pravdepodobne bodybuilding.com)",
+     "url": "https://github.com/yuhonas/free-exercise-db",
+     "licence": "Unlicense deklarovaná, pôvod textov neistý"
+    },
     {
      "what": "exercise",
      "title": "free-exercise-db (štruktúrované polia, Unlicense)",
@@ -15455,6 +16068,12 @@
     "video": "https://www.youtube.com/results?search_query=Seated%20Dumbbell%20Palms-Up%20Wrist%20Curl%20technique"
    },
    "sources": [
+    {
+     "what": "technique",
+     "title": "free-exercise-db: inštrukcie datasetu, skrátene preložené do slovenčiny (pôvod textov nie je overený, pravdepodobne bodybuilding.com)",
+     "url": "https://github.com/yuhonas/free-exercise-db",
+     "licence": "Unlicense deklarovaná, pôvod textov neistý"
+    },
     {
      "what": "exercise",
      "title": "free-exercise-db (štruktúrované polia, Unlicense)",
@@ -15568,6 +16187,12 @@
     "video": "https://www.youtube.com/results?search_query=Seated%20Dumbbell%20Palms-Down%20Wrist%20Curl%20technique"
    },
    "sources": [
+    {
+     "what": "technique",
+     "title": "free-exercise-db: inštrukcie datasetu, skrátene preložené do slovenčiny (pôvod textov nie je overený, pravdepodobne bodybuilding.com)",
+     "url": "https://github.com/yuhonas/free-exercise-db",
+     "licence": "Unlicense deklarovaná, pôvod textov neistý"
+    },
     {
      "what": "exercise",
      "title": "free-exercise-db (štruktúrované polia, Unlicense)",
@@ -15930,6 +16555,12 @@
    },
    "sources": [
     {
+     "what": "technique",
+     "title": "free-exercise-db: inštrukcie datasetu, skrátene preložené do slovenčiny (pôvod textov nie je overený, pravdepodobne bodybuilding.com)",
+     "url": "https://github.com/yuhonas/free-exercise-db",
+     "licence": "Unlicense deklarovaná, pôvod textov neistý"
+    },
+    {
      "what": "exercise",
      "title": "free-exercise-db (štruktúrované polia, Unlicense)",
      "url": "https://github.com/yuhonas/free-exercise-db",
@@ -15998,6 +16629,12 @@
     "video": "https://www.youtube.com/results?search_query=Isometric%20Neck%20Exercise%20-%20Sides%20technique"
    },
    "sources": [
+    {
+     "what": "technique",
+     "title": "free-exercise-db: inštrukcie datasetu, skrátene preložené do slovenčiny (pôvod textov nie je overený, pravdepodobne bodybuilding.com)",
+     "url": "https://github.com/yuhonas/free-exercise-db",
+     "licence": "Unlicense deklarovaná, pôvod textov neistý"
+    },
     {
      "what": "exercise",
      "title": "free-exercise-db (štruktúrované polia, Unlicense)",
@@ -16071,6 +16708,12 @@
     "video": "https://www.youtube.com/results?search_query=Scapular%20Pull-Up%20technique"
    },
    "sources": [
+    {
+     "what": "technique",
+     "title": "free-exercise-db: inštrukcie datasetu, skrátene preložené do slovenčiny (pôvod textov nie je overený, pravdepodobne bodybuilding.com)",
+     "url": "https://github.com/yuhonas/free-exercise-db",
+     "licence": "Unlicense deklarovaná, pôvod textov neistý"
+    },
     {
      "what": "exercise",
      "title": "free-exercise-db (štruktúrované polia, Unlicense)",
@@ -16158,6 +16801,12 @@
     "video": "https://www.youtube.com/results?search_query=Band%20Assisted%20Pull-Up%20technique"
    },
    "sources": [
+    {
+     "what": "technique",
+     "title": "free-exercise-db: inštrukcie datasetu, skrátene preložené do slovenčiny (pôvod textov nie je overený, pravdepodobne bodybuilding.com)",
+     "url": "https://github.com/yuhonas/free-exercise-db",
+     "licence": "Unlicense deklarovaná, pôvod textov neistý"
+    },
     {
      "what": "exercise",
      "title": "free-exercise-db (štruktúrované polia, Unlicense)",
@@ -16379,6 +17028,12 @@
    },
    "sources": [
     {
+     "what": "technique",
+     "title": "free-exercise-db: inštrukcie datasetu, skrátene preložené do slovenčiny (pôvod textov nie je overený, pravdepodobne bodybuilding.com)",
+     "url": "https://github.com/yuhonas/free-exercise-db",
+     "licence": "Unlicense deklarovaná, pôvod textov neistý"
+    },
+    {
      "what": "exercise",
      "title": "free-exercise-db (štruktúrované polia, Unlicense)",
      "url": "https://github.com/yuhonas/free-exercise-db",
@@ -16507,6 +17162,12 @@
    },
    "sources": [
     {
+     "what": "technique",
+     "title": "free-exercise-db: inštrukcie datasetu, skrátene preložené do slovenčiny (pôvod textov nie je overený, pravdepodobne bodybuilding.com)",
+     "url": "https://github.com/yuhonas/free-exercise-db",
+     "licence": "Unlicense deklarovaná, pôvod textov neistý"
+    },
+    {
      "what": "exercise",
      "title": "free-exercise-db (štruktúrované polia, Unlicense)",
      "url": "https://github.com/yuhonas/free-exercise-db",
@@ -16629,6 +17290,12 @@
    },
    "sources": [
     {
+     "what": "technique",
+     "title": "free-exercise-db: inštrukcie datasetu, skrátene preložené do slovenčiny (pôvod textov nie je overený, pravdepodobne bodybuilding.com)",
+     "url": "https://github.com/yuhonas/free-exercise-db",
+     "licence": "Unlicense deklarovaná, pôvod textov neistý"
+    },
+    {
      "what": "exercise",
      "title": "free-exercise-db (štruktúrované polia, Unlicense)",
      "url": "https://github.com/yuhonas/free-exercise-db",
@@ -16737,6 +17404,12 @@
     "video": "https://www.youtube.com/results?search_query=Weighted%20Pull%20Ups%20technique"
    },
    "sources": [
+    {
+     "what": "technique",
+     "title": "free-exercise-db: inštrukcie datasetu, skrátene preložené do slovenčiny (pôvod textov nie je overený, pravdepodobne bodybuilding.com)",
+     "url": "https://github.com/yuhonas/free-exercise-db",
+     "licence": "Unlicense deklarovaná, pôvod textov neistý"
+    },
     {
      "what": "exercise",
      "title": "free-exercise-db (štruktúrované polia, Unlicense)",
@@ -17021,6 +17694,12 @@
    },
    "sources": [
     {
+     "what": "technique",
+     "title": "free-exercise-db: inštrukcie datasetu, skrátene preložené do slovenčiny (pôvod textov nie je overený, pravdepodobne bodybuilding.com)",
+     "url": "https://github.com/yuhonas/free-exercise-db",
+     "licence": "Unlicense deklarovaná, pôvod textov neistý"
+    },
+    {
      "what": "exercise",
      "title": "free-exercise-db (štruktúrované polia, Unlicense)",
      "url": "https://github.com/yuhonas/free-exercise-db",
@@ -17103,6 +17782,12 @@
     "video": "https://www.youtube.com/results?search_query=Inverted%20Row%20with%20Straps%20technique"
    },
    "sources": [
+    {
+     "what": "technique",
+     "title": "free-exercise-db: inštrukcie datasetu, skrátene preložené do slovenčiny (pôvod textov nie je overený, pravdepodobne bodybuilding.com)",
+     "url": "https://github.com/yuhonas/free-exercise-db",
+     "licence": "Unlicense deklarovaná, pôvod textov neistý"
+    },
     {
      "what": "exercise",
      "title": "free-exercise-db (štruktúrované polia, Unlicense)",
@@ -17187,6 +17872,12 @@
     "video": "https://www.youtube.com/results?search_query=Dumbbell%20Incline%20Row%20technique"
    },
    "sources": [
+    {
+     "what": "technique",
+     "title": "free-exercise-db: inštrukcie datasetu, skrátene preložené do slovenčiny (pôvod textov nie je overený, pravdepodobne bodybuilding.com)",
+     "url": "https://github.com/yuhonas/free-exercise-db",
+     "licence": "Unlicense deklarovaná, pôvod textov neistý"
+    },
     {
      "what": "exercise",
      "title": "free-exercise-db (štruktúrované polia, Unlicense)",
@@ -17279,6 +17970,12 @@
    },
    "sources": [
     {
+     "what": "technique",
+     "title": "free-exercise-db: inštrukcie datasetu, skrátene preložené do slovenčiny (pôvod textov nie je overený, pravdepodobne bodybuilding.com)",
+     "url": "https://github.com/yuhonas/free-exercise-db",
+     "licence": "Unlicense deklarovaná, pôvod textov neistý"
+    },
+    {
      "what": "exercise",
      "title": "free-exercise-db (štruktúrované polia, Unlicense)",
      "url": "https://github.com/yuhonas/free-exercise-db",
@@ -17348,6 +18045,12 @@
     "video": "https://www.youtube.com/results?search_query=Band%20Pull%20Apart%20technique"
    },
    "sources": [
+    {
+     "what": "technique",
+     "title": "free-exercise-db: inštrukcie datasetu, skrátene preložené do slovenčiny (pôvod textov nie je overený, pravdepodobne bodybuilding.com)",
+     "url": "https://github.com/yuhonas/free-exercise-db",
+     "licence": "Unlicense deklarovaná, pôvod textov neistý"
+    },
     {
      "what": "exercise",
      "title": "free-exercise-db (štruktúrované polia, Unlicense)",
@@ -17429,6 +18132,12 @@
    },
    "sources": [
     {
+     "what": "technique",
+     "title": "free-exercise-db: inštrukcie datasetu, skrátene preložené do slovenčiny (pôvod textov nie je overený, pravdepodobne bodybuilding.com)",
+     "url": "https://github.com/yuhonas/free-exercise-db",
+     "licence": "Unlicense deklarovaná, pôvod textov neistý"
+    },
+    {
      "what": "exercise",
      "title": "free-exercise-db (štruktúrované polia, Unlicense)",
      "url": "https://github.com/yuhonas/free-exercise-db",
@@ -17506,6 +18215,12 @@
     "video": "https://www.youtube.com/results?search_query=Dumbbell%20Lying%20Rear%20Lateral%20Raise%20technique"
    },
    "sources": [
+    {
+     "what": "technique",
+     "title": "free-exercise-db: inštrukcie datasetu, skrátene preložené do slovenčiny (pôvod textov nie je overený, pravdepodobne bodybuilding.com)",
+     "url": "https://github.com/yuhonas/free-exercise-db",
+     "licence": "Unlicense deklarovaná, pôvod textov neistý"
+    },
     {
      "what": "exercise",
      "title": "free-exercise-db (štruktúrované polia, Unlicense)",
@@ -17778,6 +18493,12 @@
    },
    "sources": [
     {
+     "what": "technique",
+     "title": "free-exercise-db: inštrukcie datasetu, skrátene preložené do slovenčiny (pôvod textov nie je overený, pravdepodobne bodybuilding.com)",
+     "url": "https://github.com/yuhonas/free-exercise-db",
+     "licence": "Unlicense deklarovaná, pôvod textov neistý"
+    },
+    {
      "what": "exercise",
      "title": "free-exercise-db (štruktúrované polia, Unlicense)",
      "url": "https://github.com/yuhonas/free-exercise-db",
@@ -17854,6 +18575,12 @@
     "video": "https://www.youtube.com/results?search_query=Dumbbell%20Prone%20Incline%20Curl%20technique"
    },
    "sources": [
+    {
+     "what": "technique",
+     "title": "free-exercise-db: inštrukcie datasetu, skrátene preložené do slovenčiny (pôvod textov nie je overený, pravdepodobne bodybuilding.com)",
+     "url": "https://github.com/yuhonas/free-exercise-db",
+     "licence": "Unlicense deklarovaná, pôvod textov neistý"
+    },
     {
      "what": "exercise",
      "title": "free-exercise-db (štruktúrované polia, Unlicense)",
@@ -18159,6 +18886,12 @@
    },
    "sources": [
     {
+     "what": "technique",
+     "title": "free-exercise-db: inštrukcie datasetu, skrátene preložené do slovenčiny (pôvod textov nie je overený, pravdepodobne bodybuilding.com)",
+     "url": "https://github.com/yuhonas/free-exercise-db",
+     "licence": "Unlicense deklarovaná, pôvod textov neistý"
+    },
+    {
      "what": "exercise",
      "title": "free-exercise-db (štruktúrované polia, Unlicense)",
      "url": "https://github.com/yuhonas/free-exercise-db",
@@ -18266,6 +18999,12 @@
     "video": "https://www.youtube.com/results?search_query=Underhand%20Cable%20Pulldowns%20technique"
    },
    "sources": [
+    {
+     "what": "technique",
+     "title": "free-exercise-db: inštrukcie datasetu, skrátene preložené do slovenčiny (pôvod textov nie je overený, pravdepodobne bodybuilding.com)",
+     "url": "https://github.com/yuhonas/free-exercise-db",
+     "licence": "Unlicense deklarovaná, pôvod textov neistý"
+    },
     {
      "what": "exercise",
      "title": "free-exercise-db (štruktúrované polia, Unlicense)",
@@ -18375,6 +19114,12 @@
     "video": "https://www.youtube.com/results?search_query=V-Bar%20Pulldown%20technique"
    },
    "sources": [
+    {
+     "what": "technique",
+     "title": "free-exercise-db: inštrukcie datasetu, skrátene preložené do slovenčiny (pôvod textov nie je overený, pravdepodobne bodybuilding.com)",
+     "url": "https://github.com/yuhonas/free-exercise-db",
+     "licence": "Unlicense deklarovaná, pôvod textov neistý"
+    },
     {
      "what": "exercise",
      "title": "free-exercise-db (štruktúrované polia, Unlicense)",
@@ -18587,6 +19332,12 @@
    },
    "sources": [
     {
+     "what": "technique",
+     "title": "free-exercise-db: inštrukcie datasetu, skrátene preložené do slovenčiny (pôvod textov nie je overený, pravdepodobne bodybuilding.com)",
+     "url": "https://github.com/yuhonas/free-exercise-db",
+     "licence": "Unlicense deklarovaná, pôvod textov neistý"
+    },
+    {
      "what": "exercise",
      "title": "free-exercise-db (štruktúrované polia, Unlicense)",
      "url": "https://github.com/yuhonas/free-exercise-db",
@@ -18681,6 +19432,12 @@
     "video": "https://www.youtube.com/results?search_query=Bent%20Over%20Barbell%20Row%20technique"
    },
    "sources": [
+    {
+     "what": "technique",
+     "title": "free-exercise-db: inštrukcie datasetu, skrátene preložené do slovenčiny (pôvod textov nie je overený, pravdepodobne bodybuilding.com)",
+     "url": "https://github.com/yuhonas/free-exercise-db",
+     "licence": "Unlicense deklarovaná, pôvod textov neistý"
+    },
     {
      "what": "exercise",
      "title": "free-exercise-db (štruktúrované polia, Unlicense)",
@@ -18783,6 +19540,12 @@
    },
    "sources": [
     {
+     "what": "technique",
+     "title": "free-exercise-db: inštrukcie datasetu, skrátene preložené do slovenčiny (pôvod textov nie je overený, pravdepodobne bodybuilding.com)",
+     "url": "https://github.com/yuhonas/free-exercise-db",
+     "licence": "Unlicense deklarovaná, pôvod textov neistý"
+    },
+    {
      "what": "exercise",
      "title": "free-exercise-db (štruktúrované polia, Unlicense)",
      "url": "https://github.com/yuhonas/free-exercise-db",
@@ -18869,6 +19632,12 @@
     "video": "https://www.youtube.com/results?search_query=Inverted%20Row%20technique"
    },
    "sources": [
+    {
+     "what": "technique",
+     "title": "free-exercise-db: inštrukcie datasetu, skrátene preložené do slovenčiny (pôvod textov nie je overený, pravdepodobne bodybuilding.com)",
+     "url": "https://github.com/yuhonas/free-exercise-db",
+     "licence": "Unlicense deklarovaná, pôvod textov neistý"
+    },
     {
      "what": "exercise",
      "title": "free-exercise-db (štruktúrované polia, Unlicense)",
@@ -18958,6 +19727,12 @@
    },
    "sources": [
     {
+     "what": "technique",
+     "title": "free-exercise-db: inštrukcie datasetu, skrátene preložené do slovenčiny (pôvod textov nie je overený, pravdepodobne bodybuilding.com)",
+     "url": "https://github.com/yuhonas/free-exercise-db",
+     "licence": "Unlicense deklarovaná, pôvod textov neistý"
+    },
+    {
      "what": "exercise",
      "title": "free-exercise-db (štruktúrované polia, Unlicense)",
      "url": "https://github.com/yuhonas/free-exercise-db",
@@ -19029,6 +19804,12 @@
     "video": "https://www.youtube.com/results?search_query=Straight-Arm%20Pulldown%20technique"
    },
    "sources": [
+    {
+     "what": "technique",
+     "title": "free-exercise-db: inštrukcie datasetu, skrátene preložené do slovenčiny (pôvod textov nie je overený, pravdepodobne bodybuilding.com)",
+     "url": "https://github.com/yuhonas/free-exercise-db",
+     "licence": "Unlicense deklarovaná, pôvod textov neistý"
+    },
     {
      "what": "exercise",
      "title": "free-exercise-db (štruktúrované polia, Unlicense)",
@@ -19277,6 +20058,12 @@
    },
    "sources": [
     {
+     "what": "technique",
+     "title": "free-exercise-db: inštrukcie datasetu, skrátene preložené do slovenčiny (pôvod textov nie je overený, pravdepodobne bodybuilding.com)",
+     "url": "https://github.com/yuhonas/free-exercise-db",
+     "licence": "Unlicense deklarovaná, pôvod textov neistý"
+    },
+    {
      "what": "exercise",
      "title": "free-exercise-db (štruktúrované polia, Unlicense)",
      "url": "https://github.com/yuhonas/free-exercise-db",
@@ -19354,6 +20141,12 @@
    },
    "sources": [
     {
+     "what": "technique",
+     "title": "free-exercise-db: inštrukcie datasetu, skrátene preložené do slovenčiny (pôvod textov nie je overený, pravdepodobne bodybuilding.com)",
+     "url": "https://github.com/yuhonas/free-exercise-db",
+     "licence": "Unlicense deklarovaná, pôvod textov neistý"
+    },
+    {
      "what": "exercise",
      "title": "free-exercise-db (štruktúrované polia, Unlicense)",
      "url": "https://github.com/yuhonas/free-exercise-db",
@@ -19421,6 +20214,12 @@
     "video": "https://www.youtube.com/results?search_query=Cable%20Shrugs%20technique"
    },
    "sources": [
+    {
+     "what": "technique",
+     "title": "free-exercise-db: inštrukcie datasetu, skrátene preložené do slovenčiny (pôvod textov nie je overený, pravdepodobne bodybuilding.com)",
+     "url": "https://github.com/yuhonas/free-exercise-db",
+     "licence": "Unlicense deklarovaná, pôvod textov neistý"
+    },
     {
      "what": "exercise",
      "title": "free-exercise-db (štruktúrované polia, Unlicense)",
@@ -19496,6 +20295,12 @@
    },
    "sources": [
     {
+     "what": "technique",
+     "title": "free-exercise-db: inštrukcie datasetu, skrátene preložené do slovenčiny (pôvod textov nie je overený, pravdepodobne bodybuilding.com)",
+     "url": "https://github.com/yuhonas/free-exercise-db",
+     "licence": "Unlicense deklarovaná, pôvod textov neistý"
+    },
+    {
      "what": "exercise",
      "title": "free-exercise-db (štruktúrované polia, Unlicense)",
      "url": "https://github.com/yuhonas/free-exercise-db",
@@ -19564,6 +20369,12 @@
     "video": "https://www.youtube.com/results?search_query=Upright%20Cable%20Row%20technique"
    },
    "sources": [
+    {
+     "what": "technique",
+     "title": "free-exercise-db: inštrukcie datasetu, skrátene preložené do slovenčiny (pôvod textov nie je overený, pravdepodobne bodybuilding.com)",
+     "url": "https://github.com/yuhonas/free-exercise-db",
+     "licence": "Unlicense deklarovaná, pôvod textov neistý"
+    },
     {
      "what": "exercise",
      "title": "free-exercise-db (štruktúrované polia, Unlicense)",
@@ -19639,6 +20450,12 @@
     "video": "https://www.youtube.com/results?search_query=Barbell%20Curl%20technique"
    },
    "sources": [
+    {
+     "what": "technique",
+     "title": "free-exercise-db: inštrukcie datasetu, skrátene preložené do slovenčiny (pôvod textov nie je overený, pravdepodobne bodybuilding.com)",
+     "url": "https://github.com/yuhonas/free-exercise-db",
+     "licence": "Unlicense deklarovaná, pôvod textov neistý"
+    },
     {
      "what": "exercise",
      "title": "free-exercise-db (štruktúrované polia, Unlicense)",
@@ -19732,6 +20549,12 @@
    },
    "sources": [
     {
+     "what": "technique",
+     "title": "free-exercise-db: inštrukcie datasetu, skrátene preložené do slovenčiny (pôvod textov nie je overený, pravdepodobne bodybuilding.com)",
+     "url": "https://github.com/yuhonas/free-exercise-db",
+     "licence": "Unlicense deklarovaná, pôvod textov neistý"
+    },
+    {
      "what": "exercise",
      "title": "free-exercise-db (štruktúrované polia, Unlicense)",
      "url": "https://github.com/yuhonas/free-exercise-db",
@@ -19816,6 +20639,12 @@
    },
    "sources": [
     {
+     "what": "technique",
+     "title": "free-exercise-db: inštrukcie datasetu, skrátene preložené do slovenčiny (pôvod textov nie je overený, pravdepodobne bodybuilding.com)",
+     "url": "https://github.com/yuhonas/free-exercise-db",
+     "licence": "Unlicense deklarovaná, pôvod textov neistý"
+    },
+    {
      "what": "exercise",
      "title": "free-exercise-db (štruktúrované polia, Unlicense)",
      "url": "https://github.com/yuhonas/free-exercise-db",
@@ -19891,6 +20720,12 @@
     "video": "https://www.youtube.com/results?search_query=Standing%20Biceps%20Cable%20Curl%20technique"
    },
    "sources": [
+    {
+     "what": "technique",
+     "title": "free-exercise-db: inštrukcie datasetu, skrátene preložené do slovenčiny (pôvod textov nie je overený, pravdepodobne bodybuilding.com)",
+     "url": "https://github.com/yuhonas/free-exercise-db",
+     "licence": "Unlicense deklarovaná, pôvod textov neistý"
+    },
     {
      "what": "exercise",
      "title": "free-exercise-db (štruktúrované polia, Unlicense)",
@@ -19979,6 +20814,12 @@
     "video": "https://www.youtube.com/results?search_query=Palms-Up%20Barbell%20Wrist%20Curl%20Over%20A%20Bench%20technique"
    },
    "sources": [
+    {
+     "what": "technique",
+     "title": "free-exercise-db: inštrukcie datasetu, skrátene preložené do slovenčiny (pôvod textov nie je overený, pravdepodobne bodybuilding.com)",
+     "url": "https://github.com/yuhonas/free-exercise-db",
+     "licence": "Unlicense deklarovaná, pôvod textov neistý"
+    },
     {
      "what": "exercise",
      "title": "free-exercise-db (štruktúrované polia, Unlicense)",
@@ -20087,6 +20928,12 @@
    },
    "sources": [
     {
+     "what": "technique",
+     "title": "free-exercise-db: inštrukcie datasetu, skrátene preložené do slovenčiny (pôvod textov nie je overený, pravdepodobne bodybuilding.com)",
+     "url": "https://github.com/yuhonas/free-exercise-db",
+     "licence": "Unlicense deklarovaná, pôvod textov neistý"
+    },
+    {
      "what": "exercise",
      "title": "free-exercise-db (štruktúrované polia, Unlicense)",
      "url": "https://github.com/yuhonas/free-exercise-db",
@@ -20182,6 +21029,12 @@
    },
    "sources": [
     {
+     "what": "technique",
+     "title": "free-exercise-db: inštrukcie datasetu, skrátene preložené do slovenčiny (pôvod textov nie je overený, pravdepodobne bodybuilding.com)",
+     "url": "https://github.com/yuhonas/free-exercise-db",
+     "licence": "Unlicense deklarovaná, pôvod textov neistý"
+    },
+    {
      "what": "exercise",
      "title": "free-exercise-db (štruktúrované polia, Unlicense)",
      "url": "https://github.com/yuhonas/free-exercise-db",
@@ -20250,6 +21103,12 @@
     "video": "https://www.youtube.com/results?search_query=Lying%20Face%20Up%20Plate%20Neck%20Resistance%20technique"
    },
    "sources": [
+    {
+     "what": "technique",
+     "title": "free-exercise-db: inštrukcie datasetu, skrátene preložené do slovenčiny (pôvod textov nie je overený, pravdepodobne bodybuilding.com)",
+     "url": "https://github.com/yuhonas/free-exercise-db",
+     "licence": "Unlicense deklarovaná, pôvod textov neistý"
+    },
     {
      "what": "exercise",
      "title": "free-exercise-db (štruktúrované polia, Unlicense)",
@@ -20489,10 +21348,14 @@
    "equipment": {
     "required": [
      "bodyweight",
-     "pushup_handles",
      "elevated_surface"
     ],
     "alternatives": [
+     [
+      "bodyweight",
+      "pushup_handles",
+      "elevated_surface"
+     ],
      [
       "bodyweight",
       "smith_machine"
@@ -20548,6 +21411,12 @@
     "video": "https://www.youtube.com/results?search_query=Incline%20Push-Up%20technique"
    },
    "sources": [
+    {
+     "what": "technique",
+     "title": "free-exercise-db: inštrukcie datasetu, skrátene preložené do slovenčiny (pôvod textov nie je overený, pravdepodobne bodybuilding.com)",
+     "url": "https://github.com/yuhonas/free-exercise-db",
+     "licence": "Unlicense deklarovaná, pôvod textov neistý"
+    },
     {
      "what": "exercise",
      "title": "free-exercise-db (štruktúrované polia, Unlicense)",
@@ -20626,13 +21495,12 @@
    "tier": "home",
    "equipment": {
     "required": [
-     "bodyweight",
-     "pushup_handles"
+     "bodyweight"
     ],
     "alternatives": [
      [
       "bodyweight",
-      "dumbbells"
+      "pushup_handles"
      ]
     ]
    },
@@ -20775,13 +21643,12 @@
    "equipment": {
     "required": [
      "bodyweight",
-     "pushup_handles",
      "elevated_surface"
     ],
     "alternatives": [
      [
       "bodyweight",
-      "dumbbells",
+      "pushup_handles",
       "elevated_surface"
      ]
     ]
@@ -20922,12 +21789,7 @@
      "bodyweight",
      "pushup_handles"
     ],
-    "alternatives": [
-     [
-      "bodyweight",
-      "dumbbells"
-     ]
-    ]
+    "alternatives": []
    },
    "difficulty": "intermediate",
    "unilateral": false,
@@ -20954,7 +21816,7 @@
    ],
    "pelvisNote": null,
    "technique": [
-    "Podpery (alebo jednoručky) polož o niečo širšie ako ramená a odkroč nohami dozadu do rovnej línie tela.",
+    "Podpery polož o niečo širšie ako ramená a odkroč nohami dozadu do rovnej línie tela.",
     "Spevni brucho, zadok a stehná, lopatky stiahni dole a dozadu.",
     "Pokrč lakte, nadlaktia drž bližšie pri tele a spusti hrudník medzi podpery pod úroveň rukovätí; zápästia ostávajú rovné.",
     "Vytlač sa späť do vystretých paží. Hĺbku pridávaj postupne a hrudník nenúť až k zemi."
@@ -21361,6 +22223,12 @@
    },
    "sources": [
     {
+     "what": "technique",
+     "title": "free-exercise-db: inštrukcie datasetu, skrátene preložené do slovenčiny (pôvod textov nie je overený, pravdepodobne bodybuilding.com)",
+     "url": "https://github.com/yuhonas/free-exercise-db",
+     "licence": "Unlicense deklarovaná, pôvod textov neistý"
+    },
+    {
      "what": "exercise",
      "title": "free-exercise-db (štruktúrované polia, Unlicense)",
      "url": "https://github.com/yuhonas/free-exercise-db",
@@ -21426,13 +22294,12 @@
    "tier": "home",
    "equipment": {
     "required": [
-     "bodyweight",
-     "pushup_handles"
+     "bodyweight"
     ],
     "alternatives": [
      [
       "bodyweight",
-      "dumbbells"
+      "pushup_handles"
      ]
     ]
    },
@@ -21485,6 +22352,12 @@
     "video": "https://www.youtube.com/results?search_query=Push-Up%20Wide%20technique"
    },
    "sources": [
+    {
+     "what": "technique",
+     "title": "free-exercise-db: inštrukcie datasetu, skrátene preložené do slovenčiny (pôvod textov nie je overený, pravdepodobne bodybuilding.com)",
+     "url": "https://github.com/yuhonas/free-exercise-db",
+     "licence": "Unlicense deklarovaná, pôvod textov neistý"
+    },
     {
      "what": "exercise",
      "title": "free-exercise-db (štruktúrované polia, Unlicense)",
@@ -21613,6 +22486,12 @@
    },
    "sources": [
     {
+     "what": "technique",
+     "title": "free-exercise-db: inštrukcie datasetu, skrátene preložené do slovenčiny (pôvod textov nie je overený, pravdepodobne bodybuilding.com)",
+     "url": "https://github.com/yuhonas/free-exercise-db",
+     "licence": "Unlicense deklarovaná, pôvod textov neistý"
+    },
+    {
      "what": "exercise",
      "title": "free-exercise-db (štruktúrované polia, Unlicense)",
      "url": "https://github.com/yuhonas/free-exercise-db",
@@ -21668,13 +22547,12 @@
    "tier": "home",
    "equipment": {
     "required": [
-     "bodyweight",
-     "pushup_handles"
+     "bodyweight"
     ],
     "alternatives": [
      [
       "bodyweight",
-      "dumbbells"
+      "pushup_handles"
      ]
     ]
    },
@@ -21726,6 +22604,12 @@
     "video": "https://www.youtube.com/results?search_query=Push-Ups%20-%20Close%20Triceps%20Position%20technique"
    },
    "sources": [
+    {
+     "what": "technique",
+     "title": "free-exercise-db: inštrukcie datasetu, skrátene preložené do slovenčiny (pôvod textov nie je overený, pravdepodobne bodybuilding.com)",
+     "url": "https://github.com/yuhonas/free-exercise-db",
+     "licence": "Unlicense deklarovaná, pôvod textov neistý"
+    },
     {
      "what": "exercise",
      "title": "free-exercise-db (štruktúrované polia, Unlicense)",
@@ -22088,6 +22972,12 @@
    },
    "sources": [
     {
+     "what": "technique",
+     "title": "free-exercise-db: inštrukcie datasetu, skrátene preložené do slovenčiny (pôvod textov nie je overený, pravdepodobne bodybuilding.com)",
+     "url": "https://github.com/yuhonas/free-exercise-db",
+     "licence": "Unlicense deklarovaná, pôvod textov neistý"
+    },
+    {
      "what": "exercise",
      "title": "free-exercise-db (štruktúrované polia, Unlicense)",
      "url": "https://github.com/yuhonas/free-exercise-db",
@@ -22185,6 +23075,12 @@
     "video": "https://www.youtube.com/results?search_query=Dumbbell%20Floor%20Press%20technique"
    },
    "sources": [
+    {
+     "what": "technique",
+     "title": "free-exercise-db: inštrukcie datasetu, skrátene preložené do slovenčiny (pôvod textov nie je overený, pravdepodobne bodybuilding.com)",
+     "url": "https://github.com/yuhonas/free-exercise-db",
+     "licence": "Unlicense deklarovaná, pôvod textov neistý"
+    },
     {
      "what": "exercise",
      "title": "free-exercise-db (štruktúrované polia, Unlicense)",
@@ -22396,6 +23292,12 @@
    },
    "sources": [
     {
+     "what": "technique",
+     "title": "free-exercise-db: inštrukcie datasetu, skrátene preložené do slovenčiny (pôvod textov nie je overený, pravdepodobne bodybuilding.com)",
+     "url": "https://github.com/yuhonas/free-exercise-db",
+     "licence": "Unlicense deklarovaná, pôvod textov neistý"
+    },
+    {
      "what": "exercise",
      "title": "free-exercise-db (štruktúrované polia, Unlicense)",
      "url": "https://github.com/yuhonas/free-exercise-db",
@@ -22513,6 +23415,12 @@
    },
    "sources": [
     {
+     "what": "technique",
+     "title": "free-exercise-db: inštrukcie datasetu, skrátene preložené do slovenčiny (pôvod textov nie je overený, pravdepodobne bodybuilding.com)",
+     "url": "https://github.com/yuhonas/free-exercise-db",
+     "licence": "Unlicense deklarovaná, pôvod textov neistý"
+    },
+    {
      "what": "exercise",
      "title": "free-exercise-db (štruktúrované polia, Unlicense)",
      "url": "https://github.com/yuhonas/free-exercise-db",
@@ -22625,6 +23533,12 @@
     "video": "https://www.youtube.com/results?search_query=Bench%20Press%20-%20With%20Bands%20technique"
    },
    "sources": [
+    {
+     "what": "technique",
+     "title": "free-exercise-db: inštrukcie datasetu, skrátene preložené do slovenčiny (pôvod textov nie je overený, pravdepodobne bodybuilding.com)",
+     "url": "https://github.com/yuhonas/free-exercise-db",
+     "licence": "Unlicense deklarovaná, pôvod textov neistý"
+    },
     {
      "what": "exercise",
      "title": "free-exercise-db (štruktúrované polia, Unlicense)",
@@ -22881,6 +23795,12 @@
    },
    "sources": [
     {
+     "what": "technique",
+     "title": "free-exercise-db: inštrukcie datasetu, skrátene preložené do slovenčiny (pôvod textov nie je overený, pravdepodobne bodybuilding.com)",
+     "url": "https://github.com/yuhonas/free-exercise-db",
+     "licence": "Unlicense deklarovaná, pôvod textov neistý"
+    },
+    {
      "what": "exercise",
      "title": "free-exercise-db (štruktúrované polia, Unlicense)",
      "url": "https://github.com/yuhonas/free-exercise-db",
@@ -23086,6 +24006,12 @@
     "video": "https://www.youtube.com/results?search_query=Leverage%20Incline%20Chest%20Press%20technique"
    },
    "sources": [
+    {
+     "what": "technique",
+     "title": "free-exercise-db: inštrukcie datasetu, skrátene preložené do slovenčiny (pôvod textov nie je overený, pravdepodobne bodybuilding.com)",
+     "url": "https://github.com/yuhonas/free-exercise-db",
+     "licence": "Unlicense deklarovaná, pôvod textov neistý"
+    },
     {
      "what": "exercise",
      "title": "free-exercise-db (štruktúrované polia, Unlicense)",
@@ -23305,6 +24231,12 @@
    },
    "sources": [
     {
+     "what": "technique",
+     "title": "free-exercise-db: inštrukcie datasetu, skrátene preložené do slovenčiny (pôvod textov nie je overený, pravdepodobne bodybuilding.com)",
+     "url": "https://github.com/yuhonas/free-exercise-db",
+     "licence": "Unlicense deklarovaná, pôvod textov neistý"
+    },
+    {
      "what": "exercise",
      "title": "free-exercise-db (štruktúrované polia, Unlicense)",
      "url": "https://github.com/yuhonas/free-exercise-db",
@@ -23401,6 +24333,12 @@
     "video": "https://www.youtube.com/results?search_query=Standing%20Cable%20Chest%20Press%20technique"
    },
    "sources": [
+    {
+     "what": "technique",
+     "title": "free-exercise-db: inštrukcie datasetu, skrátene preložené do slovenčiny (pôvod textov nie je overený, pravdepodobne bodybuilding.com)",
+     "url": "https://github.com/yuhonas/free-exercise-db",
+     "licence": "Unlicense deklarovaná, pôvod textov neistý"
+    },
     {
      "what": "exercise",
      "title": "free-exercise-db (štruktúrované polia, Unlicense)",
@@ -23907,6 +24845,12 @@
    },
    "sources": [
     {
+     "what": "technique",
+     "title": "free-exercise-db: inštrukcie datasetu, skrátene preložené do slovenčiny (pôvod textov nie je overený, pravdepodobne bodybuilding.com)",
+     "url": "https://github.com/yuhonas/free-exercise-db",
+     "licence": "Unlicense deklarovaná, pôvod textov neistý"
+    },
+    {
      "what": "exercise",
      "title": "free-exercise-db (štruktúrované polia, Unlicense)",
      "url": "https://github.com/yuhonas/free-exercise-db",
@@ -24043,6 +24987,12 @@
    },
    "sources": [
     {
+     "what": "technique",
+     "title": "free-exercise-db: inštrukcie datasetu, skrátene preložené do slovenčiny (pôvod textov nie je overený, pravdepodobne bodybuilding.com)",
+     "url": "https://github.com/yuhonas/free-exercise-db",
+     "licence": "Unlicense deklarovaná, pôvod textov neistý"
+    },
+    {
      "what": "exercise",
      "title": "free-exercise-db (štruktúrované polia, Unlicense)",
      "url": "https://github.com/yuhonas/free-exercise-db",
@@ -24178,6 +25128,12 @@
     "video": "https://www.youtube.com/results?search_query=Dumbbell%20One-Arm%20Shoulder%20Press%20technique"
    },
    "sources": [
+    {
+     "what": "technique",
+     "title": "free-exercise-db: inštrukcie datasetu, skrátene preložené do slovenčiny (pôvod textov nie je overený, pravdepodobne bodybuilding.com)",
+     "url": "https://github.com/yuhonas/free-exercise-db",
+     "licence": "Unlicense deklarovaná, pôvod textov neistý"
+    },
     {
      "what": "exercise",
      "title": "free-exercise-db (štruktúrované polia, Unlicense)",
@@ -24707,6 +25663,12 @@
     "video": "https://www.youtube.com/results?search_query=Smith%20Machine%20Overhead%20Shoulder%20Press%20technique"
    },
    "sources": [
+    {
+     "what": "technique",
+     "title": "free-exercise-db: inštrukcie datasetu, skrátene preložené do slovenčiny (pôvod textov nie je overený, pravdepodobne bodybuilding.com)",
+     "url": "https://github.com/yuhonas/free-exercise-db",
+     "licence": "Unlicense deklarovaná, pôvod textov neistý"
+    },
     {
      "what": "exercise",
      "title": "free-exercise-db (štruktúrované polia, Unlicense)",
@@ -25272,6 +26234,12 @@
    },
    "sources": [
     {
+     "what": "technique",
+     "title": "free-exercise-db: inštrukcie datasetu, skrátene preložené do slovenčiny (pôvod textov nie je overený, pravdepodobne bodybuilding.com)",
+     "url": "https://github.com/yuhonas/free-exercise-db",
+     "licence": "Unlicense deklarovaná, pôvod textov neistý"
+    },
+    {
      "what": "exercise",
      "title": "free-exercise-db (štruktúrované polia, Unlicense)",
      "url": "https://github.com/yuhonas/free-exercise-db",
@@ -25500,6 +26468,12 @@
     "video": "https://www.youtube.com/results?search_query=Dips%20-%20Triceps%20Version%20technique"
    },
    "sources": [
+    {
+     "what": "technique",
+     "title": "free-exercise-db: inštrukcie datasetu, skrátene preložené do slovenčiny (pôvod textov nie je overený, pravdepodobne bodybuilding.com)",
+     "url": "https://github.com/yuhonas/free-exercise-db",
+     "licence": "Unlicense deklarovaná, pôvod textov neistý"
+    },
     {
      "what": "exercise",
      "title": "free-exercise-db (štruktúrované polia, Unlicense)",
@@ -25870,6 +26844,12 @@
    },
    "sources": [
     {
+     "what": "technique",
+     "title": "free-exercise-db: inštrukcie datasetu, skrátene preložené do slovenčiny (pôvod textov nie je overený, pravdepodobne bodybuilding.com)",
+     "url": "https://github.com/yuhonas/free-exercise-db",
+     "licence": "Unlicense deklarovaná, pôvod textov neistý"
+    },
+    {
      "what": "exercise",
      "title": "free-exercise-db (štruktúrované polia, Unlicense)",
      "url": "https://github.com/yuhonas/free-exercise-db",
@@ -26121,6 +27101,12 @@
    },
    "sources": [
     {
+     "what": "technique",
+     "title": "free-exercise-db: inštrukcie datasetu, skrátene preložené do slovenčiny (pôvod textov nie je overený, pravdepodobne bodybuilding.com)",
+     "url": "https://github.com/yuhonas/free-exercise-db",
+     "licence": "Unlicense deklarovaná, pôvod textov neistý"
+    },
+    {
      "what": "exercise",
      "title": "free-exercise-db (štruktúrované polia, Unlicense)",
      "url": "https://github.com/yuhonas/free-exercise-db",
@@ -26200,6 +27186,12 @@
     "video": "https://www.youtube.com/results?search_query=Cable%20Crossover%20technique"
    },
    "sources": [
+    {
+     "what": "technique",
+     "title": "free-exercise-db: inštrukcie datasetu, skrátene preložené do slovenčiny (pôvod textov nie je overený, pravdepodobne bodybuilding.com)",
+     "url": "https://github.com/yuhonas/free-exercise-db",
+     "licence": "Unlicense deklarovaná, pôvod textov neistý"
+    },
     {
      "what": "exercise",
      "title": "free-exercise-db (štruktúrované polia, Unlicense)",
@@ -26424,6 +27416,12 @@
    },
    "sources": [
     {
+     "what": "technique",
+     "title": "free-exercise-db: inštrukcie datasetu, skrátene preložené do slovenčiny (pôvod textov nie je overený, pravdepodobne bodybuilding.com)",
+     "url": "https://github.com/yuhonas/free-exercise-db",
+     "licence": "Unlicense deklarovaná, pôvod textov neistý"
+    },
+    {
      "what": "exercise",
      "title": "free-exercise-db (štruktúrované polia, Unlicense)",
      "url": "https://github.com/yuhonas/free-exercise-db",
@@ -26524,6 +27522,12 @@
    },
    "sources": [
     {
+     "what": "technique",
+     "title": "free-exercise-db: inštrukcie datasetu, skrátene preložené do slovenčiny (pôvod textov nie je overený, pravdepodobne bodybuilding.com)",
+     "url": "https://github.com/yuhonas/free-exercise-db",
+     "licence": "Unlicense deklarovaná, pôvod textov neistý"
+    },
+    {
      "what": "exercise",
      "title": "free-exercise-db (štruktúrované polia, Unlicense)",
      "url": "https://github.com/yuhonas/free-exercise-db",
@@ -26601,6 +27605,12 @@
     "video": "https://www.youtube.com/results?search_query=One-Arm%20Incline%20Lateral%20Raise%20technique"
    },
    "sources": [
+    {
+     "what": "technique",
+     "title": "free-exercise-db: inštrukcie datasetu, skrátene preložené do slovenčiny (pôvod textov nie je overený, pravdepodobne bodybuilding.com)",
+     "url": "https://github.com/yuhonas/free-exercise-db",
+     "licence": "Unlicense deklarovaná, pôvod textov neistý"
+    },
     {
      "what": "exercise",
      "title": "free-exercise-db (štruktúrované polia, Unlicense)",
@@ -26855,6 +27865,12 @@
    },
    "sources": [
     {
+     "what": "technique",
+     "title": "free-exercise-db: inštrukcie datasetu, skrátene preložené do slovenčiny (pôvod textov nie je overený, pravdepodobne bodybuilding.com)",
+     "url": "https://github.com/yuhonas/free-exercise-db",
+     "licence": "Unlicense deklarovaná, pôvod textov neistý"
+    },
+    {
      "what": "exercise",
      "title": "free-exercise-db (štruktúrované polia, Unlicense)",
      "url": "https://github.com/yuhonas/free-exercise-db",
@@ -26929,6 +27945,12 @@
     "video": "https://www.youtube.com/results?search_query=Standing%20Front%20Barbell%20Raise%20Over%20Head%20technique"
    },
    "sources": [
+    {
+     "what": "technique",
+     "title": "free-exercise-db: inštrukcie datasetu, skrátene preložené do slovenčiny (pôvod textov nie je overený, pravdepodobne bodybuilding.com)",
+     "url": "https://github.com/yuhonas/free-exercise-db",
+     "licence": "Unlicense deklarovaná, pôvod textov neistý"
+    },
     {
      "what": "exercise",
      "title": "free-exercise-db (štruktúrované polia, Unlicense)",
@@ -27013,6 +28035,12 @@
     "video": "https://www.youtube.com/results?search_query=Lying%20Dumbbell%20Tricep%20Extension%20technique"
    },
    "sources": [
+    {
+     "what": "technique",
+     "title": "free-exercise-db: inštrukcie datasetu, skrátene preložené do slovenčiny (pôvod textov nie je overený, pravdepodobne bodybuilding.com)",
+     "url": "https://github.com/yuhonas/free-exercise-db",
+     "licence": "Unlicense deklarovaná, pôvod textov neistý"
+    },
     {
      "what": "exercise",
      "title": "free-exercise-db (štruktúrované polia, Unlicense)",
@@ -27110,6 +28138,12 @@
     "video": "https://www.youtube.com/results?search_query=Standing%20One-Arm%20Dumbbell%20Triceps%20Extension%20technique"
    },
    "sources": [
+    {
+     "what": "technique",
+     "title": "free-exercise-db: inštrukcie datasetu, skrátene preložené do slovenčiny (pôvod textov nie je overený, pravdepodobne bodybuilding.com)",
+     "url": "https://github.com/yuhonas/free-exercise-db",
+     "licence": "Unlicense deklarovaná, pôvod textov neistý"
+    },
     {
      "what": "exercise",
      "title": "free-exercise-db (štruktúrované polia, Unlicense)",
@@ -27391,6 +28425,12 @@
    },
    "sources": [
     {
+     "what": "technique",
+     "title": "free-exercise-db: inštrukcie datasetu, skrátene preložené do slovenčiny (pôvod textov nie je overený, pravdepodobne bodybuilding.com)",
+     "url": "https://github.com/yuhonas/free-exercise-db",
+     "licence": "Unlicense deklarovaná, pôvod textov neistý"
+    },
+    {
      "what": "exercise",
      "title": "free-exercise-db (štruktúrované polia, Unlicense)",
      "url": "https://github.com/yuhonas/free-exercise-db",
@@ -27562,6 +28602,12 @@
    },
    "sources": [
     {
+     "what": "technique",
+     "title": "free-exercise-db: inštrukcie datasetu, skrátene preložené do slovenčiny (pôvod textov nie je overený, pravdepodobne bodybuilding.com)",
+     "url": "https://github.com/yuhonas/free-exercise-db",
+     "licence": "Unlicense deklarovaná, pôvod textov neistý"
+    },
+    {
      "what": "exercise",
      "title": "free-exercise-db (štruktúrované polia, Unlicense)",
      "url": "https://github.com/yuhonas/free-exercise-db",
@@ -27646,6 +28692,12 @@
     "video": "https://www.youtube.com/results?search_query=EZ-Bar%20Skullcrusher%20technique"
    },
    "sources": [
+    {
+     "what": "technique",
+     "title": "free-exercise-db: inštrukcie datasetu, skrátene preložené do slovenčiny (pôvod textov nie je overený, pravdepodobne bodybuilding.com)",
+     "url": "https://github.com/yuhonas/free-exercise-db",
+     "licence": "Unlicense deklarovaná, pôvod textov neistý"
+    },
     {
      "what": "exercise",
      "title": "free-exercise-db (štruktúrované polia, Unlicense)",
@@ -27744,6 +28796,12 @@
    },
    "sources": [
     {
+     "what": "technique",
+     "title": "free-exercise-db: inštrukcie datasetu, skrátene preložené do slovenčiny (pôvod textov nie je overený, pravdepodobne bodybuilding.com)",
+     "url": "https://github.com/yuhonas/free-exercise-db",
+     "licence": "Unlicense deklarovaná, pôvod textov neistý"
+    },
+    {
      "what": "exercise",
      "title": "free-exercise-db (štruktúrované polia, Unlicense)",
      "url": "https://github.com/yuhonas/free-exercise-db",
@@ -27834,6 +28892,12 @@
     "video": "https://www.youtube.com/results?search_query=Triceps%20Pushdown%20-%20Rope%20Attachment%20technique"
    },
    "sources": [
+    {
+     "what": "technique",
+     "title": "free-exercise-db: inštrukcie datasetu, skrátene preložené do slovenčiny (pôvod textov nie je overený, pravdepodobne bodybuilding.com)",
+     "url": "https://github.com/yuhonas/free-exercise-db",
+     "licence": "Unlicense deklarovaná, pôvod textov neistý"
+    },
     {
      "what": "exercise",
      "title": "free-exercise-db (štruktúrované polia, Unlicense)",
