@@ -1,4 +1,4 @@
-// Spoločné prvky rozhraní: veľké dotykové tlačidlá, karty, spodný panel, prepínače.
+// Shared UI elements: large touch buttons, cards, bottom sheet, toggles.
 import { type ButtonHTMLAttributes, type ReactNode, useEffect, useId, useRef, useState } from 'react'
 import { back } from '../app/router'
 
@@ -12,7 +12,7 @@ export function Btn({ variant = 'primary', size = 'md', className, ...p }: BtnPr
     danger: 'bg-red-600 text-white active:bg-red-700',
     ghost: 'text-sky-700 active:bg-slate-200/70 dark:text-sky-300 dark:active:bg-slate-800',
   }[variant]
-  const s = { sm: 'min-h-12 px-3 text-sm', md: 'min-h-12 px-4 text-base', lg: 'min-h-14 px-5 text-lg', xl: 'min-h-16 px-6 text-xl' }[size] // aspoň 48 px (docs/08)
+  const s = { sm: 'min-h-12 px-3 text-sm', md: 'min-h-12 px-4 text-base', lg: 'min-h-14 px-5 text-lg', xl: 'min-h-16 px-6 text-xl' }[size] // at least 48 px (docs/08)
   return <button type="button" {...p} className={cx('select-none rounded-xl font-semibold transition-colors disabled:opacity-60', v, s, className)} />
 }
 
@@ -49,7 +49,7 @@ export function Sheet({ open, onClose, title, children }: { open: boolean; onClo
     if (!open) return
     const prevFocus = document.activeElement as HTMLElement | null
     const overflow = document.body.style.overflow
-    document.body.style.overflow = 'hidden' // pozadie sa neposúva
+    document.body.style.overflow = 'hidden' // the background does not scroll
     ref.current?.focus()
     const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') onClose() }
     document.addEventListener('keydown', onKey)
@@ -112,7 +112,7 @@ export function Redirect({ to }: { to: string }) {
   return null
 }
 
-/** Číselné pole, ktoré sa dá počas písania vymazať (hodnota sa potvrdí pri platnom čísle). Podporuje desatinnú čiarku. */
+/** Number field that can be cleared while typing (the value is committed once the number is valid). Supports a decimal comma. */
 export function NumInput({ value, onChange, className, step, min, max, placeholder, ariaLabel }: { value: number | null; onChange: (v: number | null) => void; className?: string; step?: number; min?: number; max?: number; placeholder?: string; ariaLabel?: string }) {
   const [text, setText] = useState(value == null || value === 0 ? '' : String(value).replace('.', ','))
   useEffect(() => { const n = Number(text.replace(',', '.')); if (value !== (text === '' ? null : n)) setText(value == null || value === 0 ? '' : String(value).replace('.', ',')) }, [value]) // eslint-disable-line react-hooks/exhaustive-deps

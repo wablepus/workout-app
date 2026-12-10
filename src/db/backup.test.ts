@@ -17,10 +17,10 @@ async function seed() {
   await db.settings.put({ key: 'theme', value: 'dark' })
 }
 
-describe('záloha', () => {
+describe('backup', () => {
   beforeEach(async () => { await db.delete(); await db.open() })
 
-  it('export -> import do prázdnej databázy obnoví všetko', async () => {
+  it('export -> import into an empty database restores everything', async () => {
     await seed()
     const { json, counts } = await exportData()
     expect(counts.workoutSessions).toBe(1)
@@ -34,13 +34,13 @@ describe('záloha', () => {
     expect((await db.settings.get('theme'))?.value).toBe('dark')
   })
 
-  it('záloha obsahuje každú tabuľku databázy (alebo je výslovne vylúčená)', async () => {
+  it('the backup contains every database table (or it is explicitly excluded)', async () => {
     const { counts } = await exportData()
     for (const t of db.tables.map((x) => x.name)) expect(t in counts || EXCLUDED_TABLES.includes(t), t).toBe(true)
     expect(backupTables().length).toBe(db.tables.length - EXCLUDED_TABLES.length)
   })
 
-  it('zlúčenie pridá chýbajúce záznamy', async () => {
+  it('merge adds missing records', async () => {
     await seed()
     const { json } = await exportData()
     await db.setLogs.clear()
@@ -49,7 +49,7 @@ describe('záloha', () => {
     expect(await db.setLogs.count()).toBe(1)
   })
 
-  it('nahradiť čistí len tabuľky obsiahnuté v súbore', async () => {
+  it('replace clears only the tables contained in the file', async () => {
     await seed()
     const b = { app: 'workout-app', schemaVersion: 1, exportedAt: '', tables: { workoutSessions: [] } }
     const p = parseBackup(JSON.stringify(b))
@@ -59,11 +59,11 @@ describe('záloha', () => {
     expect(await db.settings.count()).toBe(1)
   })
 
-  it('odmietne záznam bez kľúča', () => {
+  it('rejects a record without a key', () => {
     expect(parseBackup(JSON.stringify({ app: 'workout-app', schemaVersion: 1, tables: { setLogs: [{ reps: 1 }] } })).ok).toBe(false)
   })
 
-  it('zlúčenie: novší záznam vyhráva, lokálne nastavenia ostávajú', async () => {
+  it('merge: the newer record wins, local settings stay', async () => {
     await seed()
     const { json } = await exportData()
     await db.workoutSessions.update('s1', { note: 'lokálna zmena', updatedAt: t('12:00') })
@@ -74,7 +74,7 @@ describe('záloha', () => {
     expect((await db.settings.get('theme'))?.value).toBe('light')
   })
 
-  it('odmietne cudzí súbor a novšiu schému', () => {
+  it('rejects a foreign file and a newer schema', () => {
     expect(parseBackup('{"a":1}').ok).toBe(false)
     expect(parseBackup('nie json').ok).toBe(false)
     expect(parseBackup(JSON.stringify({ app: 'workout-app', schemaVersion: 99, tables: {} })).ok).toBe(false)

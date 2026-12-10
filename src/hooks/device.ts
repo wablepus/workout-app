@@ -1,5 +1,5 @@
-// Zariadenie: displej nezhasne počas tréningu (Screen Wake Lock), zvuk a vibrácia na konci prestávky.
-// Obmedzenia (R02): na skrytej stránke Chrome časovače spomaľuje a vibrácia nefunguje, preto je spoľahlivé len upozornenie pri otvorenej aplikácii.
+// Device: the screen stays on during a workout (Screen Wake Lock), sound and vibration at the end of a rest.
+// Limitations (R02): on a hidden page Chrome throttles timers and vibration does not work, so only an alert with the app open is reliable.
 import { useEffect } from 'react'
 
 export function useWakeLock(enabled: boolean): void {
@@ -8,10 +8,10 @@ export function useWakeLock(enabled: boolean): void {
     let lock: WakeLockSentinel | null = null
     let cancelled = false
     const acquire = async () => {
-      try { const l = await navigator.wakeLock.request('screen'); if (cancelled) void l.release(); else lock = l } catch { /* šetrič batérie alebo skrytá stránka */ }
+      try { const l = await navigator.wakeLock.request('screen'); if (cancelled) void l.release(); else lock = l } catch { /* battery saver or hidden page */ }
     }
     void acquire()
-    const onVis = () => { if (document.visibilityState === 'visible') void acquire() } // po návrate treba zámok vyžiadať znova
+    const onVis = () => { if (document.visibilityState === 'visible') void acquire() } // the lock must be requested again after returning
     document.addEventListener('visibilitychange', onVis)
     return () => { cancelled = true; document.removeEventListener('visibilitychange', onVis); void lock?.release() }
   }, [enabled])
@@ -30,4 +30,4 @@ export function beep(ctx: AudioContext, times = 2): void {
   }
 }
 
-export const vibrate = (pattern: number | number[]): void => { try { navigator.vibrate?.(pattern) } catch { /* nepodporované */ } }
+export const vibrate = (pattern: number | number[]): void => { try { navigator.vibrate?.(pattern) } catch { /* not supported */ } }

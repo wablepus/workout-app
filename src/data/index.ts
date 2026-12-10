@@ -1,4 +1,4 @@
-// Statické dáta aplikácie (JSON v repozitári). Načítavajú sa lenivo a Workbox ich uloží do cache (offline).
+// Static app data (JSON in the repository). Loaded lazily and cached by Workbox (offline).
 import type { Exercise, Rules } from '../core/types'
 
 let cache: Promise<{ exercises: Exercise[]; rules: Rules; byId: Map<string, Exercise> }> | null = null

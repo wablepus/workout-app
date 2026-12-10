@@ -1,4 +1,4 @@
-// IndexedDB cez Dexie. Používateľské dáta sú výhradne tu (zadanie 3). Schéma: docs/07-datovy-model.md.
+// IndexedDB via Dexie. User data lives only here (spec 3). Schema: docs/07-datovy-model.md.
 import Dexie, { type Table } from 'dexie'
 import type { ExercisePref, ExerciseState, Limitation, Location, Profile, SessionExercise, SetLog, WorkoutSession } from '../core/types'
 
@@ -25,7 +25,7 @@ class AppDB extends Dexie {
 
   constructor(name = 'workout-app') {
     super(name)
-    // Ďalšie zmeny schémy: db.version(2).stores({...}).upgrade(...); staré verzie v kóde ponechať.
+    // Further schema changes: db.version(2).stores({...}).upgrade(...); keep the old versions in the code.
     this.version(1).stores({
       profile: 'id',
       weightEntries: 'id, date',
@@ -45,7 +45,7 @@ class AppDB extends Dexie {
 
 export const db = new AppDB()
 
-// ---------- nastavenia (kľúč-hodnota)
+// ---------- settings (key-value)
 export interface Settings {
   theme: 'system' | 'light' | 'dark'
   fontScale: number

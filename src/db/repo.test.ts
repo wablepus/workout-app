@@ -28,13 +28,13 @@ beforeEach(async () => {
   await db.limitations.bulkPut(defaultLimitations().map((l): Limitation => ({ ...l, status: 'active' })))
 })
 
-describe('tréning v databáze', () => {
-  it('druhý rozpracovaný tréning sa nedá začať', async () => {
+describe('workout in the database', () => {
+  it('a second unfinished workout cannot be started', async () => {
     await startSession(workout(), byId, 'manual')
     await expect(startSession(workout(), byId, 'manual')).rejects.toThrow()
   })
 
-  it('výmena po zapísaných sériách vytvorí nový riadok a staré série ostanú pri pôvodnom cviku', async () => {
+  it('a swap after logged sets creates a new row and the old sets stay with the original exercise', async () => {
     const id = await startSession(workout(), byId, 'manual')
     const se = (await db.sessionExercises.where('sessionId').equals(id).first())!
     await logSet(se, { loadKg: 8, reps: 10, holdSec: null, rir: 2 })
@@ -44,18 +44,18 @@ describe('tréning v databáze', () => {
     expect((await db.sessionExercises.get(newId))!.exerciseId).toBe(curl.id)
     expect(await db.setLogs.where('sessionExerciseId').equals(newId).count()).toBe(0)
     await finishSession(id, ctx)
-    expect(await db.exerciseState.get(curl.id)).toBeUndefined() // nový cvik nedostal cudzie série
+    expect(await db.exerciseState.get(curl.id)).toBeUndefined() // the new exercise did not get sets that are not its own
     expect((await db.exerciseState.get(row.id))!.lastLoadKg).toBe(8)
   })
 
-  it('výmena bez sérií zmení cvik na mieste', async () => {
+  it('a swap without sets changes the exercise in place', async () => {
     const id = await startSession(workout(), byId, 'manual')
     const se = (await db.sessionExercises.where('sessionId').equals(id).first())!
     expect(await swapExercise(se, curl, prescribe(curl, home, undefined, rules))).toBe(se.id)
     expect((await db.sessionExercises.get(se.id))!.exerciseId).toBe(curl.id)
   })
 
-  it('ukončenie je idempotentné (dvojité ťuknutie nezdvojí progresiu ani rekordy)', async () => {
+  it('finishing is idempotent (a double tap does not double progression or records)', async () => {
     const id = await startSession(workout(), byId, 'manual')
     const se = (await db.sessionExercises.where('sessionId').equals(id).first())!
     for (let i = 0; i < 3; i++) await logSet(se, { loadKg: 8, reps: 4, holdSec: null, rir: 1 })
@@ -65,7 +65,7 @@ describe('tréning v databáze', () => {
     expect((await db.workoutSessions.get(id))!.status).toBe('done')
   })
 
-  it('neúplný cvik neposunie váhu ani rozsah', async () => {
+  it('an incomplete exercise does not advance the weight or the range', async () => {
     const id = await startSession(workout(), byId, 'manual')
     const se = (await db.sessionExercises.where('sessionId').equals(id).first())!
     await logSet(se, { loadKg: 8, reps: 30, holdSec: null, rir: 0 })
@@ -75,7 +75,7 @@ describe('tréning v databáze', () => {
     expect(sug.repMax).toBe(row && rules.repProfiles[row.repProfile].hypertrophyReps![1])
   })
 
-  it('zmazanie tréningu prepočíta návrhy a rekordy z histórie', async () => {
+  it('deleting a workout recomputes suggestions and records from history', async () => {
     const a = await startSession(workout(), byId, 'manual')
     const sa = (await db.sessionExercises.where('sessionId').equals(a).first())!
     for (let i = 0; i < 3; i++) await logSet(sa, { loadKg: 5.5, reps: 10, holdSec: null, rir: 2 })
@@ -91,7 +91,7 @@ describe('tréning v databáze', () => {
     expect(await db.personalRecords.count()).toBe(0)
   })
 
-  it('objem pri dvoch jednoručkách ráta obe činky', async () => {
+  it('volume with two dumbbells counts both dumbbells', async () => {
     const w = workout()
     const rx = prescribe(curl, home, undefined, rules)
     w.blocks = [{ items: [{ exerciseId: curl.id, slotKey: 'bi', priority: 3, role: 'isolation', rx, alternatives: [] }], warmupSets: 0 }]

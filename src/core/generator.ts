@@ -1,5 +1,5 @@
-// Generátor tréningu "na teraz". Deterministický, pravidlový (docs/04-algoritmus-generatora-a-progresie.md).
-// Čisté funkcie bez prístupu k databáze: všetko, čo potrebuje, dostane vo vstupe.
+// "Right now" workout generator. Deterministic and rule-based (docs/04-algoritmus-generatora-a-progresie.md).
+// Pure functions without database access: everything they need comes in the input.
 import type { CorrectiveItem, Exercise, ExercisePref, ExerciseState, Limitation, Location, PlanBlock, PlanItem, Rules, Rx, Workout } from './types'
 import { loadOptions, locationTokens, nearestAvailable, satisfiedSet } from './weights'
 import { PATTERN_SK } from './text'
@@ -11,7 +11,7 @@ export interface HistorySession {
   endedAt: string
   locationId: string
   templateId: string
-  muscleSets: Record<string, number> // frakčné tvrdé série na sval v tomto tréningu
+  muscleSets: Record<string, number> // fractional hard sets per muscle in this workout
   items: { slotKey: string; exerciseId: string }[]
 }
 
@@ -43,7 +43,7 @@ interface Slot {
 }
 const S = (key: string, patterns: string[], role: Slot['role'], priority: Slot['priority'], extra: Partial<Slot> = {}): Slot => ({ key, patterns, role, priority, ...extra })
 
-// Šablóny: sloty (vzor, rola, priorita), nie cviky. Každý tréning má aspoň tlak nohami, horný ťah a horný tlak (R04).
+// Templates: slots (pattern, role, priority), not exercises. Every workout has at least a leg push, an upper pull and an upper push (R04).
 export const TEMPLATES: Record<string, Slot[]> = {
   'FB-A': [S('sq', ['squat', 'lunge'], 'main', 1), S('hp', ['horizontal_push'], 'main', 1), S('hpull', ['horizontal_pull'], 'main', 1), S('hinge', ['hinge', 'hip_thrust'], 'accessory', 2), S('vp', ['lateral_raise', 'vertical_push'], 'accessory', 2), S('bi', ['elbow_flexion'], 'isolation', 3), S('tri', ['elbow_extension'], 'isolation', 3), S('core', ['core_anti_extension', 'core_flexion'], 'core', 3)],
   'FB-B': [S('hinge', ['hinge'], 'main', 1), S('vp', ['vertical_push'], 'main', 1), S('vpull', ['vertical_pull'], 'main', 1, { fallback: ['pullover', 'horizontal_pull'] }), S('lunge', ['lunge'], 'accessory', 2), S('rear', ['rear_delt_fly'], 'isolation', 2), S('calf', ['calf_raise'], 'isolation', 3), S('kf', ['knee_flexion'], 'isolation', 3), S('core', ['core_lateral', 'core_rotation'], 'core', 3)],
@@ -55,7 +55,7 @@ export const TEMPLATES: Record<string, Slot[]> = {
   PULL: [S('hpull', ['horizontal_pull'], 'main', 1), S('vpull', ['vertical_pull'], 'main', 1, { fallback: ['pullover', 'horizontal_pull'] }), S('rear', ['rear_delt_fly'], 'isolation', 2), S('bi', ['elbow_flexion'], 'isolation', 2), S('shr', ['shrug', 'upright_row'], 'isolation', 3), S('bi2', ['elbow_flexion'], 'isolation', 3), S('wf', ['wrist_forearm'], 'isolation', 3)],
 }
 
-// Pevné úchopy, ktoré držia zápästie neutrálne ako podpery. Jednoručky a kettlebell sem nepatria (R08: okrúhle kotúče sa kotúľajú).
+// Fixed grips that keep the wrist neutral like push-up handles. Dumbbells and kettlebells do not belong here (R08: round plates roll).
 const NEUTRAL_GRIP_TOKENS = ['pushup_handles', 'dip_bars', 'suspension', 'bands', 'cable', 'barbell', 'smith_machine', 'trap_bar', 'ez_bar', 'rack', 'pullup_bar']
 const BARBELL_FAMILY = ['barbell', 'ez_bar', 'smith_machine', 'trap_bar', 'rack']
 const LOWER = new Set(['squat', 'lunge', 'hinge', 'hip_thrust', 'knee_flexion', 'knee_extension', 'calf_raise', 'hip_abduction', 'hip_adduction'])
@@ -66,19 +66,19 @@ const wristLimitation = (limitations: Limitation[]) => limitations.find((l) => l
 export const wristActive = (limitations: Limitation[]): boolean => !!wristLimitation(limitations)
 export const patternLabel = (p: string): string => PATTERN_SK[p] ?? p
 
-/** Poznámka k zápästiu pre cvik pri aktívnom obmedzení. Počíta sa vždy z cviku, takže ju nestratí výmena ani pridanie cviku. */
+/** Wrist note for an exercise while the limitation is active. Always computed from the exercise, so a swap or an added exercise cannot lose it. */
 export function wristNote(ex: Exercise, limitations: Limitation[]): string | null {
   if (!wristActive(limitations)) return null
   const r = ex.restrictions.find((x) => x.limitation === 'wrist_extension_load')
   if (ex.wrist.palmsOnFloor || r) return ex.wrist.note ?? r?.note ?? null
-  // kategória "podmienečne" (R08): veľká činka so zápästím ohnutým dozadu
+  // "conditional" category (R08): barbell with the wrist bent back
   if (ex.wrist.note && ex.equipment.required.some((t) => BARBELL_FAMILY.includes(t))) return ex.wrist.note
   return null
 }
 
 export interface PoolEntry { ex: Exercise; note?: string }
 
-/** Cviky použiteľné na mieste: vybavenie, zákazy, obmedzenie zápästia (kategórie A až D, R08). */
+/** Exercises usable at the location: equipment, bans, wrist limitation (categories A to D, R08). */
 export function buildPool(exercises: Exercise[], location: Location, limitations: Limitation[], prefs: Record<string, ExercisePref>, rules: Pick<Rules, 'wrist'>, opts: { includeNonTraining?: boolean } = {}): PoolEntry[] {
   const tokens = locationTokens(location)
   const wl = wristLimitation(limitations)
@@ -89,14 +89,14 @@ export function buildPool(exercises: Exercise[], location: Location, limitations
     if (!set) continue
     if (!opts.includeNonTraining && NOT_TRAINING.has(ex.pattern)) continue
     if (wl) {
-      if (rules.wrist.quadrupedExercises.includes(ex.id) && !wl.quadrupedOk) continue // kľak na štyroch až po potvrdení
+      if (rules.wrist.quadrupedExercises.includes(ex.id) && !wl.quadrupedOk) continue // quadruped kneeling only after confirmation
       const r = ex.restrictions.find((x) => x.limitation === 'wrist_extension_load')
       if (ex.wrist.palmsOnFloor || r) {
         if (r?.effect === 'avoid') continue
         const usableVariant = (ex.wrist.handlesOk && (tokens.has('pushup_handles') || set.some((t) => NEUTRAL_GRIP_TOKENS.includes(t)))) || ex.wrist.forearmsOk
-        // bez opory o dlane je "modify" zmena techniky (napr. úchop pri pulloveri): cvik ostáva s poznámkou
+        // without weight on the palms, "modify" is a technique change (e.g. the pullover grip): the exercise stays with a note
         const techniqueOnly = !ex.wrist.palmsOnFloor && r?.effect === 'modify'
-        if (!usableVariant && !techniqueOnly) continue // kategória A: nikdy neponúknuť
+        if (!usableVariant && !techniqueOnly) continue // category A: never offer
       }
     }
     out.push({ ex, note: wristNote(ex, limitations) ?? undefined })
@@ -106,7 +106,7 @@ export function buildPool(exercises: Exercise[], location: Location, limitations
 
 const hoursSince = (iso: string, now: Date) => (now.getTime() - new Date(iso).getTime()) / 36e5
 
-/** Najmenší počet hodín od posledného tvrdého tréningu niektorého z hlavných svalov cviku. */
+/** Fewest hours since the last hard workout of any of the exercise's primary muscles. */
 function recoveryHours(ex: Exercise, history: HistorySession[], now: Date): number {
   let h = Infinity
   for (const s of history) for (const m of ex.primaryMuscles) if ((s.muscleSets[m] ?? 0) >= 2) h = Math.min(h, hoursSince(s.endedAt, now))
@@ -120,8 +120,8 @@ function slotCandidates(slot: Slot, pool: PoolEntry[], chosen: Set<string>): Poo
 
 function scoreEx(ex: Exercise, slot: Slot, inp: GenInput, lastForSlot: string | undefined, now: Date): number {
   let s = 0
-  if (inp.prefs[ex.id]?.favorite) s += 10 // obľúbené majú prednosť (F-33)
-  if (lastForSlot === ex.id) s += 2 // stabilita počas bloku (R06)
+  if (inp.prefs[ex.id]?.favorite) s += 10 // favorites take precedence (F-33)
+  if (lastForSlot === ex.id) s += 2 // stability within a block (R06)
   if (slot.role === 'main') s += ex.mechanic === 'compound' ? 2 : -2
   if (slot.role === 'main' && ex.repProfile === 'compound_main') s += 1
   if (slot.role === 'isolation') s += ex.mechanic === 'isolation' ? 2 : 0
@@ -129,10 +129,10 @@ function scoreEx(ex: Exercise, slot: Slot, inp: GenInput, lastForSlot: string | 
   if (inp.location.kind === 'home') {
     if (ex.tier === 'home') s += 1
     if (ex.unilateral || ex.loadType.startsWith('bodyweight')) s += 1
-    if (slot.role === 'main' && ex.progression.easier && ex.progression.harder) s += 1 // bez histórie začni v strede reťaze
+    if (slot.role === 'main' && ex.progression.easier && ex.progression.harder) s += 1 // without history, start in the middle of the chain
     if (slot.role === 'main' && ex.difficulty === 'beginner') s += 1
-    if (ex.loadType === 'external' && ex.repProfile === 'compound_main' && !ex.unilateral) s -= 2 // ľahké činky neunesú obojručný hlavný cvik (R05)
-  } else if (slot.role !== 'core' && ex.loadType === 'external') s += 2 // v posilňovni váži vonkajšia záťaž
+    if (ex.loadType === 'external' && ex.repProfile === 'compound_main' && !ex.unilateral) s -= 2 // light dumbbells cannot load a bilateral main lift (R05)
+  } else if (slot.role !== 'core' && ex.loadType === 'external') s += 2 // at the gym, external load wins
   if (inp.location.kind === 'gym' && slot.role === 'main' && ex.tier === 'gym') s += 1
   if (ex.difficulty === 'expert') s -= 2
   const h = recoveryHours(ex, inp.history, now)
@@ -151,9 +151,9 @@ export function prescribe(ex: Exercise, location: Location, state: ExerciseState
   if (ex.repProfile === 'isometric_hold') { const s = p.sets ?? 3; return { sets: s, baseSets: s, hold: [p.holdSec?.[0] ?? 20, p.holdSec?.[1] ?? 60], rir: null, ...base, restSec: p.restSec ?? 60 } }
   let [repMin, repMax] = p.hypertrophyReps ?? [8, 15]
   let sets = p.sets ?? 3
-  const sug = state?.byLocation?.[location.id] ?? state?.nextSuggestion // návrh pre toto miesto má prednosť
+  const sug = state?.byLocation?.[location.id] ?? state?.nextSuggestion // the suggestion for this location takes precedence
   if (sug) { repMin = sug.repMin; repMax = sug.repMax; if (sug.sets) sets = sug.sets }
-  // trieda bez RIR (kontrola pohybu, motor_control) sa nejde k zlyhaniu
+  // a class without RIR (movement control, motor_control) is not taken to failure
   const rir = p.rir === null ? null : clampRir(repMax > rules.lightLoad.repsAbove ? rules.lightLoad.rirAbove : (p.rir ?? [1, 3]), rirBonus)
   let loadKg: number | null = null
   if (opt.weights && opt.weights.length) {
@@ -163,7 +163,7 @@ export function prescribe(ex: Exercise, location: Location, state: ExerciseState
   return { sets, baseSets: sets, reps: [repMin, repMax], rir, ...base, loadKg }
 }
 
-// ---------- čas (docs/04, časť 6)
+// ---------- time (docs/04, section 6)
 const holdWork = (rx: Rx, rules: Rules) => (rx.hold ? (rx.hold[0] + rx.hold[1]) / 2 + 10 : rules.time.workSecDefault)
 export function correctiveSec(items: CorrectiveItem[]): number {
   return items.reduce((s, it) => s + it.sets * ((it.reps ?? 1) * (it.holdSec ?? 4) + it.restSec), 0)
@@ -179,7 +179,7 @@ export function estimateSec(w: Pick<Workout, 'blocks' | 'warmupGeneral' | 'corre
   return t + correctiveSec(w.corrective)
 }
 
-// ---------- superserie (R06)
+// ---------- supersets (R06)
 function canPair(a: PlanItem, b: PlanItem, ex: (id: string) => Exercise, rules: Rules): string | false {
   const ea = ex(a.exerciseId), eb = ex(b.exerciseId)
   if (ea.primaryMuscles.some((m) => eb.primaryMuscles.includes(m))) return false
@@ -234,9 +234,9 @@ function fit(w: Draft, budgetMin: number | null, ex: (id: string) => Exercise, r
     if (!over()) break
     const before = estimateSec(w, rules)
     run()
-    if (estimateSec(w, rules) < before) w.applied.push(label) // zapíše sa len krok, ktorý niečo zmenil
+    if (estimateSec(w, rules) < before) w.applied.push(label) // only a step that changed something is recorded
   }
-  // vrátiť vyradené bloky na pôvodné miesto s 2 sériami, ak sa ešte zmestia
+  // put removed blocks back in their original place with 2 sets if they still fit
   for (const r of [...w.removed].reverse()) {
     r.block.items.forEach((it) => { it.rx.sets = Math.min(it.rx.sets, 2) })
     const at = Math.min(r.index, w.blocks.length)
@@ -247,7 +247,7 @@ function fit(w: Draft, budgetMin: number | null, ex: (id: string) => Exercise, r
   return w
 }
 
-/** Dlhý čas (90 min, bez limitu): hlavným viackĺbovým cvikom pridať sériu (najviac 4), ak sa zmestí (docs/04 časť 6). */
+/** Long time (90 min, no limit): add a set to main compound exercises (at most 4) if it fits (docs/04 section 6). */
 function extendLong(w: Draft, budgetMin: number | null, rules: Rules): void {
   for (const b of w.blocks) for (const it of b.items) {
     if (it.priority !== 1 || !it.rx.reps || it.rx.sets >= 4) continue
@@ -256,7 +256,7 @@ function extendLong(w: Draft, budgetMin: number | null, rules: Rules): void {
   }
 }
 
-// ---------- korekčný blok (R09)
+// ---------- corrective block (R09)
 type CorrDef = { exercise: string; sets?: number; reps?: number; holdSec?: number; restSec?: number; note?: string }
 export function buildCorrective(rules: Rules, limitations: Limitation[], exercises: Exercise[], location: Location, prefs: Record<string, ExercisePref>): CorrectiveItem[] {
   const blocks = rules.corrective.blocks as Record<string, CorrDef[]>
@@ -266,7 +266,7 @@ export function buildCorrective(rules: Rules, limitations: Limitation[], exercis
   return list.filter((c) => allowed.has(c.exercise)).map((c) => ({ exerciseId: c.exercise, sets: c.sets ?? 1, reps: c.reps, holdSec: c.holdSec, restSec: c.restSec ?? 15, note: c.note }))
 }
 
-// ---------- šablóny podľa zamerania
+// ---------- templates by focus
 function slotsFor(inp: GenInput): { templateId: string; slots: Slot[] } {
   const lastOf = (prefix: string) => inp.history.filter((h) => h.templateId.startsWith(prefix)).sort((a, b) => b.endedAt.localeCompare(a.endedAt))[0]?.templateId
   const alternate = (a: string, b: string, last?: string) => (last === a ? b : a)
@@ -274,7 +274,7 @@ function slotsFor(inp: GenInput): { templateId: string; slots: Slot[] } {
     case 'full': { const t = alternate('FB-A', 'FB-B', lastOf('FB-')); return { templateId: t, slots: TEMPLATES[t] } }
     case 'upper': { const t = alternate('UP-A', 'UP-B', lastOf('UP-')); return { templateId: t, slots: TEMPLATES[t] } }
     case 'lower': { const t = alternate('LO-A', 'LO-B', lastOf('LO-')); return { templateId: t, slots: TEMPLATES[t] } }
-    case 'legs': { const t = alternate('LO-A', 'LO-B', lastOf('LO-')); return { templateId: t, slots: TEMPLATES[t].filter((s) => s.role !== 'core') } } // nohy bez brucha
+    case 'legs': { const t = alternate('LO-A', 'LO-B', lastOf('LO-')); return { templateId: t, slots: TEMPLATES[t].filter((s) => s.role !== 'core') } } // legs without core
     case 'push': return { templateId: 'PUSH', slots: TEMPLATES.PUSH }
     case 'pull': return { templateId: 'PULL', slots: TEMPLATES.PULL }
     case 'muscles': {
@@ -296,7 +296,7 @@ export function generate(inp: GenInput): Workout {
   const pool = buildPool(inp.exercises, inp.location, inp.limitations, inp.prefs, inp.rules)
   const { templateId, slots: tmplSlots } = slotsFor(inp)
   const slots = [...tmplSlots]
-  // prenos vzorov, ktoré sa doma nedajú, len do tréningov hornej časti alebo celého tela v posilňovni
+  // carry patterns not doable at home over only into upper-body or full-body gym workouts
   if (inp.location.kind === 'gym' && ['full', 'upper', 'pull'].includes(inp.focus)) for (const pat of inp.carryOver ?? []) if (!slots.some((s) => s.patterns?.includes(pat))) slots.splice(3, 0, S(`carry-${pat}`, [pat], 'main', 1, { carried: true }))
 
   const lastSession = [...inp.history].sort((a, b) => b.endedAt.localeCompare(a.endedAt))[0]
@@ -324,7 +324,7 @@ export function generate(inp: GenInput): Workout {
     const rec = recoveryHours(pick, inp.history, now)
     const rirBonus = (afterBreak ? inp.rules.recovery.returnRirBonus : 0) + (rec < 48 ? 1 : 0)
     const rx = prescribe(pick, inp.location, inp.states[pick.id], inp.rules, rirBonus)
-    // poznámka k zápästiu sa sem nedáva: obrazovky ju počítajú z cviku (wristNote), aby sa nestratila
+    // the wrist note is not added here: screens compute it from the exercise (wristNote) so it is not lost
     const notes = [rec < 48 ? 'Sval bol trénovaný pred menej ako 48 h: bez zlyhania.' : '', afterBreak ? 'Prvý tréning po pauze: nechaj väčšiu rezervu.' : ''].filter(Boolean).join(' ')
     const group = pick.primaryMuscles[0]
     const warmupSets = pick.repProfile === 'compound_main' && pick.loadType === 'external' && !seenGroup.has(group) ? (inp.location.kind === 'home' ? 1 : 2) : 0
@@ -342,7 +342,7 @@ export function generate(inp: GenInput): Workout {
   return out
 }
 
-/** Náhrady za cvik: rovnaký vzor alebo hlavný sval, dostupné na mieste a bez porušenia obmedzení. */
+/** Substitutes for an exercise: same pattern or primary muscle, available at the location and without violating limitations. */
 export function alternativesFor(exerciseId: string, inp: Pick<GenInput, 'exercises' | 'location' | 'limitations' | 'prefs' | 'history' | 'rules'>, excludeIds: string[], now = new Date()): PoolEntry[] {
   const cur = inp.exercises.find((e) => e.id === exerciseId)
   if (!cur) return []

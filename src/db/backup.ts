@@ -1,8 +1,8 @@
-// Export a import všetkých dát do jedného JSON súboru (zadanie 4.10). Dáta nikdy neopúšťajú telefón okrem tohto súboru.
+// Export and import of all data to a single JSON file (spec 4.10). Data never leaves the phone except in this file.
 import { db, SCHEMA_VERSION, setSetting } from './db'
 import { todayStr } from '../core/text'
 
-/** Tabuľky, ktoré sa zámerne nezálohujú (zatiaľ žiadne). Nová tabuľka sa do zálohy dostane automaticky; test to kontroluje. */
+/** Tables intentionally left out of the backup (none so far). A new table is included in the backup automatically; a test checks this. */
 export const EXCLUDED_TABLES: string[] = []
 export const backupTables = (): string[] => db.tables.map((t) => t.name).filter((n) => !EXCLUDED_TABLES.includes(n))
 
@@ -18,7 +18,7 @@ export async function exportData(staticDataVersion?: string): Promise<{ json: st
 
 export async function markBackupDone(): Promise<void> { await setSetting('lastBackupAt', new Date().toISOString()); await setSetting('backupSnoozedUntil', null) }
 
-/** Stiahnutie súboru (Blob + <a download>); funguje v Chrome na Androide aj na počítači. */
+/** File download (Blob + <a download>); works in Chrome on Android and on desktop. */
 export function downloadFile(filename: string, json: string): void {
   const url = URL.createObjectURL(new Blob([json], { type: 'application/json' }))
   const a = document.createElement('a')
@@ -29,10 +29,10 @@ export function downloadFile(filename: string, json: string): void {
 
 const keyPathOf = (t: string): string => String(db.table(t).schema.primKey.keyPath)
 
-/** Prevod staršej schémy zálohy na aktuálnu. Pri db.version(n) sem pribudne krok n-1 -> n (rovnaký ako v Dexie upgrade). */
+/** Migrates an older backup schema to the current one. With db.version(n), add step n-1 -> n here (same as in the Dexie upgrade). */
 export function migrateBackup(b: Backup): Backup {
   let cur = b
-  // if (cur.schemaVersion === 1) cur = { ...cur, schemaVersion: 2, tables: { ...cur.tables /* úprava */ } }
+  // if (cur.schemaVersion === 1) cur = { ...cur, schemaVersion: 2, tables: { ...cur.tables /* change */ } }
   if (cur.schemaVersion < SCHEMA_VERSION) cur = { ...cur, schemaVersion: SCHEMA_VERSION }
   return cur
 }
@@ -47,7 +47,7 @@ export function parseBackup(text: string): { ok: true; backup: Backup; counts: R
   const known = new Set(backupTables())
   const counts: Record<string, number> = {}
   for (const [t, rows] of Object.entries(x.tables)) {
-    if (!known.has(t)) continue // neznáme tabuľky z budúcich verzií sa ignorujú
+    if (!known.has(t)) continue // unknown tables from future versions are ignored
     if (!Array.isArray(rows)) return { ok: false, error: `Tabuľka ${t} má zlý tvar.` }
     const key = keyPathOf(t)
     if (rows.some((r) => !r || typeof r !== 'object' || (r as Record<string, unknown>)[key] == null)) return { ok: false, error: `Tabuľka ${t} obsahuje záznam bez kľúča ${key}.` }
@@ -56,7 +56,7 @@ export function parseBackup(text: string): { ok: true; backup: Backup; counts: R
   return { ok: true, backup: migrateBackup(x as Backup), counts }
 }
 
-/** replace: nahradí tabuľky obsiahnuté v súbore (ostatné nechá). merge: pridá chýbajúce, pri rovnakom kľúči vyhrá novší záznam; nastavenia sa nemenia. */
+/** replace: replaces the tables contained in the file (keeps the others). merge: adds missing records, the newer record wins on the same key; settings are not changed. */
 export async function importBackup(b: Backup, mode: 'replace' | 'merge'): Promise<void> {
   const present = backupTables().filter((t) => Array.isArray(b.tables[t]))
   await db.transaction('rw', present.map((t) => db.table(t)), async () => {

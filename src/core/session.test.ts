@@ -8,24 +8,24 @@ const item = (id: string, order: number, sets: number, extra: Partial<SessionExe
 })
 const log = (seId: string, i: number): SetLog => ({ id: `${seId}-${i}`, sessionId: 's', sessionExerciseId: seId, exerciseId: seId, setIndex: i, kind: 'work', loadKg: null, reps: 10, holdSec: null, rir: null, completedAt: `2026-12-10T10:0${i}:00Z` })
 
-describe('poradie sérií', () => {
+describe('set order', () => {
   const items = [item('a', 0, 2), item('b', 1, 2, { supersetGroup: 'A' }), item('c', 2, 2, { supersetGroup: 'A' }), item('d', 3, 1)]
-  it('najprv celý cvik a, potom superséria b/c po kolách', () => {
+  it('first all of exercise a, then superset b/c in rounds', () => {
     expect(nextTarget(items, [])!.item.id).toBe('a')
     expect(nextTarget(items, [log('a', 1), log('a', 2)])!.item.id).toBe('b')
     expect(nextTarget(items, [log('a', 1), log('a', 2), log('b', 1)])!.item.id).toBe('c')
     expect(nextTarget(items, [log('a', 1), log('a', 2), log('b', 1), log('c', 1)])!.item.id).toBe('b')
   })
-  it('prestávka v superséria je až po poslednom cviku kola', () => {
+  it('rest in a superset comes only after the last exercise of the round', () => {
     expect(restAfter('b', items, [])).toBe(0)
     expect(restAfter('c', items, [log('b', 1)])).toBe(90)
     expect(restAfter('a', items, [])).toBe(90)
   })
-  it('preskočené a vymenené položky sa vynechajú', () => {
+  it('skipped and swapped items are left out', () => {
     const it2 = [item('a', 0, 1, { status: 'skipped' }), item('x', 0.01, 1, { status: 'swapped' }), item('d', 1, 1)]
     expect(nextTarget(it2, [])!.item.id).toBe('d')
   })
-  it('ručný výber: po sérii ostane v bloku vybraného cviku', () => {
+  it('manual selection: after a set it stays in the block of the selected exercise', () => {
     expect(nextInBlock('c', items, [log('c', 1)])!.item.id).toBe('b')
     expect(nextInBlock('d', items, [log('d', 1)])).toBeNull()
   })

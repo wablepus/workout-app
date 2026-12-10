@@ -35,7 +35,7 @@ export function Today() {
     const v = Number(kg.replace(',', '.'))
     if (!Number.isFinite(v) || v < 20 || v > 400) { setKgError('Zadaj hmotnosť v kg, napríklad 82,5.'); return }
     const date = todayStr()
-    const existing = await db.weightEntries.where('date').equals(date).first() // jeden záznam na deň, priemer sa ráta z dní
+    const existing = await db.weightEntries.where('date').equals(date).first() // one entry per day, the average is computed over days
     await db.weightEntries.put({ id: existing?.id ?? uid(), date, kg: v, updatedAt: new Date().toISOString() })
     setKg(''); setKgError('')
   }
@@ -91,7 +91,10 @@ export function Today() {
         </Notice>
       )}
       {settings.persistGranted === false && (
-        <Notice tone="warn">Prehliadač zatiaľ nepotvrdil trvalé úložisko. <Btn size="sm" className="ml-1" onClick={async () => setSetting('persistGranted', (await navigator.storage?.persist?.()) ?? false)}>Požiadať znova</Btn> Nainštaluj aplikáciu na plochu a pravidelne zálohuj.</Notice>
+        <Notice tone="warn">
+          Prehliadač zatiaľ nepotvrdil trvalé úložisko. Nainštaluj aplikáciu na plochu a pravidelne zálohuj.
+          <div className="mt-2"><Btn size="sm" onClick={async () => setSetting('persistGranted', (await navigator.storage?.persist?.()) ?? false)}>Požiadať znova</Btn></div>
+        </Notice>
       )}
       {nStates === 0 && byId.size > 0 && <Muted>Pri prvom použití každého cviku si vyberieš váhu sám. Od ďalšieho tréningu ju aplikácia navrhne.</Muted>}
     </Page>

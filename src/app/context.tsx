@@ -1,4 +1,4 @@
-// Kontext aplikácie: statické dáta (cviky, pravidlá) a živé údaje z databázy.
+// App context: static data (exercises, rules) and live data from the database.
 import { createContext, useContext, useEffect, useState, type ReactNode } from 'react'
 import { useLiveQuery } from 'dexie-react-hooks'
 import { db, SETTINGS_DEFAULT, type Settings } from '../db/db'

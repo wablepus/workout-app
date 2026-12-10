@@ -1,4 +1,4 @@
-// Nastavenia: profil, obmedzenia, miesta a vybavenie, vzhľad, tréning, záloha a o aplikácii.
+// Settings: profile, limitations, locations and equipment, appearance, training, backup and about.
 import { useRef, useState } from 'react'
 import { useLiveQuery } from 'dexie-react-hooks'
 import { useApp } from '../../app/context'
@@ -166,7 +166,7 @@ function BackupSection() {
     const { json, filename, counts } = await exportData(rules.meta?.version)
     const file = new File([json], filename, { type: 'application/json' })
     if (navigator.canShare?.({ files: [file] })) {
-      try { await navigator.share({ files: [file], title: filename }); await markBackupDone(); setMsg({ tone: 'info', text: 'Záloha odoslaná cez zdieľanie.' }); return } catch { /* zrušené, uložíme súbor */ }
+      try { await navigator.share({ files: [file], title: filename }); await markBackupDone(); setMsg({ tone: 'info', text: 'Záloha odoslaná cez zdieľanie.' }); return } catch { /* cancelled, save the file instead */ }
     }
     downloadFile(filename, json)
     await markBackupDone()
@@ -181,7 +181,7 @@ function BackupSection() {
   async function doImport(mode: 'replace' | 'merge') {
     if (!pending) return
     await importBackup(pending.backup, mode)
-    await rebuildDerived({ byId, rules, locations }) // návrhy a rekordy z importovanej histórie
+    await rebuildDerived({ byId, rules, locations }) // suggestions and records from the imported history
     setPending(null)
     setMsg({ tone: 'info', text: mode === 'replace' ? 'Záloha je obnovená.' : 'Záloha je zlúčená s existujúcimi dátami.' })
   }

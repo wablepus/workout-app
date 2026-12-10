@@ -1,5 +1,5 @@
-// Predvolené nastavenie. Osobné údaje (vek, výška, hmotnosť, pohlavie, obmedzenia) tu zámerne nie sú:
-// repozitár je verejný, používateľ ich zadá v sprievodcovi a ostanú len v IndexedDB telefónu.
+// Default settings. Personal data (age, height, weight, sex, limitations) is intentionally not here:
+// the repository is public; the user enters it in the setup wizard and it stays only in the phone's IndexedDB.
 import type { EquipmentItem, Limitation, Location, Profile, Rules } from '../core/types'
 
 const now = () => new Date().toISOString()
@@ -27,7 +27,7 @@ export function defaultGym(): Location {
   return { id: 'gym', name: 'Posilňovňa', kind: 'gym', equipment, archived: false, updatedAt: now() }
 }
 
-/** Obe obmedzenia existujú, ale sú vypnuté, kým ich používateľ v sprievodcovi nezapne. */
+/** Both limitations exist but stay off until the user turns them on in the setup wizard. */
 export function defaultLimitations(): Limitation[] {
   const t = now()
   return [

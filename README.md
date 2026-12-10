@@ -1,41 +1,41 @@
 # Workout App
 
-Osobná aplikácia na posilňovanie (PWA) pre jedného používateľa. Beží offline v prehliadači Chrome na Androide, dáta sú len v prehliadači (IndexedDB), bez servera, účtov a platených služieb.
+A personal strength training app (PWA) for a single user. It runs offline in Chrome on Android, the data lives only in the browser (IndexedDB), with no server, no accounts and no paid services.
 
-## Čo vie (etapa 1, MVP)
-- Profil, obmedzenia (zápästie, náklon panvy) a miesta s vybavením. Dostupné váhy sa počítajú z kotúčov a aplikácia nikdy nenavrhne váhu, ktorú na mieste nemáš.
-- Databáza 288 cvikov so slovenskými názvami, technikou, zdrojmi a poznámkami k zápästiu a držaniu panvy.
-- Generátor tréningu "na teraz": miesto, partia a čas (20 až 90 min alebo bez limitu), superserie, výmena cviku, korekčný blok.
-- Obrazovka "práve cvičím": zápis série ťuknutím, časovač prestávky, displej nezhasína.
-- História, súhrn tréningu s rekordmi a návrhom na ďalšie použitie (dvojitá progresia).
-- Export a import zálohy do JSON.
+## Features (stage 1, MVP)
+- Profile, limitations (wrist, pelvic tilt) and locations with equipment. Available weights are computed from the plates, and the app never suggests a weight you do not have at the location.
+- A database of 288 exercises with Slovak names, technique, sources and notes on the wrist and pelvic posture.
+- A "right now" workout generator: location, body part and time (20 to 90 min or no limit), supersets, exercise swap, corrective block.
+- A "working out now" screen: log a set with a tap, rest timer, the screen stays on.
+- History, a workout summary with records and a suggestion for next time (double progression).
+- Backup export and import as JSON.
 
-Stravovanie, plán s rotáciou a grafy prídu v ďalších etapách.
+Nutrition, a rotating plan and charts will come in later stages.
 
-## Vývoj
+## Development
 ```sh
 npm install
-npm run dev        # vývojový server
-npm test           # testy jadra a zálohy (Vitest)
-npm run build      # typová kontrola a produkčný build do dist/
-npm run preview    # lokálne vyskúšanie buildu na /workout-app/
+npm run dev        # development server
+npm test           # core and backup tests (Vitest)
+npm run build      # type check and production build into dist/
+npm run preview    # try the build locally at /workout-app/
 ```
-Poznámka: service worker (offline) sa zapína len v produkčnom builde.
+Note: the service worker (offline) is enabled only in the production build.
 
-## Dáta
-- `data/exercises.json`: zostavené skriptom `npm run data:exercises` z `data/build/exercises/part-*.json` (validácia svalov, vybavenia a odkazov).
-- `data/foods.usda.json`, `data/foods.off.json`: databázy potravín pre etapu 3 (`npm run data:foods`). Hodnoty preberá skript zo zdroja, nepíšu sa ručne.
-- `data/rules.json`: konštanty pravidiel (série, opakovania, prestávky, progresia, výživa).
+## Data
+- `data/exercises.json`: assembled by `npm run data:exercises` from `data/build/exercises/part-*.json` (validates muscles, equipment and references).
+- `data/foods.usda.json`, `data/foods.off.json`: food databases for stage 3 (`npm run data:foods`). The script takes the values from the source; they are not typed by hand.
+- `data/rules.json`: rule constants (sets, reps, rest, progression, nutrition).
 
-## Nasadenie na GitHub Pages
-Workflow `.github/workflows/deploy.yml` pri každom pushi do `main` spustí testy, build a nasadí `dist/`. V repozitári treba v Settings, Pages, Source zvoliť **GitHub Actions**. Aplikácia beží na `https://<meno>.github.io/workout-app/`.
+## Deploying to GitHub Pages
+The `.github/workflows/deploy.yml` workflow runs the tests and the build on every push to `main` and deploys `dist/`. In the repository, set Settings, Pages, Source to **GitHub Actions**. The app runs at `https://<name>.github.io/workout-app/`.
 
-Názov repozitára (`workout-app`) je súčasťou adresy a `vite.config.ts` (`BASE`). Po zmene názvu alebo mena účtu sa zmení adresa a dáta v telefóne sa neprenesú, preto si pred tým urob zálohu (Viac, Záloha).
+The repository name (`workout-app`) is part of the address and of `vite.config.ts` (`BASE`). Renaming the repository or the account changes the address, and the data on the phone does not carry over, so make a backup first (in the app: Viac, Záloha).
 
-## Upozornenie
-Aplikácia dáva všeobecné informácie o tréningu. Nie je to lekárska ani výživová rada, nediagnostikuje a nesľubuje nápravu zápästia ani držania tela. Pri bolesti cvičenie preruš a obráť sa na fyzioterapeuta alebo lekára. Výstupy generátora sú návrh.
+## Disclaimer
+The app provides general training information. It is not medical or nutritional advice, it does not diagnose and does not promise to fix the wrist or posture. If you feel pain, stop exercising and see a physiotherapist or a doctor. The generator output is a suggestion.
 
-## Zdroje a licencie
-- Štruktúrované údaje o cvikoch: [free-exercise-db](https://github.com/yuhonas/free-exercise-db) (Unlicense). Popisy techniky: 110 cvikov má vlastný popis podľa citovaných zdrojov; pri 178 cvikoch je technika skrátený preklad inštrukcií free-exercise-db (pôvod textov nie je overený, pravdepodobne bodybuilding.com), čo je uvedené v zdrojoch pri cviku. Prepísanie týchto textov je otvorená úloha. Obrázky sa načítajú z free-exercise-db ako odkazy a nie sú súčasťou repozitára.
-- Potraviny: USDA FoodData Central, SR Legacy (verejná doména), a Open Food Facts (ODbL) v samostatnom súbore.
-- Kód a vlastné dáta: pre osobné použitie, licencia nie je zvolená.
+## Sources and licenses
+- Structured exercise data: [free-exercise-db](https://github.com/yuhonas/free-exercise-db) (Unlicense). Technique descriptions: 110 exercises have their own description based on the cited sources; for 178 exercises the technique is a shortened translation of the free-exercise-db instructions (the origin of the texts is not verified, probably bodybuilding.com), which is noted in the exercise sources. Rewriting these texts is an open task. Images are loaded from free-exercise-db as links and are not part of the repository.
+- Foods: USDA FoodData Central, SR Legacy (public domain), and Open Food Facts (ODbL) in a separate file.
+- Code and own data: for personal use, no license chosen.

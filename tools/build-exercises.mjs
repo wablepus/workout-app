@@ -41,7 +41,7 @@ for (const e of all) {
   if (e.wrist?.palmsOnFloor && !(e.restrictions || []).some((r) => r.limitation === 'wrist_extension_load')) errors.push(`${at} palmsOnFloor without wrist_extension_load restriction`);
   if (e.wrist?.palmsOnFloor && (e.restrictions || []).some((r) => r.limitation === 'wrist_extension_load' && r.effect === 'modify') && !(e.wrist.handlesOk || e.wrist.forearmsOk || e.wrist.fistsOk)) errors.push(`${at} wrist restriction "modify" but no handles/forearms/fists variant`);
   if (![null, 1, 2].includes(e.implements ?? null)) errors.push(`${at} implements must be 1, 2 or null`);
-  if ((e.restrictions || []).some((r) => r.limitation === 'wrist_extension_load' && r.effect === 'modify') && !e.wrist?.palmsOnFloor && !(e.wrist?.handlesOk || e.wrist?.forearmsOk) && !(e.wrist?.note || '').trim()) errors.push(`${at} wrist modify (zmena techniky) bez poznámky`);
+  if ((e.restrictions || []).some((r) => r.limitation === 'wrist_extension_load' && r.effect === 'modify') && !e.wrist?.palmsOnFloor && !(e.wrist?.handlesOk || e.wrist?.forearmsOk) && !(e.wrist?.note || '').trim()) errors.push(`${at} wrist modify (technique change) without a note`);
   if (!(e.technique || []).length) errors.push(`${at} no technique steps`);
   if (!(e.sources || []).length) errors.push(`${at} no sources`);
   if (!e.sourceId && !(e.sources || []).some((s) => /^https?:/.test(s.url || '') && !/free-exercise-db/.test(s.url))) errors.push(`${at} authored exercise without an external cited source`);

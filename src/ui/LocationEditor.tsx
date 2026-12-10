@@ -1,4 +1,4 @@
-// Editor vybavenia miesta. Váhy sa počítajú z kotúčov, nezadávajú sa ručne (zadanie 4.2).
+// Location equipment editor. Weights are computed from plates, not entered by hand (spec 4.2).
 import type { EquipmentItem, Location } from '../core/types'
 import { dumbbellWeights } from '../core/weights'
 import { fmtKg } from '../core/text'
@@ -13,7 +13,7 @@ export const TOKEN_LABEL: Record<string, string> = {
   assisted_pullup_machine: 'Stroj na asistované zhyby', trap_bar: 'Trap bar (šesťhranná činka)', ez_bar: 'EZ tyč', exercise_ball: 'Fitlopta', medicine_ball: 'Medicinbal',
   foam_roller: 'Valec (foam roller)', ab_wheel: 'Koliesko na brucho', bands: 'Odporové gumy', suspension: 'Závesný systém (TRX, kruhy)', jump_rope: 'Švihadlo', backpack: 'Batoh so záťažou',
 }
-// karimatka a vlastná váha sú vždy k dispozícii, preto tu nie sú
+// mat and bodyweight are always available, so they are not listed here
 const PLAIN = Object.keys(TOKEN_LABEL).sort((a, b) => TOKEN_LABEL[a].localeCompare(TOKEN_LABEL[b], 'sk'))
 
 type DB = Extract<EquipmentItem, { token: 'dumbbells' }>

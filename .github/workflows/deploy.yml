@@ -1,4 +1,4 @@
-name: Nasadenie na GitHub Pages
+name: Deploy to GitHub Pages
 
 on:
   push:

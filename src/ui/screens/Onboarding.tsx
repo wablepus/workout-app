@@ -1,5 +1,5 @@
-// Sprievodca prvého spustenia: profil, obmedzenia, vybavenie, súhlas a trvalé úložisko. Všetko sa dá neskôr zmeniť.
-// Osobné údaje nie sú predvyplnené (repozitár je verejný); zadané hodnoty ostávajú len v tomto telefóne.
+// First-run wizard: profile, limitations, equipment, consent and persistent storage. Everything can be changed later.
+// Personal data is not prefilled (the repository is public); entered values stay only on this phone.
 import { useState } from 'react'
 import { useApp } from '../../app/context'
 import { db, setSetting } from '../../db/db'
@@ -36,7 +36,7 @@ export function Onboarding() {
     const t = new Date().toISOString()
     await db.transaction('rw', [db.profile, db.limitations, db.locations, db.settings, db.weightEntries], async () => {
       await db.profile.put({ ...profile, updatedAt: t })
-      if (weight != null) await db.weightEntries.put({ id: uid(), date: todayStr(), kg: weight, updatedAt: t }) // hmotnosť je len vo weightEntries
+      if (weight != null) await db.weightEntries.put({ id: uid(), date: todayStr(), kg: weight, updatedAt: t }) // body weight is stored only in weightEntries
       await db.limitations.bulkPut(lims.map((l) => ({ ...l, updatedAt: t })))
       if (!(await db.locations.count())) await db.locations.bulkPut([{ ...home, updatedAt: t }, defaultGym()])
       else await db.locations.put({ ...home, updatedAt: t })

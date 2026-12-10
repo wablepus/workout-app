@@ -1,5 +1,5 @@
-// Obrazovka "práve cvičím": zápis série jedným až dvoma ťuknutiami, časovač prestávky, displej nezhasína.
-// Hlavné tlačidlo je v pevnej spodnej lište, prestávka v pruhu hore s pevnou výškou (obsah neposkakuje).
+// "Working out now" screen: log a set with one or two taps, rest timer, the screen stays on.
+// The main button is in a fixed bottom bar, the rest timer in a fixed-height strip at the top (content does not jump).
 import { useEffect, useMemo, useRef, useState, type RefObject } from 'react'
 import { useLiveQuery } from 'dexie-react-hooks'
 import { useApp } from '../../app/context'
@@ -23,7 +23,7 @@ function Clock({ since }: { since: string }) {
   return <>{fmtDuration(Math.max(0, Math.floor((now - new Date(since).getTime()) / 1000)))}</>
 }
 
-/** Pruh prestávky: vlastný časovač (prekresľuje len seba), zvuk a vibrácia pri konci, pevná výška. */
+/** Rest strip: its own timer (re-renders only itself), sound and vibration at the end, fixed height. */
 function RestBar({ restEnd, setRestEnd, nextLabel, sound, vibration, audio }: { restEnd: number | null; setRestEnd: (v: number | null) => void; nextLabel: string; sound: boolean; vibration: boolean; audio: RefObject<AudioContext | null> }) {
   const [now, setNow] = useState(Date.now())
   const alerted = useRef<number | null>(null)
@@ -100,7 +100,7 @@ export function Workout({ id }: { id: string }) {
   const showWeight = options.length > 0 && !isHold
   const sug = state ? state.byLocation?.[location?.id ?? ''] ?? state.nextSuggestion : null
 
-  // predvyplnenie: posledná séria v tomto tréningu, inak návrh pre toto miesto, inak minulý tréning, inak predpis; RIR sa neprenáša
+  // prefill: last set in this workout, else the suggestion for this location, else the previous workout, else the prescription; RIR is not carried over
   const mineCount = mine.length
   useEffect(() => {
     if (!active || !ex) return
@@ -146,7 +146,7 @@ export function Workout({ id }: { id: string }) {
       holdSec: isCorr ? active.prescription.hold?.[0] ?? null : isHold ? hold : null,
       rir: isCorr || isHold ? null : rir,
     })
-    if (selected) { const t = nextInBlock(selected, items, [...sets, log]); setSelected(t ? t.item.id : null) } // ostaň v bloku ručne vybraného cviku
+    if (selected) { const t = nextInBlock(selected, items, [...sets, log]); setSelected(t ? t.item.id : null) } // stay in the block of the manually selected exercise
     startRest(isCorr ? Math.min(30, rest) : rest)
   })
 

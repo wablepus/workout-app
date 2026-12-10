@@ -1,4 +1,4 @@
-// Typy zdieľané jadrom, databázou a obrazovkami. Tvar statických dát: docs/07-datovy-model.md, data/exercises.json.
+// Types shared by the core, the database and the screens. Shape of the static data: docs/07-datovy-model.md, data/exercises.json.
 
 export type RepProfile = 'compound_main' | 'compound_accessory' | 'isolation' | 'bodyweight_reps' | 'isometric_hold' | 'mobility' | 'motor_control'
 export type Tier = 'home' | 'future' | 'gym'
@@ -54,14 +54,14 @@ export interface Rules {
   defaults: { plannedSessionsPerWeek: number }
 }
 
-// ---------- vybavenie miesta (dátový model 2.3)
-export interface PlateSpec { kg: number; count: number } // count = počet kusov celkom (nie párov)
+// ---------- location equipment (data model 2.3)
+export interface PlateSpec { kg: number; count: number } // count = total number of pieces (not pairs)
 export type EquipmentItem =
   | { token: 'dumbbells'; kind: 'fixed'; weightsKg: number[] }
   | { token: 'dumbbells'; kind: 'plate_loaded'; count: number; barKg: number; platesKg: PlateSpec[]; maxPlatesPerSide: number | null }
   | { token: 'kettlebell'; weightsKg: number[] }
   | { token: 'barbell'; barKg: number; stepKg: number; maxKg: number }
-  | { token: 'stack'; stepKg: number; maxKg: number } // stroje a kladky: spoločný krok a maximum
+  | { token: 'stack'; stepKg: number; maxKg: number } // machines and cables: shared step and maximum
   | { token: string; note?: string }
 
 export interface Location {
@@ -80,7 +80,7 @@ export interface Limitation {
   cannot: string
   can: string
   pelvicTiltType: 'anterior' | 'posterior' | 'unknown' | null
-  quadrupedOk?: boolean // zápästie: kľak na štyroch na predlaktiach alebo päsťach potvrdený používateľom
+  quadrupedOk?: boolean // wrist: quadruped kneeling on forearms or fists confirmed by the user
   status: 'active' | 'resolved'
   createdAt: string
   resolvedAt?: string
@@ -92,7 +92,7 @@ export interface Profile {
   sex: 'male' | 'female' | null
   ageYears: number
   heightCm: number
-  /** zastarané: hmotnosť je vo weightEntries (docs/07); ponechané kvôli starším dátam */
+  /** deprecated: body weight lives in weightEntries (docs/07); kept for older data */
   weightKg?: number
   plannedSessionsPerWeek: 2 | 3 | 4
   activityLevel: 'sedentary' | 'default' | 'active' | 'veryActive'
@@ -102,10 +102,10 @@ export interface Profile {
 
 export interface ExercisePref { exerciseId: string; favorite: boolean; banned: boolean; note?: string; updatedAt: string }
 
-// ---------- tréning
+// ---------- workout
 export interface Rx {
   sets: number
-  /** počet sérií pred skrátením kvôli času; z neho počíta progresia */
+  /** number of sets before the time cut; progression is computed from it */
   baseSets?: number
   reps?: [number, number]
   hold?: [number, number]
@@ -137,10 +137,10 @@ export interface Workout {
   warmupGeneral: boolean
   corrective: CorrectiveItem[]
   estimateSec: number
-  moved: string[]          // vzory, ktoré sa na tomto mieste nedajú urobiť
+  moved: string[]          // patterns that cannot be done at this location
   movedPatterns: string[]
-  applied: string[]        // kroky skrátenia
-  dropped: string[]        // vynechané cviky kvôli času
+  applied: string[]        // shortening steps
+  dropped: string[]        // exercises dropped due to time
   warning?: string
 }
 
@@ -158,7 +158,7 @@ export interface ExerciseState {
   bestReps: number | null
   lastPerformedAt: string
   nextSuggestion: Suggestion | null
-  /** posledný návrh podľa miesta, aby domáci tréning nemenil návrh pre posilňovňu a naopak */
+  /** last suggestion per location, so a home workout does not change the gym suggestion and vice versa */
   byLocation?: Record<string, Suggestion>
 }
 export interface Suggestion { loadKg: number | null; repMin: number; repMax: number; sets?: number; variantId?: string; note?: string }

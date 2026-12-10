@@ -1,4 +1,4 @@
-// Vygeneruje ikony PWA (činka na tmavom pozadí) bez externých závislostí: public/icons/*.png
+// Generates the PWA icons (dumbbell on a dark background) without external dependencies: public/icons/*.png
 import fs from 'node:fs'
 import zlib from 'node:zlib'
 
@@ -12,19 +12,19 @@ const png = (w, h, rgba) => {
   return Buffer.concat([Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]), chunk('IHDR', ihdr), chunk('IDAT', zlib.deflateSync(raw, { level: 9 })), chunk('IEND', Buffer.alloc(0))])
 }
 
-// tvary v súradniciach 0-64: [x, y, w, h, farba]
+// shapes in 0-64 coordinates: [x, y, w, h, color]
 const BG = [15, 23, 42], BLUE = [56, 189, 248], BAR = [226, 232, 240]
 const SHAPES = [[8, 24, 8, 16, BLUE], [16, 20, 6, 24, BLUE], [22, 29, 20, 6, BAR], [42, 20, 6, 24, BLUE], [48, 24, 8, 16, BLUE]]
 
 function render(size, { maskable }) {
   const out = Buffer.alloc(size * size * 4)
-  const scale = maskable ? 0.64 : 0.92 // maskable: obsah v bezpečnej zóne
+  const scale = maskable ? 0.64 : 0.92 // maskable: content within the safe zone
   const S = 3
   for (let y = 0; y < size; y++) for (let x = 0; x < size; x++) {
     let r = 0, g = 0, b = 0, a = 0
     for (let sy = 0; sy < S; sy++) for (let sx = 0; sx < S; sx++) {
       const u = ((x + (sx + 0.5) / S) / size) * 64, v = ((y + (sy + 0.5) / S) / size) * 64
-      // zaoblené rohy len pre bežnú ikonu
+      // rounded corners only for the regular icon
       let inside = true
       if (!maskable) { const R = 14, cx = u < R ? R : u > 64 - R ? 64 - R : u, cy = v < R ? R : v > 64 - R ? 64 - R : v; inside = (u - cx) ** 2 + (v - cy) ** 2 <= R * R }
       if (!inside) continue

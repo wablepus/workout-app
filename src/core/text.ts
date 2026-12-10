@@ -1,4 +1,4 @@
-// Pomocné textové funkcie: hľadanie bez diakritiky, formátovanie.
+// Text helpers: diacritics-insensitive search, formatting.
 export const norm = (s: string): string => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim()
 
 export const fmtKg = (kg: number | null): string => (kg == null ? 'vlastná váha' : `${Number.isInteger(kg) ? kg : String(kg).replace('.', ',')} kg`)
@@ -50,5 +50,5 @@ export const weekStart = (d = new Date()): Date => {
 }
 export const fmtDate = (iso: string): string => new Date(iso).toLocaleDateString('sk-SK', { weekday: 'short', day: 'numeric', month: 'numeric' })
 
-/** 1 minúta, 2 minúty, 5 minút */
+/** Slovak plural forms (one / 2-4 / many), e.g. 1 minúta, 2 minúty, 5 minút */
 export const plural = (n: number, one: string, few: string, many: string): string => (n === 1 ? one : n >= 2 && n <= 4 ? few : many)

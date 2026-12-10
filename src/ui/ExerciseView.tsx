@@ -1,4 +1,4 @@
-// Detail cviku: technika po krokoch, časté chyby, svaly, obrázky, poznámka k zápästiu a panve, zdroje.
+// Exercise detail: step-by-step technique, common mistakes, muscles, images, wrist and pelvis notes, sources.
 import { useState } from 'react'
 import { useApp } from '../app/context'
 import { MUSCLE_SK, PATTERN_SK, TIER_SK } from '../core/text'

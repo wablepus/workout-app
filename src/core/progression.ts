@@ -1,4 +1,4 @@
-// Dvojitá progresia po tréningu (docs/04, časť 9; R06). Navrhuje len váhy, ktoré miesto naozaj má.
+// Double progression after a workout (docs/04, section 9; R06). Suggests only weights the location actually has.
 import type { Exercise, ExerciseState, Location, Rules, Suggestion } from './types'
 import { loadOptions, locationTokens, nextAvailable, prevAvailable } from './weights'
 
@@ -7,8 +7,8 @@ export const epley = (w: number, reps: number): number => w * (1 + reps / 30)
 export const e1rmValid = (load: number | null, reps: number | null, rir: number | null): boolean => load != null && load > 0 && reps != null && reps >= 1 && reps <= 10 && (rir == null || rir <= 1)
 
 /**
- * Odhad počtu opakovaní pri ďalšej váhe (inverzný Epley). Na rozdiel od e1RM pre grafy sa tu berú skutočné opakovania
- * až do 30: nad 10 opakovaní je to extrapolácia, preto len ako praktický odhad pre rozhodnutie o skoku (docs/04 časť 9).
+ * Estimated reps at the next weight (inverse Epley). Unlike e1RM for charts, actual reps are used here
+ * up to 30: above 10 reps this is an extrapolation, so it is only a practical estimate for the jump decision (docs/04 section 9).
  */
 export const repsAtLoad = (load: number, reps: number, nextLoad: number): number => Math.floor(30 * (epley(load, Math.min(30, reps)) / nextLoad - 1))
 
@@ -27,10 +27,10 @@ export interface UpdateArgs {
   workSets: WorkSet[]
   location: Location
   rules: Rules
-  /** cieľ z predpisu; sets = počet sérií pred skrátením kvôli času (baseSets) */
+  /** target from the prescription; sets = number of sets before the time cut (baseSets) */
   target: { repMin: number; repMax: number; rirHigh: number; sets: number }
   nowIso: string
-  /** je cvik (ťažší variant) na tomto mieste dostupný a povolený? */
+  /** is the exercise (harder variant) available and allowed at this location? */
   isAvailable: (exerciseId: string) => boolean
 }
 
@@ -46,7 +46,7 @@ export function updateState(a: UpdateArgs): { state: ExerciseState; prs: ('load'
   const [baseMin, baseMax] = baseRange(ex, rules)
   const empty: ExerciseState = { exerciseId: ex.id, lastLoadKg: null, lastReps: [], repMin: baseMin, repMax: baseMax, sets: target.sets, lowStreak: 0, stallCount: 0, bestE1rm: null, bestLoadKg: null, bestReps: null, lastPerformedAt: a.nowIso, nextSuggestion: null }
   const st: ExerciseState = { ...(prev ?? empty), lastPerformedAt: a.nowIso }
-  if (!rep.length) return { state: st, prs: [] } // izometrie a mobilita: bez progresie opakovaní
+  if (!rep.length) return { state: st, prs: [] } // isometrics and mobility: no rep progression
 
   const loads = rep.map((s) => s.loadKg).filter((x): x is number => x != null)
   const load = loads.length ? Math.max(...loads) : null
@@ -54,7 +54,7 @@ export function updateState(a: UpdateArgs): { state: ExerciseState; prs: ('load'
   st.lastLoadKg = load
   st.lastReps = rep.map((s) => s.reps)
 
-  // rekordy
+  // records
   const prs: ('load' | 'e1rm' | 'reps')[] = []
   if (load != null && st.bestLoadKg != null && load > st.bestLoadKg) prs.push('load')
   const e1 = topSets.filter((s) => e1rmValid(s.loadKg, s.reps, s.rir)).map((s) => epley(s.loadKg as number, s.reps))
@@ -68,7 +68,7 @@ export function updateState(a: UpdateArgs): { state: ExerciseState; prs: ('load'
   if (load == null && (st.bestReps == null || maxReps > st.bestReps)) st.bestReps = maxReps
   st.stallCount = improved ? 0 : st.stallCount + 1
 
-  // posun len pri dokončenom cviku: všetky predpísané série na hornom okraji pri cieľovom RIR
+  // advance only for a completed exercise: all prescribed sets at the top of the range at the target RIR
   const complete = rep.length >= target.sets
   const allTop = complete && rep.every((s) => s.reps >= target.repMax && (s.rir == null || s.rir <= target.rirHigh))
   const anyLow = rep.some((s) => s.reps < target.repMin)
@@ -97,7 +97,7 @@ function onTop(a: UpdateArgs, load: number | null, weights: number[] | null, bas
   const ceiling = rules.lightLoad.repCeiling
   const keep: Suggestion = { loadKg: load, repMin: target.repMin, repMax: target.repMax, sets: target.sets }
   const stuck = (): Suggestion => {
-    // strop záťaže: ťažší variant (len dostupný a povolený), potom opakovania do stropu, potom metóda; nikdy neexistujúca váha
+    // load ceiling: harder variant (only if available and allowed), then reps up to the cap, then a method; never a weight that does not exist
     const harder = ex.progression.harder
     if (harder && a.isAvailable(harder)) return { ...keep, variantId: harder, note: 'Dosiahol si strop tohto cviku. Skús ťažší variant.' }
     if (target.repMax < ceiling) return { ...keep, repMax: Math.min(ceiling, target.repMax + 2) }
@@ -110,7 +110,7 @@ function onTop(a: UpdateArgs, load: number | null, weights: number[] | null, bas
   if (next == null) return stuck()
   const jump = (next - load) / load
   if (jump <= rules.progression.stepPctMax / 100) return { loadKg: next, repMin: base[0], repMax: base[1], sets: Math.min(target.sets, 3) }
-  // veľký skok (napr. 8 -> 10,5 kg): skok, keď odhad pri novej váhe dosiahne spodný okraj; inak viac opakovaní, potom séria
+  // big jump (e.g. 8 -> 10.5 kg): jump when the estimate at the new weight reaches the bottom of the range; otherwise more reps, then a set
   const atNext = repsAtLoad(load, Math.min(...topSets.map((s) => s.reps)), next)
   if (atNext >= base[0]) return { loadKg: next, repMin: base[0], repMax: base[1], sets: Math.min(target.sets, 3) }
   if (target.repMax < ceiling) return { ...keep, repMax: Math.min(ceiling, target.repMax + 2) }

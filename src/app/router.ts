@@ -1,4 +1,4 @@
-// Minimálny hash router (#/cesta): na GitHub Pages netreba nastavovať presmerovania a obnovenie stránky funguje.
+// Minimal hash router (#/path): no redirects are needed on GitHub Pages and page reload works.
 import { useEffect, useState } from 'react'
 
 const read = () => (location.hash.slice(1) || '/').split('?')[0]

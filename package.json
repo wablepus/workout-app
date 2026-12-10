@@ -3,7 +3,7 @@
   "private": true,
   "version": "0.1.0",
   "type": "module",
-  "description": "Osobná PWA na posilňovanie a stravu (jeden používateľ, offline, dáta len v prehliadači).",
+  "description": "Personal strength training and nutrition PWA (single user, offline, data stays in the browser).",
   "scripts": {
     "dev": "vite",
     "build": "tsc --noEmit && vite build",

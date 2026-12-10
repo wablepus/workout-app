@@ -1,4 +1,4 @@
-// Operácie nad databázou: štart a ukončenie tréningu, zápis sérií, prepočet odvodeného stavu, história pre generátor.
+// Database operations: starting and finishing a workout, logging sets, recomputing derived state, history for the generator.
 import { db, setSetting, getSetting, type PersonalRecord } from './db'
 import { updateState, type WorkSet } from '../core/progression'
 import { fractionalSets, type CountedSet } from '../core/volume'
@@ -18,7 +18,7 @@ export async function startSession(w: Workout, byId: Map<string, Exercise>, orig
   let order = 0
   let letter = 0
   for (const b of w.blocks) {
-    const group = b.items.length > 1 ? String.fromCharCode(65 + letter++) : undefined // supersérie A, B, C...
+    const group = b.items.length > 1 ? String.fromCharCode(65 + letter++) : undefined // supersets A, B, C...
     b.items.forEach((it, i) => items.push({ id: uid(), sessionId: id, order: order++, exerciseId: it.exerciseId, exerciseNameSk: byId.get(it.exerciseId)?.nameSk ?? it.exerciseId, slotKey: it.slotKey, priority: it.priority, role: it.role, prescription: it.rx, supersetGroup: group, warmupSets: i === 0 ? b.warmupSets : 0, status: 'planned', note: it.note }))
   }
   for (const c of w.corrective) items.push(correctiveToItem(c, id, order++, byId))
@@ -44,8 +44,8 @@ export async function addExerciseToSession(sessionId: string, ex: Exercise, rx: 
 }
 
 /**
- * Výmena cviku. Ak už má zapísané série, pôvodný riadok sa označí 'swapped' a jeho série ostanú pri ňom;
- * nový cvik dostane nový riadok na rovnakom mieste (inak by sa staré série pripísali novému cviku).
+ * Exercise swap. If it already has logged sets, the original row is marked 'swapped' and its sets stay with it;
+ * the new exercise gets a new row in the same position (otherwise the old sets would be credited to the new exercise).
  */
 export async function swapExercise(se: SessionExercise, ex: Exercise, rx: Rx, note?: string): Promise<string> {
   return db.transaction('rw', db.sessionExercises, db.setLogs, async () => {
@@ -81,7 +81,7 @@ export async function abandonSession(id: string): Promise<void> {
   await db.workoutSessions.update(id, { status: 'abandoned', endedAt: new Date().toISOString(), updatedAt: new Date().toISOString() })
 }
 
-/** Čas poslednej série tréningu (na ukončenie zabudnutého tréningu). */
+/** Time of the last set of a workout (for finishing a forgotten workout). */
 export async function lastActivity(sessionId: string): Promise<string | null> {
   const sets = await db.setLogs.where('sessionId').equals(sessionId).toArray()
   return sets.length ? sets.map((s) => s.completedAt).sort().at(-1)! : null
@@ -89,7 +89,7 @@ export async function lastActivity(sessionId: string): Promise<string | null> {
 
 export interface ProgressCtx { byId: Map<string, Exercise>; rules: Rules; locations: Location[]; limitations: Limitation[]; prefs: Record<string, ExercisePref> }
 
-/** Progresia, rekordy a objem jedného tréningu. Bez prístupu k DB: používa ju ukončenie aj prepočet histórie. */
+/** Progression, records and volume of one workout. No DB access: used both by finishing and by the history recompute. */
 export function computeSessionProgress(session: WorkoutSession, items: SessionExercise[], sets: SetLog[], states: Record<string, ExerciseState>, ctx: ProgressCtx, endedAt: string) {
   const loc = ctx.locations.find((l) => l.id === session.locationId)
   const available = loc ? new Set(buildPool([...ctx.byId.values()], loc, ctx.limitations, ctx.prefs, ctx.rules).map((p) => p.ex.id)) : new Set<string>()
@@ -99,7 +99,7 @@ export function computeSessionProgress(session: WorkoutSession, items: SessionEx
   let volume = 0
   for (const it of items) {
     const ex = ctx.byId.get(it.exerciseId)
-    // série patria cviku, pri ktorom boli zapísané (aj pri vymenených riadkoch)
+    // sets belong to the exercise they were logged under (also for swapped rows)
     const work = sets.filter((s) => s.sessionExerciseId === it.id && s.kind === 'work')
     if (!ex || it.isCorrective || !work.length) continue
     const impl = it.prescription.implementsCount ?? 1
@@ -121,12 +121,12 @@ export function computeSessionProgress(session: WorkoutSession, items: SessionEx
 
 const PROGRESS_TABLES = () => [db.workoutSessions, db.sessionExercises, db.setLogs, db.exerciseState, db.personalRecords, db.correctiveLogs, db.settings, db.limitations, db.exercisePrefs]
 
-/** Ukončenie tréningu: súhrn, rekordy, progresia na cvik a prenos vzorov. Celé v jednej transakcii, druhé volanie nič nezmení. */
+/** Finishing a workout: summary, records, per-exercise progression and pattern carry-over. All in one transaction; a second call changes nothing. */
 export async function finishSession(sessionId: string, ctx: Omit<ProgressCtx, 'limitations' | 'prefs'>, opts: { endedAt?: string } = {}): Promise<WorkoutSession> {
   return db.transaction('rw', PROGRESS_TABLES(), async () => {
     const session = await db.workoutSessions.get(sessionId)
     if (!session) throw new Error('Tréning sa nenašiel')
-    if (session.status !== 'in_progress') return session // už ukončený (napr. dvojité ťuknutie)
+    if (session.status !== 'in_progress') return session // already finished (e.g. double tap)
     const items = await db.sessionExercises.where('sessionId').equals(sessionId).toArray()
     const sets = await db.setLogs.where('sessionId').equals(sessionId).toArray()
     const limitations = await db.limitations.toArray()
@@ -149,7 +149,7 @@ export async function finishSession(sessionId: string, ctx: Omit<ProgressCtx, 'l
     const done: WorkoutSession = { ...session, status: 'done', endedAt, corrective: { included: session.corrective.included, done: correctiveDone }, updatedAt: new Date().toISOString(), summary: { durationMin, totalVolumeKg: res.volume, hardSets: res.hardSets, prs: res.prTexts } }
     await db.workoutSessions.put(done)
 
-    // prenos vzorov: doma sa nedajú -> do ďalšieho tréningu v posilňovni; hotové v posilňovni sa odoberú
+    // pattern carry-over: not doable at home -> next gym workout; those done at the gym are removed
     const loc = ctx.locations.find((l) => l.id === session.locationId)
     const carry = new Set(await getSetting('carryOver'))
     if (loc?.kind === 'gym') for (const it of items) { const p = ctx.byId.get(it.exerciseId)?.pattern; if (p && sets.some((s) => s.sessionExerciseId === it.id && s.kind === 'work')) carry.delete(p) }
@@ -159,7 +159,7 @@ export async function finishSession(sessionId: string, ctx: Omit<ProgressCtx, 'l
   })
 }
 
-/** Prepočíta progresiu a rekordy z celej histórie (po zmazaní tréningu, po importe, po zmene pravidiel). */
+/** Recomputes progression and records from the whole history (after deleting a workout, after an import, after a rules change). */
 export async function rebuildDerived(ctx: Omit<ProgressCtx, 'limitations' | 'prefs'>): Promise<void> {
   await db.transaction('rw', PROGRESS_TABLES(), async () => {
     const limitations = await db.limitations.toArray()
@@ -188,7 +188,7 @@ export async function deleteSession(id: string, ctx: Omit<ProgressCtx, 'limitati
   await rebuildDerived(ctx)
 }
 
-/** História pre generátor: posledné dokončené tréningy so svalmi, miestom a použitými cvikmi. */
+/** History for the generator: recent finished workouts with muscles, location and exercises used. */
 export async function loadHistory(limit = 30): Promise<HistorySession[]> {
   const sessions = (await db.workoutSessions.where('status').equals('done').toArray()).sort((a, b) => (b.endedAt ?? '').localeCompare(a.endedAt ?? '')).slice(0, limit)
   const out: HistorySession[] = []

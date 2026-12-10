@@ -6,20 +6,20 @@ import { VitePWA } from 'vite-plugin-pwa'
 import { fileURLToPath } from 'node:url'
 import pkg from './package.json' with { type: 'json' }
 
-// Repozitár sa volá workout-app, takže na GitHub Pages beží pod /workout-app/.
-// Zmena názvu repozitára = zmena adresy = prázdne dáta v telefóne (IndexedDB je viazaná na adresu).
+// The repository is named workout-app, so on GitHub Pages it runs under /workout-app/.
+// Renaming the repository = new address = empty data on the phone (IndexedDB is bound to the address).
 const BASE = '/workout-app/'
 
 export default defineConfig(({ command, isPreview }) => ({
   base: command === 'build' || isPreview ? BASE : '/',
   define: { __APP_VERSION__: JSON.stringify(`${pkg.version} (${new Date().toISOString().slice(0, 10)})`) },
-  json: { stringify: true }, // veľký JSON cvikov sa načíta cez JSON.parse (rýchlejšie ako JS literál)
+  json: { stringify: true }, // the large exercises JSON is loaded via JSON.parse (faster than a JS literal)
   resolve: { alias: { '@data': fileURLToPath(new URL('./data', import.meta.url)) } },
   plugins: [
     react(),
     tailwindcss(),
     VitePWA({
-      registerType: 'prompt', // autoUpdate by mohol obnoviť stránku počas rozpísaného tréningu
+      registerType: 'prompt', // autoUpdate could reload the page during an unfinished workout
       manifest: {
         id: BASE,
         name: 'Workout App',
@@ -41,8 +41,8 @@ export default defineConfig(({ command, isPreview }) => ({
         maximumFileSizeToCacheInBytes: 4 * 1024 * 1024,
         runtimeCaching: [
           {
-            // obrázky cvikov (odkazy na free-exercise-db): zobrazené raz = dostupné aj offline
-            // <img crossOrigin="anonymous">: odpoveď nie je nepriehľadná, takže ju Workbox CacheFirst uloží
+            // exercise images (links to free-exercise-db): shown once = available offline too
+            // <img crossOrigin="anonymous">: the response is not opaque, so Workbox CacheFirst stores it
             urlPattern: /^https:\/\/raw\.githubusercontent\.com\/yuhonas\/free-exercise-db\/.*\.(jpg|png)$/,
             handler: 'CacheFirst',
             options: { cacheName: 'exercise-images', expiration: { maxEntries: 600, maxAgeSeconds: 60 * 60 * 24 * 365 }, cacheableResponse: { statuses: [200] } },

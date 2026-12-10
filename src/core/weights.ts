@@ -1,13 +1,13 @@
-// Dostupné váhy podľa vybavenia miesta. Aplikácia nikdy nenavrhne váhu, ktorú používateľ na mieste nemá (zadanie 4.2, 4.5).
+// Available weights based on location equipment. The app never suggests a weight the user does not have at the location (spec 4.2, 4.5).
 import type { EquipmentItem, Exercise, Location, PlateSpec } from './types'
 
 const round = (n: number) => Math.round(n * 1000) / 1000
 const uniqSorted = (a: number[]) => [...new Set(a.map(round))].sort((x, y) => x - y)
 
-/** Váhy jednej nakladacej jednoručky. Kotúče sa nakladajú symetricky (po páre na obe strany). */
+/** Weights of one plate-loaded dumbbell. Plates are loaded symmetrically (in pairs, one on each side). */
 export function plateLoadedWeights(barKg: number, plates: PlateSpec[], dumbbellCount: number, implementsCount: 1 | 2, maxPlatesPerSide: number | null): number[] {
   const share = Math.max(1, Math.min(implementsCount, dumbbellCount))
-  const maxPairs = plates.map((p) => Math.floor(Math.floor(p.count / 2) / share)) // párov kotúča na jednu činku
+  const maxPairs = plates.map((p) => Math.floor(Math.floor(p.count / 2) / share)) // plate pairs per dumbbell
   const sums: number[] = []
   const rec = (i: number, perSideKg: number, perSidePlates: number) => {
     if (i === plates.length) { sums.push(barKg + 2 * perSideKg); return }
@@ -38,7 +38,7 @@ function stepped(barKg: number, stepKg: number, maxKg: number): number[] {
 
 export type LoadKind = 'dumbbells' | 'kettlebell' | 'barbell' | 'stack' | 'bands' | 'backpack' | 'none'
 
-/** Ktorá sada vybavenia cviku je na mieste splnená (prvá vyhovujúca). */
+/** Which equipment set of the exercise is satisfied at the location (the first match). */
 export function satisfiedSet(ex: Exercise, tokens: Set<string>): string[] | null {
   for (const s of [ex.equipment.required, ...ex.equipment.alternatives]) if (s.every((t) => tokens.has(t))) return s
   return null
@@ -59,12 +59,12 @@ export function loadKindOf(set: string[]): LoadKind {
 
 export interface LoadOptions {
   kind: LoadKind
-  weights: number[] | null   // null = bez externej záťaže (vlastná váha, izometria, pásy bez kg)
-  includeBodyweight: boolean // 0 kg = len vlastná váha
+  weights: number[] | null   // null = no external load (bodyweight, isometrics, bands without kg)
+  includeBodyweight: boolean // 0 kg = bodyweight only
   implementsCount: 1 | 2 | null
 }
 
-/** Váhy, z ktorých si používateľ môže pri cviku na danom mieste vyberať. */
+/** Weights the user can choose from for the exercise at the given location. */
 export function loadOptions(ex: Exercise, loc: Location): LoadOptions {
   const set = satisfiedSet(ex, locationTokens(loc))
   const none: LoadOptions = { kind: 'none', weights: null, includeBodyweight: false, implementsCount: null }
@@ -82,7 +82,7 @@ export function loadOptions(ex: Exercise, loc: Location): LoadOptions {
     weights = s ? stepped(s.stepKg, s.stepKg, s.maxKg) : null
   }
   if (ex.loadType === 'bodyweight') {
-    // vlastná váha: voliteľne záťaž v batohu, ak ho miesto má (docs/08)
+    // bodyweight: optional backpack load if the location has one (docs/08)
     if (locationTokens(loc).has('backpack')) return { kind: 'backpack', weights: stepped(2.5, 2.5, 30), includeBodyweight: true, implementsCount: null }
     return { kind: 'none', weights: null, includeBodyweight: true, implementsCount: null }
   }

@@ -27,7 +27,7 @@ const NAV = [
   { to: '/settings', label: 'Viac', icon: 'cog' },
 ]
 
-/** Pri neočakávanej chybe namiesto bielej obrazovky ponúkne obnovenie. Dáta v databáze ostávajú. */
+/** On an unexpected error, offers a reload instead of a white screen. Data in the database is kept. */
 class ErrorBoundary extends Component<{ children: ReactNode }, { error: Error | null }> {
   state = { error: null as Error | null }
   static getDerivedStateFromError(error: Error) { return { error } }

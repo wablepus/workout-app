@@ -45,10 +45,10 @@ function available(loc, wristActive = true) {
     if (!sets.some((s) => s.every((t) => tokens.has(t)))) continue;
     if (['stretch_mobility', 'neck', 'other'].includes(ex.pattern)) continue;
     const r = (ex.restrictions || []).find((x) => x.limitation === 'wrist_extension_load');
-    if (wristActive && ['bird-dog', 'cat-cow'].includes(ex.id)) continue; // kľak na štyroch až po potvrdení (predpoklad: nepotvrdené)
+    if (wristActive && ['bird-dog', 'cat-cow'].includes(ex.id)) continue; // quadruped kneeling only after confirmation (assumption: not confirmed)
     if (wristActive && (ex.wrist?.palmsOnFloor || r)) {
       const usable = (ex.wrist?.handlesOk && tokens.has('pushup_handles')) || ex.wrist?.forearmsOk;
-      const techniqueOnly = !ex.wrist?.palmsOnFloor && r?.effect === 'modify'; // zmena úchopu (pullover)
+      const techniqueOnly = !ex.wrist?.palmsOnFloor && r?.effect === 'modify'; // grip change (pullover)
       if (r?.effect === 'modify' && (usable || techniqueOnly)) { out.push({ ...ex, _note: ex.wrist?.note || r.note }); continue; }
       continue; // category A
     }

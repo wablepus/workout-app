@@ -1,4 +1,4 @@
-// Generovanie tréningu "na teraz": miesto, partia, čas -> náhľad -> začať.
+// "Right now" workout generation: location, body part, time -> preview -> start.
 import { useState } from 'react'
 import { useApp } from '../../app/context'
 import { nav } from '../../app/router'
@@ -51,7 +51,7 @@ export function Generate() {
     try { nav(`/workout/${await startSession(w, byId, 'manual')}`) } catch (e) { setError(String((e as Error).message ?? e)) } finally { setBusy(false) }
   }
 
-  /** Rozpracovaný tréning: ukončiť k času poslednej série (bez sérií zahodiť), potom sa dá začať nový. */
+  /** Unfinished workout: finish it at the time of its last set (discard it if it has no sets), then a new one can be started. */
   async function closeActive() {
     if (!activeSession) return
     const lastSet = await lastActivity(activeSession.id)
