@@ -1,0 +1,2004 @@
+[
+ {
+  "id": "mlieko-plnotucne",
+  "nameSk": "Mlieko plnotučné (3,5 % tuku)",
+  "nameEn": "Whole milk",
+  "group": "mliecne",
+  "subcategory": "mlieko",
+  "state": "as_sold",
+  "source": "usda_sr_legacy",
+  "fdcId": 172217,
+  "usdaDescription": "Milk, whole, 3.25% milkfat, without added vitamin A and vitamin D",
+  "matchQuality": "close",
+  "matchNote": "USDA záznam má 3,25 % tuku, slovenské plnotučné mlieko 3,5 %; rozdiel je malý. Vybraný je záznam bez pridaných vitamínov.",
+  "portions": [
+   {
+    "labelSk": "1 šálka (US cup, 240 ml)",
+    "grams": 244,
+    "usdaPortion": "1 cup"
+   },
+   {
+    "labelSk": "1 lyžica",
+    "grams": 15,
+    "usdaPortion": "1 tbsp"
+   }
+  ],
+  "offSearch": null,
+  "aliasesSk": [
+   "plnotučné mlieko",
+   "mlieko 3,5 %",
+   "kravské mlieko",
+   "čerstvé mlieko plnotučné",
+   "trvanlivé mlieko plnotučné"
+  ],
+  "note": ""
+ },
+ {
+  "id": "mlieko-polotucne",
+  "nameSk": "Mlieko polotučné (1,5 % tuku)",
+  "nameEn": "Semi-skimmed milk",
+  "group": "mliecne",
+  "subcategory": "mlieko",
+  "state": "as_sold",
+  "source": "usda_sr_legacy",
+  "fdcId": 172205,
+  "usdaDescription": "Milk, reduced fat, fluid, 2% milkfat, without added vitamin A and vitamin D",
+  "matchQuality": "close",
+  "matchNote": "USDA záznam má 2 % tuku, slovenské polotučné mlieko 1,5 %; skutočná energia je o niečo nižšia. Vybraný je záznam bez pridaných vitamínov.",
+  "portions": [
+   {
+    "labelSk": "1 šálka (US cup, 240 ml)",
+    "grams": 246,
+    "usdaPortion": "1 cup"
+   }
+  ],
+  "offSearch": null,
+  "aliasesSk": [
+   "polotučné mlieko",
+   "mlieko 1,5 %",
+   "čerstvé mlieko polotučné",
+   "trvanlivé mlieko polotučné"
+  ],
+  "note": ""
+ },
+ {
+  "id": "mlieko-nizkotucne",
+  "nameSk": "Mlieko nízkotučné (0,5 % tuku)",
+  "nameEn": "Low-fat (skimmed) milk",
+  "group": "mliecne",
+  "subcategory": "mlieko",
+  "state": "as_sold",
+  "source": "usda_sr_legacy",
+  "fdcId": 173432,
+  "usdaDescription": "Milk, nonfat, fluid, without added vitamin A and vitamin D (fat free or skim)",
+  "matchQuality": "close",
+  "matchNote": "USDA záznam je odstredené mlieko s približne 0,2 % tuku, slovenské nízkotučné mlieko má 0,5 %; rozdiel je veľmi malý. Vybraný je záznam bez pridaných vitamínov.",
+  "portions": [
+   {
+    "labelSk": "1 šálka (US cup, 240 ml)",
+    "grams": 245,
+    "usdaPortion": "1 cup"
+   }
+  ],
+  "offSearch": null,
+  "aliasesSk": [
+   "nízkotučné mlieko",
+   "odstredené mlieko",
+   "odtučnené mlieko",
+   "mlieko 0,5 %",
+   "trvanlivé mlieko nízkotučné"
+  ],
+  "note": ""
+ },
+ {
+  "id": "kakaove-mlieko",
+  "nameSk": "Kakaové mlieko (hotový ochutený mliečny nápoj)",
+  "nameEn": "Chocolate milk, reduced fat",
+  "group": "mliecne",
+  "subcategory": "mlieko",
+  "state": "as_sold",
+  "source": "usda_sr_legacy",
+  "fdcId": 170880,
+  "usdaDescription": "Milk, chocolate, fluid, commercial, reduced fat, with added vitamin A and vitamin D",
+  "matchQuality": "close",
+  "matchNote": "Americké polotučné čokoládové mlieko (1,9 % tuku) obohatené o vitamíny A a D; slovenské kakaové mlieka vitamíny pridané nemajú a obsah cukru aj tuku sa líši podľa značky.",
+  "portions": [
+   {
+    "labelSk": "1 šálka (US cup, 240 ml)",
+    "grams": 250,
+    "usdaPortion": "1 cup"
+   }
+  ],
+  "offSearch": null,
+  "aliasesSk": [
+   "čokoládové mlieko",
+   "ochutené mlieko",
+   "kakaový mliečny nápoj",
+   "mliečny nápoj kakaový",
+   "mlieko s kakaom"
+  ],
+  "note": ""
+ },
+ {
+  "id": "kondenzovane-mlieko-sladene",
+  "nameSk": "Kondenzované mlieko sladené (typ Salko)",
+  "nameEn": "Sweetened condensed milk",
+  "group": "mliecne",
+  "subcategory": "kondenzované a zahustené mlieko",
+  "state": "as_sold",
+  "source": "usda_sr_legacy",
+  "fdcId": 171275,
+  "usdaDescription": "Milk, canned, condensed, sweetened",
+  "matchQuality": "exact",
+  "matchNote": "",
+  "portions": [
+   {
+    "labelSk": "1 šálka (US cup, 240 ml)",
+    "grams": 306,
+    "usdaPortion": "1 cup"
+   }
+  ],
+  "offSearch": null,
+  "aliasesSk": [
+   "salko",
+   "zahustené mlieko sladené",
+   "sladené kondenzované mlieko",
+   "kondenzované mlieko",
+   "piknik"
+  ],
+  "note": ""
+ },
+ {
+  "id": "zahustene-mlieko-nesladene",
+  "nameSk": "Zahustené mlieko nesladené (okolo 7,5 % tuku)",
+  "nameEn": "Evaporated milk, unsweetened",
+  "group": "mliecne",
+  "subcategory": "kondenzované a zahustené mlieko",
+  "state": "as_sold",
+  "source": "usda_sr_legacy",
+  "fdcId": 171276,
+  "usdaDescription": "Milk, canned, evaporated, with added vitamin D and without added vitamin A",
+  "matchQuality": "close",
+  "matchNote": "Americké zahustené mlieko (7,6 % tuku) s pridaným vitamínom D; európske nesladené zahustené mlieka vitamíny pridané nemajú. Neplatí pre varianty so 4 % alebo 10 % tuku.",
+  "portions": [
+   {
+    "labelSk": "1 šálka (US cup, 240 ml)",
+    "grams": 252,
+    "usdaPortion": "1 cup"
+   },
+   {
+    "labelSk": "1/2 šálky (1/2 US cup, 120 ml)",
+    "grams": 126,
+    "usdaPortion": "0.5 cup"
+   }
+  ],
+  "offSearch": null,
+  "aliasesSk": [
+   "kondenzované mlieko nesladené",
+   "nesladené zahustené mlieko",
+   "tatra mlieko",
+   "zahustené mlieko do kávy",
+   "kondenzované mlieko do kávy"
+  ],
+  "note": ""
+ },
+ {
+  "id": "kefir-nizkotucny",
+  "nameSk": "Kefír biely nízkotučný (okolo 1 % tuku)",
+  "nameEn": "Kefir, low-fat, plain",
+  "group": "mliecne",
+  "subcategory": "kyslomliečne nápoje",
+  "state": "as_sold",
+  "source": "usda_sr_legacy",
+  "fdcId": 170904,
+  "usdaDescription": "Kefir, lowfat, plain, LIFEWAY",
+  "matchQuality": "close",
+  "matchNote": "Americký značkový nízkotučný kefír (1 % tuku); slovenské nízkotučné kefíry a kefírové mlieka majú podobné zloženie. Plnotučné kefíry (okolo 3,5 % tuku) sú kalorickejšie.",
+  "portions": [
+   {
+    "labelSk": "1 šálka (US cup, 240 ml)",
+    "grams": 243,
+    "usdaPortion": "1 cup"
+   }
+  ],
+  "offSearch": null,
+  "aliasesSk": [
+   "kefír",
+   "kefir",
+   "kefírové mlieko",
+   "kefírové mlieko nízkotučné",
+   "kefír biely"
+  ],
+  "note": ""
+ },
+ {
+  "id": "acidofilne-mlieko-plnotucne",
+  "nameSk": "Acidofilné mlieko plnotučné (zakysanka)",
+  "nameEn": "Acidophilus milk, whole",
+  "group": "mliecne",
+  "subcategory": "kyslomliečne nápoje",
+  "state": "as_sold",
+  "source": "usda_sr_legacy",
+  "fdcId": 172225,
+  "usdaDescription": "Milk, buttermilk, fluid, whole",
+  "matchQuality": "close",
+  "matchNote": "USDA nemá acidofilné mlieko ani zakysanku; použitý je americký cmar z plnotučného mlieka (whole buttermilk, 3,3 % tuku), čiže zakysané plnotučné mlieko s inou kultúrou, ale takmer rovnakými makroživinami. Neplatí pre nízkotučné varianty.",
+  "portions": [
+   {
+    "labelSk": "1 šálka (US cup, 240 ml)",
+    "grams": 245,
+    "usdaPortion": "1 cup"
+   }
+  ],
+  "offSearch": null,
+  "aliasesSk": [
+   "acidofilné mlieko",
+   "zakysanka",
+   "acidko",
+   "kyslé mlieko",
+   "zákys",
+   "zakysané mlieko"
+  ],
+  "note": ""
+ },
+ {
+  "id": "cmar",
+  "nameSk": "Cmar",
+  "nameEn": "Buttermilk, low-fat",
+  "group": "mliecne",
+  "subcategory": "kyslomliečne nápoje",
+  "state": "as_sold",
+  "source": "usda_sr_legacy",
+  "fdcId": 170874,
+  "usdaDescription": "Milk, buttermilk, fluid, cultured, lowfat",
+  "matchQuality": "close",
+  "matchNote": "Americký kultivovaný cmar z nízkotučného mlieka (1 % tuku); slovenský cmar má podobné zloženie, obsah tuku sa mierne líši podľa výrobcu.",
+  "portions": [
+   {
+    "labelSk": "1 šálka (US cup, 240 ml)",
+    "grams": 245,
+    "usdaPortion": "1 cup"
+   }
+  ],
+  "offSearch": null,
+  "aliasesSk": [
+   "podmaslie",
+   "cmar tradičný",
+   "cmar biely"
+  ],
+  "note": ""
+ },
+ {
+  "id": "jogurt-biely-plnotucny",
+  "nameSk": "Jogurt biely plnotučný (okolo 3,5 % tuku)",
+  "nameEn": "Plain yogurt, whole milk",
+  "group": "mliecne",
+  "subcategory": "jogurty",
+  "state": "as_sold",
+  "source": "usda_sr_legacy",
+  "fdcId": 171284,
+  "usdaDescription": "Yogurt, plain, whole milk",
+  "matchQuality": "close",
+  "matchNote": "USDA záznam má 3,25 % tuku, slovenské biele jogurty z plnotučného mlieka okolo 3,5 %; rozdiel je malý. Neplatí pre smotanové jogurty s vyšším obsahom tuku.",
+  "portions": [
+   {
+    "labelSk": "1 šálka (US cup, 240 ml)",
+    "grams": 245,
+    "usdaPortion": "1 cup (8 fl oz)"
+   }
+  ],
+  "offSearch": null,
+  "aliasesSk": [
+   "biely jogurt",
+   "jogurt biely",
+   "biely jogurt klasický",
+   "biely jogurt 3,5 %",
+   "jogurt natur"
+  ],
+  "note": ""
+ },
+ {
+  "id": "jogurt-biely-nizkotucny",
+  "nameSk": "Jogurt biely nízkotučný",
+  "nameEn": "Plain yogurt, low-fat",
+  "group": "mliecne",
+  "subcategory": "jogurty",
+  "state": "as_sold",
+  "source": "usda_sr_legacy",
+  "fdcId": 170886,
+  "usdaDescription": "Yogurt, plain, low fat",
+  "matchQuality": "close",
+  "matchNote": "Americký nízkotučný jogurt (1,55 % tuku) býva zahustený mliečnou sušinou, preto má viac bielkovín a mliečneho cukru, a teda aj o niečo viac energie než bežný slovenský nízkotučný biely jogurt.",
+  "portions": [
+   {
+    "labelSk": "1 šálka (US cup, 240 ml)",
+    "grams": 245,
+    "usdaPortion": "1 cup (8 fl oz)"
+   }
+  ],
+  "offSearch": null,
+  "aliasesSk": [
+   "biely jogurt nízkotučný",
+   "nízkotučný jogurt",
+   "jogurt light",
+   "biely jogurt 1,5 %",
+   "odtučnený jogurt"
+  ],
+  "note": ""
+ },
+ {
+  "id": "jogurt-biely-smotanovy",
+  "nameSk": "Jogurt biely smotanový (okolo 10 % tuku)",
+  "nameEn": "Plain cream yogurt (about 10 % fat)",
+  "group": "mliecne",
+  "subcategory": "jogurty",
+  "state": "as_sold",
+  "source": "needs_off",
+  "fdcId": null,
+  "usdaDescription": null,
+  "matchQuality": null,
+  "matchNote": "USDA SR Legacy nemá biely jogurt s takým vysokým obsahom tuku; najtučnejší záznam (grécky jogurt z plnotučného mlieka, 5 % tuku) je iný výrobok.",
+  "portions": [],
+  "offSearch": {
+   "terms": [
+    "smotanový jogurt biely",
+    "biely jogurt smotanový",
+    "jogurt smotanový"
+   ],
+   "brands": [
+    "Zvolenský",
+    "Tami",
+    "Rajo",
+    "Hollandia",
+    "Pilos"
+   ]
+  },
+  "aliasesSk": [
+   "smotanový jogurt",
+   "biely jogurt smotanový",
+   "jogurt 10 %",
+   "gazdovský jogurt",
+   "krémový jogurt"
+  ],
+  "note": ""
+ },
+ {
+  "id": "grecky-jogurt-0",
+  "nameSk": "Grécky jogurt biely 0 % tuku",
+  "nameEn": "Greek yogurt, plain, nonfat",
+  "group": "mliecne",
+  "subcategory": "jogurty",
+  "state": "as_sold",
+  "source": "usda_sr_legacy",
+  "fdcId": 170894,
+  "usdaDescription": "Yogurt, Greek, plain, nonfat (Includes foods for USDA's Food Distribution Program)",
+  "matchQuality": "exact",
+  "matchNote": "",
+  "portions": [
+   {
+    "labelSk": "1 téglik (170 g)",
+    "grams": 170,
+    "usdaPortion": "1 container"
+   }
+  ],
+  "offSearch": null,
+  "aliasesSk": [
+   "grécky jogurt 0 %",
+   "grécky jogurt odtučnený",
+   "grécky jogurt nízkotučný",
+   "jogurt gréckeho typu 0 %",
+   "grécky jogurt light"
+  ],
+  "note": ""
+ },
+ {
+  "id": "grecky-jogurt-2",
+  "nameSk": "Grécky jogurt biely 2 % tuku",
+  "nameEn": "Greek yogurt, plain, low-fat (2 %)",
+  "group": "mliecne",
+  "subcategory": "jogurty",
+  "state": "as_sold",
+  "source": "usda_sr_legacy",
+  "fdcId": 170903,
+  "usdaDescription": "Yogurt, Greek, plain, lowfat",
+  "matchQuality": "exact",
+  "matchNote": "",
+  "portions": [
+   {
+    "labelSk": "1 téglik (200 g)",
+    "grams": 200,
+    "usdaPortion": "1 container (7 oz)"
+   }
+  ],
+  "offSearch": null,
+  "aliasesSk": [
+   "grécky jogurt 2 %",
+   "grécky jogurt polotučný",
+   "jogurt gréckeho typu 2 %"
+  ],
+  "note": ""
+ },
+ {
+  "id": "grecky-jogurt-plnotucny",
+  "nameSk": "Grécky jogurt biely plnotučný (5 % tuku)",
+  "nameEn": "Greek yogurt, plain, whole milk",
+  "group": "mliecne",
+  "subcategory": "jogurty",
+  "state": "as_sold",
+  "source": "usda_sr_legacy",
+  "fdcId": 171304,
+  "usdaDescription": "Yogurt, Greek, plain, whole milk",
+  "matchQuality": "close",
+  "matchNote": "USDA záznam má 5 % tuku; grécke jogurty a jogurty gréckeho typu s 10 % tuku, bežné na slovenskom trhu, sú výrazne kalorickejšie.",
+  "portions": [],
+  "offSearch": null,
+  "aliasesSk": [
+   "grécky jogurt",
+   "grécky jogurt 5 %",
+   "grécky jogurt plnotučný",
+   "jogurt gréckeho typu"
+  ],
+  "note": ""
+ },
+ {
+  "id": "skyr-biely",
+  "nameSk": "Skyr biely",
+  "nameEn": "Skyr, plain",
+  "group": "mliecne",
+  "subcategory": "jogurty",
+  "state": "as_sold",
+  "source": "needs_off",
+  "fdcId": null,
+  "usdaDescription": null,
+  "matchQuality": null,
+  "matchNote": "USDA SR Legacy skyr neobsahuje; zložením je mu blízky grécky jogurt 0 %, ale je to iný výrobok.",
+  "portions": [],
+  "offSearch": {
+   "terms": [
+    "skyr",
+    "skyr biely",
+    "skyr natur"
+   ],
+   "brands": [
+    "Milko",
+    "Pilos",
+    "Bohušovická mlékárna",
+    "Isey"
+   ]
+  },
+  "aliasesSk": [
+   "skyr",
+   "islandský skyr",
+   "skyr natur",
+   "skyr 0 %"
+  ],
+  "note": ""
+ },
+ {
+  "id": "jogurt-ovocny",
+  "nameSk": "Jogurt ovocný",
+  "nameEn": "Fruit yogurt, low-fat",
+  "group": "mliecne",
+  "subcategory": "jogurty",
+  "state": "as_sold",
+  "source": "usda_sr_legacy",
+  "fdcId": 170889,
+  "usdaDescription": "Yogurt, fruit, low fat,9 g protein/8 oz",
+  "matchQuality": "close",
+  "matchNote": "Americký nízkotučný ovocný jogurt (1,15 % tuku) je sladší a menej tučný než bežné slovenské ovocné jogurty (okolo 2 až 3 % tuku); smotanové ovocné jogurty sú výrazne tučnejšie.",
+  "portions": [
+   {
+    "labelSk": "1 téglik (125 g)",
+    "grams": 125,
+    "usdaPortion": "1 container (4.4 oz)"
+   },
+   {
+    "labelSk": "1 šálka (US cup, 240 ml)",
+    "grams": 245,
+    "usdaPortion": "1 cup (8 fl oz)"
+   }
+  ],
+  "offSearch": null,
+  "aliasesSk": [
+   "ovocný jogurt",
+   "jahodový jogurt",
+   "čučoriedkový jogurt",
+   "jogurt s ovocím",
+   "ochutený jogurt"
+  ],
+  "note": ""
+ },
+ {
+  "id": "proteinovy-jogurt",
+  "nameSk": "Proteínový jogurt",
+  "nameEn": "High-protein yogurt",
+  "group": "mliecne",
+  "subcategory": "jogurty",
+  "state": "as_sold",
+  "source": "needs_off",
+  "fdcId": null,
+  "usdaDescription": null,
+  "matchQuality": null,
+  "matchNote": "Značkový výrobok, zloženie sa líši podľa výrobcu a príchute; USDA SR Legacy ho neobsahuje.",
+  "portions": [],
+  "offSearch": {
+   "terms": [
+    "proteínový jogurt",
+    "high protein jogurt",
+    "protein jogurt"
+   ],
+   "brands": [
+    "Ehrmann High Protein",
+    "Zott Protein",
+    "Danone YoPRO",
+    "Pilos High Protein",
+    "Arla Protein"
+   ]
+  },
+  "aliasesSk": [
+   "high protein jogurt",
+   "protein jogurt",
+   "jogurt s vysokým obsahom bielkovín",
+   "yopro",
+   "proteínový jogurtový nápoj"
+  ],
+  "note": ""
+ },
+ {
+  "id": "smotana-na-varenie",
+  "nameSk": "Smotana na varenie (10 až 12 % tuku)",
+  "nameEn": "Cooking cream (half and half)",
+  "group": "mliecne",
+  "subcategory": "smotana",
+  "state": "as_sold",
+  "source": "usda_sr_legacy",
+  "fdcId": 171255,
+  "usdaDescription": "Cream, fluid, half and half",
+  "matchQuality": "close",
+  "matchNote": "Americká smotana half and half má 11,5 % tuku, čo zodpovedá slovenskej smotane na varenie s 10 až 12 % tuku.",
+  "portions": [
+   {
+    "labelSk": "1 lyžica",
+    "grams": 15,
+    "usdaPortion": "1 tbsp"
+   },
+   {
+    "labelSk": "1 šálka (US cup, 240 ml)",
+    "grams": 242,
+    "usdaPortion": "1 cup"
+   }
+  ],
+  "offSearch": null,
+  "aliasesSk": [
+   "smotana na varenie 10 %",
+   "smotana na varenie 12 %",
+   "sladká smotana",
+   "smotana do kávy",
+   "kávová smotana"
+  ],
+  "note": ""
+ },
+ {
+  "id": "smotana-na-slahanie",
+  "nameSk": "Smotana na šľahanie (30 až 33 % tuku)",
+  "nameEn": "Whipping cream",
+  "group": "mliecne",
+  "subcategory": "smotana",
+  "state": "as_sold",
+  "source": "usda_sr_legacy",
+  "fdcId": 170858,
+  "usdaDescription": "Cream, fluid, light whipping",
+  "matchQuality": "close",
+  "matchNote": "USDA záznam má 30,9 % tuku; slovenské smotany na šľahanie majú 30 až 33 %, pri 33 % je energia o niečo vyššia.",
+  "portions": [
+   {
+    "labelSk": "1 lyžica",
+    "grams": 15,
+    "usdaPortion": "1 tbsp"
+   },
+   {
+    "labelSk": "1 šálka tekutej (US cup, 240 ml)",
+    "grams": 239,
+    "usdaPortion": "1 cup, fluid (yields 2 cups whipped)"
+   },
+   {
+    "labelSk": "1 šálka vyšľahanej (US cup, 240 ml)",
+    "grams": 120,
+    "usdaPortion": "1 cup, whipped"
+   }
+  ],
+  "offSearch": null,
+  "aliasesSk": [
+   "šľahačka",
+   "smotana 33 %",
+   "smotana na šľahanie 30 %",
+   "šľahačková smotana",
+   "sladká smotana na šľahanie"
+  ],
+  "note": ""
+ },
+ {
+  "id": "kysla-smotana",
+  "nameSk": "Kyslá smotana (16 až 20 % tuku)",
+  "nameEn": "Sour cream",
+  "group": "mliecne",
+  "subcategory": "smotana",
+  "state": "as_sold",
+  "source": "usda_sr_legacy",
+  "fdcId": 171257,
+  "usdaDescription": "Cream, sour, cultured",
+  "matchQuality": "close",
+  "matchNote": "USDA záznam má 19,4 % tuku; pri slovenskej kyslej smotane so 16 % tuku je skutočná energia o niečo nižšia.",
+  "portions": [
+   {
+    "labelSk": "1 lyžica",
+    "grams": 12,
+    "usdaPortion": "1 tbsp"
+   },
+   {
+    "labelSk": "1 šálka (US cup, 240 ml)",
+    "grams": 230,
+    "usdaPortion": "1 cup"
+   }
+  ],
+  "offSearch": null,
+  "aliasesSk": [
+   "pochúťková smotana",
+   "kyslá smotana 16 %",
+   "kyslá smotana 20 %",
+   "zakysaná smotana",
+   "smotana kyslá"
+  ],
+  "note": ""
+ },
+ {
+  "id": "kysla-smotana-12",
+  "nameSk": "Kyslá smotana so zníženým obsahom tuku (12 % tuku)",
+  "nameEn": "Sour cream, reduced fat",
+  "group": "mliecne",
+  "subcategory": "smotana",
+  "state": "as_sold",
+  "source": "usda_sr_legacy",
+  "fdcId": 171256,
+  "usdaDescription": "Cream, sour, reduced fat, cultured",
+  "matchQuality": "exact",
+  "matchNote": "",
+  "portions": [
+   {
+    "labelSk": "1 lyžica",
+    "grams": 15,
+    "usdaPortion": "1 tbsp"
+   },
+   {
+    "labelSk": "1 šálka (US cup, 240 ml)",
+    "grams": 242,
+    "usdaPortion": "1 cup"
+   }
+  ],
+  "offSearch": null,
+  "aliasesSk": [
+   "kyslá smotana 12 %",
+   "kyslá smotana light",
+   "kyslá smotana nízkotučná",
+   "zakysaná smotana 12 %"
+  ],
+  "note": ""
+ },
+ {
+  "id": "maslo",
+  "nameSk": "Maslo nesolené (82 % tuku)",
+  "nameEn": "Butter, unsalted",
+  "group": "mliecne",
+  "subcategory": "maslo",
+  "state": "as_sold",
+  "source": "usda_sr_legacy",
+  "fdcId": 173430,
+  "usdaDescription": "Butter, without salt",
+  "matchQuality": "exact",
+  "matchNote": "",
+  "portions": [
+   {
+    "labelSk": "1 lyžica",
+    "grams": 14.2,
+    "usdaPortion": "1 tbsp"
+   },
+   {
+    "labelSk": "1 plátok (štvorček 2,5 x 2,5 cm, hrúbka 0,8 cm)",
+    "grams": 5,
+    "usdaPortion": "1 pat (1\" sq, 1/3\" high)"
+   }
+  ],
+  "offSearch": null,
+  "aliasesSk": [
+   "maslo",
+   "čerstvé maslo",
+   "maslo 82 %",
+   "tradičné maslo",
+   "stolové maslo"
+  ],
+  "note": ""
+ },
+ {
+  "id": "ghee",
+  "nameSk": "Ghee (prepustené maslo)",
+  "nameEn": "Ghee (clarified butter)",
+  "group": "mliecne",
+  "subcategory": "maslo",
+  "state": "as_sold",
+  "source": "usda_sr_legacy",
+  "fdcId": 171314,
+  "usdaDescription": "Butter, Clarified butter (ghee)",
+  "matchQuality": "exact",
+  "matchNote": "",
+  "portions": [],
+  "offSearch": null,
+  "aliasesSk": [
+   "prepustené maslo",
+   "ghí",
+   "maslo ghee",
+   "prečistené maslo"
+  ],
+  "note": ""
+ },
+ {
+  "id": "tvaroh-makky-nizkotucny",
+  "nameSk": "Tvaroh mäkký nízkotučný (odtučnený)",
+  "nameEn": "Soft quark (tvaroh), low-fat",
+  "group": "mliecne",
+  "subcategory": "tvaroh",
+  "state": "as_sold",
+  "source": "needs_off",
+  "fdcId": null,
+  "usdaDescription": null,
+  "matchQuality": null,
+  "matchNote": "USDA SR Legacy nemá záznam pre stredoeurópsky tvaroh; najbližší americký cottage cheese je iný výrobok s odlišným zložením.",
+  "portions": [],
+  "offSearch": {
+   "terms": [
+    "tvaroh mäkký nízkotučný",
+    "tvaroh mäkký odtučnený",
+    "tvaroh jemný odtučnený"
+   ],
+   "brands": [
+    "Kunín",
+    "Madeta",
+    "Milko",
+    "Tami",
+    "Rajo",
+    "Pilos",
+    "Tesco"
+   ]
+  },
+  "aliasesSk": [
+   "mäkký tvaroh",
+   "jemný tvaroh",
+   "odtučnený tvaroh",
+   "tvaroh vo vaničke",
+   "tvaroh 0 %",
+   "nízkotučný tvaroh"
+  ],
+  "note": ""
+ },
+ {
+  "id": "tvaroh-makky-polotucny",
+  "nameSk": "Tvaroh mäkký polotučný",
+  "nameEn": "Soft quark (tvaroh), semi-fat",
+  "group": "mliecne",
+  "subcategory": "tvaroh",
+  "state": "as_sold",
+  "source": "needs_off",
+  "fdcId": null,
+  "usdaDescription": null,
+  "matchQuality": null,
+  "matchNote": "USDA SR Legacy nemá záznam pre stredoeurópsky tvaroh; najbližší americký cottage cheese je iný výrobok s odlišným zložením.",
+  "portions": [],
+  "offSearch": {
+   "terms": [
+    "tvaroh mäkký polotučný",
+    "tvaroh jemný polotučný"
+   ],
+   "brands": [
+    "Kunín",
+    "Madeta",
+    "Milko",
+    "Tami",
+    "Rajo",
+    "Pilos",
+    "Tesco"
+   ]
+  },
+  "aliasesSk": [
+   "polotučný tvaroh",
+   "jemný tvaroh polotučný",
+   "mäkký tvaroh polotučný"
+  ],
+  "note": ""
+ },
+ {
+  "id": "tvaroh-makky-tucny",
+  "nameSk": "Tvaroh mäkký tučný (plnotučný)",
+  "nameEn": "Soft quark (tvaroh), full-fat",
+  "group": "mliecne",
+  "subcategory": "tvaroh",
+  "state": "as_sold",
+  "source": "needs_off",
+  "fdcId": null,
+  "usdaDescription": null,
+  "matchQuality": null,
+  "matchNote": "USDA SR Legacy nemá záznam pre stredoeurópsky tvaroh; najbližší americký cottage cheese je iný výrobok s odlišným zložením.",
+  "portions": [],
+  "offSearch": {
+   "terms": [
+    "tvaroh mäkký plnotučný",
+    "tvaroh mäkký tučný",
+    "tvaroh jemný plnotučný"
+   ],
+   "brands": [
+    "Kunín",
+    "Madeta",
+    "Milko",
+    "Tami",
+    "Rajo",
+    "Pilos",
+    "Tesco"
+   ]
+  },
+  "aliasesSk": [
+   "tučný tvaroh",
+   "plnotučný tvaroh",
+   "smotanový tvaroh",
+   "mäkký tvaroh tučný"
+  ],
+  "note": ""
+ },
+ {
+  "id": "tvaroh-hrudkovity-nizkotucny",
+  "nameSk": "Tvaroh hrudkovitý nízkotučný (odtučnený)",
+  "nameEn": "Curd quark (lumpy tvaroh), low-fat",
+  "group": "mliecne",
+  "subcategory": "tvaroh",
+  "state": "as_sold",
+  "source": "needs_off",
+  "fdcId": null,
+  "usdaDescription": null,
+  "matchQuality": null,
+  "matchNote": "USDA SR Legacy nemá záznam pre stredoeurópsky tvaroh; najbližší americký cottage cheese je iný výrobok s odlišným zložením.",
+  "portions": [],
+  "offSearch": {
+   "terms": [
+    "tvaroh hrudkovitý nízkotučný",
+    "tvaroh hrudkovitý odtučnený",
+    "tvaroh hrudkovitý"
+   ],
+   "brands": [
+    "Rajo",
+    "Tami",
+    "Milsy",
+    "Sabi",
+    "Pilos",
+    "Tesco"
+   ]
+  },
+  "aliasesSk": [
+   "hrudkovitý tvaroh",
+   "tvaroh v kocke",
+   "tvrdý tvaroh",
+   "odtučnený tvaroh hrudkovitý",
+   "tvaroh na strúhanie"
+  ],
+  "note": ""
+ },
+ {
+  "id": "tvaroh-hrudkovity-polotucny",
+  "nameSk": "Tvaroh hrudkovitý polotučný",
+  "nameEn": "Curd quark (lumpy tvaroh), semi-fat",
+  "group": "mliecne",
+  "subcategory": "tvaroh",
+  "state": "as_sold",
+  "source": "needs_off",
+  "fdcId": null,
+  "usdaDescription": null,
+  "matchQuality": null,
+  "matchNote": "USDA SR Legacy nemá záznam pre stredoeurópsky tvaroh; najbližší americký cottage cheese je iný výrobok s odlišným zložením.",
+  "portions": [],
+  "offSearch": {
+   "terms": [
+    "tvaroh hrudkovitý polotučný",
+    "tvaroh polotučný"
+   ],
+   "brands": [
+    "Rajo",
+    "Tami",
+    "Milsy",
+    "Sabi",
+    "Pilos",
+    "Tesco"
+   ]
+  },
+  "aliasesSk": [
+   "polotučný tvaroh hrudkovitý",
+   "hrudkovitý tvaroh polotučný",
+   "tvaroh v kocke polotučný"
+  ],
+  "note": ""
+ },
+ {
+  "id": "tvaroh-hrudkovity-tucny",
+  "nameSk": "Tvaroh hrudkovitý tučný (plnotučný)",
+  "nameEn": "Curd quark (lumpy tvaroh), full-fat",
+  "group": "mliecne",
+  "subcategory": "tvaroh",
+  "state": "as_sold",
+  "source": "needs_off",
+  "fdcId": null,
+  "usdaDescription": null,
+  "matchQuality": null,
+  "matchNote": "USDA SR Legacy nemá záznam pre stredoeurópsky tvaroh; najbližší americký cottage cheese je iný výrobok s odlišným zložením.",
+  "portions": [],
+  "offSearch": {
+   "terms": [
+    "tvaroh hrudkovitý plnotučný",
+    "tvaroh hrudkovitý tučný"
+   ],
+   "brands": [
+    "Rajo",
+    "Tami",
+    "Milsy",
+    "Sabi",
+    "Pilos",
+    "Tesco"
+   ]
+  },
+  "aliasesSk": [
+   "tučný tvaroh hrudkovitý",
+   "plnotučný tvaroh hrudkovitý",
+   "hrudkovitý tvaroh tučný"
+  ],
+  "note": ""
+ },
+ {
+  "id": "cottage-cheese",
+  "nameSk": "Cottage cheese biely",
+  "nameEn": "Cottage cheese, creamed",
+  "group": "mliecne",
+  "subcategory": "čerstvé syry",
+  "state": "as_sold",
+  "source": "usda_sr_legacy",
+  "fdcId": 172179,
+  "usdaDescription": "Cheese, cottage, creamed, large or small curd",
+  "matchQuality": "exact",
+  "matchNote": "",
+  "portions": [
+   {
+    "labelSk": "1 šálka, drobné zrno, neutlačené (US cup, 240 ml)",
+    "grams": 225,
+    "usdaPortion": "1 cup, small curd (not packed)"
+   }
+  ],
+  "offSearch": null,
+  "aliasesSk": [
+   "cottage",
+   "cottage syr",
+   "syr cottage",
+   "zrnitý tvaroh",
+   "cottage cheese natur"
+  ],
+  "note": ""
+ },
+ {
+  "id": "mozzarella-cerstva",
+  "nameSk": "Mozzarella čerstvá (v náleve)",
+  "nameEn": "Fresh mozzarella (in brine)",
+  "group": "mliecne",
+  "subcategory": "čerstvé syry",
+  "state": "as_sold",
+  "source": "needs_off",
+  "fdcId": null,
+  "usdaDescription": null,
+  "matchQuality": null,
+  "matchNote": "USDA mozzarella je americký typ s nižším obsahom vody (299 kcal na 100 g); čerstvá mozzarella v náleve predávaná na Slovensku býva citeľne menej kalorická.",
+  "portions": [],
+  "offSearch": {
+   "terms": [
+    "mozzarella",
+    "mozzarella v náleve",
+    "mozzarella guľa",
+    "mozzarella mini"
+   ],
+   "brands": [
+    "Galbani",
+    "Zott Zottarella",
+    "Lovilio",
+    "Pilos",
+    "Tesco",
+    "K-Classic"
+   ]
+  },
+  "aliasesSk": [
+   "mozzarella",
+   "mozarela",
+   "mocarela",
+   "mozzarella guľa",
+   "mozzarella mini"
+  ],
+  "note": ""
+ },
+ {
+  "id": "mozzarella-tvrda",
+  "nameSk": "Mozzarella tvrdá na pizzu (blok alebo strúhaná)",
+  "nameEn": "Mozzarella, low moisture (pizza cheese)",
+  "group": "mliecne",
+  "subcategory": "čerstvé syry",
+  "state": "as_sold",
+  "source": "usda_sr_legacy",
+  "fdcId": 170846,
+  "usdaDescription": "Cheese, mozzarella, whole milk, low moisture",
+  "matchQuality": "close",
+  "matchNote": "Americká mozzarella s nízkym obsahom vody z plnotučného mlieka (24,6 % tuku); európske tvrdé a strúhané mozzarelly sa líšia obsahom tuku podľa značky. Neplatí pre čerstvú mozzarellu v náleve.",
+  "portions": [
+   {
+    "labelSk": "1 kocka (hrana 2,5 cm)",
+    "grams": 18,
+    "usdaPortion": "1 cubic inch"
+   }
+  ],
+  "offSearch": null,
+  "aliasesSk": [
+   "strúhaná mozzarella",
+   "mozzarella na pizzu",
+   "mozzarella blok",
+   "mozzarella strúhaná",
+   "syr na pizzu"
+  ],
+  "note": ""
+ },
+ {
+  "id": "feta",
+  "nameSk": "Feta",
+  "nameEn": "Feta cheese",
+  "group": "mliecne",
+  "subcategory": "čerstvé syry",
+  "state": "as_sold",
+  "source": "usda_sr_legacy",
+  "fdcId": 173420,
+  "usdaDescription": "Cheese, feta",
+  "matchQuality": "exact",
+  "matchNote": "",
+  "portions": [
+   {
+    "labelSk": "1 šálka rozdrobeného (US cup, 240 ml)",
+    "grams": 150,
+    "usdaPortion": "1 cup, crumbled"
+   },
+   {
+    "labelSk": "1 kocka (hrana 2,5 cm)",
+    "grams": 17,
+    "usdaPortion": "1 cubic inch"
+   }
+  ],
+  "offSearch": null,
+  "aliasesSk": [
+   "feta syr",
+   "syr feta",
+   "grécky syr feta",
+   "ovčí syr feta"
+  ],
+  "note": ""
+ },
+ {
+  "id": "balkansky-syr",
+  "nameSk": "Balkánsky syr",
+  "nameEn": "Balkan-style white brined cheese",
+  "group": "mliecne",
+  "subcategory": "čerstvé syry",
+  "state": "as_sold",
+  "source": "usda_sr_legacy",
+  "fdcId": 173420,
+  "usdaDescription": "Cheese, feta",
+  "matchQuality": "close",
+  "matchNote": "USDA nemá samostatný záznam; použitý je záznam pre fetu. Balkánsky syr je biely syr v slanom náleve z kravského mlieka rovnakého typu, obsah tuku a soli sa líši podľa výrobcu.",
+  "portions": [
+   {
+    "labelSk": "1 šálka rozdrobeného (US cup, 240 ml)",
+    "grams": 150,
+    "usdaPortion": "1 cup, crumbled"
+   },
+   {
+    "labelSk": "1 kocka (hrana 2,5 cm)",
+    "grams": 17,
+    "usdaPortion": "1 cubic inch"
+   }
+  ],
+  "offSearch": null,
+  "aliasesSk": [
+   "biely syr v náleve",
+   "šalátový syr",
+   "syr typu feta",
+   "balkán",
+   "syr balkánskeho typu"
+  ],
+  "note": ""
+ },
+ {
+  "id": "smotanovy-syr",
+  "nameSk": "Smotanový syr (typ žervé, cream cheese)",
+  "nameEn": "Cream cheese (European type)",
+  "group": "mliecne",
+  "subcategory": "čerstvé syry",
+  "state": "as_sold",
+  "source": "needs_off",
+  "fdcId": null,
+  "usdaDescription": null,
+  "matchQuality": null,
+  "matchNote": "Americký cream cheese v USDA má 34 % tuku (350 kcal na 100 g); smotanové syry bežné na Slovensku majú tuku citeľne menej a líšia sa podľa značky.",
+  "portions": [],
+  "offSearch": {
+   "terms": [
+    "smotanový syr",
+    "žervé",
+    "čerstvý syr smotanový",
+    "cream cheese",
+    "lučina"
+   ],
+   "brands": [
+    "Lučina",
+    "Philadelphia",
+    "Almette",
+    "Pilos",
+    "Tesco",
+    "K-Classic"
+   ]
+  },
+  "aliasesSk": [
+   "žervé",
+   "cream cheese",
+   "lučina",
+   "philadelphia",
+   "krémový syr",
+   "čerstvý syr",
+   "nátierkový syr",
+   "syr na cheesecake"
+  ],
+  "note": ""
+ },
+ {
+  "id": "ricotta",
+  "nameSk": "Ricotta",
+  "nameEn": "Ricotta, whole milk",
+  "group": "mliecne",
+  "subcategory": "čerstvé syry",
+  "state": "as_sold",
+  "source": "usda_sr_legacy",
+  "fdcId": 170851,
+  "usdaDescription": "Cheese, ricotta, whole milk",
+  "matchQuality": "close",
+  "matchNote": "Americká ricotta z plnotučného mlieka; talianska ricotta predávaná na Slovensku sa mierne líši obsahom tuku a sacharidov podľa značky.",
+  "portions": [
+   {
+    "labelSk": "1/2 šálky (1/2 US cup, 120 ml)",
+    "grams": 124,
+    "usdaPortion": "0.5 cup"
+   },
+   {
+    "labelSk": "1 šálka (US cup, 240 ml)",
+    "grams": 246,
+    "usdaPortion": "1 cup"
+   }
+  ],
+  "offSearch": null,
+  "aliasesSk": [
+   "rikota",
+   "syr ricotta",
+   "srvátkový syr"
+  ],
+  "note": ""
+ },
+ {
+  "id": "mascarpone",
+  "nameSk": "Mascarpone",
+  "nameEn": "Mascarpone",
+  "group": "mliecne",
+  "subcategory": "čerstvé syry",
+  "state": "as_sold",
+  "source": "needs_off",
+  "fdcId": null,
+  "usdaDescription": null,
+  "matchQuality": null,
+  "matchNote": "USDA SR Legacy mascarpone neobsahuje.",
+  "portions": [],
+  "offSearch": {
+   "terms": [
+    "mascarpone",
+    "mascarpone syr"
+   ],
+   "brands": [
+    "Galbani",
+    "Lovilio",
+    "Italiamo",
+    "Granarolo",
+    "Tesco",
+    "K-Classic"
+   ]
+  },
+  "aliasesSk": [
+   "maskarpone",
+   "syr mascarpone",
+   "mascarpone na tiramisu"
+  ],
+  "note": ""
+ },
+ {
+  "id": "halloumi",
+  "nameSk": "Halloumi (syr na grilovanie)",
+  "nameEn": "Halloumi",
+  "group": "mliecne",
+  "subcategory": "čerstvé syry",
+  "state": "as_sold",
+  "source": "needs_off",
+  "fdcId": null,
+  "usdaDescription": null,
+  "matchQuality": null,
+  "matchNote": "USDA SR Legacy halloumi neobsahuje.",
+  "portions": [],
+  "offSearch": {
+   "terms": [
+    "halloumi",
+    "halloumi syr",
+    "syr na grilovanie"
+   ],
+   "brands": [
+    "Eridanous",
+    "Alambra",
+    "Pittas",
+    "Tesco",
+    "K-Classic"
+   ]
+  },
+  "aliasesSk": [
+   "haloumi",
+   "halumi",
+   "grilovací syr",
+   "syr na gril",
+   "cyperský syr"
+  ],
+  "note": ""
+ },
+ {
+  "id": "kozi-syr-makky",
+  "nameSk": "Kozí syr mäkký (čerstvý, rolka)",
+  "nameEn": "Goat cheese, soft",
+  "group": "mliecne",
+  "subcategory": "čerstvé syry",
+  "state": "as_sold",
+  "source": "usda_sr_legacy",
+  "fdcId": 173435,
+  "usdaDescription": "Cheese, goat, soft type",
+  "matchQuality": "close",
+  "matchNote": "USDA záznam je mäkký kozí syr typu chèvre (21 % tuku); kozie syry predávané na Slovensku sa líšia obsahom tuku podľa značky, roztierateľné varianty bývajú menej tučné.",
+  "portions": [],
+  "offSearch": null,
+  "aliasesSk": [
+   "kozí syr",
+   "čerstvý kozí syr",
+   "kozia rolka",
+   "kozí syr rolka",
+   "chèvre"
+  ],
+  "note": ""
+ },
+ {
+  "id": "eidam-30",
+  "nameSk": "Eidam 30 % (tuku v sušine)",
+  "nameEn": "Edam cheese, 30 % fat in dry matter",
+  "group": "mliecne",
+  "subcategory": "polotvrdé a tvrdé syry",
+  "state": "as_sold",
+  "source": "needs_off",
+  "fdcId": null,
+  "usdaDescription": null,
+  "matchQuality": null,
+  "matchNote": "USDA má len plnotučný edam (28,6 g tuku na 100 g), ktorý zodpovedá eidamu 45 %; eidam 30 % má výrazne menej tuku.",
+  "portions": [],
+  "offSearch": {
+   "terms": [
+    "eidam 30 %",
+    "eidam 30",
+    "eidam plátky 30 %",
+    "eidam tehla 30 %"
+   ],
+   "brands": [
+    "Milsy",
+    "Tami",
+    "Madeta",
+    "Pilos",
+    "Tesco",
+    "K-Classic",
+    "Clever"
+   ]
+  },
+  "aliasesSk": [
+   "eidam",
+   "eidamská tehla",
+   "eidam light",
+   "eidam plátky",
+   "tehla 30 %",
+   "syr eidam"
+  ],
+  "note": ""
+ },
+ {
+  "id": "eidam-45",
+  "nameSk": "Eidam 45 % (tuku v sušine)",
+  "nameEn": "Edam cheese, 45 % fat in dry matter",
+  "group": "mliecne",
+  "subcategory": "polotvrdé a tvrdé syry",
+  "state": "as_sold",
+  "source": "usda_sr_legacy",
+  "fdcId": 173419,
+  "usdaDescription": "Cheese, edam",
+  "matchQuality": "close",
+  "matchNote": "USDA edam (28,6 g tuku na 100 g) je o niečo tučnejší než bežný slovenský eidam 45 % tuku v sušine; rozdiel je malý.",
+  "portions": [],
+  "offSearch": null,
+  "aliasesSk": [
+   "eidam plnotučný",
+   "eidam 45 % plátky",
+   "eidamská tehla 45 %",
+   "edam",
+   "tehla 45 %"
+  ],
+  "note": ""
+ },
+ {
+  "id": "gouda",
+  "nameSk": "Gouda",
+  "nameEn": "Gouda cheese",
+  "group": "mliecne",
+  "subcategory": "polotvrdé a tvrdé syry",
+  "state": "as_sold",
+  "source": "usda_sr_legacy",
+  "fdcId": 171241,
+  "usdaDescription": "Cheese, gouda",
+  "matchQuality": "exact",
+  "matchNote": "",
+  "portions": [],
+  "offSearch": null,
+  "aliasesSk": [
+   "gouda 48 %",
+   "gouda plátky",
+   "syr gouda",
+   "holandský syr"
+  ],
+  "note": ""
+ },
+ {
+  "id": "emental",
+  "nameSk": "Ementál",
+  "nameEn": "Emmental (Swiss cheese)",
+  "group": "mliecne",
+  "subcategory": "polotvrdé a tvrdé syry",
+  "state": "as_sold",
+  "source": "usda_sr_legacy",
+  "fdcId": 171251,
+  "usdaDescription": "Cheese, swiss",
+  "matchQuality": "close",
+  "matchNote": "USDA záznam je americký syr typu Swiss, obdoba ementálu; zloženie je veľmi podobné ementálu 45 % tuku v sušine.",
+  "portions": [
+   {
+    "labelSk": "1 plátok (28 g)",
+    "grams": 28,
+    "usdaPortion": "1 slice (1 oz)"
+   },
+   {
+    "labelSk": "1 šálka strúhaného (US cup, 240 ml)",
+    "grams": 108,
+    "usdaPortion": "1 cup, shredded"
+   },
+   {
+    "labelSk": "1 kocka (hrana 2,5 cm)",
+    "grams": 15,
+    "usdaPortion": "1 cubic inch"
+   }
+  ],
+  "offSearch": null,
+  "aliasesSk": [
+   "ementál 45 %",
+   "emmental",
+   "ementaler",
+   "švajčiarsky syr",
+   "syr s dierami",
+   "ementál plátky"
+  ],
+  "note": ""
+ },
+ {
+  "id": "cedar",
+  "nameSk": "Čedar",
+  "nameEn": "Cheddar",
+  "group": "mliecne",
+  "subcategory": "polotvrdé a tvrdé syry",
+  "state": "as_sold",
+  "source": "usda_sr_legacy",
+  "fdcId": 173414,
+  "usdaDescription": "Cheese, cheddar (Includes foods for USDA's Food Distribution Program)",
+  "matchQuality": "exact",
+  "matchNote": "",
+  "portions": [
+   {
+    "labelSk": "1 plátok (28 g)",
+    "grams": 28,
+    "usdaPortion": "1 slice (1 oz)"
+   },
+   {
+    "labelSk": "1 šálka strúhaného (US cup, 240 ml)",
+    "grams": 113,
+    "usdaPortion": "1 cup, shredded"
+   },
+   {
+    "labelSk": "1 kocka (hrana 2,5 cm)",
+    "grams": 17,
+    "usdaPortion": "1 cubic inch"
+   }
+  ],
+  "offSearch": null,
+  "aliasesSk": [
+   "cheddar",
+   "čedar plátky",
+   "čedar strúhaný",
+   "syr cheddar"
+  ],
+  "note": ""
+ },
+ {
+  "id": "parmezan",
+  "nameSk": "Parmezán",
+  "nameEn": "Parmesan",
+  "group": "mliecne",
+  "subcategory": "polotvrdé a tvrdé syry",
+  "state": "as_sold",
+  "source": "usda_sr_legacy",
+  "fdcId": 170848,
+  "usdaDescription": "Cheese, parmesan, hard",
+  "matchQuality": "exact",
+  "matchNote": "",
+  "portions": [],
+  "offSearch": null,
+  "aliasesSk": [
+   "parmigiano reggiano",
+   "grana padano",
+   "parmazán",
+   "syr parmezán",
+   "tvrdý syr na strúhanie"
+  ],
+  "note": ""
+ },
+ {
+  "id": "udeny-syr",
+  "nameSk": "Údený syr (údený eidam, tehla)",
+  "nameEn": "Smoked semi-hard cheese",
+  "group": "mliecne",
+  "subcategory": "polotvrdé a tvrdé syry",
+  "state": "as_sold",
+  "source": "needs_off",
+  "fdcId": null,
+  "usdaDescription": null,
+  "matchQuality": null,
+  "matchNote": "USDA SR Legacy neobsahuje údené polotvrdé syry; obsah tuku závisí od druhu (30 alebo 45 % tuku v sušine).",
+  "portions": [],
+  "offSearch": {
+   "terms": [
+    "údený syr",
+    "eidam údený",
+    "údený syr plátky",
+    "tehla údená"
+   ],
+   "brands": [
+    "Milsy",
+    "Koliba",
+    "Tami",
+    "Madeta",
+    "Pilos",
+    "Tesco"
+   ]
+  },
+  "aliasesSk": [
+   "údený eidam",
+   "údená tehla",
+   "syr údený",
+   "údený syr plátky",
+   "eidam údený 45 %",
+   "údený syr na vyprážanie"
+  ],
+  "note": ""
+ },
+ {
+  "id": "niva",
+  "nameSk": "Niva (syr s modrou plesňou)",
+  "nameEn": "Blue cheese (Niva)",
+  "group": "mliecne",
+  "subcategory": "plesňové syry",
+  "state": "as_sold",
+  "source": "usda_sr_legacy",
+  "fdcId": 172175,
+  "usdaDescription": "Cheese, blue",
+  "matchQuality": "close",
+  "matchNote": "USDA záznam je všeobecný syr s modrou plesňou; Niva s 50 % tuku v sušine má veľmi podobné zloženie.",
+  "portions": [
+   {
+    "labelSk": "1 kocka (hrana 2,5 cm)",
+    "grams": 17,
+    "usdaPortion": "1 cubic inch"
+   },
+   {
+    "labelSk": "1 šálka rozdrobeného, neutlačeného (US cup, 240 ml)",
+    "grams": 135,
+    "usdaPortion": "1 cup, crumbled, not packed"
+   }
+  ],
+  "offSearch": null,
+  "aliasesSk": [
+   "modrý syr",
+   "syr s modrou plesňou",
+   "plesnivý syr",
+   "gorgonzola",
+   "niva 50 %"
+  ],
+  "note": ""
+ },
+ {
+  "id": "hermelin-camembert",
+  "nameSk": "Hermelín (camembert)",
+  "nameEn": "Camembert (Hermelin)",
+  "group": "mliecne",
+  "subcategory": "plesňové syry",
+  "state": "as_sold",
+  "source": "usda_sr_legacy",
+  "fdcId": 172178,
+  "usdaDescription": "Cheese, camembert",
+  "matchQuality": "close",
+  "matchNote": "USDA záznam je camembert; hermelín je syr rovnakého typu s bielou plesňou, obsah tuku sa mierne líši podľa výrobcu.",
+  "portions": [
+   {
+    "labelSk": "1 klinok (38 g)",
+    "grams": 38,
+    "usdaPortion": "1 wedge (1.33 oz)"
+   },
+   {
+    "labelSk": "1 kocka (hrana 2,5 cm)",
+    "grams": 17,
+    "usdaPortion": "1 cubic inch"
+   }
+  ],
+  "offSearch": null,
+  "aliasesSk": [
+   "hermelín",
+   "camembert",
+   "kamembert",
+   "encián",
+   "syr s bielou plesňou",
+   "plesňový syr"
+  ],
+  "note": ""
+ },
+ {
+  "id": "brie",
+  "nameSk": "Brie",
+  "nameEn": "Brie cheese",
+  "group": "mliecne",
+  "subcategory": "plesňové syry",
+  "state": "as_sold",
+  "source": "usda_sr_legacy",
+  "fdcId": 172177,
+  "usdaDescription": "Cheese, brie",
+  "matchQuality": "exact",
+  "matchNote": "",
+  "portions": [
+   {
+    "labelSk": "1 kocka (hrana 2,5 cm)",
+    "grams": 17,
+    "usdaPortion": "1 cubic inch"
+   },
+   {
+    "labelSk": "1 šálka nakrájaného na plátky (US cup, 240 ml)",
+    "grams": 144,
+    "usdaPortion": "1 cup, sliced"
+   }
+  ],
+  "offSearch": null,
+  "aliasesSk": [
+   "syr brie",
+   "bri",
+   "francúzsky syr brie"
+  ],
+  "note": ""
+ },
+ {
+  "id": "olomoucke-tvarozky",
+  "nameSk": "Olomoucké tvarôžky",
+  "nameEn": "Olomouc ripened curd cheese",
+  "group": "mliecne",
+  "subcategory": "zrejúce syry",
+  "state": "as_sold",
+  "source": "needs_off",
+  "fdcId": null,
+  "usdaDescription": null,
+  "matchQuality": null,
+  "matchNote": "Česká špecialita (zrejúci syr z odtučneného tvarohu); USDA SR Legacy ju neobsahuje.",
+  "portions": [],
+  "offSearch": {
+   "terms": [
+    "olomoucké tvarôžky",
+    "olomoucké tvarůžky",
+    "tvarôžky",
+    "syrečky"
+   ],
+   "brands": [
+    "A.W. Loštice"
+   ]
+  },
+  "aliasesSk": [
+   "tvarôžky",
+   "syrečky",
+   "olomoucké syrečky",
+   "tvarůžky",
+   "kvargle"
+  ],
+  "note": ""
+ },
+ {
+  "id": "taveny-syr-roztieratelny",
+  "nameSk": "Tavený syr roztierateľný (trojuholníky, vanička)",
+  "nameEn": "Processed cheese spread",
+  "group": "mliecne",
+  "subcategory": "tavené syry",
+  "state": "as_sold",
+  "source": "needs_off",
+  "fdcId": null,
+  "usdaDescription": null,
+  "matchQuality": null,
+  "matchNote": "USDA má len americké tavené syry (process cheese), ktoré sa zložením citeľne líšia od stredoeurópskych roztierateľných tavených syrov.",
+  "portions": [],
+  "offSearch": {
+   "terms": [
+    "tavený syr",
+    "tavený syr smotanový",
+    "tavený syr trojuholníky",
+    "syrokrém"
+   ],
+   "brands": [
+    "Karička",
+    "Syrokrém",
+    "Veselá krava",
+    "Bambino",
+    "Apetito",
+    "Hochland",
+    "Lunex"
+   ]
+  },
+  "aliasesSk": [
+   "tavený syr",
+   "syrokrém",
+   "karička",
+   "trojuholníkový syr",
+   "roztierateľný syr",
+   "tavený syr smotanový",
+   "syr v trojuholníkoch"
+  ],
+  "note": ""
+ },
+ {
+  "id": "taveny-syr-platky",
+  "nameSk": "Tavený syr plátkový (toastový)",
+  "nameEn": "Processed cheese slices",
+  "group": "mliecne",
+  "subcategory": "tavené syry",
+  "state": "as_sold",
+  "source": "needs_off",
+  "fdcId": null,
+  "usdaDescription": null,
+  "matchQuality": null,
+  "matchNote": "Americké tavené plátky v USDA sú tučnejšie a časť je obohatená o vitamín D; európske toastové plátky majú iné zloženie.",
+  "portions": [],
+  "offSearch": {
+   "terms": [
+    "tavený syr plátky",
+    "toastový syr",
+    "syr na toasty",
+    "tavené plátky"
+   ],
+   "brands": [
+    "Hochland",
+    "Apetito",
+    "Pilos",
+    "Tesco",
+    "Président"
+   ]
+  },
+  "aliasesSk": [
+   "toastový syr",
+   "plátkový syr",
+   "syr do toastov",
+   "sendvičový syr",
+   "tavené plátky",
+   "syr na hamburger"
+  ],
+  "note": ""
+ },
+ {
+  "id": "bryndza",
+  "nameSk": "Bryndza",
+  "nameEn": "Bryndza (Slovak sheep cheese)",
+  "group": "mliecne",
+  "subcategory": "slovenské syry",
+  "state": "as_sold",
+  "source": "needs_off",
+  "fdcId": null,
+  "usdaDescription": null,
+  "matchQuality": null,
+  "matchNote": "Slovenská špecialita z ovčieho hrudkového syra; USDA SR Legacy ju neobsahuje.",
+  "portions": [],
+  "offSearch": {
+   "terms": [
+    "bryndza",
+    "slovenská bryndza",
+    "bryndza ovčia",
+    "liptovská bryndza"
+   ],
+   "brands": [
+    "Liptov",
+    "Bryndziareň Zvolenská Slatina",
+    "Agrofarma Červený Kameň"
+   ]
+  },
+  "aliasesSk": [
+   "ovčia bryndza",
+   "slovenská bryndza",
+   "májová bryndza",
+   "bryndza letná",
+   "bryndza zimná",
+   "brynza"
+  ],
+  "note": ""
+ },
+ {
+  "id": "ostiepok",
+  "nameSk": "Oštiepok údený",
+  "nameEn": "Ostiepok (smoked Slovak cheese)",
+  "group": "mliecne",
+  "subcategory": "slovenské syry",
+  "state": "as_sold",
+  "source": "needs_off",
+  "fdcId": null,
+  "usdaDescription": null,
+  "matchQuality": null,
+  "matchNote": "Slovenská špecialita (parený údený syr); USDA SR Legacy ju neobsahuje.",
+  "portions": [],
+  "offSearch": {
+   "terms": [
+    "oštiepok",
+    "oštiepok údený",
+    "slovenský oštiepok"
+   ],
+   "brands": [
+    "Koliba",
+    "Milsy",
+    "Tami",
+    "Agrofarma Červený Kameň"
+   ]
+  },
+  "aliasesSk": [
+   "oštiepok",
+   "ostiepok",
+   "údený oštiepok",
+   "oštiepok neúdený",
+   "oštiepok plátky",
+   "oštiepok na grilovanie"
+  ],
+  "note": ""
+ },
+ {
+  "id": "parenica",
+  "nameSk": "Parenica",
+  "nameEn": "Parenica (Slovak steamed cheese roll)",
+  "group": "mliecne",
+  "subcategory": "slovenské syry",
+  "state": "as_sold",
+  "source": "needs_off",
+  "fdcId": null,
+  "usdaDescription": null,
+  "matchQuality": null,
+  "matchNote": "Slovenská špecialita (parený syr stočený do rolády); USDA SR Legacy ju neobsahuje.",
+  "portions": [],
+  "offSearch": {
+   "terms": [
+    "parenica",
+    "parenica údená",
+    "parenica neúdená",
+    "slovenská parenica"
+   ],
+   "brands": [
+    "Koliba",
+    "Milsy",
+    "Agrofarma Červený Kameň"
+   ]
+  },
+  "aliasesSk": [
+   "parenica údená",
+   "parenica neúdená",
+   "parený syr",
+   "syrová roláda",
+   "parenička"
+  ],
+  "note": ""
+ },
+ {
+  "id": "korbaciky",
+  "nameSk": "Korbáčiky (syrové nite)",
+  "nameEn": "Korbaciky (Slovak string cheese)",
+  "group": "mliecne",
+  "subcategory": "slovenské syry",
+  "state": "as_sold",
+  "source": "needs_off",
+  "fdcId": null,
+  "usdaDescription": null,
+  "matchQuality": null,
+  "matchNote": "Slovenská špecialita (parený syr ťahaný do nití); USDA SR Legacy ju neobsahuje.",
+  "portions": [],
+  "offSearch": {
+   "terms": [
+    "korbáčiky",
+    "korbáčik",
+    "korbáčiky údené",
+    "syrové nite",
+    "zázrivské korbáčiky"
+   ],
+   "brands": [
+    "Milsy",
+    "Koliba",
+    "Agrofarma Červený Kameň"
+   ]
+  },
+  "aliasesSk": [
+   "korbáčik",
+   "syrové nite",
+   "syrové korbáčiky",
+   "vojky",
+   "nite",
+   "zázrivské korbáčiky",
+   "oravské korbáčiky",
+   "korbáčiky údené"
+  ],
+  "note": ""
+ },
+ {
+  "id": "puding-vanilkovy",
+  "nameSk": "Puding vanilkový, uvarený z plnotučného mlieka",
+  "nameEn": "Vanilla pudding, prepared with whole milk",
+  "group": "mliecne",
+  "subcategory": "mliečne dezerty",
+  "state": "prepared",
+  "source": "usda_sr_legacy",
+  "fdcId": 169610,
+  "usdaDescription": "Puddings, vanilla, dry mix, regular, prepared with whole milk",
+  "matchQuality": "close",
+  "matchNote": "Americký pudingový prášok už obsahuje cukor; slovenský puding sa varí z prášku, mlieka a pridaného cukru. Výsledné zloženie je podobné a závisí od množstva cukru.",
+  "portions": [
+   {
+    "labelSk": "1/2 šálky (1/2 US cup, 120 ml)",
+    "grams": 140,
+    "usdaPortion": "0.5 cup"
+   }
+  ],
+  "offSearch": null,
+  "aliasesSk": [
+   "puding",
+   "vanilkový puding",
+   "domáci puding",
+   "puding z prášku",
+   "varený puding"
+  ],
+  "note": ""
+ },
+ {
+  "id": "puding-cokoladovy",
+  "nameSk": "Puding čokoládový, uvarený z plnotučného mlieka",
+  "nameEn": "Chocolate pudding, prepared with whole milk",
+  "group": "mliecne",
+  "subcategory": "mliečne dezerty",
+  "state": "prepared",
+  "source": "usda_sr_legacy",
+  "fdcId": 169604,
+  "usdaDescription": "Puddings, chocolate, dry mix, regular, prepared with whole milk",
+  "matchQuality": "close",
+  "matchNote": "Americký pudingový prášok už obsahuje cukor; slovenský puding sa varí z prášku, mlieka a pridaného cukru. Výsledné zloženie je podobné a závisí od množstva cukru.",
+  "portions": [
+   {
+    "labelSk": "1/2 šálky (1/2 US cup, 120 ml)",
+    "grams": 142,
+    "usdaPortion": "0.5 cup"
+   }
+  ],
+  "offSearch": null,
+  "aliasesSk": [
+   "čokoládový puding",
+   "kakaový puding",
+   "puding z prášku čokoládový",
+   "varený puding čokoládový"
+  ],
+  "note": ""
+ },
+ {
+  "id": "tvarohovy-dezert-termix",
+  "nameSk": "Tvarohový dezert (typ Termix)",
+  "nameEn": "Sweetened quark dessert (Termix type)",
+  "group": "mliecne",
+  "subcategory": "mliečne dezerty",
+  "state": "as_sold",
+  "source": "needs_off",
+  "fdcId": null,
+  "usdaDescription": null,
+  "matchQuality": null,
+  "matchNote": "Stredoeurópsky sladený tvarohový dezert; USDA SR Legacy ho neobsahuje.",
+  "portions": [],
+  "offSearch": {
+   "terms": [
+    "termix",
+    "tvarohový dezert",
+    "tvarohový krém",
+    "pribináčik"
+   ],
+   "brands": [
+    "Rajo",
+    "Kunín",
+    "Pribináčik",
+    "Lipánek"
+   ]
+  },
+  "aliasesSk": [
+   "termix",
+   "termix kakaový",
+   "termix vanilkový",
+   "pribináčik",
+   "tvarohový krém",
+   "tvarohový dezert",
+   "lipánek"
+  ],
+  "note": ""
+ },
+ {
+  "id": "proteinovy-puding",
+  "nameSk": "Proteínový puding",
+  "nameEn": "High-protein pudding",
+  "group": "mliecne",
+  "subcategory": "mliečne dezerty",
+  "state": "as_sold",
+  "source": "needs_off",
+  "fdcId": null,
+  "usdaDescription": null,
+  "matchQuality": null,
+  "matchNote": "Značkový výrobok, zloženie sa líši podľa výrobcu a príchute; USDA SR Legacy ho neobsahuje.",
+  "portions": [],
+  "offSearch": {
+   "terms": [
+    "proteínový puding",
+    "high protein puding",
+    "protein puding"
+   ],
+   "brands": [
+    "Ehrmann High Protein",
+    "Zott Protein",
+    "Pilos High Protein",
+    "Dr. Oetker High Protein",
+    "Danone YoPRO"
+   ]
+  },
+  "aliasesSk": [
+   "high protein puding",
+   "protein puding",
+   "puding s vysokým obsahom bielkovín",
+   "ehrmann puding",
+   "proteínový dezert"
+  ],
+  "note": ""
+ }
+]

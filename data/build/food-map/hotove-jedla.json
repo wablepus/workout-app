@@ -1,0 +1,1504 @@
+[
+ {
+  "id": "pizza-syrova",
+  "nameSk": "Pizza syrová (margherita), z pizzerie",
+  "nameEn": "Pizza, cheese topping, regular crust",
+  "group": "hotove-jedla",
+  "subcategory": "pizza",
+  "state": "prepared",
+  "source": "usda_sr_legacy",
+  "fdcId": 173292,
+  "usdaDescription": "Fast Food, Pizza Chain, 14\" pizza, cheese topping, regular crust",
+  "matchQuality": "close",
+  "matchNote": "Americká reťazcová pizza so syrom, bežné cesto (14 palcov). Talianska margherita z pizzerie býva tenšia, hodnoty na 100 g sú porovnateľné.",
+  "portions": [
+   {
+    "labelSk": "1 kúsok (1/8 pizze s priemerom 35 cm)",
+    "grams": 107,
+    "usdaPortion": "1 slice"
+   },
+   {
+    "labelSk": "1 celá pizza (priemer 35 cm)",
+    "grams": 853,
+    "usdaPortion": "1 pizza"
+   }
+  ],
+  "offSearch": null,
+  "aliasesSk": [
+   "margherita",
+   "pizza margherita",
+   "syrová pizza",
+   "pizza so syrom"
+  ],
+  "note": ""
+ },
+ {
+  "id": "pizza-so-salamou",
+  "nameSk": "Pizza so salámou (pikantná saláma, pepperoni)",
+  "nameEn": "Pizza, pepperoni topping, regular crust",
+  "group": "hotove-jedla",
+  "subcategory": "pizza",
+  "state": "prepared",
+  "source": "usda_sr_legacy",
+  "fdcId": 173295,
+  "usdaDescription": "Fast Food, Pizza Chain, 14\" pizza, pepperoni topping, regular crust",
+  "matchQuality": "close",
+  "matchNote": "Americká reťazcová pizza s pepperoni, bežné cesto (14 palcov). Použiteľné aj pre pizzu so šunkou, ktorá býva o niečo menej tučná; USDA samostatnú šunkovú pizzu nemá.",
+  "portions": [
+   {
+    "labelSk": "1 kúsok (1/8 pizze s priemerom 35 cm)",
+    "grams": 111,
+    "usdaPortion": "1 slice"
+   },
+   {
+    "labelSk": "1 celá pizza (priemer 35 cm)",
+    "grams": 895,
+    "usdaPortion": "1 pizza"
+   }
+  ],
+  "offSearch": null,
+  "aliasesSk": [
+   "pizza salámová",
+   "pizza diavola",
+   "pizza pepperoni",
+   "pizza so šunkou",
+   "šunková pizza",
+   "prosciutto pizza"
+  ],
+  "note": ""
+ },
+ {
+  "id": "pizza-mrazena-so-sunkou",
+  "nameSk": "Pizza mrazená so šunkou (balená)",
+  "nameEn": "Frozen pizza with ham, packaged",
+  "group": "hotove-jedla",
+  "subcategory": "pizza",
+  "state": "as_sold",
+  "source": "needs_off",
+  "fdcId": null,
+  "usdaDescription": null,
+  "matchQuality": null,
+  "matchNote": "USDA nemá mrazenú pizzu so šunkou; mrazené pizze v slovenských obchodoch majú nutričné údaje na obale.",
+  "portions": [],
+  "offSearch": {
+   "terms": [
+    "pizza prosciutto",
+    "pizza so šunkou",
+    "pizza šunková mrazená",
+    "pizza se šunkou"
+   ],
+   "brands": [
+    "Dr. Oetker Ristorante",
+    "Dr. Oetker Guseppe",
+    "Feliciana",
+    "Trattoria Alfredo",
+    "Tesco",
+    "K-Classic"
+   ]
+  },
+  "aliasesSk": [
+   "mrazená pizza",
+   "pizza ristorante",
+   "guseppe pizza",
+   "pizza z mrazničky"
+  ],
+  "note": ""
+ },
+ {
+  "id": "hamburger",
+  "nameSk": "Hamburger (z rýchleho občerstvenia)",
+  "nameEn": "Fast foods, hamburger, single regular patty, with condiments",
+  "group": "hotove-jedla",
+  "subcategory": "rýchle občerstvenie",
+  "state": "prepared",
+  "source": "usda_sr_legacy",
+  "fdcId": 170694,
+  "usdaDescription": "Fast foods, hamburger; single, regular patty; with condiments",
+  "matchQuality": "exact",
+  "matchNote": "Jednoduchý hamburger s jedným bežným mäsovým plátkom, kečupom, horčicou a uhorkou.",
+  "portions": [
+   {
+    "labelSk": "1 ks",
+    "grams": 97,
+    "usdaPortion": "1 sandwich"
+   }
+  ],
+  "offSearch": null,
+  "aliasesSk": [
+   "burger",
+   "hamburger mcdonalds",
+   "obyčajný hamburger"
+  ],
+  "note": ""
+ },
+ {
+  "id": "cheeseburger",
+  "nameSk": "Cheeseburger (z rýchleho občerstvenia)",
+  "nameEn": "Fast foods, cheeseburger, single regular patty, with condiments",
+  "group": "hotove-jedla",
+  "subcategory": "rýchle občerstvenie",
+  "state": "prepared",
+  "source": "usda_sr_legacy",
+  "fdcId": 170691,
+  "usdaDescription": "Fast foods, cheeseburger; single, regular patty, with condiments",
+  "matchQuality": "exact",
+  "matchNote": "Cheeseburger s jedným bežným mäsovým plátkom, plátkom syra a omáčkami.",
+  "portions": [
+   {
+    "labelSk": "1 ks",
+    "grams": 127,
+    "usdaPortion": "1 item"
+   }
+  ],
+  "offSearch": null,
+  "aliasesSk": [
+   "cheesburger",
+   "burger so syrom",
+   "čízburger"
+  ],
+  "note": ""
+ },
+ {
+  "id": "kuraci-burger",
+  "nameSk": "Kurací burger s vyprážaným filé",
+  "nameEn": "Fast foods, crispy chicken filet sandwich, with lettuce and mayonnaise",
+  "group": "hotove-jedla",
+  "subcategory": "rýchle občerstvenie",
+  "state": "prepared",
+  "source": "usda_sr_legacy",
+  "fdcId": 170318,
+  "usdaDescription": "Fast Foods, crispy chicken filet sandwich, with lettuce and mayonnaise",
+  "matchQuality": "exact",
+  "matchNote": "Žemľa s vyprážaným kuracím filé, šalátom a majonézou (typ McChicken, Zinger).",
+  "portions": [
+   {
+    "labelSk": "1 ks",
+    "grams": 152,
+    "usdaPortion": "1 sandwich"
+   }
+  ],
+  "offSearch": null,
+  "aliasesSk": [
+   "chicken burger",
+   "mcchicken",
+   "zinger burger",
+   "kurací sendvič"
+  ],
+  "note": ""
+ },
+ {
+  "id": "hranolky-mcdonalds",
+  "nameSk": "Hranolky McDonald's",
+  "nameEn": "McDonald's french fries",
+  "group": "hotove-jedla",
+  "subcategory": "rýchle občerstvenie",
+  "state": "prepared",
+  "source": "usda_sr_legacy",
+  "fdcId": 170721,
+  "usdaDescription": "McDONALD'S, french fries",
+  "matchQuality": "close",
+  "matchNote": "Záznam USDA je pre hranolky McDonald's v USA; slovenská receptúra sa môže mierne líšiť. Všeobecné hranolky z rýchleho občerstvenia sú v skupine Prílohy (hranolky vyprážané).",
+  "portions": [
+   {
+    "labelSk": "malá porcia",
+    "grams": 71,
+    "usdaPortion": "1 small serving"
+   },
+   {
+    "labelSk": "stredná porcia",
+    "grams": 117,
+    "usdaPortion": "1 medium serving"
+   },
+   {
+    "labelSk": "veľká porcia",
+    "grams": 154,
+    "usdaPortion": "1 large serving"
+   },
+   {
+    "labelSk": "detská porcia",
+    "grams": 31,
+    "usdaPortion": "1 kids serving"
+   }
+  ],
+  "offSearch": null,
+  "aliasesSk": [
+   "hranolky mekáč",
+   "mcdonalds hranolky",
+   "hranolky z rýchleho občerstvenia",
+   "fries"
+  ],
+  "note": ""
+ },
+ {
+  "id": "kuracie-nugetky",
+  "nameSk": "Kuracie nugetky (z rýchleho občerstvenia)",
+  "nameEn": "Fast foods, chicken, breaded and fried, boneless pieces, plain",
+  "group": "hotove-jedla",
+  "subcategory": "rýchle občerstvenie",
+  "state": "prepared",
+  "source": "usda_sr_legacy",
+  "fdcId": 170718,
+  "usdaDescription": "Fast foods, chicken, breaded and fried, boneless pieces, plain",
+  "matchQuality": "exact",
+  "matchNote": "Obaľované vyprážané kuracie kúsky bez kosti, bez omáčky.",
+  "portions": [
+   {
+    "labelSk": "4 ks",
+    "grams": 64,
+    "usdaPortion": "4 pieces"
+   },
+   {
+    "labelSk": "6 ks",
+    "grams": 96,
+    "usdaPortion": "6 pieces"
+   },
+   {
+    "labelSk": "10 ks",
+    "grams": 160,
+    "usdaPortion": "10 pieces"
+   },
+   {
+    "labelSk": "20 ks",
+    "grams": 320,
+    "usdaPortion": "20 pieces"
+   }
+  ],
+  "offSearch": null,
+  "aliasesSk": [
+   "nugetky",
+   "chicken nuggets",
+   "mcnuggets",
+   "kuracie kúsky"
+  ],
+  "note": ""
+ },
+ {
+  "id": "kuracie-stripsy",
+  "nameSk": "Kuracie stripsy (prúžky v cestíčku)",
+  "nameEn": "Fast foods, chicken tenders",
+  "group": "hotove-jedla",
+  "subcategory": "rýchle občerstvenie",
+  "state": "prepared",
+  "source": "usda_sr_legacy",
+  "fdcId": 173321,
+  "usdaDescription": "Fast foods, chicken tenders",
+  "matchQuality": "exact",
+  "matchNote": "Obaľované vyprážané prúžky kuracích pŕs z rýchleho občerstvenia.",
+  "portions": [
+   {
+    "labelSk": "1 prúžok",
+    "grams": 30,
+    "usdaPortion": "1 strip"
+   },
+   {
+    "labelSk": "1 porcia",
+    "grams": 184,
+    "usdaPortion": "1 serving"
+   }
+  ],
+  "offSearch": null,
+  "aliasesSk": [
+   "stripsy",
+   "strips",
+   "kfc stripsy",
+   "chicken tenders",
+   "kuracie prúžky"
+  ],
+  "note": ""
+ },
+ {
+  "id": "vyprazane-kuracie-stehno-fastfood",
+  "nameSk": "Vyprážané kuracie stehno s kožou (typ KFC)",
+  "nameEn": "Fast foods, fried chicken, thigh, meat and skin and breading",
+  "group": "hotove-jedla",
+  "subcategory": "rýchle občerstvenie",
+  "state": "prepared",
+  "source": "usda_sr_legacy",
+  "fdcId": 170359,
+  "usdaDescription": "Fast Foods, Fried Chicken, Thigh, meat and skin and breading",
+  "matchQuality": "exact",
+  "matchNote": "Hmotnosť porcie podľa USDA je bez kosti (mäso, koža a obal).",
+  "portions": [
+   {
+    "labelSk": "1 stehno s kožou a obalom (bez kosti)",
+    "grams": 136,
+    "usdaPortion": "1 thigh with skin"
+   }
+  ],
+  "offSearch": null,
+  "aliasesSk": [
+   "kfc kuracie",
+   "vyprážané kura",
+   "fried chicken",
+   "kuracie stehno v cestíčku"
+  ],
+  "note": ""
+ },
+ {
+  "id": "hot-dog",
+  "nameSk": "Hot dog (párok v rožku)",
+  "nameEn": "Hot dog",
+  "group": "hotove-jedla",
+  "subcategory": "rýchle občerstvenie",
+  "state": "prepared",
+  "source": "not_found",
+  "fdcId": null,
+  "usdaDescription": null,
+  "matchQuality": null,
+  "matchNote": "",
+  "portions": [],
+  "offSearch": null,
+  "aliasesSk": [
+   "hotdog",
+   "párok v rožku",
+   "hot dog z pumpy"
+  ],
+  "note": "USDA SR Legacy nemá záznam pre hotový hot dog. Aplikácia by mala umožniť zostaviť toto jedlo ako vlastný recept zo surovín (funkcia receptov). Napríklad párky + hamburgerová žemľa alebo rožok + kečup či horčica, všetko je v databáze."
+ },
+ {
+  "id": "kebab-gyros",
+  "nameSk": "Kebab alebo gyros v pite či tortille",
+  "nameEn": "Doner kebab or gyros in pita",
+  "group": "hotove-jedla",
+  "subcategory": "rýchle občerstvenie",
+  "state": "prepared",
+  "source": "not_found",
+  "fdcId": null,
+  "usdaDescription": null,
+  "matchQuality": null,
+  "matchNote": "",
+  "portions": [],
+  "offSearch": null,
+  "aliasesSk": [
+   "kebab",
+   "gyros",
+   "döner",
+   "kebab v pite",
+   "kebab v tortille",
+   "dürüm",
+   "kebab box"
+  ],
+  "note": "USDA SR Legacy nemá záznam pre kebab ani gyros a nepredáva sa ako balený výrobok s jednotným zložením. Aplikácia by mala umožniť zostaviť toto jedlo ako vlastný recept zo surovín (funkcia receptov). Napríklad pita alebo tortilla + mäso + zelenina + omáčka."
+ },
+ {
+  "id": "burrito",
+  "nameSk": "Burrito s hovädzím mäsom, fazuľou a syrom",
+  "nameEn": "Fast foods, burrito, with beans, cheese, and beef",
+  "group": "hotove-jedla",
+  "subcategory": "rýchle občerstvenie",
+  "state": "prepared",
+  "source": "usda_sr_legacy",
+  "fdcId": 173278,
+  "usdaDescription": "Fast foods, burrito, with beans, cheese, and beef",
+  "matchQuality": "exact",
+  "matchNote": "Pšeničná tortilla plnená mletým hovädzím, fazuľou a syrom.",
+  "portions": [
+   {
+    "labelSk": "1 ks",
+    "grams": 241,
+    "usdaPortion": "1 burrito"
+   }
+  ],
+  "offSearch": null,
+  "aliasesSk": [
+   "burito",
+   "mexické burrito",
+   "burrito s mäsom"
+  ],
+  "note": ""
+ },
+ {
+  "id": "tortilla-wrap-kuraci",
+  "nameSk": "Tortilla wrap s grilovaným kuracím mäsom",
+  "nameEn": "Fast foods, grilled chicken in tortilla, with lettuce, cheese, and ranch sauce",
+  "group": "hotove-jedla",
+  "subcategory": "rýchle občerstvenie",
+  "state": "prepared",
+  "source": "usda_sr_legacy",
+  "fdcId": 170786,
+  "usdaDescription": "Fast foods, grilled chicken in tortilla, with lettuce, cheese, and ranch sauce",
+  "matchQuality": "close",
+  "matchNote": "Malý wrap s grilovaným kuracím mäsom, šalátom, syrom a omáčkou ranch. Veľké wrapy z bister majú väčšiu porciu, zloženie na 100 g je podobné.",
+  "portions": [
+   {
+    "labelSk": "1 ks (malý wrap)",
+    "grams": 123,
+    "usdaPortion": "1 item"
+   }
+  ],
+  "offSearch": null,
+  "aliasesSk": [
+   "wrap",
+   "kurací wrap",
+   "tortilla s kuracím",
+   "twister",
+   "snack wrap"
+  ],
+  "note": ""
+ },
+ {
+  "id": "coleslaw",
+  "nameSk": "Coleslaw (kapustový šalát s majonézou)",
+  "nameEn": "Fast foods, coleslaw",
+  "group": "hotove-jedla",
+  "subcategory": "šaláty",
+  "state": "prepared",
+  "source": "usda_sr_legacy",
+  "fdcId": 170300,
+  "usdaDescription": "Fast foods, coleslaw",
+  "matchQuality": "exact",
+  "matchNote": "Coleslaw z rýchleho občerstvenia (sladší, s majonézovým dresingom).",
+  "portions": [
+   {
+    "labelSk": "1 balenie (porcia z rýchleho občerstvenia)",
+    "grams": 116,
+    "usdaPortion": "1 package"
+   },
+   {
+    "labelSk": "1 šálka (US cup, 240 ml)",
+    "grams": 191,
+    "usdaPortion": "1 cup"
+   }
+  ],
+  "offSearch": null,
+  "aliasesSk": [
+   "coleslaw šalát",
+   "kapustový šalát s majonézou",
+   "kfc coleslaw"
+  ],
+  "note": ""
+ },
+ {
+  "id": "sushi",
+  "nameSk": "Sushi, balené (maki a nigiri, mix)",
+  "nameEn": "Sushi, packaged assortment",
+  "group": "hotove-jedla",
+  "subcategory": "ázijské jedlá",
+  "state": "as_sold",
+  "source": "needs_off",
+  "fdcId": null,
+  "usdaDescription": null,
+  "matchQuality": null,
+  "matchNote": "USDA SR Legacy nemá záznam pre sushi; v slovenských obchodoch sa predáva balené s nutričnými údajmi na obale.",
+  "portions": [],
+  "offSearch": {
+   "terms": [
+    "sushi",
+    "sushi box",
+    "sushi maki",
+    "sushi set"
+   ],
+   "brands": [
+    "Sushi Daily",
+    "Yoshi",
+    "Billa",
+    "Tesco",
+    "Kaufland",
+    "Lidl"
+   ]
+  },
+  "aliasesSk": [
+   "suši",
+   "maki",
+   "nigiri",
+   "sushi box",
+   "california roll"
+  ],
+  "note": ""
+ },
+ {
+  "id": "lasagne",
+  "nameSk": "Lasagne s mäsom (bolonské)",
+  "nameEn": "Restaurant, Italian, lasagna with meat",
+  "group": "hotove-jedla",
+  "subcategory": "cestoviny a zapekané jedlá",
+  "state": "prepared",
+  "source": "usda_sr_legacy",
+  "fdcId": 169850,
+  "usdaDescription": "Restaurant, Italian, lasagna with meat",
+  "matchQuality": "exact",
+  "matchNote": "Reštauračné lasagne s mäsovou omáčkou a syrom.",
+  "portions": [
+   {
+    "labelSk": "1 porcia (reštauračná)",
+    "grams": 457,
+    "usdaPortion": "1 serving"
+   }
+  ],
+  "offSearch": null,
+  "aliasesSk": [
+   "lasagna",
+   "lazane",
+   "lasagne bolognese",
+   "zapekané cestoviny s mäsom"
+  ],
+  "note": ""
+ },
+ {
+  "id": "spagety-bolonske",
+  "nameSk": "Špagety s mäsovou omáčkou (bolonské)",
+  "nameEn": "Restaurant, Italian, spaghetti with meat sauce",
+  "group": "hotove-jedla",
+  "subcategory": "cestoviny a zapekané jedlá",
+  "state": "prepared",
+  "source": "usda_sr_legacy",
+  "fdcId": 167680,
+  "usdaDescription": "Restaurant, Italian, spaghetti with meat sauce",
+  "matchQuality": "exact",
+  "matchNote": "Uvarené špagety s paradajkovou omáčkou s mletým mäsom, reštauračná porcia.",
+  "portions": [
+   {
+    "labelSk": "1 porcia (reštauračná)",
+    "grams": 554,
+    "usdaPortion": "1 serving"
+   }
+  ],
+  "offSearch": null,
+  "aliasesSk": [
+   "špagety bolognese",
+   "bolonské špagety",
+   "špagety s mäsom",
+   "cestoviny bolognese"
+  ],
+  "note": ""
+ },
+ {
+  "id": "makarony-so-syrom",
+  "nameSk": "Makaróny so syrovou omáčkou (mac and cheese)",
+  "nameEn": "Restaurant, family style, macaroni & cheese",
+  "group": "hotove-jedla",
+  "subcategory": "cestoviny a zapekané jedlá",
+  "state": "prepared",
+  "source": "usda_sr_legacy",
+  "fdcId": 169839,
+  "usdaDescription": "Restaurant, family style, macaroni & cheese, from kids' menu",
+  "matchQuality": "close",
+  "matchNote": "Reštauračné makaróny so syrovou omáčkou (z detského menu). Slovenské zapekané makaróny so syrom bývajú sušejšie a tučnejšie.",
+  "portions": [
+   {
+    "labelSk": "1 šálka (US cup, 240 ml)",
+    "grams": 136,
+    "usdaPortion": "1 cup"
+   },
+   {
+    "labelSk": "1 porcia",
+    "grams": 210,
+    "usdaPortion": "1 serving"
+   }
+  ],
+  "offSearch": null,
+  "aliasesSk": [
+   "mac and cheese",
+   "makaróny so syrom",
+   "cestoviny so syrovou omáčkou",
+   "zapekané makaróny"
+  ],
+  "note": ""
+ },
+ {
+  "id": "kuracie-kung-pao",
+  "nameSk": "Kuracie kung pao (z čínskeho bistra)",
+  "nameEn": "Restaurant, Chinese, kung pao chicken",
+  "group": "hotove-jedla",
+  "subcategory": "ázijské jedlá",
+  "state": "prepared",
+  "source": "usda_sr_legacy",
+  "fdcId": 167676,
+  "usdaDescription": "Restaurant, Chinese, kung pao chicken",
+  "matchQuality": "exact",
+  "matchNote": "Bez prílohy; ryžu alebo rezance zapíš zvlášť. Porcia USDA (1 objednávka) je veľká americká porcia.",
+  "portions": [
+   {
+    "labelSk": "1 objednávka (americká porcia, bez prílohy)",
+    "grams": 604,
+    "usdaPortion": "1 order"
+   }
+  ],
+  "offSearch": null,
+  "aliasesSk": [
+   "kung pao",
+   "kung-pao",
+   "kuracie kung-pao",
+   "čína kung pao"
+  ],
+  "note": ""
+ },
+ {
+  "id": "kuracie-sladkokysle",
+  "nameSk": "Kuracie mäso na sladkokyslo (z čínskeho bistra)",
+  "nameEn": "Restaurant, Chinese, sweet and sour chicken",
+  "group": "hotove-jedla",
+  "subcategory": "ázijské jedlá",
+  "state": "prepared",
+  "source": "usda_sr_legacy",
+  "fdcId": 168081,
+  "usdaDescription": "Restaurant, Chinese, sweet and sour chicken",
+  "matchQuality": "exact",
+  "matchNote": "Kuracie kúsky v cestíčku so sladkokyslou omáčkou, bez prílohy.",
+  "portions": [
+   {
+    "labelSk": "3 kúsky",
+    "grams": 55,
+    "usdaPortion": "3 pieces"
+   },
+   {
+    "labelSk": "1 objednávka (americká porcia, bez prílohy)",
+    "grams": 706,
+    "usdaPortion": "1 order"
+   }
+  ],
+  "offSearch": null,
+  "aliasesSk": [
+   "sladkokyslé kura",
+   "kura na sladkokyslo",
+   "sweet and sour chicken"
+  ],
+  "note": ""
+ },
+ {
+  "id": "kuraci-vyvar-s-rezancami",
+  "nameSk": "Kurací vývar s rezancami",
+  "nameEn": "Soup, chicken noodle, canned, prepared with equal volume water",
+  "group": "hotove-jedla",
+  "subcategory": "polievky",
+  "state": "prepared",
+  "source": "usda_sr_legacy",
+  "fdcId": 172909,
+  "usdaDescription": "Soup, chicken noodle, canned, prepared with equal volume water",
+  "matchQuality": "close",
+  "matchNote": "Kondenzovaná kuracia polievka s rezancami zriedená vodou 1:1. Domáci vývar s mäsom býva o niečo výživnejší (viac mäsa a tuku).",
+  "portions": [
+   {
+    "labelSk": "1 tanier (cca 250 ml)",
+    "grams": 248,
+    "usdaPortion": "1 serving 1 cup"
+   }
+  ],
+  "offSearch": null,
+  "aliasesSk": [
+   "slepačí vývar",
+   "kuracia polievka",
+   "vývar s rezancami",
+   "slepačia polievka",
+   "kurací vývar"
+  ],
+  "note": ""
+ },
+ {
+  "id": "paradajkova-polievka",
+  "nameSk": "Paradajková polievka",
+  "nameEn": "Soup, tomato, canned, prepared with equal volume water",
+  "group": "hotove-jedla",
+  "subcategory": "polievky",
+  "state": "prepared",
+  "source": "usda_sr_legacy",
+  "fdcId": 171176,
+  "usdaDescription": "Soup, tomato, canned, prepared with equal volume water, commercial",
+  "matchQuality": "close",
+  "matchNote": "Kondenzovaná paradajková polievka zriedená vodou 1:1. Domáca paradajková s cestovinou alebo ryžou má viac sacharidov.",
+  "portions": [
+   {
+    "labelSk": "1 tanier (cca 250 ml)",
+    "grams": 248,
+    "usdaPortion": "1 serving 1 cup"
+   }
+  ],
+  "offSearch": null,
+  "aliasesSk": [
+   "rajská polievka",
+   "rajčinová polievka",
+   "paradajková"
+  ],
+  "note": ""
+ },
+ {
+  "id": "sosovicova-polievka",
+  "nameSk": "Šošovicová polievka",
+  "nameEn": "Soup, lentil with ham, canned, ready-to-serve",
+  "group": "hotove-jedla",
+  "subcategory": "polievky",
+  "state": "prepared",
+  "source": "usda_sr_legacy",
+  "fdcId": 171549,
+  "usdaDescription": "Soup, lentil with ham, canned, ready-to-serve",
+  "matchQuality": "close",
+  "matchNote": "Šošovicová polievka so šunkou, hotová na podávanie. Slovenská kyslá šošovicová býva zahustená zápražkou. USDA neuvádza vlákninu ani cukry.",
+  "portions": [
+   {
+    "labelSk": "1 tanier (cca 250 ml)",
+    "grams": 248,
+    "usdaPortion": "1 cup (8 fl oz)"
+   }
+  ],
+  "offSearch": null,
+  "aliasesSk": [
+   "šošovicovica",
+   "kyslá šošovicová polievka",
+   "šošovica polievka"
+  ],
+  "note": ""
+ },
+ {
+  "id": "hrachova-polievka",
+  "nameSk": "Hrachová polievka",
+  "nameEn": "Soup, pea, split with ham, canned, prepared with equal volume water",
+  "group": "hotove-jedla",
+  "subcategory": "polievky",
+  "state": "prepared",
+  "source": "usda_sr_legacy",
+  "fdcId": 172916,
+  "usdaDescription": "Soup, pea, split with ham, canned, prepared with equal volume water",
+  "matchQuality": "close",
+  "matchNote": "Polievka z lúpaného hrachu so šunkou, kondenzovaná a zriedená vodou 1:1. USDA neuvádza cukry.",
+  "portions": [
+   {
+    "labelSk": "1 tanier (cca 250 ml)",
+    "grams": 253,
+    "usdaPortion": "1 cup (8 fl oz)"
+   }
+  ],
+  "offSearch": null,
+  "aliasesSk": [
+   "hrachovka",
+   "hrachová polievka s údeným",
+   "polievka z lúpaného hrachu"
+  ],
+  "note": ""
+ },
+ {
+  "id": "fazulova-polievka",
+  "nameSk": "Fazuľová polievka s údeným mäsom",
+  "nameEn": "Soup, bean with ham, canned, chunky, ready-to-serve",
+  "group": "hotove-jedla",
+  "subcategory": "polievky",
+  "state": "prepared",
+  "source": "usda_sr_legacy",
+  "fdcId": 171144,
+  "usdaDescription": "Soup, bean with ham, canned, chunky, ready-to-serve",
+  "matchQuality": "close",
+  "matchNote": "Hustá fazuľová polievka so šunkou, hotová na podávanie. Slovenská fazuľovica s údeným a smotanou býva tučnejšia. USDA neuvádza cukry.",
+  "portions": [
+   {
+    "labelSk": "1 tanier (cca 250 ml)",
+    "grams": 243,
+    "usdaPortion": "1 cup (8 fl oz)"
+   }
+  ],
+  "offSearch": null,
+  "aliasesSk": [
+   "fazuľovica",
+   "fazuľová polievka",
+   "fazuľová s klobásou",
+   "jókai bableves"
+  ],
+  "note": ""
+ },
+ {
+  "id": "drzkova-polievka",
+  "nameSk": "Držková polievka",
+  "nameEn": "Restaurant, Latino, tripe soup",
+  "group": "hotove-jedla",
+  "subcategory": "polievky",
+  "state": "prepared",
+  "source": "usda_sr_legacy",
+  "fdcId": 168069,
+  "usdaDescription": "Restaurant, Latino, tripe soup",
+  "matchQuality": "close",
+  "matchNote": "Latinskoamerická polievka z hovädzích držiek (menudo). Slovenská držková je ochutená paprikou a zahustená zápražkou, preto môže mať viac sacharidov a tuku. USDA neuvádza vlákninu ani cukry.",
+  "portions": [
+   {
+    "labelSk": "1 tanier (cca 200 ml)",
+    "grams": 200,
+    "usdaPortion": "1 cup"
+   }
+  ],
+  "offSearch": null,
+  "aliasesSk": [
+   "držková",
+   "dršťková polévka",
+   "držky polievka",
+   "falošná držková"
+  ],
+  "note": ""
+ },
+ {
+  "id": "kapustnica",
+  "nameSk": "Kapustnica",
+  "nameEn": "Slovak sauerkraut soup (kapustnica)",
+  "group": "hotove-jedla",
+  "subcategory": "polievky",
+  "state": "as_sold",
+  "source": "needs_off",
+  "fdcId": null,
+  "usdaDescription": null,
+  "matchQuality": null,
+  "matchNote": "USDA SR Legacy nemá kapustnicu. Hľadá sa hotová kapustnica v konzerve alebo vaničke; domácu verziu zostav ako recept zo surovín.",
+  "portions": [],
+  "offSearch": {
+   "terms": [
+    "kapustnica",
+    "kapustnica s klobásou",
+    "zelňačka",
+    "kapustová polievka"
+   ],
+   "brands": [
+    "Hamé",
+    "Bistro Hamé",
+    "Kaufland",
+    "Tesco",
+    "Billa"
+   ]
+  },
+  "aliasesSk": [
+   "vianočná kapustnica",
+   "kapustová polievka",
+   "zelňačka",
+   "kyslá kapustnica"
+  ],
+  "note": ""
+ },
+ {
+  "id": "omeleta",
+  "nameSk": "Omeleta (z vajec, bez prísad)",
+  "nameEn": "Egg, whole, cooked, omelet",
+  "group": "hotove-jedla",
+  "subcategory": "raňajkové jedlá",
+  "state": "cooked",
+  "source": "usda_sr_legacy",
+  "fdcId": 172185,
+  "usdaDescription": "Egg, whole, cooked, omelet",
+  "matchQuality": "exact",
+  "matchNote": "Omeleta z celých vajec, zvyčajne s malým množstvom tuku. Syr, šunku a zeleninu zapíš zvlášť. Praženica je v skupine Hydina, vajcia a údeniny.",
+  "portions": [
+   {
+    "labelSk": "z 1 veľkého vajca",
+    "grams": 61,
+    "usdaPortion": "1 large"
+   },
+   {
+    "labelSk": "1 polievková lyžica",
+    "grams": 15,
+    "usdaPortion": "1 tbsp"
+   }
+  ],
+  "offSearch": null,
+  "aliasesSk": [
+   "omeletka",
+   "vaječná omeleta",
+   "omeleta z vajec"
+  ],
+  "note": ""
+ },
+ {
+  "id": "ovsena-kasa-na-mlieku",
+  "nameSk": "Ovsená kaša na mlieku",
+  "nameEn": "Oatmeal porridge cooked with milk",
+  "group": "hotove-jedla",
+  "subcategory": "raňajkové jedlá",
+  "state": "prepared",
+  "source": "not_found",
+  "fdcId": null,
+  "usdaDescription": null,
+  "matchQuality": null,
+  "matchNote": "",
+  "portions": [],
+  "offSearch": null,
+  "aliasesSk": [
+   "ovsená kaša s mliekom",
+   "ovsené vločky na mlieku",
+   "porridge",
+   "kaša z vločiek"
+  ],
+  "note": "USDA SR Legacy má len ovsenú kašu varenú vo vode (skupina Pečivo a obilniny). Aplikácia by mala umožniť zostaviť toto jedlo ako vlastný recept zo surovín (funkcia receptov). Napríklad ovsené vločky + mlieko + ovocie alebo med."
+ },
+ {
+  "id": "ovsena-kasa-instantna",
+  "nameSk": "Ovsená kaša instantná (suchá zmes vo vrecúšku)",
+  "nameEn": "Instant oat porridge, dry mix",
+  "group": "hotove-jedla",
+  "subcategory": "raňajkové jedlá",
+  "state": "as_sold",
+  "source": "needs_off",
+  "fdcId": null,
+  "usdaDescription": null,
+  "matchQuality": null,
+  "matchNote": "Instantné ochutené kaše predávané na Slovensku majú iné zloženie (sušené ovocie, cukor, mliečna zložka) než americké záznamy Quaker v USDA. Hodnoty sú za suchú zmes.",
+  "portions": [],
+  "offSearch": {
+   "terms": [
+    "ovsená kaša",
+    "ovsená kaša instantná",
+    "ovesná kaše",
+    "kaša ovsená jahoda"
+   ],
+   "brands": [
+    "Emco",
+    "Bonavita",
+    "Mixit",
+    "Vitana",
+    "Clever",
+    "K-Classic"
+   ]
+  },
+  "aliasesSk": [
+   "instantná kaša",
+   "kaša vo vrecúšku",
+   "emco kaša",
+   "ovesná kaše"
+  ],
+  "note": ""
+ },
+ {
+  "id": "bravcovy-rezen-vyprazany",
+  "nameSk": "Bravčový rezeň vyprážaný (v trojobale)",
+  "nameEn": "Breaded fried pork schnitzel",
+  "group": "hotove-jedla",
+  "subcategory": "vyprážané jedlá",
+  "state": "cooked",
+  "source": "not_found",
+  "fdcId": null,
+  "usdaDescription": null,
+  "matchQuality": null,
+  "matchNote": "",
+  "portions": [],
+  "offSearch": null,
+  "aliasesSk": [
+   "vyprážaný rezeň",
+   "bravčový rezeň",
+   "rezeň v trojobale",
+   "šnicel",
+   "řízek"
+  ],
+  "note": "USDA SR Legacy nemá obaľovaný vyprážaný bravčový rezeň. Aplikácia by mala umožniť zostaviť toto jedlo ako vlastný recept zo surovín (funkcia receptov). Napríklad surové bravčové stehno alebo karé + múka + vajce + strúhanka + olej nasiaknutý pri vyprážaní."
+ },
+ {
+  "id": "kuraci-rezen-vyprazany",
+  "nameSk": "Kurací rezeň vyprážaný (v trojobale)",
+  "nameEn": "Breaded fried chicken schnitzel",
+  "group": "hotove-jedla",
+  "subcategory": "vyprážané jedlá",
+  "state": "cooked",
+  "source": "not_found",
+  "fdcId": null,
+  "usdaDescription": null,
+  "matchQuality": null,
+  "matchNote": "",
+  "portions": [],
+  "offSearch": null,
+  "aliasesSk": [
+   "kurací rezeň",
+   "kuracie prsia v trojobale",
+   "kurací šnicel",
+   "kuřecí řízek"
+  ],
+  "note": "USDA SR Legacy nemá domáci obaľovaný kurací rezeň z pŕs (len vyprážané kura s kožou v cestíčku a priemyselné obaľované prúžky). Aplikácia by mala umožniť zostaviť toto jedlo ako vlastný recept zo surovín (funkcia receptov). Napríklad surové kuracie prsia + múka + vajce + strúhanka + olej."
+ },
+ {
+  "id": "viedensky-rezen-teleci",
+  "nameSk": "Viedenský rezeň (teľací, vyprážaný)",
+  "nameEn": "Veal, leg (top round), lean and fat, cooked, pan-fried, breaded",
+  "group": "hotove-jedla",
+  "subcategory": "vyprážané jedlá",
+  "state": "cooked",
+  "source": "usda_sr_legacy",
+  "fdcId": 173819,
+  "usdaDescription": "Veal, leg (top round), separable lean and fat, cooked, pan-fried, breaded",
+  "matchQuality": "exact",
+  "matchNote": "Teľacie stehno obaľované a vyprážané na panvici, teda klasický viedenský rezeň.",
+  "portions": [
+   {
+    "labelSk": "85 g (3 unce)",
+    "grams": 85,
+    "usdaPortion": "3 oz"
+   },
+   {
+    "labelSk": "výťažok z 450 g surového mäsa",
+    "grams": 295,
+    "usdaPortion": "1 unit, cooked (yield from 1 lb raw meat)"
+   }
+  ],
+  "offSearch": null,
+  "aliasesSk": [
+   "wiener schnitzel",
+   "teľací rezeň",
+   "viedenský řízek"
+  ],
+  "note": ""
+ },
+ {
+  "id": "rybie-file-vyprazane-restauracne",
+  "nameSk": "Rybie filé vyprážané (reštauračné, v cestíčku alebo strúhanke)",
+  "nameEn": "Restaurant, family style, fish fillet, battered or breaded, fried",
+  "group": "hotove-jedla",
+  "subcategory": "vyprážané jedlá",
+  "state": "prepared",
+  "source": "usda_sr_legacy",
+  "fdcId": 169846,
+  "usdaDescription": "Restaurant, family style, fish fillet, battered or breaded, fried",
+  "matchQuality": "close",
+  "matchNote": "Reštauračné obaľované vyprážané rybie filé (druh ryby neuvedený). Domácu vyprážanú rybu zostav ako recept, pozri skupinu Ryby.",
+  "portions": [
+   {
+    "labelSk": "1 porcia (reštauračná)",
+    "grams": 226,
+    "usdaPortion": "1 serving"
+   }
+  ],
+  "offSearch": null,
+  "aliasesSk": [
+   "fish and chips ryba",
+   "ryba v cestíčku",
+   "vyprážaná ryba reštaurácia",
+   "obaľované rybie filé"
+  ],
+  "note": ""
+ },
+ {
+  "id": "vyprazany-syr",
+  "nameSk": "Vyprážaný syr (obaľovaný, mrazený)",
+  "nameEn": "Breaded cheese (Czech/Slovak fried cheese), frozen",
+  "group": "hotove-jedla",
+  "subcategory": "vyprážané jedlá",
+  "state": "as_sold",
+  "source": "needs_off",
+  "fdcId": null,
+  "usdaDescription": null,
+  "matchQuality": null,
+  "matchNote": "USDA nemá obaľovaný syr na vyprážanie. Hodnoty z obalu sú za obaľovaný syr pred vyprážaním; olej nasiaknutý pri vyprážaní treba pripočítať.",
+  "portions": [],
+  "offSearch": {
+   "terms": [
+    "obalovaný sýr",
+    "syr v trojobale",
+    "syr na vyprážanie",
+    "smažený sýr",
+    "eidam obaľovaný"
+   ],
+   "brands": [
+    "Nowaco",
+    "Tesco",
+    "Kaufland",
+    "Lidl",
+    "Albert"
+   ]
+  },
+  "aliasesSk": [
+   "vyprážaný syr",
+   "smažák",
+   "syr v trojobale",
+   "vyprážaný eidam",
+   "smažený sýr"
+  ],
+  "note": ""
+ },
+ {
+  "id": "zemiakovy-salat-baleny",
+  "nameSk": "Zemiakový šalát s majonézou, balený",
+  "nameEn": "Potato salad with mayonnaise, packaged",
+  "group": "hotove-jedla",
+  "subcategory": "šaláty",
+  "state": "as_sold",
+  "source": "needs_off",
+  "fdcId": null,
+  "usdaDescription": null,
+  "matchQuality": null,
+  "matchNote": "Domáci americký zemiakový šalát je v skupine Prílohy; slovenské balené šaláty majú viac majonézy a iné zloženie.",
+  "portions": [],
+  "offSearch": {
+   "terms": [
+    "zemiakový šalát",
+    "bramborový salát",
+    "zemiakový šalát s majonézou",
+    "vianočný zemiakový šalát"
+   ],
+   "brands": [
+    "Labeta",
+    "Hyza",
+    "Gastro Kopčany",
+    "Tesco",
+    "Kaufland",
+    "Lidl"
+   ]
+  },
+  "aliasesSk": [
+   "zemiakový šalát z obchodu",
+   "bramborový salát",
+   "majonézový šalát"
+  ],
+  "note": ""
+ },
+ {
+  "id": "bryndzove-halusky",
+  "nameSk": "Bryndzové halušky",
+  "nameEn": "Potato dumplings with bryndza sheep cheese",
+  "group": "hotove-jedla",
+  "subcategory": "slovenské a české jedlá",
+  "state": "as_sold",
+  "source": "needs_off",
+  "fdcId": null,
+  "usdaDescription": null,
+  "matchQuality": null,
+  "matchNote": "USDA SR Legacy nemá bryndzové halušky. Hľadá sa chladené alebo mrazené hotové jedlo; domácu verziu zostav ako recept (halušky + bryndza + slanina).",
+  "portions": [],
+  "offSearch": {
+   "terms": [
+    "bryndzové halušky",
+    "halušky s bryndzou",
+    "bryndzové halušky so slaninou"
+   ],
+   "brands": [
+    "Tesco",
+    "Billa",
+    "Kaufland",
+    "Lidl",
+    "Bistro Hamé"
+   ]
+  },
+  "aliasesSk": [
+   "halušky s bryndzou",
+   "bryndzáky",
+   "strapačky"
+  ],
+  "note": ""
+ },
+ {
+  "id": "bryndzove-pirohy",
+  "nameSk": "Bryndzové pirohy",
+  "nameEn": "Pierogi with potato and bryndza filling",
+  "group": "hotove-jedla",
+  "subcategory": "slovenské a české jedlá",
+  "state": "as_sold",
+  "source": "needs_off",
+  "fdcId": null,
+  "usdaDescription": null,
+  "matchQuality": null,
+  "matchNote": "USDA má len americké mrazené pierogi so zemiakovou alebo syrovou plnkou (fdcId 169779), ktoré sa slovenským bryndzovým pirohom len približujú. Hľadajú sa balené pirohy so zemiakovo bryndzovou plnkou.",
+  "portions": [],
+  "offSearch": {
+   "terms": [
+    "pirohy",
+    "pirohy s bryndzou",
+    "pirohy so zemiakovo-bryndzovou náplňou",
+    "bryndzové pirohy"
+   ],
+   "brands": [
+    "Stará mama",
+    "Hossa",
+    "Lidl",
+    "Tesco"
+   ]
+  },
+  "aliasesSk": [
+   "pirohy",
+   "pirohy s bryndzou",
+   "zemiakové pirohy"
+  ],
+  "note": ""
+ },
+ {
+  "id": "hovadzi-gulas",
+  "nameSk": "Hovädzí guláš, samotný (hotové jedlo, chudší výrobok)",
+  "nameEn": "Beef goulash",
+  "group": "hotove-jedla",
+  "subcategory": "slovenské a české jedlá",
+  "state": "as_sold",
+  "source": "needs_off",
+  "fdcId": null,
+  "usdaDescription": null,
+  "matchQuality": null,
+  "matchNote": "USDA SR Legacy nemá guláš (americký beef stew obsahuje zemiaky a mrkvu a nie je ochutený paprikou). Hľadá sa hotový guláš v konzerve alebo mrazený; domáci guláš zostav ako recept.",
+  "portions": [],
+  "offSearch": {
+   "terms": [
+    "hovädzí guláš",
+    "hovězí guláš",
+    "guláš",
+    "maďarský guláš"
+   ],
+   "brands": [
+    "Hamé",
+    "Nowaco",
+    "Vitana",
+    "Globus",
+    "Tesco"
+   ]
+  },
+  "aliasesSk": [
+   "guláš",
+   "hovězí guláš",
+   "gulášik",
+   "perkelt hovädzí"
+  ],
+  "note": ""
+ },
+ {
+  "id": "segedinsky-gulas",
+  "nameSk": "Segedínsky guláš s knedľou (hotové jedlo)",
+  "nameEn": "Szeged goulash (pork with sauerkraut and cream)",
+  "group": "hotove-jedla",
+  "subcategory": "slovenské a české jedlá",
+  "state": "as_sold",
+  "source": "needs_off",
+  "fdcId": null,
+  "usdaDescription": null,
+  "matchQuality": null,
+  "matchNote": "USDA SR Legacy nemá segedínsky guláš. Hľadá sa hotové jedlo; domácu verziu zostav ako recept (bravčové + kyslá kapusta + smotana).",
+  "portions": [],
+  "offSearch": {
+   "terms": [
+    "segedínsky guláš",
+    "segedínský guláš",
+    "segedín"
+   ],
+   "brands": [
+    "Hamé",
+    "Bistro Hamé",
+    "Vitana",
+    "Apetit"
+   ]
+  },
+  "aliasesSk": [
+   "segedín",
+   "segedínský guláš",
+   "segedínsky"
+  ],
+  "note": ""
+ },
+ {
+  "id": "svieckova-na-smotane",
+  "nameSk": "Sviečková na smotane s knedľou (hotové jedlo)",
+  "nameEn": "Beef sirloin in cream vegetable sauce (svíčková)",
+  "group": "hotove-jedla",
+  "subcategory": "slovenské a české jedlá",
+  "state": "as_sold",
+  "source": "needs_off",
+  "fdcId": null,
+  "usdaDescription": null,
+  "matchQuality": null,
+  "matchNote": "USDA SR Legacy nemá sviečkovú. Hľadá sa hotové jedlo (často s knedľou); domácu verziu zostav ako recept.",
+  "portions": [],
+  "offSearch": {
+   "terms": [
+    "svíčková na smetaně",
+    "sviečková na smotane",
+    "svíčková"
+   ],
+   "brands": [
+    "Hamé",
+    "Lidl",
+    "Vitana",
+    "Apetit",
+    "Albert"
+   ]
+  },
+  "aliasesSk": [
+   "sviečková",
+   "svíčková",
+   "svíčková na smetaně",
+   "sviečková s knedľou"
+  ],
+  "note": ""
+ },
+ {
+  "id": "leco-domace",
+  "nameSk": "Lečo s vajcom a klobásou (domáce)",
+  "nameEn": "Lecso with eggs and sausage, home-made",
+  "group": "hotove-jedla",
+  "subcategory": "slovenské a české jedlá",
+  "state": "cooked",
+  "source": "not_found",
+  "fdcId": null,
+  "usdaDescription": null,
+  "matchQuality": null,
+  "matchNote": "",
+  "portions": [],
+  "offSearch": null,
+  "aliasesSk": [
+   "lečo s vajcom",
+   "lečo s klobásou",
+   "domáce lečo",
+   "letné lečo"
+  ],
+  "note": "USDA SR Legacy nemá lečo. Aplikácia by mala umožniť zostaviť toto jedlo ako vlastný recept zo surovín (funkcia receptov). Napríklad paprika + paradajky + cibuľa + olej + vajcia alebo klobása. Sterilizované lečo v pohári je v skupine Zelenina."
+ },
+ {
+  "id": "parene-buchty",
+  "nameSk": "Parené buchty s lekvárom alebo ovocím",
+  "nameEn": "Steamed yeast dumplings with jam or fruit filling",
+  "group": "hotove-jedla",
+  "subcategory": "slovenské a české jedlá",
+  "state": "as_sold",
+  "source": "needs_off",
+  "fdcId": null,
+  "usdaDescription": null,
+  "matchQuality": null,
+  "matchNote": "USDA SR Legacy nemá parené buchty. Hľadajú sa balené mrazené alebo chladené parené buchty; posýpku a maslo zapíš zvlášť.",
+  "portions": [],
+  "offSearch": {
+   "terms": [
+    "parené buchty",
+    "parené buchty s lekvárom",
+    "kynuté knedlíky",
+    "parené buchty jahodové"
+   ],
+   "brands": [
+    "Adano",
+    "Eri exclusive",
+    "Tesco",
+    "Kaufland"
+   ]
+  },
+  "aliasesSk": [
+   "parená buchta",
+   "kynuté knedlíky",
+   "buchty na pare",
+   "germknödel"
+  ],
+  "note": ""
+ },
+ {
+  "id": "sulance-s-makom",
+  "nameSk": "Šúľance s makom",
+  "nameEn": "Potato finger dumplings with poppy seeds",
+  "group": "hotove-jedla",
+  "subcategory": "slovenské a české jedlá",
+  "state": "cooked",
+  "source": "not_found",
+  "fdcId": null,
+  "usdaDescription": null,
+  "matchQuality": null,
+  "matchNote": "",
+  "portions": [],
+  "offSearch": null,
+  "aliasesSk": [
+   "šúľance",
+   "šúľance s makom a cukrom",
+   "šulánky",
+   "šišky s makom"
+  ],
+  "note": "USDA SR Legacy nemá šúľance. Aplikácia by mala umožniť zostaviť toto jedlo ako vlastný recept zo surovín (funkcia receptov). Napríklad zemiaky + múka + vajce + mak + cukor + maslo."
+ },
+ {
+  "id": "rezance-s-tvarohom",
+  "nameSk": "Rezance s tvarohom (a slaninou alebo cukrom)",
+  "nameEn": "Noodles with quark (tvaroh)",
+  "group": "hotove-jedla",
+  "subcategory": "slovenské a české jedlá",
+  "state": "cooked",
+  "source": "not_found",
+  "fdcId": null,
+  "usdaDescription": null,
+  "matchQuality": null,
+  "matchNote": "",
+  "portions": [],
+  "offSearch": null,
+  "aliasesSk": [
+   "rezance s tvarohom a slaninou",
+   "sladké rezance s tvarohom",
+   "široké rezance s tvarohom",
+   "tvarohové rezance"
+  ],
+  "note": "USDA SR Legacy nemá toto jedlo. Aplikácia by mala umožniť zostaviť toto jedlo ako vlastný recept zo surovín (funkcia receptov). Napríklad varené rezance + tvaroh + slanina alebo cukor + maslo."
+ },
+ {
+  "id": "granadir",
+  "nameSk": "Granadír (cestoviny so zemiakmi)",
+  "nameEn": "Granadir (pasta with potatoes and onion)",
+  "group": "hotove-jedla",
+  "subcategory": "slovenské a české jedlá",
+  "state": "cooked",
+  "source": "not_found",
+  "fdcId": null,
+  "usdaDescription": null,
+  "matchQuality": null,
+  "matchNote": "",
+  "portions": [],
+  "offSearch": null,
+  "aliasesSk": [
+   "granadír",
+   "grenadír",
+   "granadírmarš",
+   "cestoviny so zemiakmi"
+  ],
+  "note": "USDA SR Legacy nemá granadír. Aplikácia by mala umožniť zostaviť toto jedlo ako vlastný recept zo surovín (funkcia receptov). Napríklad varené cestoviny + varené zemiaky + cibuľa + olej + paprika."
+ },
+ {
+  "id": "francuzske-zemiaky",
+  "nameSk": "Francúzske zemiaky",
+  "nameEn": "Slovak potato bake with eggs, sausage and cream",
+  "group": "hotove-jedla",
+  "subcategory": "slovenské a české jedlá",
+  "state": "cooked",
+  "source": "not_found",
+  "fdcId": null,
+  "usdaDescription": null,
+  "matchQuality": null,
+  "matchNote": "",
+  "portions": [],
+  "offSearch": null,
+  "aliasesSk": [
+   "zapekané zemiaky s vajcom",
+   "francúzske zemiaky s klobásou",
+   "francouzské brambory"
+  ],
+  "note": "USDA SR Legacy nemá francúzske zemiaky (záznamy au gratin a scalloped sú zemiaky so syrovou alebo mliečnou omáčkou bez vajec a klobásy). Aplikácia by mala umožniť zostaviť toto jedlo ako vlastný recept zo surovín (funkcia receptov). Napríklad varené zemiaky + vajcia + klobása alebo údené + smotana + maslo."
+ },
+ {
+  "id": "plnena-paprika",
+  "nameSk": "Plnená paprika v paradajkovej omáčke",
+  "nameEn": "Stuffed peppers in tomato sauce",
+  "group": "hotove-jedla",
+  "subcategory": "slovenské a české jedlá",
+  "state": "as_sold",
+  "source": "needs_off",
+  "fdcId": null,
+  "usdaDescription": null,
+  "matchQuality": null,
+  "matchNote": "USDA SR Legacy nemá plnenú papriku. Hľadá sa hotové jedlo; domácu verziu zostav ako recept (paprika + mleté mäso + ryža + paradajková omáčka).",
+  "portions": [],
+  "offSearch": {
+   "terms": [
+    "plnená paprika",
+    "plněná paprika",
+    "plnená paprika v paradajkovej omáčke",
+    "plněné papriky"
+   ],
+   "brands": [
+    "Hamé",
+    "Bistro Hamé",
+    "Vitana",
+    "Apetit",
+    "Tesco"
+   ]
+  },
+  "aliasesSk": [
+   "plnené papriky",
+   "paprika plnená mäsom",
+   "plněná paprika",
+   "rajská s plnenou paprikou"
+  ],
+  "note": ""
+ },
+ {
+  "id": "langos",
+  "nameSk": "Langoš (s cesnakom, syrom a kečupom)",
+  "nameEn": "Langos (fried yeast dough flatbread)",
+  "group": "hotove-jedla",
+  "subcategory": "slovenské a české jedlá",
+  "state": "prepared",
+  "source": "not_found",
+  "fdcId": null,
+  "usdaDescription": null,
+  "matchQuality": null,
+  "matchNote": "",
+  "portions": [],
+  "offSearch": null,
+  "aliasesSk": [
+   "langoš",
+   "langoš so syrom",
+   "langoš s cesnakom",
+   "lángos"
+  ],
+  "note": "USDA SR Legacy nemá langoš a nepredáva sa ako balený výrobok s jednotným zložením. Aplikácia by mala umožniť zostaviť toto jedlo ako vlastný recept zo surovín (funkcia receptov). Napríklad kysnuté cesto + olej nasiaknutý pri vyprážaní + cesnak + syr + kečup či kyslá smotana."
+ }
+]

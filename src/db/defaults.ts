@@ -1,0 +1,41 @@
+// Predvolené nastavenie z údajov používateľa (zadanie 2.1, 2.2). Všetko sa dá v aplikácii zmeniť.
+// POZOR: tento súbor a data/rules.json obsahujú osobné údaje (vek, výška, hmotnosť, obmedzenia). Repozitár pre GitHub Pages je verejný.
+import type { EquipmentItem, Limitation, Location, Profile, Rules } from '../core/types'
+
+const now = () => new Date().toISOString()
+
+export function defaultHome(rules: Rules): Location {
+  const d = rules.defaultProfile.homeEquipment.find((e) => e.token === 'dumbbells') as { barKg: number; platesKg: { kg: number; count: number }[]; maxPlatesPerSide: number | null; count: number } | undefined
+  const equipment: EquipmentItem[] = [
+    { token: 'dumbbells', kind: 'plate_loaded', count: d?.count ?? 2, barKg: d?.barKg ?? 3, platesKg: d?.platesKg ?? [{ kg: 1.25, count: 4 }, { kg: 2.5, count: 4 }], maxPlatesPerSide: d?.maxPlatesPerSide ?? 4 },
+    { token: 'pushup_handles', note: 'pevné, bez rotácie' },
+    { token: 'mat' },
+  ]
+  return { id: 'home', name: 'Doma', kind: 'home', equipment, archived: false, updatedAt: now() }
+}
+
+export function defaultGym(): Location {
+  const plain = ['rack', 'bench_flat', 'bench_adjustable', 'preacher_bench', 'pullup_bar', 'dip_bars', 'cable', 'lat_pulldown', 'leg_press', 'leg_extension', 'leg_curl_machine', 'hack_squat', 'smith_machine', 'chest_press_machine', 'pec_deck', 'shoulder_press_machine', 'row_machine', 'calf_machine', 'hip_abduction_machine', 'hip_adduction_machine', 'back_extension_bench', 'assisted_pullup_machine', 'trap_bar', 'ez_bar', 'mat', 'pushup_handles', 'exercise_ball', 'medicine_ball', 'foam_roller', 'ab_wheel', 'bands']
+  const equipment: EquipmentItem[] = [
+    { token: 'dumbbells', kind: 'fixed', weightsKg: Array.from({ length: 16 }, (_, i) => 2.5 * (i + 1)) },
+    { token: 'kettlebell', weightsKg: [4, 6, 8, 10, 12, 16, 20, 24] },
+    { token: 'barbell', barKg: 20, stepKg: 2.5, maxKg: 200 },
+    { token: 'stack', stepKg: 5, maxKg: 100 },
+    ...plain.map((token) => ({ token })),
+  ]
+  return { id: 'gym', name: 'Posilňovňa', kind: 'gym', equipment, archived: false, updatedAt: now() }
+}
+
+export function defaultLimitations(): Limitation[] {
+  const t = now()
+  return [
+    { id: 'lim-wrist', code: 'wrist_extension_load', bodyPart: 'zápästie', cannot: 'Opora o dlane na rovnej podlahe (kľuky, plank na dlaniach, angličáky), zápästie je pod záťažou ohnuté dozadu.', can: 'Kľuky na pevných podperách s rovným zápästím, opora na predlaktiach, jednoručky v neutrálnom úchope.', pelvicTiltType: null, status: 'active', createdAt: t, updatedAt: t },
+    { id: 'lim-pelvis', code: 'pelvic_tilt', bodyPart: 'panva', cannot: 'Nič konkrétne. Mierny náklon panvy, typ zatiaľ neznámy.', can: 'Korekčný blok: mobilita a posilnenie trupu a sedacích svalov.', pelvicTiltType: 'unknown', status: 'active', createdAt: t, updatedAt: t },
+  ]
+}
+
+export function defaultProfile(rules: Rules): Profile {
+  const p = rules.defaultProfile
+  const t = now()
+  return { id: 'me', sex: p.sex, ageYears: p.ageYears, heightCm: p.heightCm, weightKg: p.weightKg, plannedSessionsPerWeek: p.plannedSessionsPerWeek as 2 | 3 | 4, activityLevel: 'default', createdAt: t, updatedAt: t }
+}

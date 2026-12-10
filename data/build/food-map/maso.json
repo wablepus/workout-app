@@ -1,0 +1,1197 @@
+[
+ {
+  "id": "bravcove-kare-bez-kosti-surove",
+  "nameSk": "Bravčové karé bez kosti, surové",
+  "nameEn": "Pork loin, boneless, raw",
+  "group": "maso",
+  "subcategory": "bravčové",
+  "state": "raw",
+  "source": "usda_sr_legacy",
+  "fdcId": 167839,
+  "usdaDescription": "Pork, fresh, loin, top loin (chops), boneless, separable lean and fat, raw",
+  "matchQuality": "exact",
+  "matchNote": "",
+  "portions": [
+   {
+    "labelSk": "1 plátok (kotleta bez kosti)",
+    "grams": 185,
+    "usdaPortion": "1 chop"
+   }
+  ],
+  "offSearch": null,
+  "aliasesSk": [
+   "karé",
+   "bravčová kotleta bez kosti",
+   "bravčový rezeň z karé",
+   "kotleta"
+  ],
+  "note": ""
+ },
+ {
+  "id": "bravcove-kare-bez-kosti-opecene",
+  "nameSk": "Bravčové karé bez kosti, opečené na panvici",
+  "nameEn": "Pork loin, boneless, pan-fried",
+  "group": "maso",
+  "subcategory": "bravčové",
+  "state": "cooked",
+  "source": "usda_sr_legacy",
+  "fdcId": 167887,
+  "usdaDescription": "Pork, fresh, loin, top loin (chops), boneless, separable lean and fat, cooked, pan-fried",
+  "matchQuality": "exact",
+  "matchNote": "",
+  "portions": [
+   {
+    "labelSk": "1 plátok (opečený)",
+    "grams": 142,
+    "usdaPortion": "1 chop"
+   }
+  ],
+  "offSearch": null,
+  "aliasesSk": [
+   "karé pečené",
+   "prírodný bravčový rezeň",
+   "bravčová kotleta opečená",
+   "karé na prírodno"
+  ],
+  "note": ""
+ },
+ {
+  "id": "bravcova-krkovicka-surova",
+  "nameSk": "Bravčová krkovička, surová",
+  "nameEn": "Pork neck (Boston butt), raw",
+  "group": "maso",
+  "subcategory": "bravčové",
+  "state": "raw",
+  "source": "usda_sr_legacy",
+  "fdcId": 167849,
+  "usdaDescription": "Pork, fresh, shoulder, (Boston butt), blade (steaks), separable lean and fat, raw",
+  "matchQuality": "close",
+  "matchNote": "USDA: plátky z hornej časti pliecka (Boston butt), ktorá zahŕňa krkovičku; slovenská krkovička môže mať viac tuku.",
+  "portions": [
+   {
+    "labelSk": "1 plátok bez kosti (zo surového plátku s kosťou 380 g)",
+    "grams": 288,
+    "usdaPortion": "1 steak without refuse (Yield from 1 raw steak, with refuse, weighing 380g)"
+   }
+  ],
+  "offSearch": null,
+  "aliasesSk": [
+   "krkovička",
+   "bravčová krkovica",
+   "krkovička bez kosti",
+   "krkovička na gril"
+  ],
+  "note": ""
+ },
+ {
+  "id": "bravcova-krkovicka-grilovana",
+  "nameSk": "Bravčová krkovička, grilovaná",
+  "nameEn": "Pork neck (Boston butt) steak, broiled",
+  "group": "maso",
+  "subcategory": "bravčové",
+  "state": "cooked",
+  "source": "usda_sr_legacy",
+  "fdcId": 167851,
+  "usdaDescription": "Pork, fresh, shoulder, blade, boston (steaks), separable lean and fat, cooked, broiled",
+  "matchQuality": "close",
+  "matchNote": "USDA: plátky z hornej časti pliecka (Boston butt), ktorá zahŕňa krkovičku, grilované bez marinády; slovenská krkovička môže mať viac tuku.",
+  "portions": [
+   {
+    "labelSk": "1 plátok grilovaný, bez kosti (zo surového plátku s kosťou 300 g)",
+    "grams": 169,
+    "usdaPortion": "1 steak, excluding refuse (yield from 1 raw steak, with refuse, weighing 300 g)"
+   }
+  ],
+  "offSearch": null,
+  "aliasesSk": [
+   "grilovaná krkovička",
+   "pečená krkovička",
+   "krkovička z grilu",
+   "bravčová krkovica pečená"
+  ],
+  "note": ""
+ },
+ {
+  "id": "bravcove-pliecko-surove",
+  "nameSk": "Bravčové pliecko, surové",
+  "nameEn": "Pork shoulder (arm picnic), raw",
+  "group": "maso",
+  "subcategory": "bravčové",
+  "state": "raw",
+  "source": "usda_sr_legacy",
+  "fdcId": 168255,
+  "usdaDescription": "Pork, fresh, shoulder, arm picnic, separable lean and fat, raw",
+  "matchQuality": "close",
+  "matchNote": "USDA: dolná časť pliecka (arm picnic), svalovina s tukom; orezané pliecko bez kože z obchodu môže byť chudšie.",
+  "portions": [],
+  "offSearch": null,
+  "aliasesSk": [
+   "pliecko",
+   "bravčové plece",
+   "pliecko bez kosti",
+   "bravčové na guláš",
+   "bravčové výpečky"
+  ],
+  "note": ""
+ },
+ {
+  "id": "bravcove-pliecko-dusene",
+  "nameSk": "Bravčové pliecko, dusené",
+  "nameEn": "Pork shoulder (arm picnic), braised",
+  "group": "maso",
+  "subcategory": "bravčové",
+  "state": "cooked",
+  "source": "usda_sr_legacy",
+  "fdcId": 168256,
+  "usdaDescription": "Pork, fresh, shoulder, arm picnic, separable lean and fat, cooked, braised",
+  "matchQuality": "close",
+  "matchNote": "USDA: dolná časť pliecka (arm picnic), svalovina s tukom, dusené; orezané pliecko bez kože môže byť chudšie.",
+  "portions": [],
+  "offSearch": null,
+  "aliasesSk": [
+   "dusené bravčové",
+   "bravčové plece dusené",
+   "pliecko dusené",
+   "dusené bravčové mäso"
+  ],
+  "note": ""
+ },
+ {
+  "id": "bravcove-stehno-surove",
+  "nameSk": "Bravčové stehno bez kosti, surové",
+  "nameEn": "Pork leg, lean, raw",
+  "group": "maso",
+  "subcategory": "bravčové",
+  "state": "raw",
+  "source": "usda_sr_legacy",
+  "fdcId": 168224,
+  "usdaDescription": "Pork, fresh, leg (ham), whole, separable lean only, raw",
+  "matchQuality": "close",
+  "matchNote": "USDA: celé stehno, len svalovina bez tukového krytia; zodpovedá orezanému stehnu bez kosti a kože, stehno s tukovou vrstvou má viac tuku.",
+  "portions": [],
+  "offSearch": null,
+  "aliasesSk": [
+   "stehno",
+   "bravčové stehno",
+   "bravčový rezeň zo stehna",
+   "bravčový orech"
+  ],
+  "note": ""
+ },
+ {
+  "id": "bravcove-stehno-pecene",
+  "nameSk": "Bravčové stehno bez kosti, pečené",
+  "nameEn": "Pork leg, lean, roasted",
+  "group": "maso",
+  "subcategory": "bravčové",
+  "state": "cooked",
+  "source": "usda_sr_legacy",
+  "fdcId": 168225,
+  "usdaDescription": "Pork, fresh, leg (ham), whole, separable lean only, cooked, roasted",
+  "matchQuality": "close",
+  "matchNote": "USDA: celé stehno, len svalovina bez tukového krytia, pečené; stehno pečené s tukovou vrstvou má viac tuku.",
+  "portions": [
+   {
+    "labelSk": "1 šálka nakrájaného na kocky (US cup, 240 ml)",
+    "grams": 135,
+    "usdaPortion": "1 cup, diced"
+   }
+  ],
+  "offSearch": null,
+  "aliasesSk": [
+   "pečené bravčové stehno",
+   "bravčové pečené",
+   "pečené bravčové mäso"
+  ],
+  "note": ""
+ },
+ {
+  "id": "bravcova-panenka-surova",
+  "nameSk": "Bravčová panenka, surová",
+  "nameEn": "Pork tenderloin, raw",
+  "group": "maso",
+  "subcategory": "bravčové",
+  "state": "raw",
+  "source": "usda_sr_legacy",
+  "fdcId": 168312,
+  "usdaDescription": "Pork, fresh, loin, tenderloin, separable lean and fat, raw",
+  "matchQuality": "exact",
+  "matchNote": "",
+  "portions": [
+   {
+    "labelSk": "1 celá panenka",
+    "grams": 505,
+    "usdaPortion": "1 roast (Yield from 1 raw roast, with refuse, weighing 504g)"
+   }
+  ],
+  "offSearch": null,
+  "aliasesSk": [
+   "panenka",
+   "bravčová sviečkovica",
+   "panenská sviečkovica",
+   "bravčová panenská sviečkovica"
+  ],
+  "note": ""
+ },
+ {
+  "id": "bravcova-panenka-pecena",
+  "nameSk": "Bravčová panenka, pečená",
+  "nameEn": "Pork tenderloin, roasted",
+  "group": "maso",
+  "subcategory": "bravčové",
+  "state": "cooked",
+  "source": "usda_sr_legacy",
+  "fdcId": 167905,
+  "usdaDescription": "Pork, fresh, loin, tenderloin, separable lean and fat, cooked, roasted",
+  "matchQuality": "exact",
+  "matchNote": "",
+  "portions": [
+   {
+    "labelSk": "1 celá panenka (pečená)",
+    "grams": 402,
+    "usdaPortion": "1 roast"
+   }
+  ],
+  "offSearch": null,
+  "aliasesSk": [
+   "pečená panenka",
+   "bravčová sviečkovica pečená",
+   "medailóniky z panenky"
+  ],
+  "note": ""
+ },
+ {
+  "id": "bravcovy-bocik-surovy",
+  "nameSk": "Bravčový bôčik, surový",
+  "nameEn": "Pork belly, raw",
+  "group": "maso",
+  "subcategory": "bravčové",
+  "state": "raw",
+  "source": "usda_sr_legacy",
+  "fdcId": 167812,
+  "usdaDescription": "Pork, fresh, belly, raw",
+  "matchQuality": "close",
+  "matchNote": "USDA: americký bôčik je veľmi tučný; mäsitý slovenský bôčik má tuku citeľne menej, hodnoty ber ako hornú hranicu.",
+  "portions": [],
+  "offSearch": null,
+  "aliasesSk": [
+   "bôčik",
+   "bravčový bok",
+   "bôčik bez kosti",
+   "bôčik s kožou"
+  ],
+  "note": ""
+ },
+ {
+  "id": "bravcovy-bocik-peceny",
+  "nameSk": "Bravčový bôčik, pečený",
+  "nameEn": "Pork belly, roasted",
+  "group": "maso",
+  "subcategory": "bravčové",
+  "state": "cooked",
+  "source": "not_found",
+  "fdcId": null,
+  "usdaDescription": null,
+  "matchQuality": null,
+  "matchNote": "",
+  "portions": [],
+  "offSearch": null,
+  "aliasesSk": [
+   "pečený bôčik",
+   "bravčový bok pečený",
+   "chrumkavý bôčik"
+  ],
+  "note": "USDA SR Legacy nemá záznam pre tepelne upravený čerstvý bôčik (len solenú a údenú slaninu, ktorá má iné zloženie). Odváž bôčik surový a zapíš ho ako \"Bravčový bôčik, surový\"."
+ },
+ {
+  "id": "bravcove-mlete-maso-surove",
+  "nameSk": "Bravčové mleté mäso, surové",
+  "nameEn": "Ground pork, raw",
+  "group": "maso",
+  "subcategory": "bravčové",
+  "state": "raw",
+  "source": "usda_sr_legacy",
+  "fdcId": 167902,
+  "usdaDescription": "Pork, fresh, ground, raw",
+  "matchQuality": "close",
+  "matchNote": "USDA: bežné mleté bravčové bez udaného podielu tuku; slovenské balenia majú rôzny podiel tuku, over údaj na obale.",
+  "portions": [],
+  "offSearch": null,
+  "aliasesSk": [
+   "mleté bravčové",
+   "mleté mäso bravčové",
+   "bravčové mleté"
+  ],
+  "note": ""
+ },
+ {
+  "id": "bravcove-mlete-maso-tepelne-upravene",
+  "nameSk": "Bravčové mleté mäso, tepelne upravené",
+  "nameEn": "Ground pork, cooked",
+  "group": "maso",
+  "subcategory": "bravčové",
+  "state": "cooked",
+  "source": "usda_sr_legacy",
+  "fdcId": 167903,
+  "usdaDescription": "Pork, fresh, ground, cooked",
+  "matchQuality": "close",
+  "matchNote": "USDA: bežné mleté bravčové bez udaného podielu tuku a bez určenia spôsobu úpravy; slovenské balenia majú rôzny podiel tuku.",
+  "portions": [],
+  "offSearch": null,
+  "aliasesSk": [
+   "mleté bravčové opečené",
+   "mleté mäso bravčové pečené",
+   "opražené mleté mäso"
+  ],
+  "note": ""
+ },
+ {
+  "id": "bravcove-rebra-surove",
+  "nameSk": "Bravčové rebrá, surové",
+  "nameEn": "Pork spareribs, raw",
+  "group": "maso",
+  "subcategory": "bravčové",
+  "state": "raw",
+  "source": "usda_sr_legacy",
+  "fdcId": 167853,
+  "usdaDescription": "Pork, fresh, spareribs, separable lean and fat, raw",
+  "matchQuality": "exact",
+  "matchNote": "Hodnoty platia pre jedlý podiel bez kostí.",
+  "portions": [],
+  "offSearch": null,
+  "aliasesSk": [
+   "rebrá",
+   "bravčové rebierka",
+   "rebierka",
+   "rebrá na gril"
+  ],
+  "note": ""
+ },
+ {
+  "id": "bravcove-rebra-pecene",
+  "nameSk": "Bravčové rebrá, pečené",
+  "nameEn": "Pork spareribs, roasted",
+  "group": "maso",
+  "subcategory": "bravčové",
+  "state": "cooked",
+  "source": "usda_sr_legacy",
+  "fdcId": 169178,
+  "usdaDescription": "Pork, fresh, spareribs, separable lean and fat, cooked, roasted",
+  "matchQuality": "exact",
+  "matchNote": "Hodnoty platia pre jedlý podiel bez kostí a bez marinády či glazúry.",
+  "portions": [],
+  "offSearch": null,
+  "aliasesSk": [
+   "pečené rebrá",
+   "pečené rebierka",
+   "grilované rebrá",
+   "bravčové rebierka pečené"
+  ],
+  "note": ""
+ },
+ {
+  "id": "bravcove-koleno-surove",
+  "nameSk": "Bravčové koleno, surové",
+  "nameEn": "Pork knuckle (leg shank half), raw",
+  "group": "maso",
+  "subcategory": "bravčové",
+  "state": "raw",
+  "source": "usda_sr_legacy",
+  "fdcId": 168226,
+  "usdaDescription": "Pork, fresh, leg (ham), shank half, separable lean and fat, raw",
+  "matchQuality": "close",
+  "matchNote": "USDA nemá čerstvé bravčové koleno; použitá je dolná (holenná) polovica stehna bez kože, ktorá koleno zahŕňa len čiastočne. Koleno s kožou má viac tuku a kolagénu, hodnoty sú preto orientačné a platia pre mäso bez kosti.",
+  "portions": [],
+  "offSearch": null,
+  "aliasesSk": [
+   "koleno",
+   "bravčové kolienko",
+   "koleno bez kosti",
+   "zadné koleno",
+   "predné koleno"
+  ],
+  "note": ""
+ },
+ {
+  "id": "bravcove-koleno-pecene",
+  "nameSk": "Bravčové koleno, pečené",
+  "nameEn": "Pork knuckle (leg shank half), roasted",
+  "group": "maso",
+  "subcategory": "bravčové",
+  "state": "cooked",
+  "source": "usda_sr_legacy",
+  "fdcId": 168227,
+  "usdaDescription": "Pork, fresh, leg (ham), shank half, separable lean and fat, cooked, roasted",
+  "matchQuality": "close",
+  "matchNote": "USDA nemá čerstvé bravčové koleno; použitá je dolná (holenná) polovica stehna bez kože, ktorá koleno zahŕňa len čiastočne. Koleno s kožou má viac tuku a kolagénu, hodnoty sú preto orientačné a platia pre mäso bez kosti.",
+  "portions": [],
+  "offSearch": null,
+  "aliasesSk": [
+   "pečené koleno",
+   "pečené bravčové kolienko",
+   "koleno pečené"
+  ],
+  "note": ""
+ },
+ {
+  "id": "mlete-maso-zmes-bravcove-hovadzie-surove",
+  "nameSk": "Mleté mäso zmes bravčové a hovädzie, 7 % tuku, surové",
+  "nameEn": "Mixed ground pork and beef, raw",
+  "group": "maso",
+  "subcategory": "mleté mäso",
+  "state": "raw",
+  "source": "needs_off",
+  "fdcId": null,
+  "usdaDescription": null,
+  "matchQuality": null,
+  "matchNote": "",
+  "portions": [],
+  "offSearch": {
+   "terms": [
+    "mleté mäso zmes",
+    "mleté mäso mix",
+    "mleté mäso bravčové a hovädzie",
+    "mletá zmes bravčové hovädzie"
+   ],
+   "brands": [
+    "K-Purland",
+    "Tesco",
+    "Berto",
+    "Mecom",
+    "Lidl",
+    "Billa"
+   ]
+  },
+  "aliasesSk": [
+   "mleté mäso",
+   "mleté mäso mix",
+   "mletá zmes",
+   "miešané mleté mäso",
+   "mleté mäso bravčové a hovädzie"
+  ],
+  "note": ""
+ },
+ {
+  "id": "hovadzia-rostenka-nizka-surova",
+  "nameSk": "Hovädzia roštenka (nízka), surová",
+  "nameEn": "Beef strip loin (top loin) steak, raw",
+  "group": "maso",
+  "subcategory": "hovädzie",
+  "state": "raw",
+  "source": "usda_sr_legacy",
+  "fdcId": 171750,
+  "usdaDescription": "Beef, loin, top loin steak, boneless, lip off, separable lean and fat, trimmed to 0\" fat, all grades, raw",
+  "matchQuality": "close",
+  "matchNote": "USDA: top loin (strip loin) steak bez kosti, okrajový tuk orezaný; americké hovädzie býva viac mramorované ako slovenské.",
+  "portions": [
+   {
+    "labelSk": "1 steak",
+    "grams": 267,
+    "usdaPortion": "1 steak"
+   }
+  ],
+  "offSearch": null,
+  "aliasesSk": [
+   "roštenka",
+   "nízka roštenka",
+   "hovädzí roštenec",
+   "striploin",
+   "rumpsteak"
+  ],
+  "note": ""
+ },
+ {
+  "id": "hovadzia-rostenka-nizka-grilovana",
+  "nameSk": "Hovädzia roštenka (nízka), grilovaná",
+  "nameEn": "Beef strip loin (top loin) steak, grilled",
+  "group": "maso",
+  "subcategory": "hovädzie",
+  "state": "cooked",
+  "source": "usda_sr_legacy",
+  "fdcId": 170239,
+  "usdaDescription": "Beef, loin, top loin steak, boneless, lip off, separable lean and fat, trimmed to 0\" fat, all grades, cooked, grilled",
+  "matchQuality": "close",
+  "matchNote": "USDA: top loin (strip loin) steak bez kosti, okrajový tuk orezaný, grilovaný; americké hovädzie býva viac mramorované ako slovenské.",
+  "portions": [
+   {
+    "labelSk": "1 steak (grilovaný)",
+    "grams": 119,
+    "usdaPortion": "1 steak"
+   }
+  ],
+  "offSearch": null,
+  "aliasesSk": [
+   "roštenka grilovaná",
+   "steak z roštenky",
+   "striploin steak",
+   "rumpsteak grilovaný"
+  ],
+  "note": ""
+ },
+ {
+  "id": "hovadzia-svieckovica-surova",
+  "nameSk": "Hovädzia sviečkovica, surová",
+  "nameEn": "Beef tenderloin, raw",
+  "group": "maso",
+  "subcategory": "hovädzie",
+  "state": "raw",
+  "source": "usda_sr_legacy",
+  "fdcId": 173988,
+  "usdaDescription": "Beef, loin, tenderloin steak, boneless, separable lean and fat, trimmed to 0\" fat, all grades, raw",
+  "matchQuality": "exact",
+  "matchNote": "",
+  "portions": [
+   {
+    "labelSk": "1 steak",
+    "grams": 170,
+    "usdaPortion": "1 steak"
+   }
+  ],
+  "offSearch": null,
+  "aliasesSk": [
+   "sviečkovica",
+   "hovädzia sviečková",
+   "pravá sviečkovica",
+   "filet mignon",
+   "tenderloin"
+  ],
+  "note": ""
+ },
+ {
+  "id": "hovadzia-svieckovica-grilovana",
+  "nameSk": "Hovädzia sviečkovica, grilovaná",
+  "nameEn": "Beef tenderloin steak, grilled",
+  "group": "maso",
+  "subcategory": "hovädzie",
+  "state": "cooked",
+  "source": "usda_sr_legacy",
+  "fdcId": 170237,
+  "usdaDescription": "Beef, loin, tenderloin steak, boneless, separable lean and fat, trimmed to 0\" fat, all grades, cooked, grilled",
+  "matchQuality": "exact",
+  "matchNote": "",
+  "portions": [
+   {
+    "labelSk": "1 steak (grilovaný)",
+    "grams": 117,
+    "usdaPortion": "1 steak"
+   }
+  ],
+  "offSearch": null,
+  "aliasesSk": [
+   "steak zo sviečkovice",
+   "sviečkovica grilovaná",
+   "filet mignon steak",
+   "biftek"
+  ],
+  "note": ""
+ },
+ {
+  "id": "hovadzie-zadne-surove",
+  "nameSk": "Hovädzie zadné bez kosti, surové",
+  "nameEn": "Beef round (top round), raw",
+  "group": "maso",
+  "subcategory": "hovädzie",
+  "state": "raw",
+  "source": "usda_sr_legacy",
+  "fdcId": 173982,
+  "usdaDescription": "Beef, round, top round roast, boneless, separable lean and fat, trimmed to 0\" fat, all grades, raw",
+  "matchQuality": "close",
+  "matchNote": "USDA: vrchný šál (top round) zo stehna, okrajový tuk orezaný; hovädzie zadné môže pochádzať aj z iných častí stehna s podobným zložením.",
+  "portions": [],
+  "offSearch": null,
+  "aliasesSk": [
+   "hovädzie zadné",
+   "hovädzie stehno",
+   "hovädzí šál",
+   "hovädzie na rezne",
+   "hovädzie na rolády"
+  ],
+  "note": ""
+ },
+ {
+  "id": "hovadzie-zadne-dusene",
+  "nameSk": "Hovädzie zadné bez kosti, dusené",
+  "nameEn": "Beef round (top round), braised",
+  "group": "maso",
+  "subcategory": "hovädzie",
+  "state": "cooked",
+  "source": "usda_sr_legacy",
+  "fdcId": 170638,
+  "usdaDescription": "Beef, round, top round, separable lean and fat, trimmed to 0\" fat, all grades, cooked, braised",
+  "matchQuality": "close",
+  "matchNote": "USDA: vrchný šál (top round) zo stehna, okrajový tuk orezaný, dusený; hodnoty sú pre mäso bez omáčky.",
+  "portions": [],
+  "offSearch": null,
+  "aliasesSk": [
+   "dusené hovädzie",
+   "hovädzie stehno dusené",
+   "hovädzie zadné dusené",
+   "dusené hovädzie mäso"
+  ],
+  "note": ""
+ },
+ {
+  "id": "hovadzie-predne-na-gulas-surove",
+  "nameSk": "Hovädzie predné na guláš, surové",
+  "nameEn": "Beef chuck for stew, raw",
+  "group": "maso",
+  "subcategory": "hovädzie",
+  "state": "raw",
+  "source": "usda_sr_legacy",
+  "fdcId": 171206,
+  "usdaDescription": "Beef, chuck for stew, separable lean and fat, all grades, raw",
+  "matchQuality": "close",
+  "matchNote": "USDA: orezané kocky z predného (chuck) na dusenie; tučnejšie kusy predného (krk, hrudie, rebrá) majú viac tuku.",
+  "portions": [],
+  "offSearch": null,
+  "aliasesSk": [
+   "hovädzie predné",
+   "hovädzie predné bez kosti",
+   "hovädzie na guláš",
+   "gulášové mäso",
+   "hovädzie plece",
+   "hovädzí krk"
+  ],
+  "note": ""
+ },
+ {
+  "id": "hovadzie-predne-na-gulas-dusene",
+  "nameSk": "Hovädzie predné na guláš, dusené",
+  "nameEn": "Beef chuck for stew, braised",
+  "group": "maso",
+  "subcategory": "hovädzie",
+  "state": "cooked",
+  "source": "usda_sr_legacy",
+  "fdcId": 171203,
+  "usdaDescription": "Beef, chuck for stew, separable lean and fat, all grades, cooked, braised",
+  "matchQuality": "close",
+  "matchNote": "USDA: orezané kocky z predného (chuck), dusené; hodnoty sú pre mäso bez šťavy, tučnejšie kusy predného majú viac tuku.",
+  "portions": [],
+  "offSearch": null,
+  "aliasesSk": [
+   "dusené hovädzie predné",
+   "varené hovädzie predné",
+   "hovädzie na guláš dusené",
+   "gulášové mäso dusené"
+  ],
+  "note": ""
+ },
+ {
+  "id": "hovadzi-steak-rib-eye-surovy",
+  "nameSk": "Hovädzí steak rib eye (vysoká roštenka), surový",
+  "nameEn": "Beef rib eye steak, raw",
+  "group": "maso",
+  "subcategory": "hovädzie",
+  "state": "raw",
+  "source": "usda_sr_legacy",
+  "fdcId": 173402,
+  "usdaDescription": "Beef, rib eye steak, boneless, lip off, separable lean and fat, trimmed to 0\" fat, all grades, raw",
+  "matchQuality": "close",
+  "matchNote": "USDA: rib eye steak bez kosti, okrajový tuk orezaný; americké hovädzie býva viac mramorované ako slovenské.",
+  "portions": [
+   {
+    "labelSk": "1 steak",
+    "grams": 326,
+    "usdaPortion": "1 steak"
+   }
+  ],
+  "offSearch": null,
+  "aliasesSk": [
+   "rib eye",
+   "ribeye steak",
+   "vysoká roštenka",
+   "entrecote",
+   "hovädzí steak"
+  ],
+  "note": ""
+ },
+ {
+  "id": "hovadzi-steak-rib-eye-grilovany",
+  "nameSk": "Hovädzí steak rib eye (vysoká roštenka), grilovaný",
+  "nameEn": "Beef rib eye steak, grilled",
+  "group": "maso",
+  "subcategory": "hovädzie",
+  "state": "cooked",
+  "source": "usda_sr_legacy",
+  "fdcId": 172164,
+  "usdaDescription": "Beef, rib eye steak, boneless, lip off, separable lean and fat, trimmed to 0\" fat, all grades, cooked, grilled",
+  "matchQuality": "close",
+  "matchNote": "USDA: rib eye steak bez kosti, okrajový tuk orezaný, grilovaný; americké hovädzie býva viac mramorované ako slovenské.",
+  "portions": [
+   {
+    "labelSk": "1 steak (grilovaný)",
+    "grams": 251,
+    "usdaPortion": "1 steak"
+   }
+  ],
+  "offSearch": null,
+  "aliasesSk": [
+   "rib eye grilovaný",
+   "ribeye steak grilovaný",
+   "vysoká roštenka grilovaná",
+   "entrecote steak",
+   "hovädzí steak grilovaný"
+  ],
+  "note": ""
+ },
+ {
+  "id": "hovadzie-mlete-maso-20-tuku-surove",
+  "nameSk": "Hovädzie mleté mäso, 20 % tuku, surové",
+  "nameEn": "Ground beef, 20% fat, raw",
+  "group": "maso",
+  "subcategory": "hovädzie",
+  "state": "raw",
+  "source": "usda_sr_legacy",
+  "fdcId": 174036,
+  "usdaDescription": "Beef, ground, 80% lean meat / 20% fat, raw",
+  "matchQuality": "exact",
+  "matchNote": "Slovenské obaly uvádzajú maximálny obsah tuku, skutočný podiel môže byť nižší.",
+  "portions": [],
+  "offSearch": null,
+  "aliasesSk": [
+   "mleté hovädzie",
+   "mleté mäso hovädzie",
+   "hovädzie mleté 20 %",
+   "mäso na burger"
+  ],
+  "note": ""
+ },
+ {
+  "id": "hovadzie-mlete-maso-20-tuku-oprazene",
+  "nameSk": "Hovädzie mleté mäso, 20 % tuku, opražené na panvici",
+  "nameEn": "Ground beef, 20% fat, pan-browned crumbles",
+  "group": "maso",
+  "subcategory": "hovädzie",
+  "state": "cooked",
+  "source": "usda_sr_legacy",
+  "fdcId": 171799,
+  "usdaDescription": "Beef, ground, 80% lean meat / 20% fat, crumbles, cooked, pan-browned",
+  "matchQuality": "exact",
+  "matchNote": "USDA: rozdrobené mäso opražené na panvici (crumbles, pan-browned).",
+  "portions": [],
+  "offSearch": null,
+  "aliasesSk": [
+   "mleté hovädzie opražené",
+   "mleté hovädzie pečené",
+   "opražené mleté mäso hovädzie"
+  ],
+  "note": ""
+ },
+ {
+  "id": "hovadzie-mlete-maso-10-tuku-surove",
+  "nameSk": "Hovädzie mleté mäso, 10 % tuku, surové",
+  "nameEn": "Ground beef, 10% fat, raw",
+  "group": "maso",
+  "subcategory": "hovädzie",
+  "state": "raw",
+  "source": "usda_sr_legacy",
+  "fdcId": 174030,
+  "usdaDescription": "Beef, ground, 90% lean meat / 10% fat, raw",
+  "matchQuality": "exact",
+  "matchNote": "Slovenské obaly uvádzajú maximálny obsah tuku, skutočný podiel môže byť nižší.",
+  "portions": [],
+  "offSearch": null,
+  "aliasesSk": [
+   "mleté hovädzie chudé",
+   "hovädzie mleté 10 %",
+   "chudé mleté mäso hovädzie"
+  ],
+  "note": ""
+ },
+ {
+  "id": "hovadzie-mlete-maso-10-tuku-oprazene",
+  "nameSk": "Hovädzie mleté mäso, 10 % tuku, opražené na panvici",
+  "nameEn": "Ground beef, 10% fat, pan-browned crumbles",
+  "group": "maso",
+  "subcategory": "hovädzie",
+  "state": "cooked",
+  "source": "usda_sr_legacy",
+  "fdcId": 171794,
+  "usdaDescription": "Beef, ground, 90% lean meat / 10% fat, crumbles, cooked, pan-browned",
+  "matchQuality": "exact",
+  "matchNote": "USDA: rozdrobené mäso opražené na panvici (crumbles, pan-browned).",
+  "portions": [
+   {
+    "labelSk": "1 porcia (z 1/2 lb, cca 227 g surového mäsa)",
+    "grams": 154,
+    "usdaPortion": "1 portion ( yield from 1/2 lb raw meat )"
+   }
+  ],
+  "offSearch": null,
+  "aliasesSk": [
+   "mleté hovädzie chudé opražené",
+   "chudé mleté hovädzie pečené"
+  ],
+  "note": ""
+ },
+ {
+  "id": "hovadzie-mlete-maso-5-tuku-surove",
+  "nameSk": "Hovädzie mleté mäso, 5 % tuku, surové",
+  "nameEn": "Ground beef, 5% fat, raw",
+  "group": "maso",
+  "subcategory": "hovädzie",
+  "state": "raw",
+  "source": "usda_sr_legacy",
+  "fdcId": 171790,
+  "usdaDescription": "Beef, ground, 95% lean meat / 5% fat, raw",
+  "matchQuality": "exact",
+  "matchNote": "Slovenské obaly uvádzajú maximálny obsah tuku, skutočný podiel môže byť nižší.",
+  "portions": [],
+  "offSearch": null,
+  "aliasesSk": [
+   "mleté hovädzie extra chudé",
+   "hovädzie mleté 5 %",
+   "extra chudé mleté mäso"
+  ],
+  "note": ""
+ },
+ {
+  "id": "telacie-stehno-surove",
+  "nameSk": "Teľacie stehno, surové",
+  "nameEn": "Veal leg (top round), raw",
+  "group": "maso",
+  "subcategory": "teľacie",
+  "state": "raw",
+  "source": "usda_sr_legacy",
+  "fdcId": 175268,
+  "usdaDescription": "Veal, leg (top round), separable lean and fat, raw",
+  "matchQuality": "close",
+  "matchNote": "USDA: vrchný šál (top round) z teľacieho stehna, svalovina s tukom.",
+  "portions": [],
+  "offSearch": null,
+  "aliasesSk": [
+   "teľacie mäso",
+   "teľacina",
+   "teľacie stehno bez kosti",
+   "teľací rezeň (surový)"
+  ],
+  "note": ""
+ },
+ {
+  "id": "telacie-stehno-dusene",
+  "nameSk": "Teľacie stehno, dusené",
+  "nameEn": "Veal leg (top round), braised",
+  "group": "maso",
+  "subcategory": "teľacie",
+  "state": "cooked",
+  "source": "usda_sr_legacy",
+  "fdcId": 173818,
+  "usdaDescription": "Veal, leg (top round), separable lean and fat, cooked, braised",
+  "matchQuality": "close",
+  "matchNote": "USDA: vrchný šál (top round) z teľacieho stehna, svalovina s tukom, dusený; hodnoty sú pre mäso bez omáčky.",
+  "portions": [],
+  "offSearch": null,
+  "aliasesSk": [
+   "dusené teľacie",
+   "teľacie mäso dusené",
+   "teľacina dusená"
+  ],
+  "note": ""
+ },
+ {
+  "id": "jahnacie-stehno-surove",
+  "nameSk": "Jahňacie stehno, surové",
+  "nameEn": "Lamb leg, raw",
+  "group": "maso",
+  "subcategory": "jahňacie",
+  "state": "raw",
+  "source": "usda_sr_legacy",
+  "fdcId": 172560,
+  "usdaDescription": "Lamb, New Zealand, imported, frozen, leg, whole (shank and sirloin), separable lean and fat, trimmed to 1/8\" fat, raw",
+  "matchQuality": "close",
+  "matchNote": "USDA: mrazené jahňacie stehno z Nového Zélandu (dovoz), svalovina s tukom, tukové krytie orezané na cca 3 mm; čerstvé slovenské jahňacie sa môže mierne líšiť.",
+  "portions": [],
+  "offSearch": null,
+  "aliasesSk": [
+   "jahňacie mäso",
+   "jahňacina",
+   "jahňacie stehno bez kosti",
+   "jahňacia kýta"
+  ],
+  "note": ""
+ },
+ {
+  "id": "jahnacie-stehno-pecene",
+  "nameSk": "Jahňacie stehno, pečené",
+  "nameEn": "Lamb leg, roasted",
+  "group": "maso",
+  "subcategory": "jahňacie",
+  "state": "cooked",
+  "source": "usda_sr_legacy",
+  "fdcId": 172561,
+  "usdaDescription": "Lamb, New Zealand, imported, frozen, leg, whole (shank and sirloin), separable lean and fat, trimmed to 1/8\" fat, cooked, roasted",
+  "matchQuality": "close",
+  "matchNote": "USDA: mrazené jahňacie stehno z Nového Zélandu (dovoz), svalovina s tukom, tukové krytie orezané na cca 3 mm; čerstvé slovenské jahňacie sa môže mierne líšiť.",
+  "portions": [],
+  "offSearch": null,
+  "aliasesSk": [
+   "pečené jahňacie",
+   "pečená jahňacina",
+   "jahňacie mäso pečené"
+  ],
+  "note": ""
+ },
+ {
+  "id": "kralik-surovy",
+  "nameSk": "Králik domáci, surový",
+  "nameEn": "Rabbit, domesticated, raw",
+  "group": "maso",
+  "subcategory": "králik",
+  "state": "raw",
+  "source": "usda_sr_legacy",
+  "fdcId": 172521,
+  "usdaDescription": "Game meat, rabbit, domesticated, composite of cuts, raw",
+  "matchQuality": "exact",
+  "matchNote": "Priemer z rôznych častí tela (composite of cuts); hodnoty platia pre mäso bez kostí.",
+  "portions": [],
+  "offSearch": null,
+  "aliasesSk": [
+   "králik",
+   "králičie mäso",
+   "králičie stehno",
+   "králičí chrbát"
+  ],
+  "note": ""
+ },
+ {
+  "id": "kralik-peceny",
+  "nameSk": "Králik domáci, pečený",
+  "nameEn": "Rabbit, domesticated, roasted",
+  "group": "maso",
+  "subcategory": "králik",
+  "state": "cooked",
+  "source": "usda_sr_legacy",
+  "fdcId": 172522,
+  "usdaDescription": "Game meat, rabbit, domesticated, composite of cuts, cooked, roasted",
+  "matchQuality": "exact",
+  "matchNote": "Priemer z rôznych častí tela (composite of cuts); hodnoty platia pre mäso bez kostí.",
+  "portions": [],
+  "offSearch": null,
+  "aliasesSk": [
+   "pečený králik",
+   "králičie mäso pečené",
+   "králik pečený"
+  ],
+  "note": ""
+ },
+ {
+  "id": "jelenie-maso-surove",
+  "nameSk": "Jelenie mäso, surové",
+  "nameEn": "Venison (deer), raw",
+  "group": "maso",
+  "subcategory": "divina",
+  "state": "raw",
+  "source": "usda_sr_legacy",
+  "fdcId": 173855,
+  "usdaDescription": "Game meat, deer, raw",
+  "matchQuality": "close",
+  "matchNote": "USDA: mäso jelenej zveri (deer) bez určenia druhu a časti tela; platí orientačne pre jelenie, srnčie aj danielie mäso.",
+  "portions": [],
+  "offSearch": null,
+  "aliasesSk": [
+   "jelenina",
+   "divina",
+   "srnčie mäso",
+   "danielie mäso",
+   "jelenie stehno"
+  ],
+  "note": ""
+ },
+ {
+  "id": "jelenie-maso-pecene",
+  "nameSk": "Jelenie mäso, pečené",
+  "nameEn": "Venison (deer), roasted",
+  "group": "maso",
+  "subcategory": "divina",
+  "state": "cooked",
+  "source": "usda_sr_legacy",
+  "fdcId": 175085,
+  "usdaDescription": "Game meat, deer, cooked, roasted",
+  "matchQuality": "close",
+  "matchNote": "USDA: mäso jelenej zveri (deer) bez určenia druhu a časti tela; platí orientačne pre jelenie, srnčie aj danielie mäso.",
+  "portions": [],
+  "offSearch": null,
+  "aliasesSk": [
+   "pečená jelenina",
+   "pečená divina",
+   "srnčie mäso pečené",
+   "danielie mäso pečené"
+  ],
+  "note": ""
+ },
+ {
+  "id": "diviak-surovy",
+  "nameSk": "Diviačie mäso, surové",
+  "nameEn": "Wild boar, raw",
+  "group": "maso",
+  "subcategory": "divina",
+  "state": "raw",
+  "source": "usda_sr_legacy",
+  "fdcId": 175297,
+  "usdaDescription": "Game meat, boar, wild, raw",
+  "matchQuality": "exact",
+  "matchNote": "",
+  "portions": [],
+  "offSearch": null,
+  "aliasesSk": [
+   "diviak",
+   "diviačina",
+   "mäso z diviaka",
+   "divina"
+  ],
+  "note": ""
+ },
+ {
+  "id": "bravcova-pecen-surova",
+  "nameSk": "Bravčová pečeň, surová",
+  "nameEn": "Pork liver, raw",
+  "group": "maso",
+  "subcategory": "vnútornosti",
+  "state": "raw",
+  "source": "usda_sr_legacy",
+  "fdcId": 167862,
+  "usdaDescription": "Pork, fresh, variety meats and by-products, liver, raw",
+  "matchQuality": "exact",
+  "matchNote": "",
+  "portions": [],
+  "offSearch": null,
+  "aliasesSk": [
+   "pečeň",
+   "bravčová pečienka",
+   "pečienka"
+  ],
+  "note": ""
+ },
+ {
+  "id": "bravcova-pecen-dusena",
+  "nameSk": "Bravčová pečeň, dusená",
+  "nameEn": "Pork liver, braised",
+  "group": "maso",
+  "subcategory": "vnútornosti",
+  "state": "cooked",
+  "source": "usda_sr_legacy",
+  "fdcId": 167863,
+  "usdaDescription": "Pork, fresh, variety meats and by-products, liver, cooked, braised",
+  "matchQuality": "exact",
+  "matchNote": "",
+  "portions": [],
+  "offSearch": null,
+  "aliasesSk": [
+   "dusená pečeň",
+   "bravčová pečienka dusená",
+   "pečienka dusená"
+  ],
+  "note": ""
+ },
+ {
+  "id": "hovadzia-pecen-surova",
+  "nameSk": "Hovädzia pečeň, surová",
+  "nameEn": "Beef liver, raw",
+  "group": "maso",
+  "subcategory": "vnútornosti",
+  "state": "raw",
+  "source": "usda_sr_legacy",
+  "fdcId": 169451,
+  "usdaDescription": "Beef, variety meats and by-products, liver, raw",
+  "matchQuality": "exact",
+  "matchNote": "",
+  "portions": [],
+  "offSearch": null,
+  "aliasesSk": [
+   "hovädzia pečienka",
+   "pečeň hovädzia"
+  ],
+  "note": ""
+ },
+ {
+  "id": "hovadzia-pecen-opecena",
+  "nameSk": "Hovädzia pečeň, opečená na panvici",
+  "nameEn": "Beef liver, pan-fried",
+  "group": "maso",
+  "subcategory": "vnútornosti",
+  "state": "cooked",
+  "source": "usda_sr_legacy",
+  "fdcId": 168627,
+  "usdaDescription": "Beef, variety meats and by-products, liver, cooked, pan-fried",
+  "matchQuality": "exact",
+  "matchNote": "",
+  "portions": [
+   {
+    "labelSk": "1 plátok",
+    "grams": 81,
+    "usdaPortion": "1 slice"
+   }
+  ],
+  "offSearch": null,
+  "aliasesSk": [
+   "hovädzia pečienka opečená",
+   "pečeň hovädzia pečená",
+   "hovädzia pečeň pečená"
+  ],
+  "note": ""
+ },
+ {
+  "id": "hovadzi-jazyk-vareny",
+  "nameSk": "Hovädzí jazyk, varený",
+  "nameEn": "Beef tongue, simmered",
+  "group": "maso",
+  "subcategory": "vnútornosti",
+  "state": "cooked",
+  "source": "usda_sr_legacy",
+  "fdcId": 170598,
+  "usdaDescription": "Beef, variety meats and by-products, tongue, cooked, simmered",
+  "matchQuality": "exact",
+  "matchNote": "",
+  "portions": [],
+  "offSearch": null,
+  "aliasesSk": [
+   "jazyk",
+   "hovädzí jazyk",
+   "varený jazyk"
+  ],
+  "note": ""
+ },
+ {
+  "id": "bravcovy-jazyk-duseny",
+  "nameSk": "Bravčový jazyk, dusený",
+  "nameEn": "Pork tongue, braised",
+  "group": "maso",
+  "subcategory": "vnútornosti",
+  "state": "cooked",
+  "source": "usda_sr_legacy",
+  "fdcId": 168276,
+  "usdaDescription": "Pork, fresh, variety meats and by-products, tongue, cooked, braised",
+  "matchQuality": "exact",
+  "matchNote": "USDA: úprava dusením (braised); údený bravčový jazyk je iný výrobok s vyšším obsahom soli.",
+  "portions": [],
+  "offSearch": null,
+  "aliasesSk": [
+   "bravčový jazyk",
+   "bravčový jazyk varený",
+   "varený jazyk"
+  ],
+  "note": ""
+ },
+ {
+  "id": "hovadzie-drzky-varene",
+  "nameSk": "Hovädzie držky, varené",
+  "nameEn": "Beef tripe, simmered",
+  "group": "maso",
+  "subcategory": "vnútornosti",
+  "state": "cooked",
+  "source": "usda_sr_legacy",
+  "fdcId": 174769,
+  "usdaDescription": "Beef, variety meats and by-products, tripe, cooked, simmered",
+  "matchQuality": "exact",
+  "matchNote": "",
+  "portions": [],
+  "offSearch": null,
+  "aliasesSk": [
+   "držky",
+   "predvarené držky",
+   "hovädzie držky",
+   "držky varené"
+  ],
+  "note": ""
+ }
+]

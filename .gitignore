@@ -1,0 +1,11 @@
+# Raw downloaded source datasets (USDA CSV, free-exercise-db copy, Open Food Facts cache):
+# rebuilt locally, not published. The mapping files in data/build/ are our own work and stay versioned.
+sources/
+data/build/*-report.json
+node_modules/
+dist/
+.DS_Store
+.claude/
+# Analýza a rešerše obsahujú osobné údaje (vek, výška, hmotnosť, obmedzenia). Repozitár pre GitHub Pages je verejný.
+# Odstráň tento riadok, ak chceš dokumentáciu zverejniť.
+docs/

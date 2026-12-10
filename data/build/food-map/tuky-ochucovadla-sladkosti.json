@@ -1,0 +1,1737 @@
+[
+ {
+  "id": "olivovy-olej",
+  "nameSk": "Olivový olej",
+  "nameEn": "Olive oil",
+  "group": "tuky-ochucovadla-sladkosti",
+  "subcategory": "oleje",
+  "state": "as_sold",
+  "source": "usda_sr_legacy",
+  "fdcId": 171413,
+  "usdaDescription": "Oil, olive, salad or cooking",
+  "matchQuality": "exact",
+  "matchNote": "",
+  "portions": [
+   {
+    "labelSk": "1 lyžica",
+    "grams": 13.5,
+    "usdaPortion": "1 tablespoon"
+   },
+   {
+    "labelSk": "1 lyžička",
+    "grams": 4.5,
+    "usdaPortion": "1 tsp"
+   }
+  ],
+  "offSearch": null,
+  "aliasesSk": [
+   "extra panenský olivový olej",
+   "olivový olej extra virgin",
+   "olej olivový"
+  ],
+  "note": ""
+ },
+ {
+  "id": "repkovy-olej",
+  "nameSk": "Repkový olej",
+  "nameEn": "Rapeseed (canola) oil",
+  "group": "tuky-ochucovadla-sladkosti",
+  "subcategory": "oleje",
+  "state": "as_sold",
+  "source": "usda_sr_legacy",
+  "fdcId": 172336,
+  "usdaDescription": "Oil, canola",
+  "matchQuality": "exact",
+  "matchNote": "",
+  "portions": [
+   {
+    "labelSk": "1 lyžica",
+    "grams": 14,
+    "usdaPortion": "1 tbsp"
+   },
+   {
+    "labelSk": "1 lyžička",
+    "grams": 4.5,
+    "usdaPortion": "1 tsp"
+   }
+  ],
+  "offSearch": null,
+  "aliasesSk": [
+   "olej repkový",
+   "rastlinný olej",
+   "Raciol",
+   "kanolový olej"
+  ],
+  "note": ""
+ },
+ {
+  "id": "slnecnicovy-olej",
+  "nameSk": "Slnečnicový olej",
+  "nameEn": "Sunflower oil",
+  "group": "tuky-ochucovadla-sladkosti",
+  "subcategory": "oleje",
+  "state": "as_sold",
+  "source": "usda_sr_legacy",
+  "fdcId": 171025,
+  "usdaDescription": "Oil, sunflower, linoleic, (approx. 65%)",
+  "matchQuality": "exact",
+  "matchNote": "",
+  "portions": [
+   {
+    "labelSk": "1 lyžica",
+    "grams": 13.6,
+    "usdaPortion": "1 tbsp"
+   },
+   {
+    "labelSk": "1 lyžička",
+    "grams": 4.5,
+    "usdaPortion": "1 tsp"
+   }
+  ],
+  "offSearch": null,
+  "aliasesSk": [
+   "olej slnečnicový",
+   "olej na vyprážanie",
+   "Heliol",
+   "stolový olej"
+  ],
+  "note": ""
+ },
+ {
+  "id": "kokosovy-olej",
+  "nameSk": "Kokosový olej",
+  "nameEn": "Coconut oil",
+  "group": "tuky-ochucovadla-sladkosti",
+  "subcategory": "oleje",
+  "state": "as_sold",
+  "source": "usda_sr_legacy",
+  "fdcId": 171412,
+  "usdaDescription": "Oil, coconut",
+  "matchQuality": "exact",
+  "matchNote": "",
+  "portions": [
+   {
+    "labelSk": "1 lyžica",
+    "grams": 13.6,
+    "usdaPortion": "1 tbsp"
+   },
+   {
+    "labelSk": "1 lyžička",
+    "grams": 4.5,
+    "usdaPortion": "1 tsp"
+   }
+  ],
+  "offSearch": null,
+  "aliasesSk": [
+   "kokosový tuk",
+   "panenský kokosový olej",
+   "olej kokosový"
+  ],
+  "note": ""
+ },
+ {
+  "id": "bravcova-mast",
+  "nameSk": "Bravčová masť",
+  "nameEn": "Lard",
+  "group": "tuky-ochucovadla-sladkosti",
+  "subcategory": "tuky",
+  "state": "as_sold",
+  "source": "usda_sr_legacy",
+  "fdcId": 171401,
+  "usdaDescription": "Lard",
+  "matchQuality": "exact",
+  "matchNote": "",
+  "portions": [
+   {
+    "labelSk": "1 lyžica",
+    "grams": 12.8,
+    "usdaPortion": "1 tbsp"
+   }
+  ],
+  "offSearch": null,
+  "aliasesSk": [
+   "masť",
+   "sadlo",
+   "škvarená masť",
+   "bravčové sadlo"
+  ],
+  "note": ""
+ },
+ {
+  "id": "margarin-na-pecenie-80-tuku",
+  "nameSk": "Margarín na pečenie (80 % tuku)",
+  "nameEn": "Margarine, 80% fat, stick",
+  "group": "tuky-ochucovadla-sladkosti",
+  "subcategory": "tuky",
+  "state": "as_sold",
+  "source": "usda_sr_legacy",
+  "fdcId": 172346,
+  "usdaDescription": "Margarine, regular, 80% fat, composite, stick, with salt",
+  "matchQuality": "close",
+  "matchNote": "Americký tyčinkový margarín s 80 % tuku; slovenské tuky na pečenie (napr. Hera) majú približne 70-80 % tuku podľa výrobku.",
+  "portions": [
+   {
+    "labelSk": "1 lyžica",
+    "grams": 14,
+    "usdaPortion": "1 tbsp"
+   },
+   {
+    "labelSk": "1 lyžička",
+    "grams": 4.7,
+    "usdaPortion": "1 tsp"
+   }
+  ],
+  "offSearch": null,
+  "aliasesSk": [
+   "margarín",
+   "Hera",
+   "tuk na pečenie",
+   "stužený tuk",
+   "rastlinný tuk na pečenie"
+  ],
+  "note": ""
+ },
+ {
+  "id": "rastlinna-natierka-60-tuku",
+  "nameSk": "Rastlinná roztierateľná nátierka (margarín v tégliku, 60 % tuku)",
+  "nameEn": "Vegetable oil spread, 60% fat, tub",
+  "group": "tuky-ochucovadla-sladkosti",
+  "subcategory": "tuky",
+  "state": "as_sold",
+  "source": "usda_sr_legacy",
+  "fdcId": 173582,
+  "usdaDescription": "Margarine-like, vegetable oil spread, 60% fat, tub, with salt",
+  "matchQuality": "close",
+  "matchNote": "Obsah tuku sa podľa značky líši (Rama, Flora, Perla majú rôzne varianty), USDA záznam má 60 % tuku.",
+  "portions": [
+   {
+    "labelSk": "1 lyžica",
+    "grams": 14,
+    "usdaPortion": "1 tbsp"
+   },
+   {
+    "labelSk": "1 lyžička",
+    "grams": 4.8,
+    "usdaPortion": "1 tsp"
+   }
+  ],
+  "offSearch": null,
+  "aliasesSk": [
+   "Rama",
+   "Flora",
+   "Perla",
+   "rastlinné maslo",
+   "margarín v tégliku",
+   "roztierateľný tuk"
+  ],
+  "note": ""
+ },
+ {
+  "id": "prepustene-maslo-ghee",
+  "nameSk": "Prepustené maslo (ghee)",
+  "nameEn": "Clarified butter (ghee)",
+  "group": "tuky-ochucovadla-sladkosti",
+  "subcategory": "tuky",
+  "state": "as_sold",
+  "source": "usda_sr_legacy",
+  "fdcId": 173412,
+  "usdaDescription": "Butter oil, anhydrous",
+  "matchQuality": "exact",
+  "matchNote": "",
+  "portions": [
+   {
+    "labelSk": "1 lyžica",
+    "grams": 12.8,
+    "usdaPortion": "1 tbsp"
+   }
+  ],
+  "offSearch": null,
+  "aliasesSk": [
+   "ghee",
+   "ghí",
+   "maslový olej",
+   "prepustené maslo"
+  ],
+  "note": ""
+ },
+ {
+  "id": "majoneza",
+  "nameSk": "Majonéza plnotučná",
+  "nameEn": "Mayonnaise, regular",
+  "group": "tuky-ochucovadla-sladkosti",
+  "subcategory": "omáčky a dresingy",
+  "state": "as_sold",
+  "source": "usda_sr_legacy",
+  "fdcId": 171009,
+  "usdaDescription": "Salad dressing, mayonnaise, regular",
+  "matchQuality": "close",
+  "matchNote": "USDA záznam má 75 % tuku; slovenské majonézy majú podľa značky približne 65-80 % tuku, ľahké varianty výrazne menej.",
+  "portions": [
+   {
+    "labelSk": "1 lyžica",
+    "grams": 13.8,
+    "usdaPortion": "1 tbsp"
+   }
+  ],
+  "offSearch": null,
+  "aliasesSk": [
+   "majonéza",
+   "Hellmann's",
+   "pravá majonéza"
+  ],
+  "note": ""
+ },
+ {
+  "id": "tatarska-omacka",
+  "nameSk": "Tatárska omáčka",
+  "nameEn": "Tartar sauce (Slovak style, mayonnaise based)",
+  "group": "tuky-ochucovadla-sladkosti",
+  "subcategory": "omáčky a dresingy",
+  "state": "as_sold",
+  "source": "needs_off",
+  "fdcId": null,
+  "usdaDescription": null,
+  "matchQuality": null,
+  "matchNote": "USDA \"Sauce, tartar, ready-to-serve\" (211 kcal, 16,7 g tuku) je výrazne menej tučná než slovenská tatárska omáčka na báze majonézy.",
+  "portions": [],
+  "offSearch": {
+   "terms": [
+    "tatárska omáčka",
+    "tatarská omáčka",
+    "tatárka"
+   ],
+   "brands": [
+    "Hellmann's",
+    "Spak",
+    "Hamé",
+    "Ryba Košice"
+   ]
+  },
+  "aliasesSk": [
+   "tatárka",
+   "tatarka",
+   "tatarská omáčka"
+  ],
+  "note": ""
+ },
+ {
+  "id": "kecup",
+  "nameSk": "Kečup",
+  "nameEn": "Ketchup",
+  "group": "tuky-ochucovadla-sladkosti",
+  "subcategory": "omáčky a dresingy",
+  "state": "as_sold",
+  "source": "usda_sr_legacy",
+  "fdcId": 168556,
+  "usdaDescription": "Catsup",
+  "matchQuality": "exact",
+  "matchNote": "",
+  "portions": [
+   {
+    "labelSk": "1 lyžica",
+    "grams": 17,
+    "usdaPortion": "1 tbsp"
+   }
+  ],
+  "offSearch": null,
+  "aliasesSk": [
+   "paradajkový kečup",
+   "kečup jemný",
+   "kečup ostrý",
+   "Heinz",
+   "Otma"
+  ],
+  "note": ""
+ },
+ {
+  "id": "horcica-plnotucna",
+  "nameSk": "Horčica plnotučná",
+  "nameEn": "Mustard, prepared, yellow",
+  "group": "tuky-ochucovadla-sladkosti",
+  "subcategory": "dochucovadlá",
+  "state": "as_sold",
+  "source": "usda_sr_legacy",
+  "fdcId": 172234,
+  "usdaDescription": "Mustard, prepared, yellow",
+  "matchQuality": "close",
+  "matchNote": "USDA záznam je americká žltá horčica (60 kcal, takmer bez cukru); slovenská plnotučná horčica býva sladšia a o niečo kalorickejšia.",
+  "portions": [
+   {
+    "labelSk": "1 lyžička",
+    "grams": 5,
+    "usdaPortion": "1 tsp or 1 packet"
+   }
+  ],
+  "offSearch": null,
+  "aliasesSk": [
+   "horčica",
+   "žltá horčica",
+   "plnotučná horčica"
+  ],
+  "note": ""
+ },
+ {
+  "id": "sojova-omacka",
+  "nameSk": "Sójová omáčka",
+  "nameEn": "Soy sauce (shoyu)",
+  "group": "tuky-ochucovadla-sladkosti",
+  "subcategory": "dochucovadlá",
+  "state": "as_sold",
+  "source": "usda_sr_legacy",
+  "fdcId": 174277,
+  "usdaDescription": "Soy sauce made from soy and wheat (shoyu)",
+  "matchQuality": "exact",
+  "matchNote": "",
+  "portions": [
+   {
+    "labelSk": "1 lyžica",
+    "grams": 16,
+    "usdaPortion": "1 tbsp"
+   },
+   {
+    "labelSk": "1 lyžička",
+    "grams": 5.3,
+    "usdaPortion": "1 tsp"
+   }
+  ],
+  "offSearch": null,
+  "aliasesSk": [
+   "sójovka",
+   "shoyu",
+   "Kikkoman",
+   "sojová omáčka"
+  ],
+  "note": ""
+ },
+ {
+  "id": "passata-pasirovane-paradajky",
+  "nameSk": "Passata (pasírované paradajky)",
+  "nameEn": "Tomato puree (passata)",
+  "group": "tuky-ochucovadla-sladkosti",
+  "subcategory": "omáčky a dresingy",
+  "state": "as_sold",
+  "source": "usda_sr_legacy",
+  "fdcId": 170546,
+  "usdaDescription": "Tomato products, canned, puree, with salt added",
+  "matchQuality": "close",
+  "matchNote": "Americké \"tomato puree\" býva o niečo hustejšie než bežná passata, preto má mierne vyššie hodnoty.",
+  "portions": [
+   {
+    "labelSk": "1 šálka (US cup, 240 ml)",
+    "grams": 250,
+    "usdaPortion": "1 cup"
+   }
+  ],
+  "offSearch": null,
+  "aliasesSk": [
+   "passata",
+   "pasata",
+   "paradajkové pyré",
+   "pasírované paradajky",
+   "paradajkový pretlak pasírovaný"
+  ],
+  "note": ""
+ },
+ {
+  "id": "paradajkovy-pretlak",
+  "nameSk": "Paradajkový pretlak (koncentrát)",
+  "nameEn": "Tomato paste",
+  "group": "tuky-ochucovadla-sladkosti",
+  "subcategory": "omáčky a dresingy",
+  "state": "as_sold",
+  "source": "usda_sr_legacy",
+  "fdcId": 170459,
+  "usdaDescription": "Tomato products, canned, paste, without salt added (Includes foods for USDA's Food Distribution Program)",
+  "matchQuality": "close",
+  "matchNote": "USDA záznam je bez pridanej soli a zodpovedá hustému pretlaku (sušina okolo 26 %); slovenské pretlaky majú rôznu koncentráciu.",
+  "portions": [
+   {
+    "labelSk": "1 lyžica",
+    "grams": 16,
+    "usdaPortion": "1 tbsp"
+   }
+  ],
+  "offSearch": null,
+  "aliasesSk": [
+   "pretlak",
+   "rajčinový pretlak",
+   "paradajkový koncentrát",
+   "paradajkový pretlak"
+  ],
+  "note": ""
+ },
+ {
+  "id": "paradajkova-omacka-na-cestoviny",
+  "nameSk": "Paradajková omáčka na cestoviny (hotová)",
+  "nameEn": "Pasta sauce, marinara, ready-to-serve",
+  "group": "tuky-ochucovadla-sladkosti",
+  "subcategory": "omáčky a dresingy",
+  "state": "as_sold",
+  "source": "usda_sr_legacy",
+  "fdcId": 171192,
+  "usdaDescription": "Sauce, pasta, spaghetti/marinara, ready-to-serve",
+  "matchQuality": "exact",
+  "matchNote": "",
+  "portions": [
+   {
+    "labelSk": "1/2 šálky (US cup, 120 ml)",
+    "grams": 132,
+    "usdaPortion": "1 serving 1/2 cup"
+   }
+  ],
+  "offSearch": null,
+  "aliasesSk": [
+   "sugo",
+   "omáčka na špagety",
+   "marinara",
+   "paradajková omáčka s bazalkou",
+   "paradajková omáčka"
+  ],
+  "note": ""
+ },
+ {
+  "id": "pesto-bazalkove",
+  "nameSk": "Pesto bazalkové",
+  "nameEn": "Basil pesto, ready-to-serve",
+  "group": "tuky-ochucovadla-sladkosti",
+  "subcategory": "omáčky a dresingy",
+  "state": "as_sold",
+  "source": "usda_sr_legacy",
+  "fdcId": 171580,
+  "usdaDescription": "Sauce, pesto, ready-to-serve, shelf stable",
+  "matchQuality": "close",
+  "matchNote": "Obsah oleja, syra a orechov sa medzi značkami výrazne líši; pri konkrétnom výrobku over etiketu.",
+  "portions": [
+   {
+    "labelSk": "1/4 šálky (US cup, 60 ml)",
+    "grams": 61,
+    "usdaPortion": "0.25 cup"
+   }
+  ],
+  "offSearch": null,
+  "aliasesSk": [
+   "pesto",
+   "pesto alla genovese",
+   "zelené pesto",
+   "bazalkové pesto"
+  ],
+  "note": ""
+ },
+ {
+  "id": "ocot-kvasny-liehovy",
+  "nameSk": "Ocot kvasný liehový",
+  "nameEn": "Vinegar, distilled",
+  "group": "tuky-ochucovadla-sladkosti",
+  "subcategory": "dochucovadlá",
+  "state": "as_sold",
+  "source": "usda_sr_legacy",
+  "fdcId": 172237,
+  "usdaDescription": "Vinegar, distilled",
+  "matchQuality": "close",
+  "matchNote": "Americký ocot má 5 % kyseliny, slovenský kvasný ocot zvyčajne 8 %; energetický rozdiel je zanedbateľný.",
+  "portions": [
+   {
+    "labelSk": "1 lyžica",
+    "grams": 14.9,
+    "usdaPortion": "1 tbsp"
+   },
+   {
+    "labelSk": "1 lyžička",
+    "grams": 5,
+    "usdaPortion": "1 tsp"
+   }
+  ],
+  "offSearch": null,
+  "aliasesSk": [
+   "ocot",
+   "biely ocot",
+   "liehový ocot"
+  ],
+  "note": ""
+ },
+ {
+  "id": "ocot-balzamikovy",
+  "nameSk": "Balzamikový ocot",
+  "nameEn": "Vinegar, balsamic",
+  "group": "tuky-ochucovadla-sladkosti",
+  "subcategory": "dochucovadlá",
+  "state": "as_sold",
+  "source": "usda_sr_legacy",
+  "fdcId": 172241,
+  "usdaDescription": "Vinegar, balsamic",
+  "matchQuality": "exact",
+  "matchNote": "",
+  "portions": [
+   {
+    "labelSk": "1 lyžica",
+    "grams": 16,
+    "usdaPortion": "1 tbsp"
+   },
+   {
+    "labelSk": "1 lyžička",
+    "grams": 5.3,
+    "usdaPortion": "1 tsp"
+   }
+  ],
+  "offSearch": null,
+  "aliasesSk": [
+   "balsamico",
+   "balzamiko",
+   "aceto balsamico",
+   "balzamický ocot"
+  ],
+  "note": ""
+ },
+ {
+  "id": "chren-struhany-sterilizovany",
+  "nameSk": "Chren strúhaný (sterilizovaný, v pohári)",
+  "nameEn": "Horseradish, prepared",
+  "group": "tuky-ochucovadla-sladkosti",
+  "subcategory": "dochucovadlá",
+  "state": "as_sold",
+  "source": "usda_sr_legacy",
+  "fdcId": 173472,
+  "usdaDescription": "Horseradish, prepared",
+  "matchQuality": "exact",
+  "matchNote": "",
+  "portions": [
+   {
+    "labelSk": "1 lyžička",
+    "grams": 5,
+    "usdaPortion": "1 tsp"
+   },
+   {
+    "labelSk": "1 lyžica",
+    "grams": 15,
+    "usdaPortion": "1 tbsp"
+   }
+  ],
+  "offSearch": null,
+  "aliasesSk": [
+   "chren",
+   "strúhaný chren",
+   "chren v pohári"
+  ],
+  "note": ""
+ },
+ {
+  "id": "bbq-omacka",
+  "nameSk": "BBQ omáčka",
+  "nameEn": "Barbecue sauce",
+  "group": "tuky-ochucovadla-sladkosti",
+  "subcategory": "omáčky a dresingy",
+  "state": "as_sold",
+  "source": "usda_sr_legacy",
+  "fdcId": 174523,
+  "usdaDescription": "Sauce, barbecue",
+  "matchQuality": "exact",
+  "matchNote": "",
+  "portions": [
+   {
+    "labelSk": "1 lyžica",
+    "grams": 17,
+    "usdaPortion": "1 tbsp"
+   }
+  ],
+  "offSearch": null,
+  "aliasesSk": [
+   "barbecue omáčka",
+   "grilovacia omáčka",
+   "BBQ",
+   "barbecue"
+  ],
+  "note": ""
+ },
+ {
+  "id": "sladka-chilli-omacka",
+  "nameSk": "Sladká chilli omáčka",
+  "nameEn": "Sweet chilli sauce",
+  "group": "tuky-ochucovadla-sladkosti",
+  "subcategory": "omáčky a dresingy",
+  "state": "as_sold",
+  "source": "needs_off",
+  "fdcId": null,
+  "usdaDescription": null,
+  "matchQuality": null,
+  "matchNote": "USDA SR Legacy nemá sladkú chilli omáčku; sriracha a \"tomato chili sauce\" sú iné výrobky s oveľa menším obsahom cukru.",
+  "portions": [],
+  "offSearch": {
+   "terms": [
+    "sladká chilli omáčka",
+    "sweet chilli omáčka",
+    "sladko-pikantná chilli omáčka"
+   ],
+   "brands": [
+    "Vitasia",
+    "Exotic Food",
+    "Blue Dragon",
+    "Spak",
+    "Heinz"
+   ]
+  },
+  "aliasesSk": [
+   "sweet chilli",
+   "chilli omáčka",
+   "thajská chilli omáčka"
+  ],
+  "note": ""
+ },
+ {
+  "id": "cesnakovy-dresing",
+  "nameSk": "Cesnakový dresing",
+  "nameEn": "Garlic dressing",
+  "group": "tuky-ochucovadla-sladkosti",
+  "subcategory": "omáčky a dresingy",
+  "state": "as_sold",
+  "source": "needs_off",
+  "fdcId": null,
+  "usdaDescription": null,
+  "matchQuality": null,
+  "matchNote": "USDA nemá cesnakový dresing; zloženie (majonéza, jogurt, olej) sa medzi značkami výrazne líši.",
+  "portions": [],
+  "offSearch": {
+   "terms": [
+    "cesnakový dresing",
+    "cesnaková omáčka",
+    "cesnakový dip"
+   ],
+   "brands": [
+    "Spak",
+    "Hellmann's",
+    "Heinz",
+    "Hamé"
+   ]
+  },
+  "aliasesSk": [
+   "cesnaková omáčka",
+   "cesnakový dip",
+   "dresing",
+   "cesnakový dresing na pizzu"
+  ],
+  "note": ""
+ },
+ {
+  "id": "med",
+  "nameSk": "Med včelí",
+  "nameEn": "Honey",
+  "group": "tuky-ochucovadla-sladkosti",
+  "subcategory": "cukor a sladidlá",
+  "state": "as_sold",
+  "source": "usda_sr_legacy",
+  "fdcId": 169640,
+  "usdaDescription": "Honey",
+  "matchQuality": "exact",
+  "matchNote": "",
+  "portions": [
+   {
+    "labelSk": "1 lyžica",
+    "grams": 21,
+    "usdaPortion": "1 tbsp"
+   }
+  ],
+  "offSearch": null,
+  "aliasesSk": [
+   "med",
+   "kvetový med",
+   "lesný med",
+   "agátový med",
+   "lipový med"
+  ],
+  "note": ""
+ },
+ {
+  "id": "cukor-biely-krystalovy",
+  "nameSk": "Cukor biely kryštálový",
+  "nameEn": "Sugar, white, granulated",
+  "group": "tuky-ochucovadla-sladkosti",
+  "subcategory": "cukor a sladidlá",
+  "state": "as_sold",
+  "source": "usda_sr_legacy",
+  "fdcId": 169655,
+  "usdaDescription": "Sugars, granulated",
+  "matchQuality": "exact",
+  "matchNote": "",
+  "portions": [
+   {
+    "labelSk": "1 lyžička",
+    "grams": 4.2,
+    "usdaPortion": "1 tsp"
+   },
+   {
+    "labelSk": "1 šálka (US cup, 240 ml)",
+    "grams": 200,
+    "usdaPortion": "1 cup"
+   }
+  ],
+  "offSearch": null,
+  "aliasesSk": [
+   "cukor",
+   "kryštálový cukor",
+   "kryštál",
+   "repný cukor",
+   "biely cukor"
+  ],
+  "note": ""
+ },
+ {
+  "id": "cukor-trstinovy-hnedy",
+  "nameSk": "Cukor trstinový hnedý",
+  "nameEn": "Sugar, brown",
+  "group": "tuky-ochucovadla-sladkosti",
+  "subcategory": "cukor a sladidlá",
+  "state": "as_sold",
+  "source": "usda_sr_legacy",
+  "fdcId": 168833,
+  "usdaDescription": "Sugars, brown",
+  "matchQuality": "close",
+  "matchNote": "Americký \"brown sugar\" je vlhký rafinovaný cukor s melasou; slovenský trstinový cukor (napr. demerara) je suchší, takže má mierne vyššiu energiu.",
+  "portions": [
+   {
+    "labelSk": "1 lyžička (voľne nasypaná)",
+    "grams": 3,
+    "usdaPortion": "1 tsp unpacked"
+   },
+   {
+    "labelSk": "1 lyžička (utlačená)",
+    "grams": 4.6,
+    "usdaPortion": "1 tsp packed"
+   }
+  ],
+  "offSearch": null,
+  "aliasesSk": [
+   "hnedý cukor",
+   "trstinový cukor",
+   "demerara",
+   "muscovado",
+   "surový trstinový cukor"
+  ],
+  "note": ""
+ },
+ {
+  "id": "cukor-praskovy",
+  "nameSk": "Cukor práškový",
+  "nameEn": "Sugar, powdered",
+  "group": "tuky-ochucovadla-sladkosti",
+  "subcategory": "cukor a sladidlá",
+  "state": "as_sold",
+  "source": "usda_sr_legacy",
+  "fdcId": 169656,
+  "usdaDescription": "Sugars, powdered",
+  "matchQuality": "close",
+  "matchNote": "Americký práškový cukor obsahuje malé množstvo kukuričného škrobu proti hrudkovaniu; nutrične prakticky bez rozdielu.",
+  "portions": [
+   {
+    "labelSk": "1 lyžica",
+    "grams": 8,
+    "usdaPortion": "1 tbsp unsifted"
+   },
+   {
+    "labelSk": "1 lyžička",
+    "grams": 2.5,
+    "usdaPortion": "1 tsp"
+   }
+  ],
+  "offSearch": null,
+  "aliasesSk": [
+   "práškový cukor",
+   "cukor múčka",
+   "mletý cukor",
+   "cukor moučka"
+  ],
+  "note": ""
+ },
+ {
+  "id": "javorovy-sirup",
+  "nameSk": "Javorový sirup",
+  "nameEn": "Maple syrup",
+  "group": "tuky-ochucovadla-sladkosti",
+  "subcategory": "cukor a sladidlá",
+  "state": "as_sold",
+  "source": "usda_sr_legacy",
+  "fdcId": 169661,
+  "usdaDescription": "Syrups, maple",
+  "matchQuality": "exact",
+  "matchNote": "",
+  "portions": [
+   {
+    "labelSk": "1 lyžica",
+    "grams": 20,
+    "usdaPortion": "1 tbsp"
+   }
+  ],
+  "offSearch": null,
+  "aliasesSk": [
+   "maple syrup",
+   "sirup javorový",
+   "kanadský javorový sirup"
+  ],
+  "note": ""
+ },
+ {
+  "id": "dzem-ovocny",
+  "nameSk": "Džem ovocný (jahodový, marhuľový a pod.)",
+  "nameEn": "Jams and preserves",
+  "group": "tuky-ochucovadla-sladkosti",
+  "subcategory": "sladké nátierky",
+  "state": "as_sold",
+  "source": "usda_sr_legacy",
+  "fdcId": 169641,
+  "usdaDescription": "Jams and preserves",
+  "matchQuality": "close",
+  "matchNote": "Priemer rôznych druhov džemov; slovenské džemy sa líšia podielom ovocia a cukru, výrobky so zníženým obsahom cukru majú menej energie.",
+  "portions": [
+   {
+    "labelSk": "1 lyžica",
+    "grams": 20,
+    "usdaPortion": "1 tbsp"
+   }
+  ],
+  "offSearch": null,
+  "aliasesSk": [
+   "džem",
+   "marmeláda",
+   "jahodový džem",
+   "marhuľový džem",
+   "zaváranina",
+   "ovocná nátierka"
+  ],
+  "note": ""
+ },
+ {
+  "id": "slivkovy-lekvar",
+  "nameSk": "Slivkový lekvár",
+  "nameEn": "Plum butter (lekvar)",
+  "group": "tuky-ochucovadla-sladkosti",
+  "subcategory": "sladké nátierky",
+  "state": "as_sold",
+  "source": "needs_off",
+  "fdcId": null,
+  "usdaDescription": null,
+  "matchQuality": null,
+  "matchNote": "USDA nemá slivkový lekvár (povidla); bežný džem má iný podiel cukru a ovocia.",
+  "portions": [],
+  "offSearch": {
+   "terms": [
+    "slivkový lekvár",
+    "lekvár",
+    "povidla"
+   ],
+   "brands": [
+    "Hamé",
+    "Novofruct",
+    "Fructop",
+    "Maribel"
+   ]
+  },
+  "aliasesSk": [
+   "lekvár",
+   "povidla",
+   "slivkové povidlá"
+  ],
+  "note": ""
+ },
+ {
+  "id": "lieskovoorieskovy-krem",
+  "nameSk": "Lieskovoorieškový krém s kakaom (typ Nutella)",
+  "nameEn": "Chocolate-flavored hazelnut spread",
+  "group": "tuky-ochucovadla-sladkosti",
+  "subcategory": "sladké nátierky",
+  "state": "as_sold",
+  "source": "usda_sr_legacy",
+  "fdcId": 168000,
+  "usdaDescription": "Chocolate-flavored hazelnut spread",
+  "matchQuality": "exact",
+  "matchNote": "",
+  "portions": [
+   {
+    "labelSk": "2 lyžice",
+    "grams": 37,
+    "usdaPortion": "1 serving 2 TBSP"
+   }
+  ],
+  "offSearch": null,
+  "aliasesSk": [
+   "Nutella",
+   "nugátový krém",
+   "orieškový krém",
+   "čokoládová nátierka",
+   "orieškovo-kakaová nátierka"
+  ],
+  "note": ""
+ },
+ {
+  "id": "cokolada-mliecna",
+  "nameSk": "Mliečna čokoláda",
+  "nameEn": "Milk chocolate",
+  "group": "tuky-ochucovadla-sladkosti",
+  "subcategory": "čokoláda a kakao",
+  "state": "as_sold",
+  "source": "usda_sr_legacy",
+  "fdcId": 167587,
+  "usdaDescription": "Candies, milk chocolate",
+  "matchQuality": "exact",
+  "matchNote": "",
+  "portions": [],
+  "offSearch": null,
+  "aliasesSk": [
+   "čokoláda",
+   "Milka",
+   "Orion mliečna",
+   "Figaro mliečna",
+   "čokoláda mliečna"
+  ],
+  "note": ""
+ },
+ {
+  "id": "cokolada-horka-70-85",
+  "nameSk": "Horká čokoláda 70-85 % kakaa",
+  "nameEn": "Dark chocolate, 70-85% cacao",
+  "group": "tuky-ochucovadla-sladkosti",
+  "subcategory": "čokoláda a kakao",
+  "state": "as_sold",
+  "source": "usda_sr_legacy",
+  "fdcId": 170273,
+  "usdaDescription": "Chocolate, dark, 70-85% cacao solids",
+  "matchQuality": "exact",
+  "matchNote": "",
+  "portions": [
+   {
+    "labelSk": "1 tabuľka (101 g)",
+    "grams": 101,
+    "usdaPortion": "1 bar"
+   }
+  ],
+  "offSearch": null,
+  "aliasesSk": [
+   "horká čokoláda",
+   "tmavá čokoláda",
+   "čokoláda 70 %",
+   "čokoláda 85 %",
+   "Lindt Excellence"
+  ],
+  "note": ""
+ },
+ {
+  "id": "cokolada-horka-45-59",
+  "nameSk": "Horká čokoláda 45-59 % kakaa",
+  "nameEn": "Dark chocolate, 45-59% cacao",
+  "group": "tuky-ochucovadla-sladkosti",
+  "subcategory": "čokoláda a kakao",
+  "state": "as_sold",
+  "source": "usda_sr_legacy",
+  "fdcId": 170271,
+  "usdaDescription": "Chocolate, dark, 45- 59% cacao solids",
+  "matchQuality": "exact",
+  "matchNote": "",
+  "portions": [],
+  "offSearch": null,
+  "aliasesSk": [
+   "horká čokoláda",
+   "čokoláda na varenie",
+   "tmavá čokoláda 50 %",
+   "Figaro horká",
+   "Orion horká"
+  ],
+  "note": ""
+ },
+ {
+  "id": "cokolada-biela",
+  "nameSk": "Biela čokoláda",
+  "nameEn": "White chocolate",
+  "group": "tuky-ochucovadla-sladkosti",
+  "subcategory": "čokoláda a kakao",
+  "state": "as_sold",
+  "source": "usda_sr_legacy",
+  "fdcId": 167571,
+  "usdaDescription": "Candies, white chocolate",
+  "matchQuality": "exact",
+  "matchNote": "",
+  "portions": [],
+  "offSearch": null,
+  "aliasesSk": [
+   "čokoláda biela",
+   "Milka biela",
+   "biela čokoláda na varenie"
+  ],
+  "note": ""
+ },
+ {
+  "id": "kakao-prasok-nesladene",
+  "nameSk": "Kakao prášok nesladené",
+  "nameEn": "Cocoa powder, unsweetened",
+  "group": "tuky-ochucovadla-sladkosti",
+  "subcategory": "čokoláda a kakao",
+  "state": "dry",
+  "source": "usda_sr_legacy",
+  "fdcId": 169593,
+  "usdaDescription": "Cocoa, dry powder, unsweetened",
+  "matchQuality": "close",
+  "matchNote": "USDA záznam má 13,7 % tuku; slovenské kakao býva buď so zníženým obsahom tuku, alebo plnotučné holandské. USDA navyše počíta energiu kakaa nižšími faktormi, než uvádzajú etikety v EÚ.",
+  "portions": [
+   {
+    "labelSk": "1 lyžica",
+    "grams": 5.4,
+    "usdaPortion": "1 tbsp"
+   }
+  ],
+  "offSearch": null,
+  "aliasesSk": [
+   "kakao",
+   "holandské kakao",
+   "kakaový prášok",
+   "kakao na pečenie"
+  ],
+  "note": ""
+ },
+ {
+  "id": "snickers",
+  "nameSk": "Snickers (tyčinka s arašidmi a karamelom)",
+  "nameEn": "Snickers bar",
+  "group": "tuky-ochucovadla-sladkosti",
+  "subcategory": "cukrovinky",
+  "state": "as_sold",
+  "source": "usda_sr_legacy",
+  "fdcId": 169589,
+  "usdaDescription": "Candies, MARS SNACKFOOD US, SNICKERS Bar",
+  "matchQuality": "close",
+  "matchNote": "Americká receptúra, európsky Snickers má veľmi podobné hodnoty. Porcie USDA sú americké veľkosti balenia, preto nie sú uvedené; hmotnosť tyčinky pozri na obale.",
+  "portions": [],
+  "offSearch": null,
+  "aliasesSk": [
+   "čokoládová tyčinka",
+   "tyčinka s arašidmi",
+   "Snickers tyčinka"
+  ],
+  "note": ""
+ },
+ {
+  "id": "zele-cukriky",
+  "nameSk": "Želé cukríky (gumové medvedíky)",
+  "nameEn": "Gummy candies (gelatin based)",
+  "group": "tuky-ochucovadla-sladkosti",
+  "subcategory": "cukrovinky",
+  "state": "as_sold",
+  "source": "needs_off",
+  "fdcId": null,
+  "usdaDescription": null,
+  "matchQuality": null,
+  "matchNote": "USDA má len \"gumdrops, starch jelly pieces\" (škrobové želé bez želatíny, takmer bez vody, 396 kcal); želatínové cukríky predávané na Slovensku obsahujú bielkoviny a viac vody, takže majú citeľne menej energie.",
+  "portions": [],
+  "offSearch": {
+   "terms": [
+    "želé cukríky",
+    "gumové medvedíky",
+    "želatínové cukríky"
+   ],
+   "brands": [
+    "Haribo",
+    "JOJO",
+    "Trolli",
+    "Katjes"
+   ]
+  },
+  "aliasesSk": [
+   "gumové cukríky",
+   "medvedíky",
+   "želé",
+   "gumídci",
+   "Haribo"
+  ],
+  "note": ""
+ },
+ {
+  "id": "tvrde-cukriky",
+  "nameSk": "Tvrdé cukríky (drops)",
+  "nameEn": "Hard candies",
+  "group": "tuky-ochucovadla-sladkosti",
+  "subcategory": "cukrovinky",
+  "state": "as_sold",
+  "source": "usda_sr_legacy",
+  "fdcId": 167990,
+  "usdaDescription": "Candies, hard",
+  "matchQuality": "exact",
+  "matchNote": "",
+  "portions": [
+   {
+    "labelSk": "1 ks",
+    "grams": 6,
+    "usdaPortion": "1 piece"
+   },
+   {
+    "labelSk": "1 ks (malý)",
+    "grams": 3,
+    "usdaPortion": "1 piece, small"
+   }
+  ],
+  "offSearch": null,
+  "aliasesSk": [
+   "cukríky",
+   "drops",
+   "kyslé cukríky",
+   "mentolové cukríky",
+   "Bonpari"
+  ],
+  "note": ""
+ },
+ {
+  "id": "maslove-susienky",
+  "nameSk": "Maslové sušienky",
+  "nameEn": "Butter cookies",
+  "group": "tuky-ochucovadla-sladkosti",
+  "subcategory": "sušienky a oblátky",
+  "state": "as_sold",
+  "source": "usda_sr_legacy",
+  "fdcId": 174950,
+  "usdaDescription": "Cookies, butter, commercially prepared, enriched",
+  "matchQuality": "close",
+  "matchNote": "Americké maslové sušienky z obohatenej múky; slovenské maslové keksy bývajú o niečo menej tučné, pri konkrétnej značke over etiketu.",
+  "portions": [
+   {
+    "labelSk": "1 ks",
+    "grams": 5,
+    "usdaPortion": "1 cookie"
+   }
+  ],
+  "offSearch": null,
+  "aliasesSk": [
+   "maslové keksy",
+   "keksy",
+   "sušienky",
+   "Leibniz",
+   "Petit Beurre"
+  ],
+  "note": ""
+ },
+ {
+  "id": "susienky-s-kuskami-cokolady",
+  "nameSk": "Sušienky s kúskami čokolády (cookies)",
+  "nameEn": "Chocolate chip cookies",
+  "group": "tuky-ochucovadla-sladkosti",
+  "subcategory": "sušienky a oblátky",
+  "state": "as_sold",
+  "source": "usda_sr_legacy",
+  "fdcId": 172716,
+  "usdaDescription": "Cookies, chocolate chip, commercially prepared, regular, higher fat, enriched",
+  "matchQuality": "close",
+  "matchNote": "Americké chocolate chip cookies z obohatenej múky; európske cookies majú podobné zloženie.",
+  "portions": [
+   {
+    "labelSk": "1 ks (stredný, priemer cca 6 cm)",
+    "grams": 10,
+    "usdaPortion": "1 cookie, medium (2-1/4\" dia)"
+   },
+   {
+    "labelSk": "1 ks (veľký, priemer cca 9-10 cm)",
+    "grams": 40,
+    "usdaPortion": "1 cookie, big (3-1/2\" - 4\" dia) (include Grandma brand)"
+   }
+  ],
+  "offSearch": null,
+  "aliasesSk": [
+   "cookies",
+   "čokoládové sušienky",
+   "chocolate chip cookies",
+   "sušienky s čokoládou"
+  ],
+  "note": ""
+ },
+ {
+  "id": "horalky",
+  "nameSk": "Horalky (oblátka s arašidovou náplňou)",
+  "nameEn": "Horalky peanut wafer",
+  "group": "tuky-ochucovadla-sladkosti",
+  "subcategory": "sušienky a oblátky",
+  "state": "as_sold",
+  "source": "needs_off",
+  "fdcId": null,
+  "usdaDescription": null,
+  "matchQuality": null,
+  "matchNote": "Slovenská špecialita; USDA \"sugar wafers with creme filling\" nemá arašidovú náplň ani kakaovú polevu.",
+  "portions": [],
+  "offSearch": {
+   "terms": [
+    "Horalky",
+    "Horalky arašidové",
+    "oblátka s arašidovou náplňou"
+   ],
+   "brands": [
+    "Sedita"
+   ]
+  },
+  "aliasesSk": [
+   "horalka",
+   "oblátka",
+   "oblátky",
+   "oplátka",
+   "Sedita Horalky"
+  ],
+  "note": ""
+ },
+ {
+  "id": "tatranky",
+  "nameSk": "Tatranky (oblátka s lieskovoorieškovou náplňou)",
+  "nameEn": "Tatranky hazelnut wafer",
+  "group": "tuky-ochucovadla-sladkosti",
+  "subcategory": "sušienky a oblátky",
+  "state": "as_sold",
+  "source": "needs_off",
+  "fdcId": null,
+  "usdaDescription": null,
+  "matchQuality": null,
+  "matchNote": "Česko-slovenská špecialita bez zodpovedajúceho záznamu v USDA.",
+  "portions": [],
+  "offSearch": {
+   "terms": [
+    "Tatranky",
+    "Tatranky lieskovoorieškové",
+    "Tatranky čokoládové"
+   ],
+   "brands": [
+    "Opavia"
+   ]
+  },
+  "aliasesSk": [
+   "tatranka",
+   "oblátka",
+   "oblátky",
+   "Opavia Tatranky"
+  ],
+  "note": ""
+ },
+ {
+  "id": "pernik-domaci",
+  "nameSk": "Perník (koláč, domáci)",
+  "nameEn": "Gingerbread cake, homemade",
+  "group": "tuky-ochucovadla-sladkosti",
+  "subcategory": "koláče a dezerty",
+  "state": "prepared",
+  "source": "usda_sr_legacy",
+  "fdcId": 172702,
+  "usdaDescription": "Cake, gingerbread, prepared from recipe",
+  "matchQuality": "close",
+  "matchNote": "Americký gingerbread s melasou; slovenský perník na plech (s medom, kakaom alebo lekvárom) má podobné zloženie, obsah tuku závisí od receptu. Neplatí pre balené plnené perníky a medovníky.",
+  "portions": [
+   {
+    "labelSk": "1 kus (1/9 štvorcovej formy 20 cm)",
+    "grams": 74,
+    "usdaPortion": "1 piece (1/9 of 8\" square)"
+   }
+  ],
+  "offSearch": null,
+  "aliasesSk": [
+   "perník",
+   "perník na plech",
+   "hrnčekový perník",
+   "medový perník"
+  ],
+  "note": ""
+ },
+ {
+  "id": "babovka",
+  "nameSk": "Bábovka (trený koláč)",
+  "nameEn": "Pound cake (bundt cake)",
+  "group": "tuky-ochucovadla-sladkosti",
+  "subcategory": "koláče a dezerty",
+  "state": "as_sold",
+  "source": "usda_sr_legacy",
+  "fdcId": 174940,
+  "usdaDescription": "Cake, pound, commercially prepared, other than all butter, enriched",
+  "matchQuality": "close",
+  "matchNote": "Americký \"pound cake\" s rastlinným tukom a obohatenou múkou; slovenská bábovka má podobné zloženie, domáce recepty sa líšia množstvom tuku a cukru.",
+  "portions": [
+   {
+    "labelSk": "1 plátok (30 g)",
+    "grams": 30,
+    "usdaPortion": "1 piece (1/10 of 10.6 oz cake)"
+   }
+  ],
+  "offSearch": null,
+  "aliasesSk": [
+   "mramorová bábovka",
+   "trený koláč",
+   "bábovka kakaová",
+   "pound cake"
+  ],
+  "note": ""
+ },
+ {
+  "id": "piskotovy-kolac-korpus",
+  "nameSk": "Piškótový koláč (korpus), domáci",
+  "nameEn": "Sponge cake, homemade",
+  "group": "tuky-ochucovadla-sladkosti",
+  "subcategory": "koláče a dezerty",
+  "state": "prepared",
+  "source": "usda_sr_legacy",
+  "fdcId": 172707,
+  "usdaDescription": "Cake, sponge, prepared from recipe",
+  "matchQuality": "exact",
+  "matchNote": "",
+  "portions": [
+   {
+    "labelSk": "1 kus (1/12 torty s priemerom 25 cm)",
+    "grams": 63,
+    "usdaPortion": "1 piece (1/12 of 10 inch cake)"
+   }
+  ],
+  "offSearch": null,
+  "aliasesSk": [
+   "piškóta",
+   "piškótové cesto",
+   "piškótový korpus",
+   "piškótový plát"
+  ],
+  "note": ""
+ },
+ {
+  "id": "siska-s-dzemom",
+  "nameSk": "Šiška s džemovou náplňou",
+  "nameEn": "Jelly doughnut, yeast-leavened",
+  "group": "tuky-ochucovadla-sladkosti",
+  "subcategory": "koláče a dezerty",
+  "state": "as_sold",
+  "source": "usda_sr_legacy",
+  "fdcId": 172759,
+  "usdaDescription": "Doughnuts, yeast-leavened, with jelly filling",
+  "matchQuality": "close",
+  "matchNote": "Americký \"jelly doughnut\"; slovenské šišky plnené džemom alebo lekvárom majú podobné zloženie, veľkosť a množstvo náplne sa líši.",
+  "portions": [
+   {
+    "labelSk": "1 ks (oválna, cca 9 x 6 cm)",
+    "grams": 85,
+    "usdaPortion": "1 doughnut oval (3-1/2\" x 2-1/2\")"
+   }
+  ],
+  "offSearch": null,
+  "aliasesSk": [
+   "šiška",
+   "šišky",
+   "kobliha",
+   "fašiangová šiška",
+   "šiška s lekvárom",
+   "donut s náplňou"
+  ],
+  "note": ""
+ },
+ {
+  "id": "jablkova-strudla",
+  "nameSk": "Jablková štrúdľa",
+  "nameEn": "Apple strudel",
+  "group": "tuky-ochucovadla-sladkosti",
+  "subcategory": "koláče a dezerty",
+  "state": "as_sold",
+  "source": "usda_sr_legacy",
+  "fdcId": 175032,
+  "usdaDescription": "Strudel, apple",
+  "matchQuality": "close",
+  "matchNote": "Obsah tuku závisí od cesta (lístkové je tučnejšie než ťahané) a pomeru jabĺk.",
+  "portions": [
+   {
+    "labelSk": "1 kus",
+    "grams": 71,
+    "usdaPortion": "1 piece"
+   }
+  ],
+  "offSearch": null,
+  "aliasesSk": [
+   "štrúdľa",
+   "štrúdla",
+   "závin",
+   "jablkový závin"
+  ],
+  "note": ""
+ },
+ {
+  "id": "palacinky",
+  "nameSk": "Palacinky (tenké, bez plnky)",
+  "nameEn": "Crepes, plain",
+  "group": "tuky-ochucovadla-sladkosti",
+  "subcategory": "koláče a dezerty",
+  "state": "prepared",
+  "source": "needs_off",
+  "fdcId": null,
+  "usdaDescription": null,
+  "matchQuality": null,
+  "matchNote": "USDA SR Legacy nemá tenké palacinky (crepes); americké \"pancakes\" zodpovedajú lievancom. Pri domácich palacinkách je presnejšie zadať jednotlivé suroviny (múka, mlieko, vajcia, olej).",
+  "portions": [],
+  "offSearch": {
+   "terms": [
+    "palacinky",
+    "palacinky hotové",
+    "palacinky chladené"
+   ],
+   "brands": [
+    "Chef Select",
+    "Tesco",
+    "Nowaco"
+   ]
+  },
+  "aliasesSk": [
+   "palacinka",
+   "crepes",
+   "tenké palacinky",
+   "francúzske palacinky"
+  ],
+  "note": ""
+ },
+ {
+  "id": "lievance",
+  "nameSk": "Lievance (americké pancakes), domáce",
+  "nameEn": "Pancakes, plain, homemade",
+  "group": "tuky-ochucovadla-sladkosti",
+  "subcategory": "koláče a dezerty",
+  "state": "prepared",
+  "source": "usda_sr_legacy",
+  "fdcId": 175009,
+  "usdaDescription": "Pancakes, plain, prepared from recipe",
+  "matchQuality": "close",
+  "matchNote": "Americké pancakes s kypriacim práškom; slovenské kysnuté lievance majú podobné zloženie.",
+  "portions": [
+   {
+    "labelSk": "1 ks (priemer 10 cm)",
+    "grams": 38,
+    "usdaPortion": "1 pancake (4\" dia)"
+   },
+   {
+    "labelSk": "1 ks (priemer 15 cm)",
+    "grams": 77,
+    "usdaPortion": "1 pancake (6\" dia)"
+   }
+  ],
+  "offSearch": null,
+  "aliasesSk": [
+   "lievanec",
+   "livance",
+   "pancakes",
+   "americké palacinky",
+   "lievančeky"
+  ],
+  "note": ""
+ },
+ {
+  "id": "zmrzlina-vanilkova",
+  "nameSk": "Zmrzlina vanilková (smotanová)",
+  "nameEn": "Ice cream, vanilla",
+  "group": "tuky-ochucovadla-sladkosti",
+  "subcategory": "zmrzlina",
+  "state": "as_sold",
+  "source": "usda_sr_legacy",
+  "fdcId": 167575,
+  "usdaDescription": "Ice creams, vanilla",
+  "matchQuality": "close",
+  "matchNote": "Americká smotanová zmrzlina s 11 % mliečneho tuku; lacnejšie zmrzliny s rastlinným tukom mávajú menej tuku a energie. Hodnoty sú na 100 g, nie na 100 ml.",
+  "portions": [
+   {
+    "labelSk": "1/2 šálky (US cup, 120 ml)",
+    "grams": 66,
+    "usdaPortion": "1 serving 1/2 cup"
+   }
+  ],
+  "offSearch": null,
+  "aliasesSk": [
+   "zmrzlina",
+   "vanilková zmrzlina",
+   "smotanová zmrzlina",
+   "kopček zmrzliny"
+  ],
+  "note": ""
+ },
+ {
+  "id": "zemiakove-lupienky-solene",
+  "nameSk": "Zemiakové lupienky solené",
+  "nameEn": "Potato chips, plain, salted",
+  "group": "tuky-ochucovadla-sladkosti",
+  "subcategory": "slané snacky",
+  "state": "as_sold",
+  "source": "usda_sr_legacy",
+  "fdcId": 169677,
+  "usdaDescription": "Snacks, potato chips, plain, salted",
+  "matchQuality": "exact",
+  "matchNote": "",
+  "portions": [
+   {
+    "labelSk": "22 lupienkov",
+    "grams": 28,
+    "usdaPortion": "22 chips"
+   }
+  ],
+  "offSearch": null,
+  "aliasesSk": [
+   "čipsy",
+   "chipsy",
+   "lupienky",
+   "zemiakové čipsy",
+   "Slovakia Chips",
+   "Lay's"
+  ],
+  "note": ""
+ },
+ {
+  "id": "slane-tycinky-pracliky",
+  "nameSk": "Slané tyčinky a praclíky",
+  "nameEn": "Pretzels, hard, plain, salted",
+  "group": "tuky-ochucovadla-sladkosti",
+  "subcategory": "slané snacky",
+  "state": "as_sold",
+  "source": "usda_sr_legacy",
+  "fdcId": 167555,
+  "usdaDescription": "Snacks, pretzels, hard, plain, salted",
+  "matchQuality": "exact",
+  "matchNote": "",
+  "portions": [],
+  "offSearch": null,
+  "aliasesSk": [
+   "soletky",
+   "tyčinky",
+   "praclíky",
+   "slané tyčinky",
+   "slané pečivo"
+  ],
+  "note": ""
+ },
+ {
+  "id": "popcorn-soleny-pukany-na-oleji",
+  "nameSk": "Popcorn solený (pukaný na oleji)",
+  "nameEn": "Popcorn, oil-popped, salted",
+  "group": "tuky-ochucovadla-sladkosti",
+  "subcategory": "slané snacky",
+  "state": "prepared",
+  "source": "usda_sr_legacy",
+  "fdcId": 170247,
+  "usdaDescription": "Snacks, popcorn, oil-popped, white popcorn, salt added",
+  "matchQuality": "exact",
+  "matchNote": "",
+  "portions": [
+   {
+    "labelSk": "1 šálka (US cup, 240 ml)",
+    "grams": 11,
+    "usdaPortion": "1 cup"
+   }
+  ],
+  "offSearch": null,
+  "aliasesSk": [
+   "pukance",
+   "pukaná kukurica",
+   "popkorn",
+   "popcorn"
+  ],
+  "note": ""
+ },
+ {
+  "id": "tortillove-lupienky-solene",
+  "nameSk": "Tortillové lupienky (nachos), solené",
+  "nameEn": "Tortilla chips, plain, salted",
+  "group": "tuky-ochucovadla-sladkosti",
+  "subcategory": "slané snacky",
+  "state": "as_sold",
+  "source": "usda_sr_legacy",
+  "fdcId": 167558,
+  "usdaDescription": "Snacks, tortilla chips, plain, white corn, salted",
+  "matchQuality": "exact",
+  "matchNote": "",
+  "portions": [],
+  "offSearch": null,
+  "aliasesSk": [
+   "nachos",
+   "načos",
+   "tortilla chips",
+   "kukuričné lupienky"
+  ],
+  "note": ""
+ },
+ {
+  "id": "arasidove-chrumky",
+  "nameSk": "Arašidové chrumky",
+  "nameEn": "Peanut puffs (corn snack with peanuts)",
+  "group": "tuky-ochucovadla-sladkosti",
+  "subcategory": "slané snacky",
+  "state": "as_sold",
+  "source": "needs_off",
+  "fdcId": null,
+  "usdaDescription": null,
+  "matchQuality": null,
+  "matchNote": "USDA má len syrové kukuričné chrumky (cheese puffs), nie arašidové.",
+  "portions": [],
+  "offSearch": {
+   "terms": [
+    "arašidové chrumky",
+    "chrumky arašidové",
+    "kukuričné chrumky s arašidmi"
+   ],
+   "brands": [
+    "Slovakia",
+    "Lorenz Curly",
+    "Crusti Croc",
+    "Golden Snack"
+   ]
+  },
+  "aliasesSk": [
+   "chrumky",
+   "křupky",
+   "kukuričné chrumky",
+   "Curly"
+  ],
+  "note": ""
+ },
+ {
+  "id": "krekry-slane",
+  "nameSk": "Krekry slané",
+  "nameEn": "Snack crackers, regular",
+  "group": "tuky-ochucovadla-sladkosti",
+  "subcategory": "slané snacky",
+  "state": "as_sold",
+  "source": "usda_sr_legacy",
+  "fdcId": 174982,
+  "usdaDescription": "Crackers, standard snack-type, regular",
+  "matchQuality": "close",
+  "matchNote": "USDA záznam je maslový kreker amerického typu (26 g tuku na 100 g); slovenské krekry (napr. TUC) bývajú menej tučné.",
+  "portions": [
+   {
+    "labelSk": "1 ks (okrúhly)",
+    "grams": 3.2,
+    "usdaPortion": "1 cracker, round"
+   },
+   {
+    "labelSk": "1 ks (obdĺžnikový)",
+    "grams": 4,
+    "usdaPortion": "1 cracker, rectangular"
+   }
+  ],
+  "offSearch": null,
+  "aliasesSk": [
+   "krekry",
+   "krekery",
+   "TUC",
+   "slané krekry"
+  ],
+  "note": ""
+ },
+ {
+  "id": "musli-tycinka",
+  "nameSk": "Müsli tyčinka (bez polevy)",
+  "nameEn": "Granola bar, soft, uncoated, plain",
+  "group": "tuky-ochucovadla-sladkosti",
+  "subcategory": "cereálne tyčinky",
+  "state": "as_sold",
+  "source": "usda_sr_legacy",
+  "fdcId": 167954,
+  "usdaDescription": "Snacks, granola bars, soft, uncoated, plain",
+  "matchQuality": "close",
+  "matchNote": "Americká mäkká granola tyčinka; slovenské müsli tyčinky (Corny, Emco, Fit) sa zložením líšia podľa druhu, pri konkrétnej značke over etiketu.",
+  "portions": [
+   {
+    "labelSk": "1 tyčinka (28 g)",
+    "grams": 28,
+    "usdaPortion": "1 bar (1 oz)"
+   }
+  ],
+  "offSearch": null,
+  "aliasesSk": [
+   "musli tyčinka",
+   "cereálna tyčinka",
+   "ovsená tyčinka",
+   "granola tyčinka",
+   "Corny"
+  ],
+  "note": ""
+ }
+]

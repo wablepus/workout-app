@@ -1,0 +1,1243 @@
+[
+ {
+  "id": "voda-pitna",
+  "nameSk": "Voda pitná (z vodovodu)",
+  "nameEn": "Drinking water, tap",
+  "group": "napoje-doplnky",
+  "subcategory": "voda a minerálky",
+  "state": "as_sold",
+  "source": "usda_sr_legacy",
+  "fdcId": 173647,
+  "usdaDescription": "Beverages, water, tap, drinking",
+  "matchQuality": "exact",
+  "matchNote": "",
+  "portions": [
+   {
+    "labelSk": "1 pohár (8 fl oz, cca 240 ml)",
+    "grams": 237,
+    "usdaPortion": "1 serving 8 fl oz"
+   },
+   {
+    "labelSk": "1 liter",
+    "grams": 1000,
+    "usdaPortion": "1 liter"
+   }
+  ],
+  "offSearch": null,
+  "aliasesSk": [
+   "voda",
+   "voda z vodovodu",
+   "čistá voda",
+   "neperlivá voda",
+   "stolová voda"
+  ],
+  "note": ""
+ },
+ {
+  "id": "mineralna-voda-perliva-neochutena",
+  "nameSk": "Minerálna voda perlivá, neochutená",
+  "nameEn": "Sparkling mineral water, unflavoured",
+  "group": "napoje-doplnky",
+  "subcategory": "voda a minerálky",
+  "state": "as_sold",
+  "source": "usda_sr_legacy",
+  "fdcId": 174827,
+  "usdaDescription": "Beverages, GEROLSTEINER BRUNNEN GmbH & Co. KG,Gerolsteiner naturally sparkling mineral water,",
+  "matchQuality": "close",
+  "matchNote": "Záznam USDA je pre nemeckú minerálku Gerolsteiner; obsah minerálov (vápnik, horčík, sodík) sa pri slovenských minerálkach líši podľa značky.",
+  "portions": [
+   {
+    "labelSk": "1 pohár (8 fl oz, cca 240 ml)",
+    "grams": 240,
+    "usdaPortion": "8 fl oz"
+   }
+  ],
+  "offSearch": null,
+  "aliasesSk": [
+   "minerálka",
+   "minerálna voda",
+   "perlivá voda",
+   "sýtená minerálna voda",
+   "jemne perlivá voda"
+  ],
+  "note": ""
+ },
+ {
+  "id": "mineralna-voda-ochutena",
+  "nameSk": "Minerálna voda ochutená",
+  "nameEn": "Flavoured mineral water",
+  "group": "napoje-doplnky",
+  "subcategory": "voda a minerálky",
+  "state": "as_sold",
+  "source": "needs_off",
+  "fdcId": null,
+  "usdaDescription": null,
+  "matchQuality": null,
+  "matchNote": "V USDA nie je zodpovedajúci záznam; obsah cukru alebo sladidiel sa líši podľa značky a príchute.",
+  "portions": [],
+  "offSearch": {
+   "terms": [
+    "ochutená minerálna voda",
+    "minerálka citrón",
+    "ochutená voda",
+    "minerálna voda s príchuťou"
+   ],
+   "brands": [
+    "Rajec",
+    "Budiš",
+    "Mattoni",
+    "Mitická",
+    "Baldovská",
+    "Magnesia",
+    "Lucka",
+    "Fatra"
+   ]
+  },
+  "aliasesSk": [
+   "ochutená minerálka",
+   "ochutená voda",
+   "minerálka s príchuťou",
+   "minerálka citrón",
+   "minerálka pomaranč"
+  ],
+  "note": ""
+ },
+ {
+  "id": "kava-cierna-filtrovana",
+  "nameSk": "Káva čierna, bez cukru a mlieka",
+  "nameEn": "Coffee, brewed, black",
+  "group": "napoje-doplnky",
+  "subcategory": "káva a čaj",
+  "state": "prepared",
+  "source": "usda_sr_legacy",
+  "fdcId": 171890,
+  "usdaDescription": "Beverages, coffee, brewed, prepared with tap water",
+  "matchQuality": "exact",
+  "matchNote": "",
+  "portions": [
+   {
+    "labelSk": "1 šálka (6 fl oz, cca 180 ml)",
+    "grams": 178,
+    "usdaPortion": "6 fl oz"
+   },
+   {
+    "labelSk": "1 šálka (US cup, 240 ml)",
+    "grams": 237,
+    "usdaPortion": "1 cup (8 fl oz)"
+   }
+  ],
+  "offSearch": null,
+  "aliasesSk": [
+   "čierna káva",
+   "filtrovaná káva",
+   "prekvapkávaná káva",
+   "zalievaná káva",
+   "turecká káva",
+   "americano"
+  ],
+  "note": ""
+ },
+ {
+  "id": "kava-espresso",
+  "nameSk": "Káva espresso, bez cukru",
+  "nameEn": "Espresso coffee",
+  "group": "napoje-doplnky",
+  "subcategory": "káva a čaj",
+  "state": "prepared",
+  "source": "usda_sr_legacy",
+  "fdcId": 171891,
+  "usdaDescription": "Beverages, coffee, brewed, espresso, restaurant-prepared",
+  "matchQuality": "exact",
+  "matchNote": "",
+  "portions": [
+   {
+    "labelSk": "1 espresso (1 fl oz, cca 30 ml)",
+    "grams": 29.6,
+    "usdaPortion": "1 fl oz"
+   }
+  ],
+  "offSearch": null,
+  "aliasesSk": [
+   "espresso",
+   "presso",
+   "ristretto",
+   "lungo",
+   "káva z kávovaru"
+  ],
+  "note": ""
+ },
+ {
+  "id": "kava-instantna-prasok",
+  "nameSk": "Káva instantná, prášok",
+  "nameEn": "Instant coffee, powder",
+  "group": "napoje-doplnky",
+  "subcategory": "káva a čaj",
+  "state": "dry",
+  "source": "usda_sr_legacy",
+  "fdcId": 171893,
+  "usdaDescription": "Beverages, coffee, instant, regular, powder",
+  "matchQuality": "exact",
+  "matchNote": "",
+  "portions": [
+   {
+    "labelSk": "1 lyžička",
+    "grams": 1,
+    "usdaPortion": "1 tsp"
+   },
+   {
+    "labelSk": "1 vrecko",
+    "grams": 2,
+    "usdaPortion": "1 packet"
+   }
+  ],
+  "offSearch": null,
+  "aliasesSk": [
+   "instantná káva",
+   "rozpustná káva",
+   "neska",
+   "granulovaná káva"
+  ],
+  "note": ""
+ },
+ {
+  "id": "caj-cierny-nesladeny",
+  "nameSk": "Čaj čierny, nesladený (nálev)",
+  "nameEn": "Black tea, brewed, unsweetened",
+  "group": "napoje-doplnky",
+  "subcategory": "káva a čaj",
+  "state": "prepared",
+  "source": "usda_sr_legacy",
+  "fdcId": 173227,
+  "usdaDescription": "Beverages, tea, black, brewed, prepared with tap water",
+  "matchQuality": "exact",
+  "matchNote": "",
+  "portions": [
+   {
+    "labelSk": "1 šálka (6 fl oz, cca 180 ml)",
+    "grams": 178,
+    "usdaPortion": "6 fl oz"
+   },
+   {
+    "labelSk": "1 šálka (US cup, 240 ml)",
+    "grams": 237,
+    "usdaPortion": "1 cup (8 fl oz)"
+   }
+  ],
+  "offSearch": null,
+  "aliasesSk": [
+   "čierny čaj",
+   "čaj bez cukru",
+   "earl grey",
+   "ruský čaj"
+  ],
+  "note": ""
+ },
+ {
+  "id": "caj-zeleny-nesladeny",
+  "nameSk": "Čaj zelený, nesladený (nálev)",
+  "nameEn": "Green tea, brewed, unsweetened",
+  "group": "napoje-doplnky",
+  "subcategory": "káva a čaj",
+  "state": "prepared",
+  "source": "usda_sr_legacy",
+  "fdcId": 171917,
+  "usdaDescription": "Beverages, tea, green, brewed, regular",
+  "matchQuality": "exact",
+  "matchNote": "",
+  "portions": [
+   {
+    "labelSk": "1 šálka (US cup, 240 ml)",
+    "grams": 245,
+    "usdaPortion": "1 cup"
+   }
+  ],
+  "offSearch": null,
+  "aliasesSk": [
+   "zelený čaj",
+   "zelený čaj bez cukru",
+   "sencha"
+  ],
+  "note": ""
+ },
+ {
+  "id": "caj-bylinkovy-nesladeny",
+  "nameSk": "Čaj bylinkový, nesladený (nálev)",
+  "nameEn": "Herbal tea, brewed, unsweetened",
+  "group": "napoje-doplnky",
+  "subcategory": "káva a čaj",
+  "state": "prepared",
+  "source": "usda_sr_legacy",
+  "fdcId": 173232,
+  "usdaDescription": "Beverages, tea, herb, other than chamomile, brewed",
+  "matchQuality": "exact",
+  "matchNote": "",
+  "portions": [
+   {
+    "labelSk": "1 šálka (6 fl oz, cca 180 ml)",
+    "grams": 178,
+    "usdaPortion": "6 fl oz"
+   },
+   {
+    "labelSk": "1 šálka (US cup, 240 ml)",
+    "grams": 237,
+    "usdaPortion": "1 cup (8 fl oz)"
+   }
+  ],
+  "offSearch": null,
+  "aliasesSk": [
+   "bylinkový čaj",
+   "mätový čaj",
+   "ovocný čaj",
+   "šípkový čaj",
+   "medovkový čaj"
+  ],
+  "note": ""
+ },
+ {
+  "id": "ladovy-caj-sladeny",
+  "nameSk": "Ľadový čaj sladený",
+  "nameEn": "Iced tea, sweetened, ready to drink",
+  "group": "napoje-doplnky",
+  "subcategory": "sladené nápoje",
+  "state": "as_sold",
+  "source": "needs_off",
+  "fdcId": null,
+  "usdaDescription": null,
+  "matchQuality": null,
+  "matchNote": "USDA má len americké ľadové čaje (35-45 kcal a 9-11 g sacharidov na 100 g); značky bežne predávané na Slovensku majú spravidla menej cukru, preto je potrebný údaj z etikety.",
+  "portions": [],
+  "offSearch": {
+   "terms": [
+    "ľadový čaj",
+    "ice tea citrón",
+    "ice tea broskyňa",
+    "ledový čaj"
+   ],
+   "brands": [
+    "Nestea",
+    "Lipton",
+    "FuzeTea",
+    "Rauch",
+    "Pfanner",
+    "San Benedetto"
+   ]
+  },
+  "aliasesSk": [
+   "ice tea",
+   "ľadový čaj citrón",
+   "ľadový čaj broskyňa",
+   "studený čaj"
+  ],
+  "note": ""
+ },
+ {
+  "id": "cola-s-cukrom",
+  "nameSk": "Cola (kolový nápoj s cukrom)",
+  "nameEn": "Cola, regular",
+  "group": "napoje-doplnky",
+  "subcategory": "sladené nápoje",
+  "state": "as_sold",
+  "source": "usda_sr_legacy",
+  "fdcId": 174852,
+  "usdaDescription": "Beverages, carbonated, cola, regular",
+  "matchQuality": "exact",
+  "matchNote": "",
+  "portions": [
+   {
+    "labelSk": "1 plechovka (12 fl oz, 355 ml)",
+    "grams": 370,
+    "usdaPortion": "1 can or bottle (12 fl oz)"
+   },
+   {
+    "labelSk": "1 fľaša (16 fl oz, 473 ml)",
+    "grams": 492,
+    "usdaPortion": "1 can or bottle (16 fl oz)"
+   }
+  ],
+  "offSearch": null,
+  "aliasesSk": [
+   "kola",
+   "Coca-Cola",
+   "Pepsi",
+   "kolový nápoj",
+   "kokakola"
+  ],
+  "note": ""
+ },
+ {
+  "id": "cola-bez-cukru",
+  "nameSk": "Cola bez cukru (zero, light)",
+  "nameEn": "Cola, sugar free, with aspartame",
+  "group": "napoje-doplnky",
+  "subcategory": "sladené nápoje",
+  "state": "as_sold",
+  "source": "usda_sr_legacy",
+  "fdcId": 175099,
+  "usdaDescription": "Beverages, carbonated, low calorie, cola or pepper-type, with aspartame, contains caffeine",
+  "matchQuality": "exact",
+  "matchNote": "",
+  "portions": [
+   {
+    "labelSk": "1 plechovka (12 fl oz, 355 ml)",
+    "grams": 355,
+    "usdaPortion": "1 can can 12 fl oz"
+   },
+   {
+    "labelSk": "1 fľaša (16 fl oz, 473 ml)",
+    "grams": 473,
+    "usdaPortion": "1 bottle bottle 16 fl oz"
+   }
+  ],
+  "offSearch": null,
+  "aliasesSk": [
+   "kola zero",
+   "Coca-Cola Zero",
+   "Pepsi Max",
+   "cola light",
+   "diétna kola",
+   "kola bez cukru"
+  ],
+  "note": ""
+ },
+ {
+  "id": "kofola-original",
+  "nameSk": "Kofola originál",
+  "nameEn": "Kofola original (Czechoslovak cola-type soft drink)",
+  "group": "napoje-doplnky",
+  "subcategory": "sladené nápoje",
+  "state": "as_sold",
+  "source": "needs_off",
+  "fdcId": null,
+  "usdaDescription": null,
+  "matchQuality": null,
+  "matchNote": "Slovenská a česká značka s vlastnou receptúrou a nižším obsahom cukru než cola; v USDA nie je.",
+  "portions": [],
+  "offSearch": {
+   "terms": [
+    "Kofola originál",
+    "Kofola original"
+   ],
+   "brands": [
+    "Kofola"
+   ]
+  },
+  "aliasesSk": [
+   "kofola",
+   "čapovaná kofola",
+   "Kofola original"
+  ],
+  "note": ""
+ },
+ {
+  "id": "vinea-biela",
+  "nameSk": "Vinea biela",
+  "nameEn": "Vinea white (Slovak grape soft drink)",
+  "group": "napoje-doplnky",
+  "subcategory": "sladené nápoje",
+  "state": "as_sold",
+  "source": "needs_off",
+  "fdcId": null,
+  "usdaDescription": null,
+  "matchQuality": null,
+  "matchNote": "Slovenská hroznová limonáda; v USDA nie je.",
+  "portions": [],
+  "offSearch": {
+   "terms": [
+    "Vinea biela",
+    "Vinea"
+   ],
+   "brands": [
+    "Vinea"
+   ]
+  },
+  "aliasesSk": [
+   "vinea",
+   "Vinea červená",
+   "hroznová limonáda"
+  ],
+  "note": ""
+ },
+ {
+  "id": "energeticky-napoj-s-cukrom",
+  "nameSk": "Energetický nápoj s cukrom (typ Red Bull)",
+  "nameEn": "Energy drink, regular (Red Bull)",
+  "group": "napoje-doplnky",
+  "subcategory": "energetické a športové nápoje",
+  "state": "as_sold",
+  "source": "usda_sr_legacy",
+  "fdcId": 173210,
+  "usdaDescription": "Beverages, Energy drink, RED BULL",
+  "matchQuality": "close",
+  "matchNote": "Záznam USDA je pre Red Bull; iné značky (Hell, Monster, Tiger, Semtex) majú mierne odlišný obsah cukru a kofeínu.",
+  "portions": [
+   {
+    "labelSk": "1 plechovka (250 ml)",
+    "grams": 258,
+    "usdaPortion": "1 can 8.4 fl oz"
+   },
+   {
+    "labelSk": "1 plechovka (355 ml)",
+    "grams": 369,
+    "usdaPortion": "1 serving 12 fl oz"
+   },
+   {
+    "labelSk": "1 plechovka (473 ml)",
+    "grams": 492,
+    "usdaPortion": "1 serving 16 fl oz"
+   }
+  ],
+  "offSearch": null,
+  "aliasesSk": [
+   "energeťák",
+   "energy drink",
+   "Red Bull",
+   "energetický nápoj"
+  ],
+  "note": ""
+ },
+ {
+  "id": "energeticky-napoj-bez-cukru",
+  "nameSk": "Energetický nápoj bez cukru (typ Red Bull Sugarfree)",
+  "nameEn": "Energy drink, sugar free (Red Bull)",
+  "group": "napoje-doplnky",
+  "subcategory": "energetické a športové nápoje",
+  "state": "as_sold",
+  "source": "usda_sr_legacy",
+  "fdcId": 171870,
+  "usdaDescription": "Beverages, Energy drink, RED BULL, sugar free, with added caffeine, niacin, pantothenic acid, vitamins B6 and B12",
+  "matchQuality": "close",
+  "matchNote": "Záznam USDA je pre Red Bull Sugarfree; iné značky bez cukru sa mierne líšia.",
+  "portions": [
+   {
+    "labelSk": "1 plechovka (250 ml)",
+    "grams": 250,
+    "usdaPortion": "1 serving 8.3 fl oz can"
+   }
+  ],
+  "offSearch": null,
+  "aliasesSk": [
+   "energeťák bez cukru",
+   "energy drink zero",
+   "Red Bull Sugarfree",
+   "energetický nápoj zero"
+  ],
+  "note": ""
+ },
+ {
+  "id": "izotonicky-napoj",
+  "nameSk": "Izotonický nápoj (typ Gatorade)",
+  "nameEn": "Isotonic sports drink (Gatorade)",
+  "group": "napoje-doplnky",
+  "subcategory": "energetické a športové nápoje",
+  "state": "as_sold",
+  "source": "usda_sr_legacy",
+  "fdcId": 173660,
+  "usdaDescription": "Beverages, PEPSICO QUAKER, Gatorade, G performance O 2, ready-to-drink.",
+  "matchQuality": "close",
+  "matchNote": "Záznam USDA je pre americký Gatorade; obsah cukru sa pri iných značkách (Powerade, Isostar) aj pri európskych verziách líši, over etiketu.",
+  "portions": [
+   {
+    "labelSk": "1 pohár (8 fl oz, cca 240 ml)",
+    "grams": 244,
+    "usdaPortion": "8 fl oz"
+   }
+  ],
+  "offSearch": null,
+  "aliasesSk": [
+   "iontový nápoj",
+   "ionťák",
+   "športový nápoj",
+   "Gatorade",
+   "izotonický nápoj"
+  ],
+  "note": ""
+ },
+ {
+  "id": "kakaovy-napoj-instantny-prasok",
+  "nameSk": "Kakaový nápoj instantný, prášok (typ Granko, Nesquik)",
+  "nameEn": "Chocolate-flavor beverage mix for milk, powder",
+  "group": "napoje-doplnky",
+  "subcategory": "kakaové nápoje",
+  "state": "dry",
+  "source": "usda_sr_legacy",
+  "fdcId": 174159,
+  "usdaDescription": "Beverages, chocolate-flavor beverage mix for milk, powder, with added nutrients",
+  "matchQuality": "close",
+  "matchNote": "Americká instantná kakaová zmes do mlieka s pridanými vitamínmi a minerálmi; Granko a iné značky na Slovensku majú mierne odlišný obsah cukru a iné obohatenie.",
+  "portions": [
+   {
+    "labelSk": "1 porcia",
+    "grams": 22,
+    "usdaPortion": "1 serving"
+   }
+  ],
+  "offSearch": null,
+  "aliasesSk": [
+   "Granko",
+   "Nesquik",
+   "instantné kakao",
+   "kakao prášok sladené",
+   "kakaový prášok do mlieka"
+  ],
+  "note": ""
+ },
+ {
+  "id": "kakaovy-napoj-s-plnotucnym-mliekom",
+  "nameSk": "Kakaový nápoj z instantného prášku, pripravený s plnotučným mliekom",
+  "nameEn": "Chocolate-flavor beverage mix, prepared with whole milk",
+  "group": "napoje-doplnky",
+  "subcategory": "kakaové nápoje",
+  "state": "prepared",
+  "source": "usda_sr_legacy",
+  "fdcId": 174160,
+  "usdaDescription": "Beverages, chocolate-flavor beverage mix for milk, powder, with added nutrients, prepared with whole milk",
+  "matchQuality": "close",
+  "matchNote": "Pripravené z americkej instantnej kakaovej zmesi a plnotučného mlieka; pri inom mlieku, inej značke alebo inom množstve prášku sa hodnoty líšia.",
+  "portions": [
+   {
+    "labelSk": "1 porcia",
+    "grams": 266,
+    "usdaPortion": "1 serving"
+   }
+  ],
+  "offSearch": null,
+  "aliasesSk": [
+   "kakao",
+   "kakao s mliekom",
+   "Granko s mliekom",
+   "Nesquik s mliekom",
+   "kakaový nápoj"
+  ],
+  "note": ""
+ },
+ {
+  "id": "sojovy-napoj-nesladeny",
+  "nameSk": "Sójový nápoj nesladený",
+  "nameEn": "Soy drink, unsweetened",
+  "group": "napoje-doplnky",
+  "subcategory": "rastlinné nápoje",
+  "state": "as_sold",
+  "source": "usda_sr_legacy",
+  "fdcId": 175215,
+  "usdaDescription": "Soymilk (all flavors), unsweetened, with added calcium, vitamins A and D",
+  "matchQuality": "close",
+  "matchNote": "Americký nápoj obohatený o vápnik a vitamíny A a D; nápoje na slovenskom trhu majú iné alebo žiadne obohatenie a mierne odlišný obsah bielkovín.",
+  "portions": [
+   {
+    "labelSk": "1 šálka (US cup, 240 ml)",
+    "grams": 243,
+    "usdaPortion": "1 cup"
+   }
+  ],
+  "offSearch": null,
+  "aliasesSk": [
+   "sójové mlieko",
+   "sójové mlieko nesladené",
+   "sójový drink",
+   "soja nápoj bez cukru"
+  ],
+  "note": ""
+ },
+ {
+  "id": "sojovy-napoj-sladeny",
+  "nameSk": "Sójový nápoj sladený (original)",
+  "nameEn": "Soy drink, sweetened (original)",
+  "group": "napoje-doplnky",
+  "subcategory": "rastlinné nápoje",
+  "state": "as_sold",
+  "source": "usda_sr_legacy",
+  "fdcId": 172456,
+  "usdaDescription": "Soymilk, original and vanilla, with added calcium, vitamins A and D",
+  "matchQuality": "close",
+  "matchNote": "Americký sladený sójový nápoj (original a vanilka) obohatený o vápnik a vitamíny A a D; značky na slovenskom trhu mávajú odlišný obsah cukru a iné obohatenie.",
+  "portions": [
+   {
+    "labelSk": "1 šálka (US cup, 240 ml)",
+    "grams": 243,
+    "usdaPortion": "1 cup"
+   }
+  ],
+  "offSearch": null,
+  "aliasesSk": [
+   "sójové mlieko",
+   "sójové mlieko sladené",
+   "sójový nápoj original",
+   "sójový nápoj vanilka"
+  ],
+  "note": ""
+ },
+ {
+  "id": "ovseny-napoj",
+  "nameSk": "Ovsený nápoj",
+  "nameEn": "Oat drink",
+  "group": "napoje-doplnky",
+  "subcategory": "rastlinné nápoje",
+  "state": "as_sold",
+  "source": "needs_off",
+  "fdcId": null,
+  "usdaDescription": null,
+  "matchQuality": null,
+  "matchNote": "USDA SR Legacy neobsahuje ovsený nápoj.",
+  "portions": [],
+  "offSearch": {
+   "terms": [
+    "ovsený nápoj",
+    "oat drink",
+    "ovesný nápoj",
+    "ovsený nápoj barista"
+   ],
+   "brands": [
+    "Alpro",
+    "Oatly",
+    "Vemondo",
+    "dmBio",
+    "Joya",
+    "K-take it veggie",
+    "Tesco Plant Chef"
+   ]
+  },
+  "aliasesSk": [
+   "ovsené mlieko",
+   "ovsený drink",
+   "oat milk",
+   "ovsený nápoj barista"
+  ],
+  "note": ""
+ },
+ {
+  "id": "mandlovy-napoj-nesladeny",
+  "nameSk": "Mandľový nápoj nesladený",
+  "nameEn": "Almond drink, unsweetened",
+  "group": "napoje-doplnky",
+  "subcategory": "rastlinné nápoje",
+  "state": "as_sold",
+  "source": "usda_sr_legacy",
+  "fdcId": 174832,
+  "usdaDescription": "Beverages, almond milk, unsweetened, shelf stable",
+  "matchQuality": "close",
+  "matchNote": "Americký nesladený mandľový nápoj; podiel mandlí a obohatenie vitamínmi a vápnikom sa líšia podľa značky.",
+  "portions": [
+   {
+    "labelSk": "1 šálka (US cup, 240 ml)",
+    "grams": 262,
+    "usdaPortion": "1 cup"
+   }
+  ],
+  "offSearch": null,
+  "aliasesSk": [
+   "mandľové mlieko",
+   "mandľový drink",
+   "mandľové mlieko nesladené",
+   "almond milk"
+  ],
+  "note": ""
+ },
+ {
+  "id": "pomarancovy-dzus-100",
+  "nameSk": "Pomarančový džús 100 %",
+  "nameEn": "Orange juice, 100 %",
+  "group": "napoje-doplnky",
+  "subcategory": "džúsy a sirupy",
+  "state": "as_sold",
+  "source": "usda_sr_legacy",
+  "fdcId": 169100,
+  "usdaDescription": "Orange juice, chilled, includes from concentrate",
+  "matchQuality": "exact",
+  "matchNote": "",
+  "portions": [
+   {
+    "labelSk": "1 šálka (US cup, 240 ml)",
+    "grams": 249,
+    "usdaPortion": "1 cup"
+   }
+  ],
+  "offSearch": null,
+  "aliasesSk": [
+   "pomarančový džús",
+   "pomarančová šťava",
+   "džús pomaranč",
+   "juice pomaranč"
+  ],
+  "note": ""
+ },
+ {
+  "id": "jablkovy-dzus-100",
+  "nameSk": "Jablkový džús 100 %",
+  "nameEn": "Apple juice, 100 %",
+  "group": "napoje-doplnky",
+  "subcategory": "džúsy a sirupy",
+  "state": "as_sold",
+  "source": "usda_sr_legacy",
+  "fdcId": 173933,
+  "usdaDescription": "Apple juice, canned or bottled, unsweetened, without added ascorbic acid",
+  "matchQuality": "exact",
+  "matchNote": "",
+  "portions": [
+   {
+    "labelSk": "1 šálka (US cup, 240 ml)",
+    "grams": 248,
+    "usdaPortion": "1 cup"
+   },
+   {
+    "labelSk": "1 krabička (8,45 fl oz, 250 ml)",
+    "grams": 262,
+    "usdaPortion": "1 drink box (8.45 fl oz)"
+   }
+  ],
+  "offSearch": null,
+  "aliasesSk": [
+   "jablkový džús",
+   "jablková šťava",
+   "džús jablko",
+   "jablkový mušt"
+  ],
+  "note": ""
+ },
+ {
+  "id": "ovocny-sirup-neriedeny",
+  "nameSk": "Ovocný sirup, neriedený",
+  "nameEn": "Fruit syrup concentrate for dilution, undiluted",
+  "group": "napoje-doplnky",
+  "subcategory": "džúsy a sirupy",
+  "state": "as_sold",
+  "source": "needs_off",
+  "fdcId": null,
+  "usdaDescription": null,
+  "matchQuality": null,
+  "matchNote": "USDA má len všeobecný americký sirup (167957 Syrup, fruit flavored); sirupy na slovenskom trhu sa výrazne líšia obsahom cukru a sladidiel podľa značky.",
+  "portions": [],
+  "offSearch": {
+   "terms": [
+    "ovocný sirup",
+    "sirup malina",
+    "sirup pomaranč",
+    "sirup citrón"
+   ],
+   "brands": [
+    "Jupí",
+    "YO",
+    "Hello",
+    "Zlatá studňa",
+    "Relax",
+    "Fruttamax"
+   ]
+  },
+  "aliasesSk": [
+   "sirup",
+   "malinový sirup",
+   "sirup do vody",
+   "malinovka zo sirupu",
+   "šťava zo sirupu"
+  ],
+  "note": ""
+ },
+ {
+  "id": "pivo-svetle-leziak",
+  "nameSk": "Pivo svetlé (ležiak, cca 5 % alk.)",
+  "nameEn": "Beer, regular, pale lager",
+  "group": "napoje-doplnky",
+  "subcategory": "alkoholické nápoje",
+  "state": "as_sold",
+  "source": "usda_sr_legacy",
+  "fdcId": 168746,
+  "usdaDescription": "Alcoholic beverage, beer, regular, all",
+  "matchQuality": "close",
+  "matchNote": "Americký priemer bežného piva (3,9 g alkoholu na 100 g, cca 5 % obj.) zodpovedá skôr 11-12° ležiaku; výčapné 10° pivo má o niečo menej alkoholu aj energie.",
+  "portions": [
+   {
+    "labelSk": "1 plechovka (americká, cca 355 ml)",
+    "grams": 356,
+    "usdaPortion": "1 can"
+   }
+  ],
+  "offSearch": null,
+  "aliasesSk": [
+   "pivo",
+   "svetlé pivo",
+   "ležiak",
+   "dvanástka",
+   "desiatka",
+   "čapované pivo"
+  ],
+  "note": ""
+ },
+ {
+  "id": "pivo-nealkoholicke",
+  "nameSk": "Pivo nealkoholické",
+  "nameEn": "Non-alcoholic beer",
+  "group": "napoje-doplnky",
+  "subcategory": "alkoholické nápoje",
+  "state": "as_sold",
+  "source": "needs_off",
+  "fdcId": null,
+  "usdaDescription": null,
+  "matchQuality": null,
+  "matchNote": "Záznam USDA 174863 (Malt beverage, includes non-alcoholic beer) má 37 kcal a 8 g cukrov na 100 g, čo zodpovedá skôr sladovému nápoju; nealkoholické pivá na slovenskom trhu majú spravidla výrazne menej, preto nebol použitý.",
+  "portions": [],
+  "offSearch": {
+   "terms": [
+    "nealkoholické pivo",
+    "pivo nealko",
+    "pivo 0,0 %",
+    "nealkoholické pivo svetlé"
+   ],
+   "brands": [
+    "Birell",
+    "Zlatý Bažant",
+    "Heineken",
+    "Krušovice",
+    "Staropramen",
+    "Budweiser Budvar",
+    "Clausthaler"
+   ]
+  },
+  "aliasesSk": [
+   "nealko pivo",
+   "nealko",
+   "pivo 0,0",
+   "Birell",
+   "pivo bez alkoholu"
+  ],
+  "note": ""
+ },
+ {
+  "id": "vino-biele-suche",
+  "nameSk": "Víno biele suché",
+  "nameEn": "White table wine, dry",
+  "group": "napoje-doplnky",
+  "subcategory": "alkoholické nápoje",
+  "state": "as_sold",
+  "source": "usda_sr_legacy",
+  "fdcId": 174837,
+  "usdaDescription": "Alcoholic beverage, wine, table, white",
+  "matchQuality": "exact",
+  "matchNote": "",
+  "portions": [
+   {
+    "labelSk": "1 pohár (5 fl oz, cca 150 ml)",
+    "grams": 147,
+    "usdaPortion": "1 serving (5 fl oz)"
+   }
+  ],
+  "offSearch": null,
+  "aliasesSk": [
+   "biele víno",
+   "víno biele",
+   "veltlín",
+   "rizling",
+   "suché biele víno"
+  ],
+  "note": ""
+ },
+ {
+  "id": "vino-cervene-suche",
+  "nameSk": "Víno červené suché",
+  "nameEn": "Red table wine, dry",
+  "group": "napoje-doplnky",
+  "subcategory": "alkoholické nápoje",
+  "state": "as_sold",
+  "source": "usda_sr_legacy",
+  "fdcId": 173190,
+  "usdaDescription": "Alcoholic beverage, wine, table, red",
+  "matchQuality": "exact",
+  "matchNote": "",
+  "portions": [
+   {
+    "labelSk": "1 pohár (5 fl oz, cca 150 ml)",
+    "grams": 147,
+    "usdaPortion": "1 serving (5 fl oz)"
+   }
+  ],
+  "offSearch": null,
+  "aliasesSk": [
+   "červené víno",
+   "víno červené",
+   "frankovka",
+   "svätovavrinecké",
+   "cabernet"
+  ],
+  "note": ""
+ },
+ {
+  "id": "destilat-40",
+  "nameSk": "Destilát 40 % (vodka, borovička, slivovica, rum, whisky)",
+  "nameEn": "Distilled spirit, 40 % ABV (80 proof)",
+  "group": "napoje-doplnky",
+  "subcategory": "alkoholické nápoje",
+  "state": "as_sold",
+  "source": "usda_sr_legacy",
+  "fdcId": 174815,
+  "usdaDescription": "Alcoholic beverage, distilled, all (gin, rum, vodka, whiskey) 80 proof",
+  "matchQuality": "exact",
+  "matchNote": "",
+  "portions": [
+   {
+    "labelSk": "1 fl oz (cca 30 ml)",
+    "grams": 27.8,
+    "usdaPortion": "1 fl oz"
+   },
+   {
+    "labelSk": "1 odmerka jigger (1,5 fl oz, cca 44 ml)",
+    "grams": 42,
+    "usdaPortion": "1 jigger (1.5 fl oz)"
+   }
+  ],
+  "offSearch": null,
+  "aliasesSk": [
+   "tvrdý alkohol",
+   "pálenka",
+   "vodka",
+   "borovička",
+   "slivovica",
+   "rum",
+   "whisky",
+   "gin",
+   "poldeci",
+   "panák"
+  ],
+  "note": ""
+ },
+ {
+  "id": "srvatkovy-protein-koncentrat-prasok",
+  "nameSk": "Srvátkový proteín - koncentrát (WPC), prášok",
+  "nameEn": "Whey protein powder (concentrate)",
+  "group": "napoje-doplnky",
+  "subcategory": "doplnky výživy",
+  "state": "dry",
+  "source": "usda_sr_legacy",
+  "fdcId": 173180,
+  "usdaDescription": "Beverages, Protein powder whey based",
+  "matchQuality": "close",
+  "matchNote": "Všeobecný záznam USDA pre srvátkový proteínový prášok (cca 78 % bielkovín); produkty WPC 80 na slovenskom trhu mávajú viac tuku a hodnoty sa líšia podľa značky a príchute.",
+  "portions": [
+   {
+    "labelSk": "1/3 šálky (US cup, cca 80 ml)",
+    "grams": 32,
+    "usdaPortion": "0.33 cup"
+   }
+  ],
+  "offSearch": null,
+  "aliasesSk": [
+   "whey",
+   "whey proteín",
+   "srvátkový proteín",
+   "proteín",
+   "proteínový prášok",
+   "WPC 80",
+   "srvátkový koncentrát"
+  ],
+  "note": ""
+ },
+ {
+  "id": "srvatkovy-protein-izolat-prasok",
+  "nameSk": "Srvátkový proteín - izolát (WPI), prášok",
+  "nameEn": "Whey protein isolate powder",
+  "group": "napoje-doplnky",
+  "subcategory": "doplnky výživy",
+  "state": "dry",
+  "source": "needs_off",
+  "fdcId": null,
+  "usdaDescription": null,
+  "matchQuality": null,
+  "matchNote": "Záznam USDA 173177 (Beverages, Whey protein powder isolate) má len 58 % bielkovín a 29 % sacharidov, čo nezodpovedá izolátom na trhu s výrazne vyšším podielom bielkovín, preto nebol použitý.",
+  "portions": [],
+  "offSearch": {
+   "terms": [
+    "srvátkový izolát",
+    "whey isolate",
+    "whey protein isolate",
+    "izolát srvátkovej bielkoviny"
+   ],
+   "brands": [
+    "GymBeam",
+    "Myprotein",
+    "Nutrend",
+    "Extrifit",
+    "BioTech USA",
+    "Optimum Nutrition",
+    "Prom-IN"
+   ]
+  },
+  "aliasesSk": [
+   "WPI",
+   "whey izolát",
+   "izolát",
+   "proteín izolát",
+   "srvátkový izolát"
+  ],
+  "note": ""
+ },
+ {
+  "id": "kazein-micelarny-prasok",
+  "nameSk": "Kazeín micelárny, prášok",
+  "nameEn": "Micellar casein protein powder",
+  "group": "napoje-doplnky",
+  "subcategory": "doplnky výživy",
+  "state": "dry",
+  "source": "needs_off",
+  "fdcId": null,
+  "usdaDescription": null,
+  "matchQuality": null,
+  "matchNote": "USDA SR Legacy neobsahuje kazeínový proteínový prášok.",
+  "portions": [],
+  "offSearch": {
+   "terms": [
+    "micelárny kazeín",
+    "kazeín proteín",
+    "micellar casein",
+    "casein protein"
+   ],
+   "brands": [
+    "GymBeam",
+    "Myprotein",
+    "Nutrend",
+    "Extrifit",
+    "Optimum Nutrition",
+    "BioTech USA"
+   ]
+  },
+  "aliasesSk": [
+   "kazeín",
+   "kazeínový proteín",
+   "nočný proteín",
+   "casein"
+  ],
+  "note": ""
+ },
+ {
+  "id": "gainer-prasok",
+  "nameSk": "Gainer (sacharidovo-proteínový nápoj), prášok",
+  "nameEn": "Mass gainer powder",
+  "group": "napoje-doplnky",
+  "subcategory": "doplnky výživy",
+  "state": "dry",
+  "source": "needs_off",
+  "fdcId": null,
+  "usdaDescription": null,
+  "matchQuality": null,
+  "matchNote": "USDA SR Legacy neobsahuje gainer; pomer sacharidov a bielkovín sa výrazne líši podľa produktu.",
+  "portions": [],
+  "offSearch": {
+   "terms": [
+    "gainer",
+    "mass gainer",
+    "sacharidovo-proteínový nápoj",
+    "weight gainer"
+   ],
+   "brands": [
+    "Nutrend",
+    "GymBeam",
+    "Extrifit",
+    "Kompava",
+    "BioTech USA",
+    "Mutant",
+    "Myprotein"
+   ]
+  },
+  "aliasesSk": [
+   "gainer",
+   "mass gainer",
+   "sacharidovo-bielkovinový nápoj",
+   "nápoj na naberanie hmoty"
+  ],
+  "note": ""
+ },
+ {
+  "id": "kreatin-monohydrat-prasok",
+  "nameSk": "Kreatín monohydrát, prášok",
+  "nameEn": "Creatine monohydrate powder",
+  "group": "napoje-doplnky",
+  "subcategory": "doplnky výživy",
+  "state": "dry",
+  "source": "needs_off",
+  "fdcId": null,
+  "usdaDescription": null,
+  "matchQuality": null,
+  "matchNote": "USDA SR Legacy neobsahuje kreatín.",
+  "portions": [],
+  "offSearch": {
+   "terms": [
+    "kreatín monohydrát",
+    "creatine monohydrate",
+    "kreatin monohydrát",
+    "kreatín prášok"
+   ],
+   "brands": [
+    "GymBeam",
+    "Myprotein",
+    "Nutrend",
+    "Extrifit",
+    "BioTech USA",
+    "Optimum Nutrition"
+   ]
+  },
+  "aliasesSk": [
+   "kreatín",
+   "creatine",
+   "kreatín prášok",
+   "monohydrát"
+  ],
+  "note": ""
+ },
+ {
+  "id": "proteinova-tycinka",
+  "nameSk": "Proteínová tyčinka",
+  "nameEn": "Protein bar",
+  "group": "napoje-doplnky",
+  "subcategory": "doplnky výživy",
+  "state": "as_sold",
+  "source": "needs_off",
+  "fdcId": null,
+  "usdaDescription": null,
+  "matchQuality": null,
+  "matchNote": "USDA má len americké značkové tyčinky (napr. 173158 Formulated Bar, SOUTH BEACH protein bar), ktoré sa na Slovensku nepredávajú; zloženie tyčiniek sa medzi značkami výrazne líši.",
+  "portions": [],
+  "offSearch": {
+   "terms": [
+    "proteínová tyčinka",
+    "protein bar",
+    "proteinová tyčinka",
+    "tyčinka s vysokým obsahom bielkovín"
+   ],
+   "brands": [
+    "Nutrend",
+    "GymBeam",
+    "Barebells",
+    "Corny",
+    "Max Sport",
+    "Snickers Hi Protein",
+    "Crivit"
+   ]
+  },
+  "aliasesSk": [
+   "protein bar",
+   "proteínka",
+   "proteínová tyčinka čokoládová",
+   "tyčinka s bielkovinami"
+  ],
+  "note": ""
+ },
+ {
+  "id": "sojovy-protein-izolat-prasok",
+  "nameSk": "Sójový proteín - izolát, prášok",
+  "nameEn": "Soy protein isolate powder",
+  "group": "napoje-doplnky",
+  "subcategory": "doplnky výživy",
+  "state": "dry",
+  "source": "usda_sr_legacy",
+  "fdcId": 174276,
+  "usdaDescription": "Soy protein isolate",
+  "matchQuality": "exact",
+  "matchNote": "",
+  "portions": [],
+  "offSearch": null,
+  "aliasesSk": [
+   "sójový proteín",
+   "sójový izolát",
+   "vegánsky proteín",
+   "rastlinný proteín",
+   "soy protein isolate"
+  ],
+  "note": ""
+ }
+]

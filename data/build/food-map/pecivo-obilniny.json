@@ -1,0 +1,1886 @@
+[
+ {
+  "id": "chlieb-psenicno-razny-konzumny",
+  "nameSk": "Chlieb pšenično-ražný (konzumný)",
+  "nameEn": "Wheat-rye bread (Slovak everyday loaf)",
+  "group": "pecivo-obilniny",
+  "subcategory": "chlieb",
+  "state": "as_sold",
+  "source": "needs_off",
+  "fdcId": null,
+  "usdaDescription": null,
+  "matchQuality": null,
+  "matchNote": "Slovenský konzumný chlieb nemá v USDA vlastný záznam. Najbližší americký 'Bread, rye' (fdcId 172684) obsahuje pridaný tuk a cukor, preto nebol použitý.",
+  "portions": [],
+  "offSearch": {
+   "terms": [
+    "chlieb konzumný",
+    "chlieb pšenično-ražný",
+    "konzumný chlieb rascový",
+    "chlieb krájaný",
+    "chléb konzumní"
+   ],
+   "brands": [
+    "Penam",
+    "Vamex",
+    "Tesco",
+    "K-Classic",
+    "Billa",
+    "COOP Jednota",
+    "Lidl"
+   ]
+  },
+  "aliasesSk": [
+   "konzumný chlieb",
+   "rascový chlieb",
+   "tmavý chlieb",
+   "pšenično-ražný chlieb",
+   "krájaný chlieb",
+   "chlieb"
+  ],
+  "note": ""
+ },
+ {
+  "id": "chlieb-biely-psenicny",
+  "nameSk": "Chlieb biely pšeničný",
+  "nameEn": "White wheat bread (lean loaf)",
+  "group": "pecivo-obilniny",
+  "subcategory": "chlieb",
+  "state": "as_sold",
+  "source": "usda_sr_legacy",
+  "fdcId": 174913,
+  "usdaDescription": "Bread, Italian",
+  "matchQuality": "close",
+  "matchNote": "Záznam USDA je americký biely chlieb talianskeho typu z obohatenej múky; slovenský biely pšeničný chlieb má podobné zloženie, mierne sa môže líšiť obsah tuku a cukru.",
+  "portions": [
+   {
+    "labelSk": "1 plátok",
+    "grams": 29,
+    "usdaPortion": "1 slice"
+   }
+  ],
+  "offSearch": null,
+  "aliasesSk": [
+   "biely chlieb",
+   "pšeničný chlieb",
+   "veka",
+   "svetlý chlieb"
+  ],
+  "note": ""
+ },
+ {
+  "id": "chlieb-toastovy-biely",
+  "nameSk": "Chlieb toastový biely",
+  "nameEn": "White toast bread (sandwich bread)",
+  "group": "pecivo-obilniny",
+  "subcategory": "chlieb",
+  "state": "as_sold",
+  "source": "usda_sr_legacy",
+  "fdcId": 174924,
+  "usdaDescription": "Bread, white, commercially prepared (includes soft bread crumbs)",
+  "matchQuality": "close",
+  "matchNote": "Záznam USDA je americký krájaný sendvičový chlieb z obohatenej múky (pridané vitamíny skupiny B a železo), mierne sladší; makroživiny zodpovedajú toastovému chlebu.",
+  "portions": [
+   {
+    "labelSk": "1 plátok",
+    "grams": 25,
+    "usdaPortion": "1 slice"
+   },
+   {
+    "labelSk": "1 plátok (veľký)",
+    "grams": 30,
+    "usdaPortion": "1 slice, large"
+   },
+   {
+    "labelSk": "1 plátok (tenký)",
+    "grams": 20,
+    "usdaPortion": "1 slice, thin"
+   }
+  ],
+  "offSearch": null,
+  "aliasesSk": [
+   "toastový chlieb",
+   "toast",
+   "sendvičový chlieb",
+   "biely toast",
+   "sendvič"
+  ],
+  "note": ""
+ },
+ {
+  "id": "chlieb-celozrnny-psenicny",
+  "nameSk": "Chlieb celozrnný pšeničný",
+  "nameEn": "Whole-wheat bread",
+  "group": "pecivo-obilniny",
+  "subcategory": "chlieb",
+  "state": "as_sold",
+  "source": "usda_sr_legacy",
+  "fdcId": 172688,
+  "usdaDescription": "Bread, whole-wheat, commercially prepared",
+  "matchQuality": "close",
+  "matchNote": "Záznam USDA je americký krájaný celozrnný pšeničný chlieb toastového typu (mäkký, mierne prisladený, s vyšším obsahom bielkovín). Slovenské celozrnné chleby bývajú často ražno-pšeničné a hutnejšie, pri konkrétnom výrobku sa riaď etiketou.",
+  "portions": [
+   {
+    "labelSk": "1 plátok",
+    "grams": 32,
+    "usdaPortion": "1 slice"
+   }
+  ],
+  "offSearch": null,
+  "aliasesSk": [
+   "celozrnný chlieb",
+   "celozrnný toastový chlieb",
+   "grahamový chlieb",
+   "tmavý toastový chlieb"
+  ],
+  "note": ""
+ },
+ {
+  "id": "chlieb-razny",
+  "nameSk": "Chlieb ražný",
+  "nameEn": "Rye bread (high rye content)",
+  "group": "pecivo-obilniny",
+  "subcategory": "chlieb",
+  "state": "as_sold",
+  "source": "needs_off",
+  "fdcId": null,
+  "usdaDescription": null,
+  "matchQuality": null,
+  "matchNote": "Americký 'Bread, rye' (fdcId 172684) aj 'Bread, pumpernickel' (fdcId 174918) sú prevažne pšeničné chleby s prímesou ražnej múky a pridaným tukom; slovenský ražný chlieb je prevažne z ražnej múky a má iné zloženie.",
+  "portions": [],
+  "offSearch": {
+   "terms": [
+    "chlieb ražný",
+    "ražný chlieb celozrnný",
+    "ražný chlieb kváskový",
+    "ražný chlieb krájaný",
+    "žitný chléb"
+   ],
+   "brands": [
+    "Penam",
+    "Vamex",
+    "Mestemacher",
+    "Lidl",
+    "K-Classic",
+    "Tesco",
+    "Billa"
+   ]
+  },
+  "aliasesSk": [
+   "ražný chlieb",
+   "kváskový ražný chlieb",
+   "celozrnný ražný chlieb",
+   "žitný chlieb"
+  ],
+  "note": ""
+ },
+ {
+  "id": "chlieb-viaczrnny",
+  "nameSk": "Chlieb viaczrnný",
+  "nameEn": "Multi-grain bread",
+  "group": "pecivo-obilniny",
+  "subcategory": "chlieb",
+  "state": "as_sold",
+  "source": "usda_sr_legacy",
+  "fdcId": 168013,
+  "usdaDescription": "Bread, multi-grain (includes whole-grain)",
+  "matchQuality": "close",
+  "matchNote": "Záznam USDA je americký krájaný viaczrnný chlieb; slovenské viaczrnné a cereálne chleby sa líšia podielom semienok, a teda aj obsahom tuku.",
+  "portions": [
+   {
+    "labelSk": "1 plátok (bežný)",
+    "grams": 26,
+    "usdaPortion": "1 slice regular"
+   },
+   {
+    "labelSk": "1 plátok (veľký)",
+    "grams": 41,
+    "usdaPortion": "1 slice large"
+   }
+  ],
+  "offSearch": null,
+  "aliasesSk": [
+   "viaczrnný chlieb",
+   "cereálny chlieb",
+   "chlieb so semienkami",
+   "semienkový chlieb",
+   "fitness chlieb"
+  ],
+  "note": ""
+ },
+ {
+  "id": "chlieb-proteinovy",
+  "nameSk": "Chlieb proteínový",
+  "nameEn": "High-protein bread",
+  "group": "pecivo-obilniny",
+  "subcategory": "chlieb",
+  "state": "as_sold",
+  "source": "needs_off",
+  "fdcId": null,
+  "usdaDescription": null,
+  "matchQuality": null,
+  "matchNote": "Americký 'Bread, protein (includes gluten)' (fdcId 174917) je bežný pšeničný chlieb s pridaným lepkom a zložením sa podobá obyčajnému chlebu; proteínové chleby na slovenskom trhu majú výrazne viac bielkovín a tuku a oveľa menej sacharidov.",
+  "portions": [],
+  "offSearch": {
+   "terms": [
+    "proteínový chlieb",
+    "chlieb proteínový",
+    "protein chlieb",
+    "chlieb s vysokým obsahom bielkovín",
+    "proteinový chléb"
+   ],
+   "brands": [
+    "Mestemacher",
+    "Penam",
+    "Lidl",
+    "Kaufland",
+    "Tesco"
+   ]
+  },
+  "aliasesSk": [
+   "proteínový chlieb",
+   "protein chlieb",
+   "bielkovinový chlieb",
+   "low carb chlieb"
+  ],
+  "note": ""
+ },
+ {
+  "id": "rozok-biely",
+  "nameSk": "Rožok biely",
+  "nameEn": "White bread roll (rožok)",
+  "group": "pecivo-obilniny",
+  "subcategory": "pečivo",
+  "state": "as_sold",
+  "source": "needs_off",
+  "fdcId": null,
+  "usdaDescription": null,
+  "matchQuality": null,
+  "matchNote": "Slovenský rožok nemá v USDA vlastný záznam. Zložením je blízko 'Rolls, hard (includes kaiser)' (fdcId 175031), ale receptúra aj hmotnosť kusu sa líšia, preto treba údaje zo slovenského výrobku.",
+  "portions": [],
+  "offSearch": {
+   "terms": [
+    "rožok",
+    "rožok biely",
+    "rožok tukový",
+    "rohlík"
+   ],
+   "brands": [
+    "Penam",
+    "Vamex",
+    "Tesco",
+    "K-Classic",
+    "Billa",
+    "COOP Jednota",
+    "Lidl"
+   ]
+  },
+  "aliasesSk": [
+   "rožok",
+   "rohlík",
+   "biely rožok",
+   "tukový rožok",
+   "rožky"
+  ],
+  "note": ""
+ },
+ {
+  "id": "rozok-grahamovy",
+  "nameSk": "Rožok grahamový (celozrnný)",
+  "nameEn": "Graham (whole-wheat) bread roll",
+  "group": "pecivo-obilniny",
+  "subcategory": "pečivo",
+  "state": "as_sold",
+  "source": "needs_off",
+  "fdcId": null,
+  "usdaDescription": null,
+  "matchQuality": null,
+  "matchNote": "Slovenské pečivo bez vlastného záznamu v USDA; americký 'Rolls, dinner, whole-wheat' (fdcId 172794) je mäkší a sladší.",
+  "portions": [],
+  "offSearch": {
+   "terms": [
+    "rožok grahamový",
+    "grahamový rožok",
+    "rožok celozrnný",
+    "rožok cereálny",
+    "grahamový rohlík"
+   ],
+   "brands": [
+    "Penam",
+    "Vamex",
+    "Tesco",
+    "K-Classic",
+    "Billa",
+    "COOP Jednota",
+    "Lidl"
+   ]
+  },
+  "aliasesSk": [
+   "grahamový rožok",
+   "celozrnný rožok",
+   "tmavý rožok",
+   "graham",
+   "cereálny rožok"
+  ],
+  "note": ""
+ },
+ {
+  "id": "kaiserka-zemla",
+  "nameSk": "Kaiserka (žemľa)",
+  "nameEn": "Kaiser roll",
+  "group": "pecivo-obilniny",
+  "subcategory": "pečivo",
+  "state": "as_sold",
+  "source": "usda_sr_legacy",
+  "fdcId": 175031,
+  "usdaDescription": "Rolls, hard (includes kaiser)",
+  "matchQuality": "close",
+  "matchNote": "Záznam USDA je americká kaiserka z obohatenej múky; makroživiny zodpovedajú, hmotnosť kusu je podľa USDA.",
+  "portions": [
+   {
+    "labelSk": "1 ks (priemer asi 9 cm)",
+    "grams": 57,
+    "usdaPortion": "1 roll (3-1/2\" dia)"
+   }
+  ],
+  "offSearch": null,
+  "aliasesSk": [
+   "kaiserka",
+   "kajzerka",
+   "žemľa",
+   "cisárska žemľa",
+   "houska"
+  ],
+  "note": ""
+ },
+ {
+  "id": "bageta-biela",
+  "nameSk": "Bageta biela",
+  "nameEn": "Baguette (French bread)",
+  "group": "pecivo-obilniny",
+  "subcategory": "pečivo",
+  "state": "as_sold",
+  "source": "usda_sr_legacy",
+  "fdcId": 172675,
+  "usdaDescription": "Bread, french or vienna (includes sourdough)",
+  "matchQuality": "close",
+  "matchNote": "Záznam USDA je americký chlieb francúzskeho alebo viedenského typu z obohatenej múky; zložením zodpovedá bielej bagete. USDA neuvádza použiteľnú porciu.",
+  "portions": [],
+  "offSearch": null,
+  "aliasesSk": [
+   "bageta",
+   "francúzska bageta",
+   "bagetka",
+   "biela bageta"
+  ],
+  "note": ""
+ },
+ {
+  "id": "zemla-hamburgerova",
+  "nameSk": "Žemľa hamburgerová / hot dog",
+  "nameEn": "Hamburger or hot dog bun",
+  "group": "pecivo-obilniny",
+  "subcategory": "pečivo",
+  "state": "as_sold",
+  "source": "usda_sr_legacy",
+  "fdcId": 172796,
+  "usdaDescription": "Rolls, hamburger or hotdog, plain",
+  "matchQuality": "close",
+  "matchNote": "Záznam USDA je americká žemľa z obohatenej múky; makroživiny zodpovedajú. Hmotnosť kusu je podľa USDA, žemle na slovenskom trhu bývajú väčšie.",
+  "portions": [
+   {
+    "labelSk": "1 ks",
+    "grams": 44,
+    "usdaPortion": "1 roll 1 serving"
+   }
+  ],
+  "offSearch": null,
+  "aliasesSk": [
+   "hamburgerová žemľa",
+   "žemľa na burger",
+   "burger žemľa",
+   "hot dog rožok",
+   "hot dog žemľa"
+  ],
+  "note": ""
+ },
+ {
+  "id": "tortilla-psenicna",
+  "nameSk": "Tortilla pšeničná",
+  "nameEn": "Wheat flour tortilla",
+  "group": "pecivo-obilniny",
+  "subcategory": "pečivo",
+  "state": "as_sold",
+  "source": "usda_sr_legacy",
+  "fdcId": 167535,
+  "usdaDescription": "Tortillas, ready-to-bake or -fry, flour, shelf stable",
+  "matchQuality": "close",
+  "matchNote": "Záznam USDA je americká trvanlivá tortilla z obohatenej múky; hmotnosť kusu je podľa USDA, tortilly na slovenskom trhu bývajú rôzne veľké.",
+  "portions": [
+   {
+    "labelSk": "1 ks",
+    "grams": 49,
+    "usdaPortion": "1 tortilla"
+   }
+  ],
+  "offSearch": null,
+  "aliasesSk": [
+   "tortilla",
+   "wrap",
+   "pšeničná tortilla",
+   "tortilla wrap",
+   "pšeničná placka"
+  ],
+  "note": ""
+ },
+ {
+  "id": "pita-chlieb-biely",
+  "nameSk": "Pita chlieb biely",
+  "nameEn": "Pita bread, white",
+  "group": "pecivo-obilniny",
+  "subcategory": "pečivo",
+  "state": "as_sold",
+  "source": "usda_sr_legacy",
+  "fdcId": 174915,
+  "usdaDescription": "Bread, pita, white, enriched",
+  "matchQuality": "close",
+  "matchNote": "Záznam USDA je pita z obohatenej múky (pridané vitamíny skupiny B a železo); makroživiny zodpovedajú.",
+  "portions": [
+   {
+    "labelSk": "1 ks veľká (priemer asi 16,5 cm)",
+    "grams": 60,
+    "usdaPortion": "1 pita, large (6-1/2\" dia)"
+   },
+   {
+    "labelSk": "1 ks malá (priemer asi 10 cm)",
+    "grams": 28,
+    "usdaPortion": "1 pita, small  (4\" dia)"
+   }
+  ],
+  "offSearch": null,
+  "aliasesSk": [
+   "pita",
+   "pita chlieb",
+   "arabský chlieb",
+   "pita placka"
+  ],
+  "note": ""
+ },
+ {
+  "id": "croissant-maslovy",
+  "nameSk": "Croissant maslový (bez náplne)",
+  "nameEn": "Butter croissant, plain",
+  "group": "pecivo-obilniny",
+  "subcategory": "pečivo",
+  "state": "as_sold",
+  "source": "usda_sr_legacy",
+  "fdcId": 174987,
+  "usdaDescription": "Croissants, butter",
+  "matchQuality": "close",
+  "matchNote": "Záznam USDA je americký maslový croissant z obohatenej múky, o niečo sladší. Croissanty s rastlinným tukom alebo s náplňou majú iné zloženie.",
+  "portions": [
+   {
+    "labelSk": "1 ks (mini)",
+    "grams": 28,
+    "usdaPortion": "1 croissant, mini"
+   },
+   {
+    "labelSk": "1 ks (malý)",
+    "grams": 42,
+    "usdaPortion": "1 croissant, small"
+   },
+   {
+    "labelSk": "1 ks (stredný)",
+    "grams": 57,
+    "usdaPortion": "1 croissant, medium"
+   },
+   {
+    "labelSk": "1 ks (veľký)",
+    "grams": 67,
+    "usdaPortion": "1 croissant, large"
+   }
+  ],
+  "offSearch": null,
+  "aliasesSk": [
+   "croissant",
+   "kroasan",
+   "maslový croissant",
+   "croissant bez náplne"
+  ],
+  "note": ""
+ },
+ {
+  "id": "vianocka",
+  "nameSk": "Vianočka (brioška)",
+  "nameEn": "Vianočka (sweet braided yeast bread, brioche type)",
+  "group": "pecivo-obilniny",
+  "subcategory": "sladké pečivo",
+  "state": "as_sold",
+  "source": "needs_off",
+  "fdcId": null,
+  "usdaDescription": null,
+  "matchQuality": null,
+  "matchNote": "Stredoeurópske sladké kysnuté pečivo bez vlastného záznamu v USDA; americký 'Bread, egg' (fdcId 172673) je výrazne menej sladký a menej tučný.",
+  "portions": [],
+  "offSearch": {
+   "terms": [
+    "vianočka",
+    "vianočka maslová",
+    "vianočka s hrozienkami",
+    "brioška",
+    "vánočka"
+   ],
+   "brands": [
+    "Penam",
+    "Vamex",
+    "Ölz",
+    "Tesco",
+    "K-Classic",
+    "Lidl",
+    "Billa"
+   ]
+  },
+  "aliasesSk": [
+   "vianočka",
+   "brioška",
+   "briošky",
+   "mazanec",
+   "sladká pletenka"
+  ],
+  "note": ""
+ },
+ {
+  "id": "knackebrot-razny",
+  "nameSk": "Knäckebrot ražný",
+  "nameEn": "Rye crispbread",
+  "group": "pecivo-obilniny",
+  "subcategory": "trvanlivé pečivo",
+  "state": "as_sold",
+  "source": "usda_sr_legacy",
+  "fdcId": 172739,
+  "usdaDescription": "Crackers, crispbread, rye",
+  "matchQuality": "exact",
+  "matchNote": "",
+  "portions": [
+   {
+    "labelSk": "1 plátok",
+    "grams": 10,
+    "usdaPortion": "1 crispbread"
+   }
+  ],
+  "offSearch": null,
+  "aliasesSk": [
+   "knäckebrot",
+   "knackebrot",
+   "chrumkavý chlieb",
+   "ražný chrumkavý chlieb",
+   "wasa"
+  ],
+  "note": ""
+ },
+ {
+  "id": "struhanka",
+  "nameSk": "Strúhanka",
+  "nameEn": "Dry bread crumbs, plain",
+  "group": "pecivo-obilniny",
+  "subcategory": "trvanlivé pečivo",
+  "state": "dry",
+  "source": "usda_sr_legacy",
+  "fdcId": 174928,
+  "usdaDescription": "Bread, crumbs, dry, grated, plain",
+  "matchQuality": "close",
+  "matchNote": "Záznam USDA je americká strúhanka z bieleho chleba z obohatenej múky; oproti slovenskej strúhanke z bieleho pečiva sa môže mierne líšiť obsah tuku a cukru.",
+  "portions": [
+   {
+    "labelSk": "1 šálka (US cup, 240 ml)",
+    "grams": 108,
+    "usdaPortion": "1 cup"
+   }
+  ],
+  "offSearch": null,
+  "aliasesSk": [
+   "strúhanka",
+   "strouhanka",
+   "hladká strúhanka",
+   "omrvinky"
+  ],
+  "note": ""
+ },
+ {
+  "id": "ryzove-chlebicky-natural",
+  "nameSk": "Ryžové chlebíčky natural",
+  "nameEn": "Brown rice cakes, plain",
+  "group": "pecivo-obilniny",
+  "subcategory": "trvanlivé pečivo",
+  "state": "as_sold",
+  "source": "usda_sr_legacy",
+  "fdcId": 170250,
+  "usdaDescription": "Snacks, rice cakes, brown rice, plain, unsalted",
+  "matchQuality": "close",
+  "matchNote": "Záznam USDA je nesolený variant z hnedej ryže; slovenské chlebíčky bývajú mierne solené, makroživiny zodpovedajú.",
+  "portions": [
+   {
+    "labelSk": "1 ks",
+    "grams": 9,
+    "usdaPortion": "1 cake"
+   }
+  ],
+  "offSearch": null,
+  "aliasesSk": [
+   "ryžové chlebíčky",
+   "pufované ryžové chlebíčky",
+   "ryžové placky",
+   "racio"
+  ],
+  "note": ""
+ },
+ {
+  "id": "kukuricne-chlebicky",
+  "nameSk": "Kukuričné chlebíčky",
+  "nameEn": "Puffed corn cakes",
+  "group": "pecivo-obilniny",
+  "subcategory": "trvanlivé pečivo",
+  "state": "as_sold",
+  "source": "usda_sr_legacy",
+  "fdcId": 167550,
+  "usdaDescription": "Snacks, popcorn, cakes",
+  "matchQuality": "close",
+  "matchNote": "Záznam USDA sú lisované chlebíčky z pukanej kukurice; slovenské kukuričné chlebíčky sú z pufovanej kukurice, zloženie je veľmi podobné, líšiť sa môže obsah soli.",
+  "portions": [
+   {
+    "labelSk": "1 ks",
+    "grams": 10,
+    "usdaPortion": "1 cake"
+   }
+  ],
+  "offSearch": null,
+  "aliasesSk": [
+   "kukuričné chlebíčky",
+   "pufované kukuričné chlebíčky",
+   "kukuričné placky",
+   "racio kukuričné"
+  ],
+  "note": ""
+ },
+ {
+  "id": "muka-psenicna-hladka",
+  "nameSk": "Múka pšeničná hladká",
+  "nameEn": "Wheat flour, white, all-purpose",
+  "group": "pecivo-obilniny",
+  "subcategory": "múky a krupice",
+  "state": "dry",
+  "source": "usda_sr_legacy",
+  "fdcId": 169761,
+  "usdaDescription": "Wheat flour, white, all-purpose, unenriched",
+  "matchQuality": "exact",
+  "matchNote": "Polohrubá a hrubá pšeničná múka sa líšia len hrubosťou mletia, výživové hodnoty sú prakticky rovnaké.",
+  "portions": [
+   {
+    "labelSk": "1 šálka (US cup, 240 ml)",
+    "grams": 125,
+    "usdaPortion": "1 cup"
+   }
+  ],
+  "offSearch": null,
+  "aliasesSk": [
+   "hladká múka",
+   "biela múka",
+   "pšeničná múka",
+   "polohrubá múka",
+   "hrubá múka",
+   "múka T650",
+   "múka špeciál"
+  ],
+  "note": ""
+ },
+ {
+  "id": "muka-psenicna-celozrnna",
+  "nameSk": "Múka pšeničná celozrnná",
+  "nameEn": "Whole-grain wheat flour",
+  "group": "pecivo-obilniny",
+  "subcategory": "múky a krupice",
+  "state": "dry",
+  "source": "usda_sr_legacy",
+  "fdcId": 168893,
+  "usdaDescription": "Wheat flour, whole-grain (Includes foods for USDA's Food Distribution Program)",
+  "matchQuality": "exact",
+  "matchNote": "",
+  "portions": [
+   {
+    "labelSk": "1 šálka (US cup, 240 ml)",
+    "grams": 120,
+    "usdaPortion": "1 cup"
+   }
+  ],
+  "offSearch": null,
+  "aliasesSk": [
+   "celozrnná múka",
+   "grahamová múka",
+   "pšeničná celozrnná múka"
+  ],
+  "note": ""
+ },
+ {
+  "id": "muka-razna-chlebova",
+  "nameSk": "Múka ražná chlebová",
+  "nameEn": "Rye flour, medium",
+  "group": "pecivo-obilniny",
+  "subcategory": "múky a krupice",
+  "state": "dry",
+  "source": "usda_sr_legacy",
+  "fdcId": 168886,
+  "usdaDescription": "Rye flour, medium",
+  "matchQuality": "close",
+  "matchNote": "Záznam USDA je americká stredne vymletá ražná múka; zodpovedá ražnej chlebovej múke (T930), obsah bielkovín a vlákniny sa môže mierne líšiť. Celozrnná ražná múka má viac vlákniny.",
+  "portions": [
+   {
+    "labelSk": "1 šálka (US cup, 240 ml)",
+    "grams": 102,
+    "usdaPortion": "1 cup"
+   }
+  ],
+  "offSearch": null,
+  "aliasesSk": [
+   "ražná múka",
+   "ražná chlebová múka",
+   "žitná múka",
+   "múka T930"
+  ],
+  "note": ""
+ },
+ {
+  "id": "muka-spaldova-celozrnna",
+  "nameSk": "Múka špaldová celozrnná",
+  "nameEn": "Whole-grain spelt flour (spelt grain)",
+  "group": "pecivo-obilniny",
+  "subcategory": "múky a krupice",
+  "state": "dry",
+  "source": "usda_sr_legacy",
+  "fdcId": 169745,
+  "usdaDescription": "Spelt, uncooked",
+  "matchQuality": "close",
+  "matchNote": "Záznam USDA je celé špaldové zrno; celozrnná múka je to isté zrno pomleté. Biela (hladká) špaldová múka má menej vlákniny. Porcia USDA platí pre zrno, nie pre múku, preto nie je uvedená.",
+  "portions": [],
+  "offSearch": null,
+  "aliasesSk": [
+   "špaldová múka",
+   "špalda",
+   "špaldová celozrnná múka",
+   "špaldové zrno"
+  ],
+  "note": ""
+ },
+ {
+  "id": "krupica-psenicna",
+  "nameSk": "Krupica pšeničná (detská krupica), suchá",
+  "nameEn": "Wheat farina (semolina), dry",
+  "group": "pecivo-obilniny",
+  "subcategory": "múky a krupice",
+  "state": "dry",
+  "source": "usda_sr_legacy",
+  "fdcId": 173916,
+  "usdaDescription": "Cereals, farina, unenriched, dry",
+  "matchQuality": "exact",
+  "matchNote": "",
+  "portions": [
+   {
+    "labelSk": "1 lyžica",
+    "grams": 10.9,
+    "usdaPortion": "1 tbsp"
+   },
+   {
+    "labelSk": "1 šálka (US cup, 240 ml)",
+    "grams": 176,
+    "usdaPortion": "1 cup"
+   }
+  ],
+  "offSearch": null,
+  "aliasesSk": [
+   "krupica",
+   "detská krupica",
+   "pšeničná krupica",
+   "krupička"
+  ],
+  "note": ""
+ },
+ {
+  "id": "krupica-kukuricna-polenta",
+  "nameSk": "Krupica kukuričná (polenta), suchá",
+  "nameEn": "Corn grits / polenta, dry",
+  "group": "pecivo-obilniny",
+  "subcategory": "múky a krupice",
+  "state": "dry",
+  "source": "usda_sr_legacy",
+  "fdcId": 171670,
+  "usdaDescription": "Cereals, corn grits, yellow, regular and quick, unenriched, dry",
+  "matchQuality": "exact",
+  "matchNote": "",
+  "portions": [
+   {
+    "labelSk": "1 lyžica",
+    "grams": 9.7,
+    "usdaPortion": "1 tbsp"
+   },
+   {
+    "labelSk": "1 šálka (US cup, 240 ml)",
+    "grams": 156,
+    "usdaPortion": "1 cup"
+   }
+  ],
+  "offSearch": null,
+  "aliasesSk": [
+   "polenta",
+   "kukuričná krupica",
+   "kukuričná krupička",
+   "instantná polenta"
+  ],
+  "note": ""
+ },
+ {
+  "id": "ovsene-vlocky",
+  "nameSk": "Ovsené vločky, suché",
+  "nameEn": "Rolled oats, dry",
+  "group": "pecivo-obilniny",
+  "subcategory": "vločky a cereálie",
+  "state": "dry",
+  "source": "usda_sr_legacy",
+  "fdcId": 173904,
+  "usdaDescription": "Cereals, oats, regular and quick, not fortified, dry",
+  "matchQuality": "exact",
+  "matchNote": "",
+  "portions": [
+   {
+    "labelSk": "1 šálka (US cup, 240 ml)",
+    "grams": 81,
+    "usdaPortion": "1 cup"
+   },
+   {
+    "labelSk": "1/3 šálky (US cup, 80 ml)",
+    "grams": 27,
+    "usdaPortion": "0.33 cup"
+   }
+  ],
+  "offSearch": null,
+  "aliasesSk": [
+   "ovsené vločky",
+   "vločky",
+   "ovos",
+   "jemné ovsené vločky",
+   "hrubé ovsené vločky",
+   "oats"
+  ],
+  "note": ""
+ },
+ {
+  "id": "ovsena-kasa-varena-vo-vode",
+  "nameSk": "Ovsená kaša varená vo vode, bez soli",
+  "nameEn": "Oatmeal cooked with water, unsalted",
+  "group": "pecivo-obilniny",
+  "subcategory": "vločky a cereálie",
+  "state": "cooked",
+  "source": "usda_sr_legacy",
+  "fdcId": 173905,
+  "usdaDescription": "Cereals, oats, regular and quick, unenriched, cooked with water (includes boiling and microwaving), without salt",
+  "matchQuality": "exact",
+  "matchNote": "",
+  "portions": [
+   {
+    "labelSk": "1 šálka (US cup, 240 ml)",
+    "grams": 234,
+    "usdaPortion": "1 cup"
+   },
+   {
+    "labelSk": "3/4 šálky (US cup, 180 ml)",
+    "grams": 175,
+    "usdaPortion": "0.75 cup"
+   },
+   {
+    "labelSk": "1 lyžica",
+    "grams": 14.6,
+    "usdaPortion": "1 tbsp"
+   }
+  ],
+  "offSearch": null,
+  "aliasesSk": [
+   "ovsená kaša",
+   "porridge",
+   "varené ovsené vločky",
+   "ovsená kaša z vody"
+  ],
+  "note": ""
+ },
+ {
+  "id": "ovsene-otruby",
+  "nameSk": "Ovsené otruby, suché",
+  "nameEn": "Oat bran, dry",
+  "group": "pecivo-obilniny",
+  "subcategory": "vločky a cereálie",
+  "state": "dry",
+  "source": "usda_sr_legacy",
+  "fdcId": 174626,
+  "usdaDescription": "Cereals, QUAKER, Oat Bran, QUAKER/MOTHER'S Oat Bran, dry",
+  "matchQuality": "close",
+  "matchNote": "Značkový výrobok Quaker z čistých ovsených otrúb. Generický záznam 'Oat bran, raw' (fdcId 168872) nebol použitý, lebo jeho energetická hodnota nezodpovedá jeho makroživinám.",
+  "portions": [
+   {
+    "labelSk": "1/2 šálky (US cup, 120 ml; 1 porcia)",
+    "grams": 40,
+    "usdaPortion": "0.5 cup (1 NLEA serving)"
+   }
+  ],
+  "offSearch": null,
+  "aliasesSk": [
+   "ovsené otruby",
+   "otruby",
+   "ovsená vláknina",
+   "oat bran"
+  ],
+  "note": ""
+ },
+ {
+  "id": "musli-sypane",
+  "nameSk": "Müsli sypané s ovocím a orechmi",
+  "nameEn": "Muesli with dried fruit and nuts",
+  "group": "pecivo-obilniny",
+  "subcategory": "vločky a cereálie",
+  "state": "as_sold",
+  "source": "usda_sr_legacy",
+  "fdcId": 169075,
+  "usdaDescription": "Cereals ready-to-eat, ALPEN",
+  "matchQuality": "close",
+  "matchNote": "Záznam USDA je müsli švajčiarskeho typu značky Alpen (vločky, hrozienka, orechy, pridaný cukor); zloženie müsli sa podľa značky líši, pri konkrétnom výrobku sa riaď etiketou.",
+  "portions": [
+   {
+    "labelSk": "2/3 šálky (US cup, 160 ml; 1 porcia)",
+    "grams": 55,
+    "usdaPortion": "0.67 cup (1 NLEA serving)"
+   }
+  ],
+  "offSearch": null,
+  "aliasesSk": [
+   "müsli",
+   "musli",
+   "mysli",
+   "sypané müsli",
+   "ovocné müsli"
+  ],
+  "note": ""
+ },
+ {
+  "id": "granola",
+  "nameSk": "Granola (zapekané müsli)",
+  "nameEn": "Granola (baked crunchy muesli)",
+  "group": "pecivo-obilniny",
+  "subcategory": "vločky a cereálie",
+  "state": "as_sold",
+  "source": "usda_sr_legacy",
+  "fdcId": 173892,
+  "usdaDescription": "Cereals ready-to-eat, QUAKER, 100% Natural Granola, Oats, Wheat and Honey",
+  "matchQuality": "close",
+  "matchNote": "Záznam USDA je americká kupovaná granola značky Quaker (ovos, pšenica, med). Granoly na slovenskom trhu sa podľa značky výrazne líšia, najmä obsahom tuku a cukru (orechy, olej, čokoláda), pri konkrétnom výrobku sa riaď etiketou.",
+  "portions": [
+   {
+    "labelSk": "1/2 šálky (US cup, 120 ml; 1 porcia)",
+    "grams": 48,
+    "usdaPortion": "0.5 cup (1 NLEA serving)"
+   }
+  ],
+  "offSearch": null,
+  "aliasesSk": [
+   "granola",
+   "chrumkavé müsli",
+   "zapekané müsli",
+   "crunchy müsli",
+   "pečené müsli"
+  ],
+  "note": ""
+ },
+ {
+  "id": "kukuricne-lupienky",
+  "nameSk": "Kukuričné lupienky (cornflakes)",
+  "nameEn": "Corn flakes",
+  "group": "pecivo-obilniny",
+  "subcategory": "vločky a cereálie",
+  "state": "as_sold",
+  "source": "usda_sr_legacy",
+  "fdcId": 174648,
+  "usdaDescription": "Cereals ready-to-eat, RALSTON Corn Flakes",
+  "matchQuality": "close",
+  "matchNote": "Záznam USDA je americká značka Ralston, obohatená vitamínmi a železom; makroživiny zodpovedajú bežným kukuričným lupienkom.",
+  "portions": [
+   {
+    "labelSk": "1 šálka (US cup, 240 ml; 1 porcia)",
+    "grams": 28,
+    "usdaPortion": "1 cup (1 NLEA serving)"
+   }
+  ],
+  "offSearch": null,
+  "aliasesSk": [
+   "cornflakes",
+   "corn flakes",
+   "kukuričné lupienky",
+   "lupienky",
+   "kukuričné vločky"
+  ],
+  "note": ""
+ },
+ {
+  "id": "pseno-surove",
+  "nameSk": "Pšeno, surové",
+  "nameEn": "Millet, raw",
+  "group": "pecivo-obilniny",
+  "subcategory": "obilniny",
+  "state": "raw",
+  "source": "usda_sr_legacy",
+  "fdcId": 169702,
+  "usdaDescription": "Millet, raw",
+  "matchQuality": "exact",
+  "matchNote": "",
+  "portions": [
+   {
+    "labelSk": "1 šálka (US cup, 240 ml)",
+    "grams": 200,
+    "usdaPortion": "1 cup"
+   }
+  ],
+  "offSearch": null,
+  "aliasesSk": [
+   "pšeno",
+   "jáhly",
+   "proso"
+  ],
+  "note": ""
+ },
+ {
+  "id": "pseno-varene",
+  "nameSk": "Pšeno, varené",
+  "nameEn": "Millet, cooked",
+  "group": "pecivo-obilniny",
+  "subcategory": "obilniny",
+  "state": "cooked",
+  "source": "usda_sr_legacy",
+  "fdcId": 168871,
+  "usdaDescription": "Millet, cooked",
+  "matchQuality": "exact",
+  "matchNote": "",
+  "portions": [
+   {
+    "labelSk": "1 šálka (US cup, 240 ml)",
+    "grams": 174,
+    "usdaPortion": "1 cup"
+   }
+  ],
+  "offSearch": null,
+  "aliasesSk": [
+   "varené pšeno",
+   "pšeno",
+   "jáhly varené"
+  ],
+  "note": ""
+ },
+ {
+  "id": "pohanka-lupana-sucha",
+  "nameSk": "Pohánka lúpaná, suchá (nevarená)",
+  "nameEn": "Buckwheat groats, dry",
+  "group": "pecivo-obilniny",
+  "subcategory": "obilniny",
+  "state": "dry",
+  "source": "usda_sr_legacy",
+  "fdcId": 170685,
+  "usdaDescription": "Buckwheat groats, roasted, dry",
+  "matchQuality": "close",
+  "matchNote": "Záznam USDA je pražená lúpaná pohánka; slovenská lúpaná pohánka býva nepražená, zloženie je takmer rovnaké.",
+  "portions": [
+   {
+    "labelSk": "1 šálka (US cup, 240 ml)",
+    "grams": 164,
+    "usdaPortion": "1 cup"
+   }
+  ],
+  "offSearch": null,
+  "aliasesSk": [
+   "pohánka",
+   "pohanka",
+   "lúpaná pohánka",
+   "pohánka surová",
+   "pohánkové krúpy"
+  ],
+  "note": ""
+ },
+ {
+  "id": "pohanka-lupana-varena",
+  "nameSk": "Pohánka lúpaná, varená",
+  "nameEn": "Buckwheat groats, cooked",
+  "group": "pecivo-obilniny",
+  "subcategory": "obilniny",
+  "state": "cooked",
+  "source": "usda_sr_legacy",
+  "fdcId": 170686,
+  "usdaDescription": "Buckwheat groats, roasted, cooked",
+  "matchQuality": "close",
+  "matchNote": "Záznam USDA je pražená lúpaná pohánka; slovenská lúpaná pohánka býva nepražená, zloženie je takmer rovnaké.",
+  "portions": [
+   {
+    "labelSk": "1 šálka (US cup, 240 ml)",
+    "grams": 168,
+    "usdaPortion": "1 cup"
+   }
+  ],
+  "offSearch": null,
+  "aliasesSk": [
+   "varená pohánka",
+   "pohánka",
+   "pohanka varená"
+  ],
+  "note": ""
+ },
+ {
+  "id": "bulgur-suchy",
+  "nameSk": "Bulgur, suchý",
+  "nameEn": "Bulgur, dry",
+  "group": "pecivo-obilniny",
+  "subcategory": "obilniny",
+  "state": "dry",
+  "source": "usda_sr_legacy",
+  "fdcId": 170688,
+  "usdaDescription": "Bulgur, dry",
+  "matchQuality": "exact",
+  "matchNote": "",
+  "portions": [
+   {
+    "labelSk": "1 šálka (US cup, 240 ml)",
+    "grams": 140,
+    "usdaPortion": "1 cup"
+   }
+  ],
+  "offSearch": null,
+  "aliasesSk": [
+   "bulgur",
+   "pšeničný bulgur",
+   "bulgur surový"
+  ],
+  "note": ""
+ },
+ {
+  "id": "bulgur-vareny",
+  "nameSk": "Bulgur, varený",
+  "nameEn": "Bulgur, cooked",
+  "group": "pecivo-obilniny",
+  "subcategory": "obilniny",
+  "state": "cooked",
+  "source": "usda_sr_legacy",
+  "fdcId": 170287,
+  "usdaDescription": "Bulgur, cooked",
+  "matchQuality": "exact",
+  "matchNote": "",
+  "portions": [
+   {
+    "labelSk": "1 šálka (US cup, 240 ml)",
+    "grams": 182,
+    "usdaPortion": "1 cup"
+   },
+   {
+    "labelSk": "1 lyžica",
+    "grams": 8.4,
+    "usdaPortion": "1 tbsp"
+   }
+  ],
+  "offSearch": null,
+  "aliasesSk": [
+   "varený bulgur",
+   "bulgur"
+  ],
+  "note": ""
+ },
+ {
+  "id": "kuskus-suchy",
+  "nameSk": "Kuskus, suchý",
+  "nameEn": "Couscous, dry",
+  "group": "pecivo-obilniny",
+  "subcategory": "obilniny",
+  "state": "dry",
+  "source": "usda_sr_legacy",
+  "fdcId": 169699,
+  "usdaDescription": "Couscous, dry",
+  "matchQuality": "exact",
+  "matchNote": "",
+  "portions": [
+   {
+    "labelSk": "1 šálka (US cup, 240 ml)",
+    "grams": 173,
+    "usdaPortion": "1 cup"
+   }
+  ],
+  "offSearch": null,
+  "aliasesSk": [
+   "kuskus",
+   "couscous",
+   "kuskus surový"
+  ],
+  "note": ""
+ },
+ {
+  "id": "kuskus-vareny",
+  "nameSk": "Kuskus, varený",
+  "nameEn": "Couscous, cooked",
+  "group": "pecivo-obilniny",
+  "subcategory": "obilniny",
+  "state": "cooked",
+  "source": "usda_sr_legacy",
+  "fdcId": 169700,
+  "usdaDescription": "Couscous, cooked",
+  "matchQuality": "exact",
+  "matchNote": "",
+  "portions": [
+   {
+    "labelSk": "1 šálka uvareného (US cup, 240 ml)",
+    "grams": 157,
+    "usdaPortion": "1 cup, cooked"
+   }
+  ],
+  "offSearch": null,
+  "aliasesSk": [
+   "varený kuskus",
+   "kuskus",
+   "couscous"
+  ],
+  "note": ""
+ },
+ {
+  "id": "quinoa-surova",
+  "nameSk": "Quinoa, surová",
+  "nameEn": "Quinoa, uncooked",
+  "group": "pecivo-obilniny",
+  "subcategory": "obilniny",
+  "state": "raw",
+  "source": "usda_sr_legacy",
+  "fdcId": 168874,
+  "usdaDescription": "Quinoa, uncooked",
+  "matchQuality": "exact",
+  "matchNote": "",
+  "portions": [
+   {
+    "labelSk": "1 šálka (US cup, 240 ml)",
+    "grams": 170,
+    "usdaPortion": "1 cup"
+   }
+  ],
+  "offSearch": null,
+  "aliasesSk": [
+   "quinoa",
+   "kvinoa",
+   "mrlík čílsky"
+  ],
+  "note": ""
+ },
+ {
+  "id": "quinoa-varena",
+  "nameSk": "Quinoa, varená",
+  "nameEn": "Quinoa, cooked",
+  "group": "pecivo-obilniny",
+  "subcategory": "obilniny",
+  "state": "cooked",
+  "source": "usda_sr_legacy",
+  "fdcId": 168917,
+  "usdaDescription": "Quinoa, cooked",
+  "matchQuality": "exact",
+  "matchNote": "",
+  "portions": [
+   {
+    "labelSk": "1 šálka (US cup, 240 ml)",
+    "grams": 185,
+    "usdaPortion": "1 cup"
+   }
+  ],
+  "offSearch": null,
+  "aliasesSk": [
+   "varená quinoa",
+   "quinoa",
+   "kvinoa"
+  ],
+  "note": ""
+ },
+ {
+  "id": "krupy-jacmenne-surove",
+  "nameSk": "Krúpy jačmenné, surové",
+  "nameEn": "Pearled barley, raw",
+  "group": "pecivo-obilniny",
+  "subcategory": "obilniny",
+  "state": "raw",
+  "source": "usda_sr_legacy",
+  "fdcId": 170284,
+  "usdaDescription": "Barley, pearled, raw",
+  "matchQuality": "exact",
+  "matchNote": "",
+  "portions": [
+   {
+    "labelSk": "1 šálka (US cup, 240 ml)",
+    "grams": 200,
+    "usdaPortion": "1 cup"
+   }
+  ],
+  "offSearch": null,
+  "aliasesSk": [
+   "krúpy",
+   "jačmenné krúpy",
+   "jačmeň lúpaný",
+   "perlové krúpy"
+  ],
+  "note": ""
+ },
+ {
+  "id": "krupy-jacmenne-varene",
+  "nameSk": "Krúpy jačmenné, varené",
+  "nameEn": "Pearled barley, cooked",
+  "group": "pecivo-obilniny",
+  "subcategory": "obilniny",
+  "state": "cooked",
+  "source": "usda_sr_legacy",
+  "fdcId": 170285,
+  "usdaDescription": "Barley, pearled, cooked",
+  "matchQuality": "exact",
+  "matchNote": "",
+  "portions": [
+   {
+    "labelSk": "1 šálka (US cup, 240 ml)",
+    "grams": 157,
+    "usdaPortion": "1 cup"
+   }
+  ],
+  "offSearch": null,
+  "aliasesSk": [
+   "varené krúpy",
+   "krúpy",
+   "jačmenné krúpy"
+  ],
+  "note": ""
+ },
+ {
+  "id": "ryza-biela-dlhozrnna-surova",
+  "nameSk": "Ryža biela dlhozrnná, surová",
+  "nameEn": "White rice, long-grain, raw",
+  "group": "pecivo-obilniny",
+  "subcategory": "ryža",
+  "state": "raw",
+  "source": "usda_sr_legacy",
+  "fdcId": 169756,
+  "usdaDescription": "Rice, white, long-grain, regular, raw, unenriched",
+  "matchQuality": "exact",
+  "matchNote": "Guľatozrnná biela ryža má takmer rovnaké hodnoty, preto je uvedená medzi aliasmi.",
+  "portions": [
+   {
+    "labelSk": "1 šálka (US cup, 240 ml)",
+    "grams": 185,
+    "usdaPortion": "1 cup"
+   }
+  ],
+  "offSearch": null,
+  "aliasesSk": [
+   "biela ryža",
+   "ryža",
+   "dlhozrnná ryža",
+   "ryža lúpaná",
+   "guľatozrnná ryža"
+  ],
+  "note": ""
+ },
+ {
+  "id": "ryza-biela-dlhozrnna-varena",
+  "nameSk": "Ryža biela dlhozrnná, varená",
+  "nameEn": "White rice, long-grain, cooked",
+  "group": "pecivo-obilniny",
+  "subcategory": "ryža",
+  "state": "cooked",
+  "source": "usda_sr_legacy",
+  "fdcId": 169757,
+  "usdaDescription": "Rice, white, long-grain, regular, unenriched, cooked without salt",
+  "matchQuality": "exact",
+  "matchNote": "Varená vo vode bez soli a tuku. Guľatozrnná biela ryža má takmer rovnaké hodnoty, preto je uvedená medzi aliasmi.",
+  "portions": [
+   {
+    "labelSk": "1 šálka (US cup, 240 ml)",
+    "grams": 158,
+    "usdaPortion": "1 cup"
+   }
+  ],
+  "offSearch": null,
+  "aliasesSk": [
+   "varená ryža",
+   "biela ryža",
+   "ryža",
+   "dusená ryža",
+   "guľatozrnná ryža varená"
+  ],
+  "note": ""
+ },
+ {
+  "id": "ryza-hneda-surova",
+  "nameSk": "Ryža hnedá (natural), surová",
+  "nameEn": "Brown rice, long-grain, raw",
+  "group": "pecivo-obilniny",
+  "subcategory": "ryža",
+  "state": "raw",
+  "source": "usda_sr_legacy",
+  "fdcId": 169703,
+  "usdaDescription": "Rice, brown, long-grain, raw (Includes foods for USDA's Food Distribution Program)",
+  "matchQuality": "exact",
+  "matchNote": "",
+  "portions": [
+   {
+    "labelSk": "1 šálka (US cup, 240 ml)",
+    "grams": 185,
+    "usdaPortion": "1 cup"
+   }
+  ],
+  "offSearch": null,
+  "aliasesSk": [
+   "hnedá ryža",
+   "ryža natural",
+   "celozrnná ryža",
+   "nelúpaná ryža"
+  ],
+  "note": ""
+ },
+ {
+  "id": "ryza-hneda-varena",
+  "nameSk": "Ryža hnedá (natural), varená",
+  "nameEn": "Brown rice, long-grain, cooked",
+  "group": "pecivo-obilniny",
+  "subcategory": "ryža",
+  "state": "cooked",
+  "source": "usda_sr_legacy",
+  "fdcId": 169704,
+  "usdaDescription": "Rice, brown, long-grain, cooked (Includes foods for USDA's Food Distribution Program)",
+  "matchQuality": "exact",
+  "matchNote": "",
+  "portions": [
+   {
+    "labelSk": "1 šálka (US cup, 240 ml)",
+    "grams": 202,
+    "usdaPortion": "1 cup"
+   }
+  ],
+  "offSearch": null,
+  "aliasesSk": [
+   "varená hnedá ryža",
+   "hnedá ryža",
+   "ryža natural"
+  ],
+  "note": ""
+ },
+ {
+  "id": "ryza-basmati-surova",
+  "nameSk": "Ryža basmati, surová",
+  "nameEn": "Basmati rice, raw",
+  "group": "pecivo-obilniny",
+  "subcategory": "ryža",
+  "state": "raw",
+  "source": "usda_sr_legacy",
+  "fdcId": 169756,
+  "usdaDescription": "Rice, white, long-grain, regular, raw, unenriched",
+  "matchQuality": "close",
+  "matchNote": "USDA nemá samostatný záznam pre basmati; použitá biela dlhozrnná ryža, ktorej zloženie je veľmi podobné.",
+  "portions": [
+   {
+    "labelSk": "1 šálka (US cup, 240 ml)",
+    "grams": 185,
+    "usdaPortion": "1 cup"
+   }
+  ],
+  "offSearch": null,
+  "aliasesSk": [
+   "basmati",
+   "ryža basmati",
+   "basmati ryža"
+  ],
+  "note": ""
+ },
+ {
+  "id": "ryza-basmati-varena",
+  "nameSk": "Ryža basmati, varená",
+  "nameEn": "Basmati rice, cooked",
+  "group": "pecivo-obilniny",
+  "subcategory": "ryža",
+  "state": "cooked",
+  "source": "usda_sr_legacy",
+  "fdcId": 169757,
+  "usdaDescription": "Rice, white, long-grain, regular, unenriched, cooked without salt",
+  "matchQuality": "close",
+  "matchNote": "USDA nemá samostatný záznam pre basmati; použitá biela dlhozrnná ryža, ktorej zloženie je veľmi podobné.",
+  "portions": [
+   {
+    "labelSk": "1 šálka (US cup, 240 ml)",
+    "grams": 158,
+    "usdaPortion": "1 cup"
+   }
+  ],
+  "offSearch": null,
+  "aliasesSk": [
+   "varená basmati",
+   "basmati",
+   "ryža basmati"
+  ],
+  "note": ""
+ },
+ {
+  "id": "ryza-jazminova-surova",
+  "nameSk": "Ryža jazmínová, surová",
+  "nameEn": "Jasmine rice, raw",
+  "group": "pecivo-obilniny",
+  "subcategory": "ryža",
+  "state": "raw",
+  "source": "usda_sr_legacy",
+  "fdcId": 169756,
+  "usdaDescription": "Rice, white, long-grain, regular, raw, unenriched",
+  "matchQuality": "close",
+  "matchNote": "USDA nemá samostatný záznam pre jazmínovú ryžu; použitá biela dlhozrnná ryža, ktorej zloženie je veľmi podobné.",
+  "portions": [
+   {
+    "labelSk": "1 šálka (US cup, 240 ml)",
+    "grams": 185,
+    "usdaPortion": "1 cup"
+   }
+  ],
+  "offSearch": null,
+  "aliasesSk": [
+   "jazmínová ryža",
+   "ryža jasmine",
+   "thajská ryža"
+  ],
+  "note": ""
+ },
+ {
+  "id": "ryza-jazminova-varena",
+  "nameSk": "Ryža jazmínová, varená",
+  "nameEn": "Jasmine rice, cooked",
+  "group": "pecivo-obilniny",
+  "subcategory": "ryža",
+  "state": "cooked",
+  "source": "usda_sr_legacy",
+  "fdcId": 169757,
+  "usdaDescription": "Rice, white, long-grain, regular, unenriched, cooked without salt",
+  "matchQuality": "close",
+  "matchNote": "USDA nemá samostatný záznam pre jazmínovú ryžu; použitá biela dlhozrnná ryža, ktorej zloženie je veľmi podobné.",
+  "portions": [
+   {
+    "labelSk": "1 šálka (US cup, 240 ml)",
+    "grams": 158,
+    "usdaPortion": "1 cup"
+   }
+  ],
+  "offSearch": null,
+  "aliasesSk": [
+   "varená jazmínová ryža",
+   "jazmínová ryža",
+   "thajská ryža"
+  ],
+  "note": ""
+ },
+ {
+  "id": "ryza-parboiled-surova",
+  "nameSk": "Ryža parboiled, surová",
+  "nameEn": "Parboiled white rice, dry",
+  "group": "pecivo-obilniny",
+  "subcategory": "ryža",
+  "state": "raw",
+  "source": "usda_sr_legacy",
+  "fdcId": 169758,
+  "usdaDescription": "Rice, white, long-grain, parboiled, unenriched, dry",
+  "matchQuality": "exact",
+  "matchNote": "",
+  "portions": [
+   {
+    "labelSk": "1 šálka (US cup, 240 ml)",
+    "grams": 185,
+    "usdaPortion": "1 cup"
+   }
+  ],
+  "offSearch": null,
+  "aliasesSk": [
+   "parboiled ryža",
+   "ryža parboiled",
+   "ryža vo varných vreckách",
+   "predparená ryža"
+  ],
+  "note": ""
+ },
+ {
+  "id": "ryza-parboiled-varena",
+  "nameSk": "Ryža parboiled, varená",
+  "nameEn": "Parboiled white rice, cooked",
+  "group": "pecivo-obilniny",
+  "subcategory": "ryža",
+  "state": "cooked",
+  "source": "usda_sr_legacy",
+  "fdcId": 169759,
+  "usdaDescription": "Rice, white, long-grain, parboiled, unenriched, cooked",
+  "matchQuality": "exact",
+  "matchNote": "",
+  "portions": [
+   {
+    "labelSk": "1 šálka (US cup, 240 ml)",
+    "grams": 158,
+    "usdaPortion": "1 cup"
+   }
+  ],
+  "offSearch": null,
+  "aliasesSk": [
+   "varená parboiled ryža",
+   "parboiled ryža",
+   "ryža vo varných vreckách"
+  ],
+  "note": ""
+ },
+ {
+  "id": "cestoviny-semolinove-suche",
+  "nameSk": "Cestoviny semolinové (bezvaječné), suché",
+  "nameEn": "Pasta, dry",
+  "group": "pecivo-obilniny",
+  "subcategory": "cestoviny",
+  "state": "dry",
+  "source": "usda_sr_legacy",
+  "fdcId": 168927,
+  "usdaDescription": "Pasta, dry, unenriched",
+  "matchQuality": "exact",
+  "matchNote": "",
+  "portions": [
+   {
+    "labelSk": "1 šálka penne (US cup, 240 ml)",
+    "grams": 95,
+    "usdaPortion": "1 cup penne"
+   },
+   {
+    "labelSk": "1 šálka kolienok (US cup, 240 ml)",
+    "grams": 122,
+    "usdaPortion": "1 cup elbows"
+   },
+   {
+    "labelSk": "1 šálka vretien (fusilli) (US cup, 240 ml)",
+    "grams": 96,
+    "usdaPortion": "1 cup rotini"
+   },
+   {
+    "labelSk": "1 šálka farfalle (US cup, 240 ml)",
+    "grams": 81,
+    "usdaPortion": "1 cup farfalle"
+   }
+  ],
+  "offSearch": null,
+  "aliasesSk": [
+   "cestoviny",
+   "špagety",
+   "penne",
+   "fusilli",
+   "kolienka",
+   "makaróny",
+   "vretená",
+   "farfalle",
+   "lasagne",
+   "semolinové cestoviny",
+   "bezvaječné cestoviny"
+  ],
+  "note": ""
+ },
+ {
+  "id": "cestoviny-semolinove-varene",
+  "nameSk": "Cestoviny semolinové (bezvaječné), varené",
+  "nameEn": "Pasta, cooked",
+  "group": "pecivo-obilniny",
+  "subcategory": "cestoviny",
+  "state": "cooked",
+  "source": "usda_sr_legacy",
+  "fdcId": 168928,
+  "usdaDescription": "Pasta, cooked, unenriched, without added salt",
+  "matchQuality": "exact",
+  "matchNote": "",
+  "portions": [
+   {
+    "labelSk": "1 šálka špagiet, voľne (US cup, 240 ml)",
+    "grams": 124,
+    "usdaPortion": "1 cup spaghetti not packed"
+   },
+   {
+    "labelSk": "1 šálka penne (US cup, 240 ml)",
+    "grams": 107,
+    "usdaPortion": "1 cup penne"
+   },
+   {
+    "labelSk": "1 šálka kolienok, voľne (US cup, 240 ml)",
+    "grams": 120,
+    "usdaPortion": "1 cup elbows not packed"
+   },
+   {
+    "labelSk": "1 šálka vretien (fusilli) (US cup, 240 ml)",
+    "grams": 107,
+    "usdaPortion": "1 cup rotini"
+   },
+   {
+    "labelSk": "1 šálka farfalle (US cup, 240 ml)",
+    "grams": 107,
+    "usdaPortion": "1 cup farfalle"
+   }
+  ],
+  "offSearch": null,
+  "aliasesSk": [
+   "varené cestoviny",
+   "cestoviny",
+   "špagety",
+   "penne",
+   "fusilli",
+   "kolienka",
+   "makaróny"
+  ],
+  "note": ""
+ },
+ {
+  "id": "cestoviny-celozrnne-suche",
+  "nameSk": "Cestoviny celozrnné, suché",
+  "nameEn": "Whole-wheat pasta, dry",
+  "group": "pecivo-obilniny",
+  "subcategory": "cestoviny",
+  "state": "dry",
+  "source": "usda_sr_legacy",
+  "fdcId": 169738,
+  "usdaDescription": "Pasta, whole-wheat, dry (Includes foods for USDA's Food Distribution Program)",
+  "matchQuality": "exact",
+  "matchNote": "",
+  "portions": [
+   {
+    "labelSk": "1 šálka penne (US cup, 240 ml)",
+    "grams": 95,
+    "usdaPortion": "1 cup penne"
+   },
+   {
+    "labelSk": "1 šálka kolienok (US cup, 240 ml)",
+    "grams": 122,
+    "usdaPortion": "1 cup elbows"
+   },
+   {
+    "labelSk": "1 šálka vretien (fusilli) (US cup, 240 ml)",
+    "grams": 96,
+    "usdaPortion": "1 cup rotini"
+   },
+   {
+    "labelSk": "1 šálka farfalle (US cup, 240 ml)",
+    "grams": 81,
+    "usdaPortion": "1 cup farfalle"
+   }
+  ],
+  "offSearch": null,
+  "aliasesSk": [
+   "celozrnné cestoviny",
+   "celozrnné špagety",
+   "celozrnné penne",
+   "celozrnné fusilli"
+  ],
+  "note": ""
+ },
+ {
+  "id": "cestoviny-celozrnne-varene",
+  "nameSk": "Cestoviny celozrnné, varené",
+  "nameEn": "Whole-wheat pasta, cooked",
+  "group": "pecivo-obilniny",
+  "subcategory": "cestoviny",
+  "state": "cooked",
+  "source": "usda_sr_legacy",
+  "fdcId": 168910,
+  "usdaDescription": "Pasta, whole-wheat, cooked (Includes foods for USDA's Food Distribution Program)",
+  "matchQuality": "exact",
+  "matchNote": "",
+  "portions": [
+   {
+    "labelSk": "1 šálka špagiet, voľne (US cup, 240 ml)",
+    "grams": 117,
+    "usdaPortion": "1 cup spaghetti not packed"
+   },
+   {
+    "labelSk": "1 šálka penne (US cup, 240 ml)",
+    "grams": 97,
+    "usdaPortion": "1 cup penne"
+   },
+   {
+    "labelSk": "1 šálka kolienok (US cup, 240 ml)",
+    "grams": 117,
+    "usdaPortion": "1 cup elbows"
+   },
+   {
+    "labelSk": "1 šálka vretien (fusilli) (US cup, 240 ml)",
+    "grams": 107,
+    "usdaPortion": "1 cup rotini"
+   },
+   {
+    "labelSk": "1 šálka farfalle (US cup, 240 ml)",
+    "grams": 107,
+    "usdaPortion": "1 cup farfalle"
+   }
+  ],
+  "offSearch": null,
+  "aliasesSk": [
+   "varené celozrnné cestoviny",
+   "celozrnné cestoviny",
+   "celozrnné špagety"
+  ],
+  "note": ""
+ },
+ {
+  "id": "cestoviny-vajecne-rezance-suche",
+  "nameSk": "Cestoviny vaječné (rezance), suché",
+  "nameEn": "Egg noodles, dry",
+  "group": "pecivo-obilniny",
+  "subcategory": "cestoviny",
+  "state": "dry",
+  "source": "usda_sr_legacy",
+  "fdcId": 169755,
+  "usdaDescription": "Noodles, egg, dry, unenriched",
+  "matchQuality": "exact",
+  "matchNote": "",
+  "portions": [
+   {
+    "labelSk": "1 šálka (US cup, 240 ml)",
+    "grams": 38,
+    "usdaPortion": "1 cup"
+   }
+  ],
+  "offSearch": null,
+  "aliasesSk": [
+   "vaječné cestoviny",
+   "vaječné rezance",
+   "rezance",
+   "niťovky",
+   "fliačky",
+   "slovenská ryža",
+   "tarhoňa",
+   "široké rezance"
+  ],
+  "note": ""
+ },
+ {
+  "id": "cestoviny-vajecne-rezance-varene",
+  "nameSk": "Cestoviny vaječné (rezance), varené",
+  "nameEn": "Egg noodles, cooked",
+  "group": "pecivo-obilniny",
+  "subcategory": "cestoviny",
+  "state": "cooked",
+  "source": "usda_sr_legacy",
+  "fdcId": 168926,
+  "usdaDescription": "Noodles, egg, unenriched, cooked, without added salt",
+  "matchQuality": "exact",
+  "matchNote": "",
+  "portions": [
+   {
+    "labelSk": "1 šálka (US cup, 240 ml)",
+    "grams": 160,
+    "usdaPortion": "1 cup"
+   }
+  ],
+  "offSearch": null,
+  "aliasesSk": [
+   "varené vaječné cestoviny",
+   "vaječné rezance",
+   "rezance",
+   "niťovky",
+   "fliačky"
+  ],
+  "note": ""
+ }
+]

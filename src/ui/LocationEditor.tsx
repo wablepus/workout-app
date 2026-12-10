@@ -1,0 +1,120 @@
+// Editor vybavenia miesta. Váhy sa počítajú z kotúčov, nezadávajú sa ručne (zadanie 4.2).
+import type { EquipmentItem, Location } from '../core/types'
+import { dumbbellWeights } from '../core/weights'
+import { fmtKg } from '../core/text'
+import { Card, Chip, Field, Muted, Toggle } from './kit'
+
+export const TOKEN_LABEL: Record<string, string> = {
+  mat: 'Karimatka', pushup_handles: 'Podpery na kľuky (pevné)', rack: 'Stojan na činku', bench_flat: 'Lavička rovná', bench_adjustable: 'Lavička polohovateľná',
+  preacher_bench: 'Lavica na bicepsové zdvihy', pullup_bar: 'Hrazda', dip_bars: 'Bradlá', cable: 'Kladky', lat_pulldown: 'Stiahnutie zhora (lat pulldown)',
+  leg_press: 'Leg press', leg_extension: 'Predkopávanie (stroj)', leg_curl_machine: 'Zakopávanie (stroj)', hack_squat: 'Hack drep', smith_machine: 'Multipress (Smith)',
+  chest_press_machine: 'Stroj na tlak hrudníka', pec_deck: 'Pec deck', shoulder_press_machine: 'Stroj na tlak ramien', row_machine: 'Stroj na veslovanie',
+  calf_machine: 'Stroj na lýtka', hip_abduction_machine: 'Stroj na unoženie', hip_adduction_machine: 'Stroj na priťahovanie nôh', back_extension_bench: 'Lavica na záklony',
+  assisted_pullup_machine: 'Stroj na asistované zhyby', trap_bar: 'Trap bar (šesťhranná činka)', ez_bar: 'EZ tyč', exercise_ball: 'Fitlopta', medicine_ball: 'Medicinbal',
+  foam_roller: 'Valec (foam roller)', ab_wheel: 'Koliesko na brucho', bands: 'Odporové gumy', suspension: 'Závesný systém (TRX, kruhy)', jump_rope: 'Švihadlo', backpack: 'Batoh so záťažou',
+}
+const PLAIN = Object.keys(TOKEN_LABEL)
+
+type DB = Extract<EquipmentItem, { token: 'dumbbells' }>
+const num = (v: string, fallback = 0) => { const n = Number(v.replace(',', '.')); return Number.isFinite(n) ? n : fallback }
+const parseList = (s: string) => [...new Set(s.split(/[\s;]+|,(?=\s|$)/).map((x) => num(x, NaN)).filter((n) => Number.isFinite(n) && n > 0))].sort((a, b) => a - b)
+
+export function LocationEditor({ value, onChange }: { value: Location; onChange: (l: Location) => void }) {
+  const items = value.equipment
+  const find = <T extends EquipmentItem>(token: string) => items.find((e) => e.token === token) as T | undefined
+  const put = (token: string, item: EquipmentItem | null) => onChange({ ...value, equipment: [...items.filter((e) => e.token !== token), ...(item ? [item] : [])] })
+  const has = (token: string) => items.some((e) => e.token === token)
+
+  const db = find<DB>('dumbbells')
+  const kb = find<Extract<EquipmentItem, { token: 'kettlebell' }>>('kettlebell')
+  const bb = find<Extract<EquipmentItem, { token: 'barbell' }>>('barbell')
+  const st = find<Extract<EquipmentItem, { token: 'stack' }>>('stack')
+  const mode = !db ? 'none' : 'kind' in db && db.kind === 'fixed' ? 'fixed' : 'plate'
+
+  const setMode = (m: string) => {
+    if (m === 'none') put('dumbbells', null)
+    else if (m === 'fixed') put('dumbbells', { token: 'dumbbells', kind: 'fixed', weightsKg: [2.5, 5, 7.5, 10, 12.5, 15, 17.5, 20] })
+    else put('dumbbells', { token: 'dumbbells', kind: 'plate_loaded', count: 2, barKg: 3, platesKg: [{ kg: 1.25, count: 4 }, { kg: 2.5, count: 4 }], maxPlatesPerSide: null })
+  }
+  const plate = db && 'kind' in db && db.kind === 'plate_loaded' ? db : null
+
+  return (
+    <div className="space-y-3">
+      <Field label="Názov miesta"><input className="w-full" value={value.name} onChange={(e) => onChange({ ...value, name: e.target.value })} /></Field>
+
+      <Card>
+        <h3 className="mb-2 font-semibold">Jednoručky</h3>
+        <div className="mb-2 flex flex-wrap gap-2">
+          <Chip active={mode === 'none'} onClick={() => setMode('none')}>Nemám</Chip>
+          <Chip active={mode === 'plate'} onClick={() => setMode('plate')}>Tyče a kotúče</Chip>
+          <Chip active={mode === 'fixed'} onClick={() => setMode('fixed')}>Pevné váhy (zoznam)</Chip>
+        </div>
+        {plate && (
+          <div className="space-y-2">
+            <div className="grid grid-cols-2 gap-2">
+              <Field label="Počet jednoručiek"><input type="number" inputMode="numeric" min={1} max={4} className="w-full" value={plate.count} onChange={(e) => put('dumbbells', { ...plate, count: Math.max(1, Math.round(num(e.target.value, 1))) })} /></Field>
+              <Field label="Hmotnosť jednej tyče (kg)" hint="Odváž ju, nech sú váhy presné."><input type="number" inputMode="decimal" step="0.1" min={0} className="w-full" value={plate.barKg} onChange={(e) => put('dumbbells', { ...plate, barKg: num(e.target.value) })} /></Field>
+            </div>
+            <div>
+              <span className="mb-1 block text-sm font-medium text-slate-600 dark:text-slate-300">Kotúče (kusov spolu na všetky jednoručky)</span>
+              {plate.platesKg.map((p, i) => (
+                <div key={i} className="mb-2 flex items-center gap-2">
+                  <input type="number" inputMode="decimal" step="0.25" className="w-24" aria-label="Hmotnosť kotúča (kg)" value={p.kg} onChange={(e) => put('dumbbells', { ...plate, platesKg: plate.platesKg.map((x, j) => (j === i ? { ...x, kg: num(e.target.value) } : x)) })} />
+                  <span className="text-sm">kg ×</span>
+                  <input type="number" inputMode="numeric" className="w-20" aria-label="Počet kusov" value={p.count} onChange={(e) => put('dumbbells', { ...plate, platesKg: plate.platesKg.map((x, j) => (j === i ? { ...x, count: Math.max(0, Math.round(num(e.target.value))) } : x)) })} />
+                  <span className="text-sm">ks</span>
+                  <button type="button" className="ml-auto h-10 w-10 rounded-lg bg-slate-200 dark:bg-slate-700" aria-label="Odstrániť kotúč" onClick={() => put('dumbbells', { ...plate, platesKg: plate.platesKg.filter((_, j) => j !== i) })}>×</button>
+                </div>
+              ))}
+              <button type="button" className="h-10 rounded-lg bg-slate-200 px-3 text-sm dark:bg-slate-700" onClick={() => put('dumbbells', { ...plate, platesKg: [...plate.platesKg, { kg: 5, count: 2 }] })}>+ Pridať kotúč</button>
+            </div>
+            <Field label="Najviac kotúčov na jednu stranu tyče" hint="0 = bez obmedzenia. Zadaj, koľko sa ich reálne zmestí.">
+              <input type="number" inputMode="numeric" min={0} className="w-24" value={plate.maxPlatesPerSide ?? 0} onChange={(e) => put('dumbbells', { ...plate, maxPlatesPerSide: Math.round(num(e.target.value)) || null })} />
+            </Field>
+          </div>
+        )}
+        {db && 'kind' in db && db.kind === 'fixed' && (
+          <Field label="Dostupné váhy jednej činky (kg), oddelené čiarkou"><input className="w-full" defaultValue={db.weightsKg.join(', ')} onBlur={(e) => put('dumbbells', { ...db, weightsKg: parseList(e.target.value) })} /></Field>
+        )}
+        {db && (
+          <div className="mt-2 rounded-lg bg-slate-100 p-2 text-sm dark:bg-slate-800">
+            <div><b>Dve jednoručky naraz:</b> {dumbbellWeights(items, 2).map(fmtKg).join(' · ') || 'žiadne'}</div>
+            <div className="mt-1"><b>Jedna jednoručka:</b> {dumbbellWeights(items, 1).map(fmtKg).join(' · ') || 'žiadne'}</div>
+          </div>
+        )}
+      </Card>
+
+      <Card>
+        <Toggle label="Kettlebell" checked={!!kb} onChange={(v) => put('kettlebell', v ? { token: 'kettlebell', weightsKg: [8, 12, 16] } : null)} />
+        {kb && <Field label="Váhy (kg), oddelené čiarkou"><input className="w-full" defaultValue={kb.weightsKg.join(', ')} onBlur={(e) => put('kettlebell', { token: 'kettlebell', weightsKg: parseList(e.target.value) })} /></Field>}
+      </Card>
+
+      <Card>
+        <Toggle label="Veľká činka a kotúče" checked={!!bb} onChange={(v) => put('barbell', v ? { token: 'barbell', barKg: 20, stepKg: 2.5, maxKg: 150 } : null)} />
+        {bb && (
+          <div className="grid grid-cols-3 gap-2">
+            <Field label="Tyč (kg)"><input type="number" inputMode="decimal" className="w-full" value={bb.barKg} onChange={(e) => put('barbell', { ...bb, barKg: num(e.target.value) })} /></Field>
+            <Field label="Krok (kg)"><input type="number" inputMode="decimal" step="0.25" className="w-full" value={bb.stepKg} onChange={(e) => put('barbell', { ...bb, stepKg: Math.max(0.25, num(e.target.value, 2.5)) })} /></Field>
+            <Field label="Maximum (kg)"><input type="number" inputMode="decimal" className="w-full" value={bb.maxKg} onChange={(e) => put('barbell', { ...bb, maxKg: num(e.target.value) })} /></Field>
+          </div>
+        )}
+      </Card>
+
+      <Card>
+        <Toggle label="Stroje a kladky" hint="Spoločný krok a maximum závažia." checked={!!st} onChange={(v) => put('stack', v ? { token: 'stack', stepKg: 5, maxKg: 100 } : null)} />
+        {st && (
+          <div className="grid grid-cols-2 gap-2">
+            <Field label="Krok (kg)"><input type="number" inputMode="decimal" step="0.5" className="w-full" value={st.stepKg} onChange={(e) => put('stack', { ...st, stepKg: Math.max(0.5, num(e.target.value, 5)) })} /></Field>
+            <Field label="Maximum (kg)"><input type="number" inputMode="decimal" className="w-full" value={st.maxKg} onChange={(e) => put('stack', { ...st, maxKg: num(e.target.value) })} /></Field>
+          </div>
+        )}
+      </Card>
+
+      <Card>
+        <h3 className="mb-1 font-semibold">Ostatné vybavenie</h3>
+        <Muted className="mb-1">Vlastná váha a karimatka sú vždy k dispozícii.</Muted>
+        {PLAIN.map((t) => <Toggle key={t} label={TOKEN_LABEL[t]} checked={has(t)} onChange={(v) => put(t, v ? { token: t } : null)} />)}
+      </Card>
+    </div>
+  )
+}

@@ -1,0 +1,2920 @@
+[
+ {
+  "id": "kuracia-sunka",
+  "nameSk": "Kuracia šunka, plátky",
+  "nameEn": "Chicken ham, sliced",
+  "group": "hydina-vajcia-udeniny",
+  "subcategory": "šunky",
+  "state": "as_sold",
+  "source": "open_food_facts",
+  "barcode": "8586000856899",
+  "offProductName": "Moja Kuracia Šunka",
+  "offBrand": "Hyza",
+  "offCountries": [
+   "en:slovakia"
+  ],
+  "alternates": [
+   "4056489855255",
+   "8592890006795"
+  ],
+  "matchNote": "Hodnoty z výrobku Hyza Moja Kuracia Šunka (predávaný na Slovensku).",
+  "portions": [],
+  "aliasesSk": [
+   "kuracia prsná šunka",
+   "hydinová šunka",
+   "kurací nárez",
+   "šunka kuracia"
+  ],
+  "note": ""
+ },
+ {
+  "id": "malokarpatska-salama",
+  "nameSk": "Malokarpatská saláma",
+  "nameEn": "Malokarpatská dry salami",
+  "group": "hydina-vajcia-udeniny",
+  "subcategory": "salámy",
+  "state": "as_sold",
+  "source": "open_food_facts",
+  "barcode": "4056489909293",
+  "offProductName": "Malokarpatská saláma",
+  "offBrand": "pikok",
+  "offCountries": [
+   "en:czech-republic"
+  ],
+  "alternates": [
+   "8594007482447"
+  ],
+  "matchNote": "Hodnoty z výrobku Pikok Malokarpatská saláma (Lidl).",
+  "portions": [
+   {
+    "labelSk": "1 plátok (5 g)",
+    "grams": 5,
+    "offField": "serving_size"
+   }
+  ],
+  "aliasesSk": [
+   "malokarpatská",
+   "malokarpatský salám",
+   "malokarpatka"
+  ],
+  "note": ""
+ },
+ {
+  "id": "salama-vysocina",
+  "nameSk": "Saláma Vysočina",
+  "nameEn": "Vysočina salami",
+  "group": "hydina-vajcia-udeniny",
+  "subcategory": "salámy",
+  "state": "as_sold",
+  "source": "open_food_facts",
+  "barcode": "8594001782260",
+  "offProductName": "Vysočina",
+  "offBrand": "Krahulík",
+  "offCountries": [
+   "en:czech-republic"
+  ],
+  "alternates": [
+   "56480221",
+   "8592337350269"
+  ],
+  "matchNote": "Hodnoty z výrobku Krahulík Vysočina (český výrobca, predáva sa aj na Slovensku).",
+  "portions": [],
+  "aliasesSk": [
+   "vysočina",
+   "salám vysočina",
+   "vysočina krájaná"
+  ],
+  "note": ""
+ },
+ {
+  "id": "sunkova-salama",
+  "nameSk": "Šunková saláma",
+  "nameEn": "Ham salami (šunková saláma)",
+  "group": "hydina-vajcia-udeniny",
+  "subcategory": "salámy",
+  "state": "as_sold",
+  "source": "open_food_facts",
+  "barcode": "8594026121402",
+  "offProductName": "Šunkový salám 90% masa",
+  "offBrand": "LE & CO",
+  "offCountries": [
+   "en:czech-republic"
+  ],
+  "alternates": [
+   "8594008886411",
+   "8592890008270"
+  ],
+  "matchNote": "Hodnoty z výrobku LE & CO Šunkový salám 90 % mäsa (český trh).",
+  "portions": [
+   {
+    "labelSk": "1 balenie (100 g)",
+    "grams": 100,
+    "offField": "quantity"
+   }
+  ],
+  "aliasesSk": [
+   "šunkový salám",
+   "šunková",
+   "šunkový nárez"
+  ],
+  "note": ""
+ },
+ {
+  "id": "inovecka-salama",
+  "nameSk": "Inovecká saláma",
+  "nameEn": "Inovecká salami",
+  "group": "hydina-vajcia-udeniny",
+  "subcategory": "salámy",
+  "state": "as_sold",
+  "source": "not_found",
+  "barcode": null,
+  "offProductName": null,
+  "offBrand": null,
+  "offCountries": [],
+  "alternates": [],
+  "matchNote": "",
+  "portions": [],
+  "aliasesSk": [
+   "inovecká",
+   "inovecký salám",
+   "inovec"
+  ],
+  "note": "Nenájdené: Open Food Facts nemá žiadny výrobok Inovecká saláma (hľadané slovensky, česky aj celosvetovo)."
+ },
+ {
+  "id": "spisske-parky",
+  "nameSk": "Spišské párky",
+  "nameEn": "Spiš sausages (spišské párky)",
+  "group": "hydina-vajcia-udeniny",
+  "subcategory": "párky a klobásy",
+  "state": "as_sold",
+  "source": "open_food_facts",
+  "barcode": "4056489331605",
+  "offProductName": "Spišské párky",
+  "offBrand": "PIKOK",
+  "offCountries": [
+   "en:united-kingdom"
+  ],
+  "alternates": [],
+  "matchNote": "Hodnoty z výrobku Pikok Spišské párky (Lidl), jediný nájdený záznam.",
+  "portions": [
+   {
+    "labelSk": "1 balenie (700 g)",
+    "grams": 700,
+    "offField": "quantity"
+   }
+  ],
+  "aliasesSk": [
+   "spišské",
+   "spišský párok",
+   "spišáky"
+  ],
+  "note": ""
+ },
+ {
+  "id": "oskvarky",
+  "nameSk": "Oškvarky bravčové",
+  "nameEn": "Pork cracklings (oškvarky)",
+  "group": "hydina-vajcia-udeniny",
+  "subcategory": "slanina a oškvarky",
+  "state": "as_sold",
+  "source": "open_food_facts",
+  "barcode": "111008590003839070",
+  "offProductName": "VEPŘOVÉ ŠKVARKY",
+  "offBrand": "billa",
+  "offCountries": [
+   "en:slovakia"
+  ],
+  "alternates": [],
+  "matchNote": "Hodnoty z výrobku Billa Vepřové škvarky, jediný nájdený záznam so živinami.",
+  "portions": [
+   {
+    "labelSk": "1 balenie (100 g)",
+    "grams": 100,
+    "offField": "quantity"
+   }
+  ],
+  "aliasesSk": [
+   "škvarky",
+   "oškvarok",
+   "škvarené oškvarky",
+   "domáce oškvarky"
+  ],
+  "note": "Pochybné: 85 g tuku na 100 g je na hornej hranici; domáce oškvarky mávajú menej tuku a viac bielkovín."
+ },
+ {
+  "id": "mlete-maso-zmes-bravcove-hovadzie-surove",
+  "nameSk": "Mleté mäso zmes bravčové a hovädzie, 7 % tuku, surové",
+  "nameEn": "Minced meat, pork and beef mix, raw",
+  "group": "maso",
+  "subcategory": "mleté mäso",
+  "state": "as_sold",
+  "source": "open_food_facts",
+  "barcode": "4335619277960",
+  "offProductName": "Mleté maso mix 7 % tuku",
+  "offBrand": "Lidl",
+  "offCountries": [
+   "en:czech-republic"
+  ],
+  "alternates": [
+   "8590421473009"
+  ],
+  "matchNote": "Hodnoty z výrobku Lidl Mleté maso mix 7 % tuku (český trh).",
+  "portions": [
+   {
+    "labelSk": "1 porcia (400 g)",
+    "grams": 400,
+    "offField": "serving_size"
+   }
+  ],
+  "aliasesSk": [
+   "mleté mäso",
+   "mleté mäso mix",
+   "mletá zmes",
+   "miešané mleté mäso",
+   "mleté mäso bravčové a hovädzie"
+  ],
+  "note": "Pochybné: výrobok má len 7 % tuku, bežná zmes mäva okolo 20 %. Alternatíva 8590421473009 (20 % tuku) nemá uvedené sacharidy."
+ },
+ {
+  "id": "jogurt-biely-smotanovy",
+  "nameSk": "Jogurt biely smotanový (okolo 10 % tuku)",
+  "nameEn": "Plain cream yogurt (about 10 % fat)",
+  "group": "mliecne",
+  "subcategory": "jogurty",
+  "state": "as_sold",
+  "source": "open_food_facts",
+  "barcode": "8588000282210",
+  "offProductName": "Smotanový jogurt biely",
+  "offBrand": "AGRO TAMI",
+  "offCountries": [
+   "en:slovakia"
+  ],
+  "alternates": [
+   "8585002519573"
+  ],
+  "matchNote": "Hodnoty z výrobku Tami Smotanový jogurt biely.",
+  "portions": [
+   {
+    "labelSk": "1 kelímok (150 g)",
+    "grams": 150,
+    "offField": "serving_size"
+   }
+  ],
+  "aliasesSk": [
+   "smotanový jogurt",
+   "biely jogurt smotanový",
+   "jogurt 10 %",
+   "gazdovský jogurt",
+   "krémový jogurt"
+  ],
+  "note": ""
+ },
+ {
+  "id": "skyr-biely",
+  "nameSk": "Skyr biely",
+  "nameEn": "Skyr, plain",
+  "group": "mliecne",
+  "subcategory": "jogurty",
+  "state": "as_sold",
+  "source": "open_food_facts",
+  "barcode": "85959804",
+  "offProductName": "Můj Skyr bílý",
+  "offBrand": "Milko",
+  "offCountries": [
+   "en:czech-republic"
+  ],
+  "alternates": [
+   "8594001246915",
+   "8594001247837"
+  ],
+  "matchNote": "Hodnoty z výrobku Milko Můj Skyr bílý.",
+  "portions": [
+   {
+    "labelSk": "1 kelímok (130 g)",
+    "grams": 130,
+    "offField": "quantity"
+   }
+  ],
+  "aliasesSk": [
+   "skyr",
+   "islandský skyr",
+   "skyr natur",
+   "skyr 0 %"
+  ],
+  "note": ""
+ },
+ {
+  "id": "proteinovy-jogurt",
+  "nameSk": "Proteínový jogurt",
+  "nameEn": "High-protein yogurt, plain",
+  "group": "mliecne",
+  "subcategory": "jogurty",
+  "state": "as_sold",
+  "source": "open_food_facts",
+  "barcode": "4056489745518",
+  "offProductName": "Jogurt naturalny",
+  "offBrand": "LIDL",
+  "offCountries": [
+   "en:bulgaria",
+   "en:croatia",
+   "en:czech-republic",
+   "en:france",
+   "en:hungary",
+   "en:lithuania",
+   "en:poland",
+   "en:slovakia",
+   "en:slovenia"
+  ],
+  "alternates": [
+   "4002334117016"
+  ],
+  "matchNote": "Hodnoty z výrobku Lidl jogurt natur s vysokým obsahom bielkovín (predávaný aj na Slovensku).",
+  "portions": [
+   {
+    "labelSk": "1 balenie (330 g)",
+    "grams": 330,
+    "offField": "quantity"
+   },
+   {
+    "labelSk": "1 porcia (125 g)",
+    "grams": 125,
+    "offField": "serving_size"
+   }
+  ],
+  "aliasesSk": [
+   "high protein jogurt",
+   "protein jogurt",
+   "jogurt s vysokým obsahom bielkovín",
+   "yopro",
+   "proteínový jogurtový nápoj"
+  ],
+  "note": "Názov záznamu v Open Food Facts je poľský (Jogurt naturalny), hodnoty zodpovedajú proteínovému jogurtu (11 g bielkovín)."
+ },
+ {
+  "id": "tvaroh-makky-nizkotucny",
+  "nameSk": "Tvaroh mäkký nízkotučný (odtučnený)",
+  "nameEn": "Quark, soft, low-fat",
+  "group": "mliecne",
+  "subcategory": "tvaroh",
+  "state": "as_sold",
+  "source": "open_food_facts",
+  "barcode": "4049727009268",
+  "offProductName": "Tvaroh Odtučnený",
+  "offBrand": "K-Classic",
+  "offCountries": [
+   "en:slovakia"
+  ],
+  "alternates": [
+   "20074043",
+   "8594003963391"
+  ],
+  "matchNote": "Hodnoty z výrobku K-Classic Tvaroh odtučnený (Kaufland Slovensko).",
+  "portions": [
+   {
+    "labelSk": "1 balenie (250 g)",
+    "grams": 250,
+    "offField": "quantity"
+   }
+  ],
+  "aliasesSk": [
+   "mäkký tvaroh",
+   "jemný tvaroh",
+   "odtučnený tvaroh",
+   "tvaroh vo vaničke",
+   "tvaroh 0 %",
+   "nízkotučný tvaroh"
+  ],
+  "note": ""
+ },
+ {
+  "id": "tvaroh-makky-polotucny",
+  "nameSk": "Tvaroh mäkký polotučný",
+  "nameEn": "Quark, soft, medium-fat",
+  "group": "mliecne",
+  "subcategory": "tvaroh",
+  "state": "as_sold",
+  "source": "open_food_facts",
+  "barcode": "85936126",
+  "offProductName": "Tvaroh z Poděbrad polotučný",
+  "offBrand": "Milko",
+  "offCountries": [
+   "en:czech-republic"
+  ],
+  "alternates": [
+   "8593807276874"
+  ],
+  "matchNote": "Hodnoty z výrobku Milko Tvaroh z Poděbrad polotučný.",
+  "portions": [
+   {
+    "labelSk": "1 balenie (250 g)",
+    "grams": 250,
+    "offField": "quantity"
+   }
+  ],
+  "aliasesSk": [
+   "polotučný tvaroh",
+   "jemný tvaroh polotučný",
+   "mäkký tvaroh polotučný"
+  ],
+  "note": ""
+ },
+ {
+  "id": "tvaroh-makky-tucny",
+  "nameSk": "Tvaroh mäkký tučný (plnotučný)",
+  "nameEn": "Quark, soft, full-fat",
+  "group": "mliecne",
+  "subcategory": "tvaroh",
+  "state": "as_sold",
+  "source": "open_food_facts",
+  "barcode": "8585002517821",
+  "offProductName": "Tvaroh tučný",
+  "offBrand": "RAJO",
+  "offCountries": [
+   "en:slovakia"
+  ],
+  "alternates": [
+   "4056489413905"
+  ],
+  "matchNote": "Hodnoty z výrobku Rajo Tvaroh tučný.",
+  "portions": [
+   {
+    "labelSk": "1 balenie (200 g)",
+    "grams": 200,
+    "offField": "quantity"
+   }
+  ],
+  "aliasesSk": [
+   "tučný tvaroh",
+   "plnotučný tvaroh",
+   "smotanový tvaroh",
+   "mäkký tvaroh tučný"
+  ],
+  "note": ""
+ },
+ {
+  "id": "tvaroh-hrudkovity-nizkotucny",
+  "nameSk": "Tvaroh hrudkovitý nízkotučný (odtučnený)",
+  "nameEn": "Quark, crumbly, low-fat",
+  "group": "mliecne",
+  "subcategory": "tvaroh",
+  "state": "as_sold",
+  "source": "open_food_facts",
+  "barcode": "4049729004261",
+  "offProductName": "tvaroh nízkotučný hrudkovitý",
+  "offBrand": "Kaufland",
+  "offCountries": [
+   "en:slovakia"
+  ],
+  "alternates": [
+   "8588002964794",
+   "4056489529156"
+  ],
+  "matchNote": "Hodnoty z výrobku Kaufland tvaroh nízkotučný hrudkovitý.",
+  "portions": [],
+  "aliasesSk": [
+   "hrudkovitý tvaroh",
+   "tvaroh v kocke",
+   "tvrdý tvaroh",
+   "odtučnený tvaroh hrudkovitý",
+   "tvaroh na strúhanie"
+  ],
+  "note": ""
+ },
+ {
+  "id": "tvaroh-hrudkovity-polotucny",
+  "nameSk": "Tvaroh hrudkovitý polotučný",
+  "nameEn": "Quark, crumbly, medium-fat",
+  "group": "mliecne",
+  "subcategory": "tvaroh",
+  "state": "as_sold",
+  "source": "not_found",
+  "barcode": null,
+  "offProductName": null,
+  "offBrand": null,
+  "offCountries": [],
+  "alternates": [],
+  "matchNote": "",
+  "portions": [],
+  "aliasesSk": [
+   "polotučný tvaroh hrudkovitý",
+   "hrudkovitý tvaroh polotučný",
+   "tvaroh v kocke polotučný"
+  ],
+  "note": "Nenájdené: v Open Food Facts nie je polotučný hrudkovitý tvaroh, len nízkotučný a tučný hrudkovitý alebo polotučný mäkký."
+ },
+ {
+  "id": "tvaroh-hrudkovity-tucny",
+  "nameSk": "Tvaroh hrudkovitý tučný (plnotučný)",
+  "nameEn": "Quark, crumbly, full-fat",
+  "group": "mliecne",
+  "subcategory": "tvaroh",
+  "state": "as_sold",
+  "source": "open_food_facts",
+  "barcode": "4335619087354",
+  "offProductName": "Tvaroh Tučný Hrudkovitý",
+  "offBrand": "Pilos",
+  "offCountries": [
+   "en:slovakia"
+  ],
+  "alternates": [],
+  "matchNote": "Hodnoty z výrobku Pilos Tvaroh tučný hrudkovitý (Lidl Slovensko).",
+  "portions": [
+   {
+    "labelSk": "1 balenie (500 g)",
+    "grams": 500,
+    "offField": "serving_size"
+   }
+  ],
+  "aliasesSk": [
+   "tučný tvaroh hrudkovitý",
+   "plnotučný tvaroh hrudkovitý",
+   "hrudkovitý tvaroh tučný"
+  ],
+  "note": ""
+ },
+ {
+  "id": "mozzarella-cerstva",
+  "nameSk": "Mozzarella čerstvá (v náleve)",
+  "nameEn": "Fresh mozzarella (in brine)",
+  "group": "mliecne",
+  "subcategory": "čerstvé syry",
+  "state": "as_sold",
+  "source": "open_food_facts",
+  "barcode": "8588006938975",
+  "offProductName": "Mozzarella Classic",
+  "offBrand": "Koliba",
+  "offCountries": [
+   "en:slovakia"
+  ],
+  "alternates": [
+   "8595021608400",
+   "8595021607892"
+  ],
+  "matchNote": "Hodnoty z výrobku Koliba Mozzarella Classic.",
+  "portions": [],
+  "aliasesSk": [
+   "mozzarella",
+   "mozarela",
+   "mocarela",
+   "mozzarella guľa",
+   "mozzarella mini"
+  ],
+  "note": ""
+ },
+ {
+  "id": "smotanovy-syr",
+  "nameSk": "Smotanový syr (typ žervé, cream cheese)",
+  "nameEn": "Cream cheese",
+  "group": "mliecne",
+  "subcategory": "čerstvé syry",
+  "state": "as_sold",
+  "source": "open_food_facts",
+  "barcode": "8594008271095",
+  "offProductName": "Čerstvý tvarohový sýr, termizovaný",
+  "offBrand": "LUČINA, Lučina, Savencia",
+  "offCountries": [
+   "en:czech-republic",
+   "en:slovakia"
+  ],
+  "alternates": [
+   "8594008278742",
+   "8594008276809"
+  ],
+  "matchNote": "Hodnoty z výrobku Lučina čerstvý tvarohový syr (klasická Lučina).",
+  "portions": [
+   {
+    "labelSk": "1 balenie (120 g)",
+    "grams": 120,
+    "offField": "quantity"
+   }
+  ],
+  "aliasesSk": [
+   "žervé",
+   "cream cheese",
+   "lučina",
+   "philadelphia",
+   "krémový syr",
+   "čerstvý syr",
+   "nátierkový syr",
+   "syr na cheesecake"
+  ],
+  "note": ""
+ },
+ {
+  "id": "mascarpone",
+  "nameSk": "Mascarpone",
+  "nameEn": "Mascarpone",
+  "group": "mliecne",
+  "subcategory": "čerstvé syry",
+  "state": "as_sold",
+  "source": "open_food_facts",
+  "barcode": "5900820024154",
+  "offProductName": "Mascarpone",
+  "offBrand": "Pilos (Lidl)",
+  "offCountries": [
+   "en:slovakia"
+  ],
+  "alternates": [
+   "4056489098591",
+   "5907627471624"
+  ],
+  "matchNote": "Hodnoty z výrobku Pilos Mascarpone (Lidl).",
+  "portions": [],
+  "aliasesSk": [
+   "maskarpone",
+   "syr mascarpone",
+   "mascarpone na tiramisu"
+  ],
+  "note": ""
+ },
+ {
+  "id": "halloumi",
+  "nameSk": "Halloumi (syr na grilovanie)",
+  "nameEn": "Halloumi (grilling cheese)",
+  "group": "mliecne",
+  "subcategory": "čerstvé syry",
+  "state": "as_sold",
+  "source": "open_food_facts",
+  "barcode": "5051007180887",
+  "offProductName": "Halloumi",
+  "offBrand": "Tesco",
+  "offCountries": [
+   "en:slovakia"
+  ],
+  "alternates": [],
+  "matchNote": "Hodnoty z výrobku Tesco Halloumi.",
+  "portions": [
+   {
+    "labelSk": "1 balenie (225 g)",
+    "grams": 225,
+    "offField": "quantity"
+   }
+  ],
+  "aliasesSk": [
+   "haloumi",
+   "halumi",
+   "grilovací syr",
+   "syr na gril",
+   "cyperský syr"
+  ],
+  "note": ""
+ },
+ {
+  "id": "eidam-30",
+  "nameSk": "Eidam 30 % (tuku v sušine)",
+  "nameEn": "Edam cheese 30 % fat in dry matter",
+  "group": "mliecne",
+  "subcategory": "polotvrdé a tvrdé syry",
+  "state": "as_sold",
+  "source": "open_food_facts",
+  "barcode": "4049727006205",
+  "offProductName": "Eidam 30",
+  "offBrand": "K-Classic",
+  "offCountries": [
+   "en:slovakia"
+  ],
+  "alternates": [
+   "8594007643787",
+   "8586000411968"
+  ],
+  "matchNote": "Hodnoty z výrobku K-Classic Eidam 30 (Kaufland).",
+  "portions": [
+   {
+    "labelSk": "1 balenie (250 g)",
+    "grams": 250,
+    "offField": "serving_size"
+   }
+  ],
+  "aliasesSk": [
+   "eidam",
+   "eidamská tehla",
+   "eidam light",
+   "eidam plátky",
+   "tehla 30 %",
+   "syr eidam"
+  ],
+  "note": ""
+ },
+ {
+  "id": "udeny-syr",
+  "nameSk": "Údený syr (údený eidam, tehla)",
+  "nameEn": "Smoked cheese (smoked Edam)",
+  "group": "mliecne",
+  "subcategory": "polotvrdé a tvrdé syry",
+  "state": "as_sold",
+  "source": "open_food_facts",
+  "barcode": "8586024660281",
+  "offProductName": "Eidam Porcovane Plátky Udene",
+  "offBrand": "LIPTOV, Liptov",
+  "offCountries": [
+   "en:croatia",
+   "en:slovakia"
+  ],
+  "alternates": [
+   "5900857010519"
+  ],
+  "matchNote": "Hodnoty z výrobku Liptov Eidam porciované plátky údené.",
+  "portions": [
+   {
+    "labelSk": "1 balenie (90 g)",
+    "grams": 90,
+    "offField": "quantity"
+   },
+   {
+    "labelSk": "1 plátok (15 g)",
+    "grams": 15,
+    "offField": "serving_size"
+   }
+  ],
+  "aliasesSk": [
+   "údený eidam",
+   "údená tehla",
+   "syr údený",
+   "údený syr plátky",
+   "eidam údený 45 %",
+   "údený syr na vyprážanie"
+  ],
+  "note": ""
+ },
+ {
+  "id": "olomoucke-tvarozky",
+  "nameSk": "Olomoucké tvarôžky",
+  "nameEn": "Olomouc ripened curd cheese (tvarůžky)",
+  "group": "mliecne",
+  "subcategory": "zrejúce syry",
+  "state": "as_sold",
+  "source": "open_food_facts",
+  "barcode": "85905689",
+  "offProductName": "Olomoucké tvarůžky malé",
+  "offBrand": "AW",
+  "offCountries": [
+   "en:czech-republic",
+   "en:slovakia"
+  ],
+  "alternates": [],
+  "matchNote": "Hodnoty z výrobku A.W. Olomoucké tvarůžky malé.",
+  "portions": [
+   {
+    "labelSk": "1 balenie (100 g)",
+    "grams": 100,
+    "offField": "quantity"
+   },
+   {
+    "labelSk": "1 porcia (20 g)",
+    "grams": 20,
+    "offField": "serving_size"
+   }
+  ],
+  "aliasesSk": [
+   "tvarôžky",
+   "syrečky",
+   "olomoucké syrečky",
+   "tvarůžky",
+   "kvargle"
+  ],
+  "note": ""
+ },
+ {
+  "id": "taveny-syr-roztieratelny",
+  "nameSk": "Tavený syr roztierateľný (trojuholníky, vanička)",
+  "nameEn": "Processed cheese, spreadable",
+  "group": "mliecne",
+  "subcategory": "tavené syry",
+  "state": "as_sold",
+  "source": "open_food_facts",
+  "barcode": "8586000410046",
+  "offProductName": "Karička",
+  "offBrand": "Syráreň Bel Slovensko",
+  "offCountries": [
+   "en:slovakia"
+  ],
+  "alternates": [
+   "20493868",
+   "8595121827787"
+  ],
+  "matchNote": "Hodnoty z výrobku Karička tavený syr (Syráreň Bel Slovensko).",
+  "portions": [
+   {
+    "labelSk": "1 balenie (100 g)",
+    "grams": 100,
+    "offField": "quantity"
+   }
+  ],
+  "aliasesSk": [
+   "tavený syr",
+   "syrokrém",
+   "karička",
+   "trojuholníkový syr",
+   "roztierateľný syr",
+   "tavený syr smotanový",
+   "syr v trojuholníkoch"
+  ],
+  "note": ""
+ },
+ {
+  "id": "bryndza",
+  "nameSk": "Bryndza",
+  "nameEn": "Bryndza (Slovak sheep cheese spread)",
+  "group": "mliecne",
+  "subcategory": "slovenské syry",
+  "state": "as_sold",
+  "source": "open_food_facts",
+  "barcode": "8588000003020",
+  "offProductName": "Bryndza",
+  "offBrand": "Liptov, Savencia",
+  "offCountries": [
+   "en:czech-republic",
+   "en:slovakia"
+  ],
+  "alternates": [
+   "8586001301534",
+   "4335619086470"
+  ],
+  "matchNote": "Hodnoty z výrobku Liptov Bryndza.",
+  "portions": [
+   {
+    "labelSk": "1 balenie (125 g)",
+    "grams": 125,
+    "offField": "quantity"
+   },
+   {
+    "labelSk": "1 porcia (25 g)",
+    "grams": 25,
+    "offField": "serving_size"
+   }
+  ],
+  "aliasesSk": [
+   "ovčia bryndza",
+   "slovenská bryndza",
+   "májová bryndza",
+   "bryndza letná",
+   "bryndza zimná",
+   "brynza"
+  ],
+  "note": ""
+ },
+ {
+  "id": "ostiepok",
+  "nameSk": "Oštiepok údený",
+  "nameEn": "Oštiepok, smoked sheep cheese",
+  "group": "mliecne",
+  "subcategory": "slovenské syry",
+  "state": "as_sold",
+  "source": "open_food_facts",
+  "barcode": "20592165",
+  "offProductName": "Ostiepok",
+  "offBrand": "Pilos",
+  "offCountries": [],
+  "alternates": [],
+  "matchNote": "Hodnoty z výrobku Pilos Oštiepok (Lidl), jediný nájdený záznam so živinami.",
+  "portions": [],
+  "aliasesSk": [
+   "oštiepok",
+   "ostiepok",
+   "údený oštiepok",
+   "oštiepok neúdený",
+   "oštiepok plátky",
+   "oštiepok na grilovanie"
+  ],
+  "note": ""
+ },
+ {
+  "id": "parenica",
+  "nameSk": "Parenica",
+  "nameEn": "Parenica (steamed rolled cheese)",
+  "group": "mliecne",
+  "subcategory": "slovenské syry",
+  "state": "as_sold",
+  "source": "open_food_facts",
+  "barcode": "8584444007549",
+  "offProductName": "Parenica Údená",
+  "offBrand": "Billa",
+  "offCountries": [
+   "en:slovakia"
+  ],
+  "alternates": [
+   "8586001309745",
+   "8586001544818"
+  ],
+  "matchNote": "Hodnoty z výrobku Billa Parenica údená.",
+  "portions": [
+   {
+    "labelSk": "1 kus (110 g)",
+    "grams": 110,
+    "offField": "serving_size"
+   }
+  ],
+  "aliasesSk": [
+   "parenica údená",
+   "parenica neúdená",
+   "parený syr",
+   "syrová roláda",
+   "parenička"
+  ],
+  "note": ""
+ },
+ {
+  "id": "korbaciky",
+  "nameSk": "Korbáčiky (syrové nite)",
+  "nameEn": "Korbáčiky (string cheese)",
+  "group": "mliecne",
+  "subcategory": "slovenské syry",
+  "state": "as_sold",
+  "source": "open_food_facts",
+  "barcode": "5906150357252",
+  "offProductName": "Korbáčiky",
+  "offBrand": "Marfor",
+  "offCountries": [
+   "en:poland"
+  ],
+  "alternates": [],
+  "matchNote": "Hodnoty z výrobku Marfor Korbáčiky, jediný nájdený záznam.",
+  "portions": [],
+  "aliasesSk": [
+   "korbáčik",
+   "syrové nite",
+   "syrové korbáčiky",
+   "vojky",
+   "nite",
+   "zázrivské korbáčiky",
+   "oravské korbáčiky",
+   "korbáčiky údené"
+  ],
+  "note": "Pochybné: poľský výrobca, slovenské korbáčiky (Milsy, Koliba) v Open Food Facts nie sú."
+ },
+ {
+  "id": "tvarohovy-dezert-termix",
+  "nameSk": "Tvarohový dezert (typ Termix)",
+  "nameEn": "Quark dessert (Termix type)",
+  "group": "mliecne",
+  "subcategory": "mliečne dezerty",
+  "state": "as_sold",
+  "source": "open_food_facts",
+  "barcode": "8588006476262",
+  "offProductName": "Termix vanilkový",
+  "offBrand": "Nika",
+  "offCountries": [
+   "en:slovakia"
+  ],
+  "alternates": [
+   "8588006476668"
+  ],
+  "matchNote": "Hodnoty z výrobku Nika Termix vanilkový.",
+  "portions": [
+   {
+    "labelSk": "1 kelímok (80 g)",
+    "grams": 80,
+    "offField": "quantity"
+   }
+  ],
+  "aliasesSk": [
+   "termix",
+   "termix kakaový",
+   "termix vanilkový",
+   "pribináčik",
+   "tvarohový krém",
+   "tvarohový dezert",
+   "lipánek"
+  ],
+  "note": ""
+ },
+ {
+  "id": "proteinovy-puding",
+  "nameSk": "Proteínový puding",
+  "nameEn": "High-protein pudding",
+  "group": "mliecne",
+  "subcategory": "mliečne dezerty",
+  "state": "as_sold",
+  "source": "open_food_facts",
+  "barcode": "4056489542926",
+  "offProductName": "High Protein Chocolate Flavour",
+  "offBrand": "Milbona",
+  "offCountries": [
+   "en:ireland",
+   "en:slovakia",
+   "en:united-kingdom"
+  ],
+  "alternates": [
+   "4335619126398",
+   "8590421080597"
+  ],
+  "matchNote": "Hodnoty z výrobku Milbona High Protein puding s čokoládovou príchuťou (Lidl).",
+  "portions": [
+   {
+    "labelSk": "1 kelímok (200 g)",
+    "grams": 200,
+    "offField": "quantity"
+   }
+  ],
+  "aliasesSk": [
+   "high protein puding",
+   "protein puding",
+   "puding s vysokým obsahom bielkovín",
+   "ehrmann puding",
+   "proteínový dezert"
+  ],
+  "note": ""
+ },
+ {
+  "id": "taveny-syr-platky",
+  "nameSk": "Tavený syr plátkový (toastový)",
+  "nameEn": "Processed cheese slices (toast cheese)",
+  "group": "mliecne",
+  "subcategory": "tavené syry",
+  "state": "as_sold",
+  "source": "open_food_facts",
+  "barcode": "8594047130070",
+  "offProductName": "Toast tavený sýr plátkový",
+  "offBrand": "Kapucín",
+  "offCountries": [
+   "en:czech-republic"
+  ],
+  "alternates": [],
+  "matchNote": "Hodnoty z výrobku Kapucín Toast tavený syr plátkový.",
+  "portions": [
+   {
+    "labelSk": "1 balenie (100 g)",
+    "grams": 100,
+    "offField": "quantity"
+   }
+  ],
+  "aliasesSk": [
+   "toastový syr",
+   "plátkový syr",
+   "syr do toastov",
+   "sendvičový syr",
+   "tavené plátky",
+   "syr na hamburger"
+  ],
+  "note": ""
+ },
+ {
+  "id": "mineralna-voda-ochutena",
+  "nameSk": "Minerálna voda ochutená",
+  "nameEn": "Flavoured mineral water",
+  "group": "napoje-doplnky",
+  "subcategory": "voda a minerálky",
+  "state": "as_sold",
+  "source": "not_found",
+  "barcode": null,
+  "offProductName": null,
+  "offBrand": null,
+  "offCountries": [],
+  "alternates": [],
+  "matchNote": "",
+  "portions": [],
+  "aliasesSk": [
+   "ochutená minerálka",
+   "ochutená voda",
+   "minerálka s príchuťou",
+   "minerálka citrón",
+   "minerálka pomaranč"
+  ],
+  "note": "Nenájdené: jediný vhodný záznam (Mattoni ochutená minerálna voda biele hrozno, 8594001021390) nemá uvedené bielkoviny ani tuk; slovenské značky (Rajec, Budiš, Kláštorná) v Open Food Facts chýbajú."
+ },
+ {
+  "id": "ladovy-caj-sladeny",
+  "nameSk": "Ľadový čaj sladený",
+  "nameEn": "Iced tea, sweetened",
+  "group": "napoje-doplnky",
+  "subcategory": "sladené nápoje",
+  "state": "as_sold",
+  "source": "open_food_facts",
+  "barcode": "8588008965481",
+  "offProductName": "Ľadový čaj 1,5L - broskyňa",
+  "offBrand": "Coop Jednota",
+  "offCountries": [
+   "en:slovakia"
+  ],
+  "alternates": [
+   "5902403942251"
+  ],
+  "matchNote": "Hodnoty z výrobku Coop Jednota Ľadový čaj broskyňa 1,5 l.",
+  "portions": [],
+  "aliasesSk": [
+   "ice tea",
+   "ľadový čaj citrón",
+   "ľadový čaj broskyňa",
+   "studený čaj"
+  ],
+  "note": "Hodnoty sú na 100 ml."
+ },
+ {
+  "id": "kofola-original",
+  "nameSk": "Kofola originál",
+  "nameEn": "Kofola original (cola-type soft drink)",
+  "group": "napoje-doplnky",
+  "subcategory": "sladené nápoje",
+  "state": "as_sold",
+  "source": "open_food_facts",
+  "barcode": "8595231219236",
+  "offProductName": "Kofola original",
+  "offBrand": "Kofola",
+  "offCountries": [
+   "en:czech-republic",
+   "en:slovakia"
+  ],
+  "alternates": [
+   "8595231217164",
+   "8586019830415"
+  ],
+  "matchNote": "Hodnoty z výrobku Kofola original 0,5 l.",
+  "portions": [
+   {
+    "labelSk": "1 fľaša (500 ml)",
+    "grams": 500,
+    "offField": "serving_size"
+   }
+  ],
+  "aliasesSk": [
+   "kofola",
+   "čapovaná kofola",
+   "Kofola original"
+  ],
+  "note": "Hodnoty sú na 100 ml; porcia v ml prepočítaná ako 1 ml = 1 g."
+ },
+ {
+  "id": "vinea-biela",
+  "nameSk": "Vinea biela",
+  "nameEn": "Vinea white (grape soft drink)",
+  "group": "napoje-doplnky",
+  "subcategory": "sladené nápoje",
+  "state": "as_sold",
+  "source": "open_food_facts",
+  "barcode": "8586011332511",
+  "offProductName": "Vinea",
+  "offBrand": "Kofola",
+  "offCountries": [
+   "en:czech-republic",
+   "en:slovakia"
+  ],
+  "alternates": [],
+  "matchNote": "Hodnoty z výrobku Kofola Vinea 0,5 l (klasická biela Vinea).",
+  "portions": [
+   {
+    "labelSk": "1 fľaša (500 ml)",
+    "grams": 500,
+    "offField": "quantity"
+   }
+  ],
+  "aliasesSk": [
+   "vinea",
+   "Vinea červená",
+   "hroznová limonáda"
+  ],
+  "note": "Hodnoty sú na 100 ml; porcia v ml prepočítaná ako 1 ml = 1 g. Bielkoviny a tuk 0,5 g sú zjavne hodnoty „menej ako 0,5 g“, preto kontrola energie mierne nadhodnocuje."
+ },
+ {
+  "id": "ovseny-napoj",
+  "nameSk": "Ovsený nápoj",
+  "nameEn": "Oat drink",
+  "group": "napoje-doplnky",
+  "subcategory": "rastlinné nápoje",
+  "state": "as_sold",
+  "source": "open_food_facts",
+  "barcode": "4337185832864",
+  "offProductName": "K-take it veggie Organic Oats Drink 1l",
+  "offBrand": "Kaufland, k-take-it-veggie, tale-it-veggie",
+  "offCountries": [
+   "en:bulgaria",
+   "en:croatia",
+   "en:czech-republic",
+   "en:germany",
+   "en:hungary",
+   "en:poland",
+   "en:romania",
+   "en:slovakia"
+  ],
+  "alternates": [
+   "4337185667978"
+  ],
+  "matchNote": "Hodnoty z výrobku K-take it veggie Organic Oats Drink 1 l (Kaufland).",
+  "portions": [
+   {
+    "labelSk": "1 balenie (1000 ml)",
+    "grams": 1000,
+    "offField": "quantity"
+   },
+   {
+    "labelSk": "1 pohár (200 ml)",
+    "grams": 200,
+    "offField": "serving_size"
+   }
+  ],
+  "aliasesSk": [
+   "ovsené mlieko",
+   "ovsený drink",
+   "oat milk",
+   "ovsený nápoj barista"
+  ],
+  "note": "Hodnoty sú na 100 ml; porcie v ml prepočítané ako 1 ml = 1 g."
+ },
+ {
+  "id": "ovocny-sirup-neriedeny",
+  "nameSk": "Ovocný sirup, neriedený",
+  "nameEn": "Fruit syrup, undiluted",
+  "group": "napoje-doplnky",
+  "subcategory": "džúsy a sirupy",
+  "state": "as_sold",
+  "source": "open_food_facts",
+  "barcode": "8594003840210",
+  "offProductName": "Sirup lesní směs",
+  "offBrand": "Jupí",
+  "offCountries": [
+   "en:czech-republic"
+  ],
+  "alternates": [],
+  "matchNote": "Hodnoty z výrobku Jupí sirup lesná zmes 0,7 l.",
+  "portions": [],
+  "aliasesSk": [
+   "sirup",
+   "malinový sirup",
+   "sirup do vody",
+   "malinovka zo sirupu",
+   "šťava zo sirupu"
+  ],
+  "note": "Porcia neuvedená: balenie je v litroch a hustota sirupu nie je 1 g/ml."
+ },
+ {
+  "id": "pivo-nealkoholicke",
+  "nameSk": "Pivo nealkoholické",
+  "nameEn": "Non-alcoholic beer",
+  "group": "napoje-doplnky",
+  "subcategory": "alkoholické nápoje",
+  "state": "as_sold",
+  "source": "open_food_facts",
+  "barcode": "8594404001302",
+  "offProductName": "Světlý - nealkoholické pivo",
+  "offBrand": "BIRELL, Birell, Plzeňský  prazdroj",
+  "offCountries": [
+   "en:czech-republic",
+   "en:slovakia"
+  ],
+  "alternates": [
+   "8586001763707"
+  ],
+  "matchNote": "Hodnoty z výrobku Birell Světlý nealkoholické pivo.",
+  "portions": [
+   {
+    "labelSk": "1 fľaša (500 ml)",
+    "grams": 500,
+    "offField": "serving_size"
+   }
+  ],
+  "aliasesSk": [
+   "nealko pivo",
+   "nealko",
+   "pivo 0,0",
+   "Birell",
+   "pivo bez alkoholu"
+  ],
+  "note": "Porcia v ml prepočítaná ako 1 ml = 1 g."
+ },
+ {
+  "id": "srvatkovy-protein-izolat-prasok",
+  "nameSk": "Srvátkový proteín - izolát (WPI), prášok",
+  "nameEn": "Whey protein isolate (WPI), powder",
+  "group": "napoje-doplnky",
+  "subcategory": "doplnky výživy",
+  "state": "as_sold",
+  "source": "open_food_facts",
+  "barcode": "8595717703013",
+  "offProductName": "Whey protein isolate",
+  "offBrand": "",
+  "offCountries": [
+   "en:czech-republic"
+  ],
+  "alternates": [
+   "8595717722281",
+   "8595717709831"
+  ],
+  "matchNote": "Hodnoty z výrobku Whey Protein Isolate (kód výrobcu Vilgain, český trh).",
+  "portions": [
+   {
+    "labelSk": "1 porcia (30 g)",
+    "grams": 30,
+    "offField": "serving_size"
+   }
+  ],
+  "aliasesSk": [
+   "WPI",
+   "whey izolát",
+   "izolát",
+   "proteín izolát",
+   "srvátkový izolát"
+  ],
+  "note": ""
+ },
+ {
+  "id": "kazein-micelarny-prasok",
+  "nameSk": "Kazeín micelárny, prášok",
+  "nameEn": "Micellar casein, powder",
+  "group": "napoje-doplnky",
+  "subcategory": "doplnky výživy",
+  "state": "as_sold",
+  "source": "open_food_facts",
+  "barcode": "8586026895148",
+  "offProductName": "Micellar Casein",
+  "offBrand": "GymBeam",
+  "offCountries": [
+   "en:slovakia"
+  ],
+  "alternates": [
+   "8594188776014",
+   "5999076232802"
+  ],
+  "matchNote": "Hodnoty z výrobku GymBeam Micellar Casein.",
+  "portions": [
+   {
+    "labelSk": "1 balenie (1000 g)",
+    "grams": 1000,
+    "offField": "quantity"
+   },
+   {
+    "labelSk": "1 odmerka (25 g)",
+    "grams": 25,
+    "offField": "serving_size"
+   }
+  ],
+  "aliasesSk": [
+   "kazeín",
+   "kazeínový proteín",
+   "nočný proteín",
+   "casein"
+  ],
+  "note": ""
+ },
+ {
+  "id": "gainer-prasok",
+  "nameSk": "Gainer (sacharidovo-proteínový nápoj), prášok",
+  "nameEn": "Mass gainer, powder",
+  "group": "napoje-doplnky",
+  "subcategory": "doplnky výživy",
+  "state": "as_sold",
+  "source": "open_food_facts",
+  "barcode": "0764460210422",
+  "offProductName": "100% Gainer - Vanilla Dream",
+  "offBrand": ":Protein a Co",
+  "offCountries": [
+   "en:czech-republic"
+  ],
+  "alternates": [
+   "5056307391025"
+  ],
+  "matchNote": "Hodnoty z výrobku Protein & Co. 100% Gainer vanilka (český trh).",
+  "portions": [
+   {
+    "labelSk": "1 porcia (120 g)",
+    "grams": 120,
+    "offField": "serving_size"
+   }
+  ],
+  "aliasesSk": [
+   "gainer",
+   "mass gainer",
+   "sacharidovo-bielkovinový nápoj",
+   "nápoj na naberanie hmoty"
+  ],
+  "note": ""
+ },
+ {
+  "id": "kreatin-monohydrat-prasok",
+  "nameSk": "Kreatín monohydrát, prášok",
+  "nameEn": "Creatine monohydrate, powder",
+  "group": "napoje-doplnky",
+  "subcategory": "doplnky výživy",
+  "state": "as_sold",
+  "source": "open_food_facts",
+  "barcode": "0759649846028",
+  "offProductName": "Creatina Monohidratada",
+  "offBrand": "ArtFit Nutrition",
+  "offCountries": [
+   "en:angola",
+   "en:brazil",
+   "en:south-africa"
+  ],
+  "alternates": [
+   "0634240031601"
+  ],
+  "matchNote": "Hodnoty z výrobku Artfit Creatina Monohidratada; kreatín sa na etikete uvádza s nulovou energiou a makroživinami.",
+  "portions": [
+   {
+    "labelSk": "1 balenie (200 g)",
+    "grams": 200,
+    "offField": "quantity"
+   }
+  ],
+  "aliasesSk": [
+   "kreatín",
+   "creatine",
+   "kreatín prášok",
+   "monohydrát"
+  ],
+  "note": "Pochybné: výrobok sa na Slovensku nepredáva; nulové hodnoty sú bežná konvencia etikiet čistého kreatínu."
+ },
+ {
+  "id": "proteinova-tycinka",
+  "nameSk": "Proteínová tyčinka",
+  "nameEn": "Protein bar",
+  "group": "napoje-doplnky",
+  "subcategory": "doplnky výživy",
+  "state": "as_sold",
+  "source": "open_food_facts",
+  "barcode": "8594014863963",
+  "offProductName": "Excelent Protein Bar",
+  "offBrand": "Nutrend",
+  "offCountries": [
+   "en:czech-republic",
+   "en:slovakia"
+  ],
+  "alternates": [
+   "8588007570037",
+   "8588009163688"
+  ],
+  "matchNote": "Hodnoty z výrobku Nutrend Excelent Protein Bar.",
+  "portions": [
+   {
+    "labelSk": "1 tyčinka (85 g)",
+    "grams": 85,
+    "offField": "serving_size"
+   }
+  ],
+  "aliasesSk": [
+   "protein bar",
+   "proteínka",
+   "proteínová tyčinka čokoládová",
+   "tyčinka s bielkovinami"
+  ],
+  "note": ""
+ },
+ {
+  "id": "arasidove-maslo-100-percent",
+  "nameSk": "Arašidové maslo 100 % (bez pridaného cukru a soli)",
+  "nameEn": "Peanut butter 100 % (no added sugar or salt)",
+  "group": "ovocie-orechy",
+  "subcategory": "orechové maslá a pasty",
+  "state": "as_sold",
+  "source": "open_food_facts",
+  "barcode": "8588006485127",
+  "offProductName": "Peanut butter",
+  "offBrand": "GymBeam",
+  "offCountries": [
+   "en:czech-republic",
+   "en:romania",
+   "en:slovakia"
+  ],
+  "alternates": [
+   "8594193030507",
+   "4056489430810"
+  ],
+  "matchNote": "Hodnoty z výrobku GymBeam Peanut butter (100 % arašidy).",
+  "portions": [
+   {
+    "labelSk": "1 balenie (900 g)",
+    "grams": 900,
+    "offField": "quantity"
+   }
+  ],
+  "aliasesSk": [
+   "arašidové maslo",
+   "arašidový krém",
+   "100 % arašidy",
+   "peanut butter"
+  ],
+  "note": ""
+ },
+ {
+  "id": "studentska-zmes",
+  "nameSk": "Študentská zmes (orechy a hrozienka)",
+  "nameEn": "Trail mix (nuts and raisins)",
+  "group": "ovocie-orechy",
+  "subcategory": "zmesi orechov a sušeného ovocia",
+  "state": "as_sold",
+  "source": "not_found",
+  "barcode": null,
+  "offProductName": null,
+  "offBrand": null,
+  "offCountries": [],
+  "alternates": [],
+  "matchNote": "",
+  "portions": [],
+  "aliasesSk": [
+   "študentská zmes",
+   "zmes orechov s hrozienkami",
+   "trail mix"
+  ],
+  "note": "Nenájdené: v Open Food Facts pre Slovensko ani Česko nie je študentská zmes orechov a hrozienok; výsledky „Studentská“ sú čokolády Orion."
+ },
+ {
+  "id": "chlieb-psenicno-razny-konzumny",
+  "nameSk": "Chlieb pšenično-ražný (konzumný)",
+  "nameEn": "Wheat-rye bread (standard)",
+  "group": "pecivo-obilniny",
+  "subcategory": "chlieb",
+  "state": "as_sold",
+  "source": "open_food_facts",
+  "barcode": "8586000933002",
+  "offProductName": "Chlieb gazdovský",
+  "offBrand": "Prvá Bratislavská Pekárenská",
+  "offCountries": [
+   "en:slovakia"
+  ],
+  "alternates": [
+   "1566367339393",
+   "8588002537035"
+  ],
+  "matchNote": "Hodnoty z výrobku Prvá Bratislavská Pekárenská Chlieb gazdovský (pšenično-ražný).",
+  "portions": [],
+  "aliasesSk": [
+   "konzumný chlieb",
+   "rascový chlieb",
+   "tmavý chlieb",
+   "pšenično-ražný chlieb",
+   "krájaný chlieb",
+   "chlieb"
+  ],
+  "note": ""
+ },
+ {
+  "id": "chlieb-razny",
+  "nameSk": "Chlieb ražný",
+  "nameEn": "Rye bread",
+  "group": "pecivo-obilniny",
+  "subcategory": "chlieb",
+  "state": "as_sold",
+  "source": "open_food_facts",
+  "barcode": "4056489724612",
+  "offProductName": "Ražný kvásjový chlieb",
+  "offBrand": "Tastino",
+  "offCountries": [
+   "en:germany",
+   "en:slovakia"
+  ],
+  "alternates": [
+   "8591519120515",
+   "8590421068731"
+  ],
+  "matchNote": "Hodnoty z výrobku Tastino Ražný kváskový chlieb (Lidl).",
+  "portions": [
+   {
+    "labelSk": "1 porcia (20 g)",
+    "grams": 20,
+    "offField": "serving_size"
+   }
+  ],
+  "aliasesSk": [
+   "ražný chlieb",
+   "kváskový ražný chlieb",
+   "celozrnný ražný chlieb",
+   "žitný chlieb"
+  ],
+  "note": ""
+ },
+ {
+  "id": "chlieb-proteinovy",
+  "nameSk": "Chlieb proteínový",
+  "nameEn": "Protein bread",
+  "group": "pecivo-obilniny",
+  "subcategory": "chlieb",
+  "state": "as_sold",
+  "source": "open_food_facts",
+  "barcode": "4335619085480",
+  "offProductName": "Proteinovy chlieb",
+  "offBrand": "Tostino",
+  "offCountries": [
+   "en:slovakia"
+  ],
+  "alternates": [],
+  "matchNote": "Hodnoty z výrobku Tostino Proteínový chlieb (Lidl).",
+  "portions": [],
+  "aliasesSk": [
+   "proteínový chlieb",
+   "protein chlieb",
+   "bielkovinový chlieb",
+   "low carb chlieb"
+  ],
+  "note": "Pochybné: tento proteínový chlieb má 40 g sacharidov; nízkosacharidové proteínové chleby (napr. Mestemacher) majú výrazne menej."
+ },
+ {
+  "id": "rozok-biely",
+  "nameSk": "Rožok biely",
+  "nameEn": "White bread roll (rožok)",
+  "group": "pecivo-obilniny",
+  "subcategory": "pečivo",
+  "state": "as_sold",
+  "source": "open_food_facts",
+  "barcode": "8584126830786",
+  "offProductName": "Rožok štandard balený",
+  "offBrand": "PENAM",
+  "offCountries": [
+   "en:germany",
+   "en:slovakia"
+  ],
+  "alternates": [],
+  "matchNote": "Hodnoty z výrobku Penam Rožok štandard balený.",
+  "portions": [
+   {
+    "labelSk": "1 balenie (500 g)",
+    "grams": 500,
+    "offField": "quantity"
+   }
+  ],
+  "aliasesSk": [
+   "rožok",
+   "rohlík",
+   "biely rožok",
+   "tukový rožok",
+   "rožky"
+  ],
+  "note": "Hmotnosť jedného rožka v údajoch výrobku nie je, uvedené je len balenie."
+ },
+ {
+  "id": "rozok-grahamovy",
+  "nameSk": "Rožok grahamový (celozrnný)",
+  "nameEn": "Graham (wholemeal) roll",
+  "group": "pecivo-obilniny",
+  "subcategory": "pečivo",
+  "state": "as_sold",
+  "source": "not_found",
+  "barcode": null,
+  "offProductName": null,
+  "offBrand": null,
+  "offCountries": [],
+  "alternates": [],
+  "matchNote": "",
+  "portions": [],
+  "aliasesSk": [
+   "grahamový rožok",
+   "celozrnný rožok",
+   "tmavý rožok",
+   "graham",
+   "cereálny rožok"
+  ],
+  "note": "Nenájdené: Penam Rožok grahamový balený (8584126842130) v Open Food Facts nemá živiny; iný grahamový ani celozrnný rožok sa nenašiel."
+ },
+ {
+  "id": "vianocka",
+  "nameSk": "Vianočka (brioška)",
+  "nameEn": "Vianočka (braided sweet bread, brioche)",
+  "group": "pecivo-obilniny",
+  "subcategory": "sladké pečivo",
+  "state": "as_sold",
+  "source": "open_food_facts",
+  "barcode": "8586023030719",
+  "offProductName": "Vianočka",
+  "offBrand": "DOBROTA",
+  "offCountries": [
+   "en:germany",
+   "en:slovakia"
+  ],
+  "alternates": [
+   "9005300005916"
+  ],
+  "matchNote": "Hodnoty z výrobku Dobrota Vianočka.",
+  "portions": [
+   {
+    "labelSk": "1 kus (500 g)",
+    "grams": 500,
+    "offField": "quantity"
+   }
+  ],
+  "aliasesSk": [
+   "vianočka",
+   "brioška",
+   "briošky",
+   "mazanec",
+   "sladká pletenka"
+  ],
+  "note": ""
+ },
+ {
+  "id": "zemiakove-krokety-mrazene",
+  "nameSk": "Zemiakové krokety, mrazené",
+  "nameEn": "Potato croquettes, frozen",
+  "group": "prilohy-strukoviny",
+  "subcategory": "zemiakové prílohy",
+  "state": "as_sold",
+  "source": "open_food_facts",
+  "barcode": "8594007919714",
+  "offProductName": "Krokety",
+  "offBrand": "Nowaco",
+  "offCountries": [
+   "en:czech-republic",
+   "en:germany"
+  ],
+  "alternates": [
+   "8710449475803"
+  ],
+  "matchNote": "Hodnoty z výrobku Nowaco Krokety (mrazené, pred prípravou).",
+  "portions": [
+   {
+    "labelSk": "1 vrecko (300 g)",
+    "grams": 300,
+    "offField": "serving_size"
+   }
+  ],
+  "aliasesSk": [
+   "krokety"
+  ],
+  "note": ""
+ },
+ {
+  "id": "knedla-kysnuta",
+  "nameSk": "Knedľa kysnutá (parená)",
+  "nameEn": "Steamed yeast dumpling (knedľa)",
+  "group": "prilohy-strukoviny",
+  "subcategory": "knedle, halušky a gnocchi",
+  "state": "as_sold",
+  "source": "open_food_facts",
+  "barcode": "8594038131031",
+  "offProductName": "Kysnuta Knedľa",
+  "offBrand": "LEF, Lef",
+  "offCountries": [
+   "en:slovakia"
+  ],
+  "alternates": [
+   "8594038135084",
+   "8594038131291"
+  ],
+  "matchNote": "Hodnoty z výrobku LEF Kysnutá knedľa.",
+  "portions": [
+   {
+    "labelSk": "1 balenie (600 g)",
+    "grams": 600,
+    "offField": "quantity"
+   }
+  ],
+  "aliasesSk": [
+   "parená knedľa",
+   "knedľa",
+   "knedle",
+   "houskový knedlík"
+  ],
+  "note": ""
+ },
+ {
+  "id": "knedla-zemiakova",
+  "nameSk": "Knedľa zemiaková",
+  "nameEn": "Potato dumpling (knedľa)",
+  "group": "prilohy-strukoviny",
+  "subcategory": "knedle, halušky a gnocchi",
+  "state": "as_sold",
+  "source": "not_found",
+  "barcode": null,
+  "offProductName": null,
+  "offBrand": null,
+  "offCountries": [],
+  "alternates": [],
+  "matchNote": "",
+  "portions": [],
+  "aliasesSk": [
+   "zemiakové knedle",
+   "bramborový knedlík"
+  ],
+  "note": "Nenájdené: v Open Food Facts sú len plnené zemiakové knedle (s údeným mäsom, s mäsom a kapustou), nie samotná zemiaková knedľa ako príloha."
+ },
+ {
+  "id": "halusky-zemiakove",
+  "nameSk": "Halušky zemiakové (hotové, bez bryndze)",
+  "nameEn": "Potato halušky (plain, cooked)",
+  "group": "prilohy-strukoviny",
+  "subcategory": "knedle, halušky a gnocchi",
+  "state": "as_sold",
+  "source": "open_food_facts",
+  "barcode": "8594038132205",
+  "offProductName": "Halušky bramborové",
+  "offBrand": "Lef",
+  "offCountries": [
+   "en:czech-republic"
+  ],
+  "alternates": [
+   "4056489529415"
+  ],
+  "matchNote": "Hodnoty z výrobku LEF Halušky bramborové.",
+  "portions": [
+   {
+    "labelSk": "1 balenie (500 g)",
+    "grams": 500,
+    "offField": "quantity"
+   }
+  ],
+  "aliasesSk": [
+   "halušky",
+   "zemiakové halušky",
+   "domáce halušky"
+  ],
+  "note": ""
+ },
+ {
+  "id": "gnocchi-zemiakove",
+  "nameSk": "Gnocchi zemiakové (balené, pred varením)",
+  "nameEn": "Potato gnocchi (packaged, uncooked)",
+  "group": "prilohy-strukoviny",
+  "subcategory": "knedle, halušky a gnocchi",
+  "state": "as_sold",
+  "source": "open_food_facts",
+  "barcode": "8595199900863",
+  "offProductName": "Gnocchi di patate",
+  "offBrand": "Tesco",
+  "offCountries": [
+   "en:czech-republic"
+  ],
+  "alternates": [
+   "9008684019623",
+   "8033087770797"
+  ],
+  "matchNote": "Hodnoty z výrobku Tesco Gnocchi di patate.",
+  "portions": [
+   {
+    "labelSk": "1 balenie (500 g)",
+    "grams": 500,
+    "offField": "quantity"
+   },
+   {
+    "labelSk": "1 porcia (200 g)",
+    "grams": 200,
+    "offField": "serving_size"
+   }
+  ],
+  "aliasesSk": [
+   "noky",
+   "ňoky",
+   "gnocchi"
+  ],
+  "note": ""
+ },
+ {
+  "id": "fazula-v-paradajkovej-omacke",
+  "nameSk": "Fazuľa v paradajkovej omáčke, konzervovaná",
+  "nameEn": "Baked beans in tomato sauce, canned",
+  "group": "prilohy-strukoviny",
+  "subcategory": "fazuľa",
+  "state": "as_sold",
+  "source": "open_food_facts",
+  "barcode": "8050444757116",
+  "offProductName": "Pečené fazule v paradajkovej omáčke",
+  "offBrand": "K-Classic",
+  "offCountries": [
+   "en:slovakia"
+  ],
+  "alternates": [
+   "4779039730351"
+  ],
+  "matchNote": "Hodnoty z výrobku K-Classic Pečené fazule v paradajkovej omáčke (Kaufland).",
+  "portions": [
+   {
+    "labelSk": "1 konzerva (410 g)",
+    "grams": 410,
+    "offField": "quantity"
+   }
+  ],
+  "aliasesSk": [
+   "baked beans",
+   "fazuľa v tomatovej omáčke",
+   "pečená fazuľa"
+  ],
+  "note": ""
+ },
+ {
+  "id": "tofu-udene",
+  "nameSk": "Tofu údené",
+  "nameEn": "Smoked tofu",
+  "group": "prilohy-strukoviny",
+  "subcategory": "sója a sójové výrobky",
+  "state": "as_sold",
+  "source": "open_food_facts",
+  "barcode": "8586017254671",
+  "offProductName": "Uzené tofu Linter",
+  "offBrand": "Lunter",
+  "offCountries": [
+   "en:czech-republic",
+   "en:slovakia"
+  ],
+  "alternates": [
+   "4056489332312"
+  ],
+  "matchNote": "Hodnoty z výrobku Lunter Údené tofu.",
+  "portions": [
+   {
+    "labelSk": "1 balenie (180 g)",
+    "grams": 180,
+    "offField": "quantity"
+   }
+  ],
+  "aliasesSk": [
+   "údené tofu",
+   "tofu"
+  ],
+  "note": ""
+ },
+ {
+  "id": "losos-udeny",
+  "nameSk": "Losos údený (plátky)",
+  "nameEn": "Smoked salmon (slices)",
+  "group": "ryby",
+  "subcategory": "údené a marinované ryby",
+  "state": "as_sold",
+  "source": "not_found",
+  "barcode": null,
+  "offProductName": null,
+  "offBrand": null,
+  "offCountries": [],
+  "alternates": [],
+  "matchNote": "",
+  "portions": [],
+  "aliasesSk": [
+   "údený losos",
+   "losos údený",
+   "losos údený studeným dymom",
+   "údený losos plátky",
+   "smoked salmon"
+  ],
+  "note": "Nenájdené: jediné záznamy údeného lososa (Gran Mare 8594009065150) nemajú uvedené sacharidy a Fine Life 8594071035051 má zjavne chybnú energiu (814 kcal)."
+ },
+ {
+  "id": "makrela-udena",
+  "nameSk": "Makrela údená",
+  "nameEn": "Smoked mackerel",
+  "group": "ryby",
+  "subcategory": "údené a marinované ryby",
+  "state": "as_sold",
+  "source": "open_food_facts",
+  "barcode": "2900772002845",
+  "offProductName": "Uzená makrela vakuově balená",
+  "offBrand": "Gran Mare",
+  "offCountries": [
+   "en:czech-republic"
+  ],
+  "alternates": [],
+  "matchNote": "Hodnoty z výrobku Gran Mare Uzená makrela vákuovo balená (český trh).",
+  "portions": [
+   {
+    "labelSk": "1 balenie (284 g)",
+    "grams": 284,
+    "offField": "quantity"
+   }
+  ],
+  "aliasesSk": [
+   "údená makrela",
+   "makrela údená filety",
+   "údená makrela s korením"
+  ],
+  "note": "Kód začína 29, ide o kód vážených výrobkov obchodnej siete."
+ },
+ {
+  "id": "zavinace",
+  "nameSk": "Zavináče (marinovaný sleď)",
+  "nameEn": "Rollmops (marinated herring)",
+  "group": "ryby",
+  "subcategory": "údené a marinované ryby",
+  "state": "as_sold",
+  "source": "open_food_facts",
+  "barcode": "20051983",
+  "offProductName": "Zavináče v kyselém nálevu",
+  "offBrand": "Nautica",
+  "offCountries": [
+   "en:czech-republic"
+  ],
+  "alternates": [],
+  "matchNote": "Hodnoty z výrobku Nautica Zavináče v kyslom náleve (Lidl).",
+  "portions": [
+   {
+    "labelSk": "1 porcia (220 g)",
+    "grams": 220,
+    "offField": "serving_size"
+   }
+  ],
+  "aliasesSk": [
+   "zavináč",
+   "zavináče",
+   "sleď",
+   "marinovaný sleď",
+   "sleď v náleve",
+   "rollmops",
+   "haringy"
+  ],
+  "note": ""
+ },
+ {
+  "id": "sproty-v-oleji",
+  "nameSk": "Šproty údené v oleji (konzerva)",
+  "nameEn": "Smoked sprats in oil (canned)",
+  "group": "ryby",
+  "subcategory": "rybie konzervy",
+  "state": "as_sold",
+  "source": "open_food_facts",
+  "barcode": "8594009061299",
+  "offProductName": "Riga Smoked Sprats In Oil",
+  "offBrand": "Nekton",
+  "offCountries": [
+   "en:czech-republic"
+  ],
+  "alternates": [],
+  "matchNote": "Hodnoty z výrobku Nekton Riga Smoked Sprats in Oil.",
+  "portions": [
+   {
+    "labelSk": "1 konzerva (160 g)",
+    "grams": 160,
+    "offField": "quantity"
+   }
+  ],
+  "aliasesSk": [
+   "šproty",
+   "šproty v oleji",
+   "údené šproty",
+   "šprotky",
+   "rižské šproty"
+  ],
+  "note": ""
+ },
+ {
+  "id": "pangasius-file",
+  "nameSk": "Pangasius (filé), surový",
+  "nameEn": "Pangasius fillet, raw",
+  "group": "ryby",
+  "subcategory": "sladkovodné ryby",
+  "state": "as_sold",
+  "source": "open_food_facts",
+  "barcode": "4337182071228",
+  "offProductName": "Pangasius filety 155",
+  "offBrand": "METRO CHEF",
+  "offCountries": [
+   "en:germany",
+   "en:slovakia"
+  ],
+  "alternates": [],
+  "matchNote": "Hodnoty z výrobku Metro Chef Pangasius filety (mrazené).",
+  "portions": [
+   {
+    "labelSk": "1 balenie (900 g)",
+    "grams": 900,
+    "offField": "quantity"
+   }
+  ],
+  "aliasesSk": [
+   "pangasius",
+   "pangasius filé",
+   "pangas",
+   "sumček žraločí",
+   "mrazený pangasius"
+  ],
+  "note": ""
+ },
+ {
+  "id": "rybie-prsty",
+  "nameSk": "Rybie prsty obaľované (mrazené)",
+  "nameEn": "Breaded fish fingers (frozen)",
+  "group": "ryby",
+  "subcategory": "rybie výrobky",
+  "state": "as_sold",
+  "source": "open_food_facts",
+  "barcode": "8595624799918",
+  "offProductName": "Rybí prsty předsmažené",
+  "offBrand": "Nowaco",
+  "offCountries": [
+   "en:czech-republic"
+  ],
+  "alternates": [
+   "8595624783566"
+  ],
+  "matchNote": "Hodnoty z výrobku Nowaco Rybie prsty predsmažené.",
+  "portions": [
+   {
+    "labelSk": "1 balenie (250 g)",
+    "grams": 250,
+    "offField": "quantity"
+   }
+  ],
+  "aliasesSk": [
+   "rybie prsty",
+   "rybie tyčinky",
+   "rybie prstíky",
+   "fish fingers",
+   "obaľované rybie prsty"
+  ],
+  "note": ""
+ },
+ {
+  "id": "treska-v-majoneze",
+  "nameSk": "Treska v majonéze",
+  "nameEn": "Cod in mayonnaise (salad)",
+  "group": "ryby",
+  "subcategory": "rybie šaláty",
+  "state": "as_sold",
+  "source": "open_food_facts",
+  "barcode": "8588000250615",
+  "offProductName": "Treska V Majonéze",
+  "offBrand": "Ryba Žilina",
+  "offCountries": [
+   "en:slovakia"
+  ],
+  "alternates": [
+   "8588000107926",
+   "85915466"
+  ],
+  "matchNote": "Hodnoty z výrobku Ryba Žilina Treska v majonéze.",
+  "portions": [
+   {
+    "labelSk": "1 kelímok (140 g)",
+    "grams": 140,
+    "offField": "serving_size"
+   }
+  ],
+  "aliasesSk": [
+   "treska",
+   "treska v majonéze",
+   "treska exclusive",
+   "košická treska",
+   "žilinská treska",
+   "treska šalát",
+   "rybí šalát"
+  ],
+  "note": ""
+ },
+ {
+  "id": "makrela-v-oleji-konzerva",
+  "nameSk": "Makrela filety v oleji (konzerva)",
+  "nameEn": "Mackerel fillets in oil (canned)",
+  "group": "ryby",
+  "subcategory": "rybie konzervy",
+  "state": "as_sold",
+  "source": "open_food_facts",
+  "barcode": "20046439",
+  "offProductName": "Mackerel fillets in sunflower oil",
+  "offBrand": "Nixe",
+  "offCountries": [
+   "en:united-kingdom"
+  ],
+  "alternates": [
+   "5000171030689"
+  ],
+  "matchNote": "Hodnoty z výrobku Nixe Makrela filety v slnečnicovom oleji (Lidl).",
+  "portions": [
+   {
+    "labelSk": "1 konzerva (125 g)",
+    "grams": 125,
+    "offField": "quantity"
+   },
+   {
+    "labelSk": "1 konzerva bez nálevu (85 g)",
+    "grams": 85,
+    "offField": "serving_size"
+   }
+  ],
+  "aliasesSk": [
+   "makrela konzerva",
+   "makrela v oleji",
+   "makrela filety",
+   "makrela v paradajkovej omáčke",
+   "makrela vo vlastnej šťave",
+   "makrela v tomate"
+  ],
+  "note": ""
+ },
+ {
+  "id": "tatarska-omacka",
+  "nameSk": "Tatárska omáčka",
+  "nameEn": "Tartar sauce",
+  "group": "tuky-ochucovadla-sladkosti",
+  "subcategory": "omáčky a dresingy",
+  "state": "as_sold",
+  "source": "open_food_facts",
+  "barcode": "8594002115838",
+  "offProductName": "Tatárska omáčka",
+  "offBrand": "ARO",
+  "offCountries": [
+   "en:germany",
+   "en:slovakia"
+  ],
+  "alternates": [
+   "8594002114572"
+  ],
+  "matchNote": "Hodnoty z výrobku ARO Tatárska omáčka.",
+  "portions": [
+   {
+    "labelSk": "1 balenie (250 g)",
+    "grams": 250,
+    "offField": "quantity"
+   }
+  ],
+  "aliasesSk": [
+   "tatárka",
+   "tatarka",
+   "tatarská omáčka"
+  ],
+  "note": ""
+ },
+ {
+  "id": "sladka-chilli-omacka",
+  "nameSk": "Sladká chilli omáčka",
+  "nameEn": "Sweet chilli sauce",
+  "group": "tuky-ochucovadla-sladkosti",
+  "subcategory": "omáčky a dresingy",
+  "state": "as_sold",
+  "source": "open_food_facts",
+  "barcode": "8710518735326",
+  "offProductName": "Sweet Chilli Sauce",
+  "offBrand": "Lidl",
+  "offCountries": [
+   "en:slovakia"
+  ],
+  "alternates": [],
+  "matchNote": "Hodnoty z výrobku Lidl Sweet Chilli Sauce.",
+  "portions": [],
+  "aliasesSk": [
+   "sweet chilli",
+   "chilli omáčka",
+   "thajská chilli omáčka"
+  ],
+  "note": ""
+ },
+ {
+  "id": "cesnakovy-dresing",
+  "nameSk": "Cesnakový dresing",
+  "nameEn": "Garlic dressing",
+  "group": "tuky-ochucovadla-sladkosti",
+  "subcategory": "omáčky a dresingy",
+  "state": "as_sold",
+  "source": "not_found",
+  "barcode": null,
+  "offProductName": null,
+  "offBrand": null,
+  "offCountries": [],
+  "alternates": [],
+  "matchNote": "",
+  "portions": [],
+  "aliasesSk": [
+   "cesnaková omáčka",
+   "cesnakový dip",
+   "dresing",
+   "cesnakový dresing na pizzu"
+  ],
+  "note": "Nenájdené: jediný záznam (Hellmann's česneková omáčka 8593838979508) nemá živiny; slovenské cesnakové dresingy v Open Food Facts nie sú."
+ },
+ {
+  "id": "slivkovy-lekvar",
+  "nameSk": "Slivkový lekvár",
+  "nameEn": "Plum butter (lekvár)",
+  "group": "tuky-ochucovadla-sladkosti",
+  "subcategory": "sladké nátierky",
+  "state": "as_sold",
+  "source": "not_found",
+  "barcode": null,
+  "offProductName": null,
+  "offBrand": null,
+  "offCountries": [],
+  "alternates": [],
+  "matchNote": "",
+  "portions": [],
+  "aliasesSk": [
+   "lekvár",
+   "povidla",
+   "slivkové povidlá"
+  ],
+  "note": "Nenájdené: slivkový lekvár ani povidla v Open Food Facts pre Slovensko či Česko nie sú; výsledky „lekvár“ sú maďarské džemy z iného ovocia."
+ },
+ {
+  "id": "zele-cukriky",
+  "nameSk": "Želé cukríky (gumové medvedíky)",
+  "nameEn": "Gummy candies (gummy bears)",
+  "group": "tuky-ochucovadla-sladkosti",
+  "subcategory": "cukrovinky",
+  "state": "as_sold",
+  "source": "open_food_facts",
+  "barcode": "4001686304211",
+  "offProductName": "Goldbären",
+  "offBrand": "Haribo",
+  "offCountries": [
+   "en:austria",
+   "en:france",
+   "en:germany",
+   "en:switzerland"
+  ],
+  "alternates": [
+   "4001686322840",
+   "9002975392365"
+  ],
+  "matchNote": "Hodnoty z výrobku Haribo Goldbären (zlaté medvedíky).",
+  "portions": [
+   {
+    "labelSk": "1 balenie (75 g)",
+    "grams": 75,
+    "offField": "quantity"
+   }
+  ],
+  "aliasesSk": [
+   "gumové cukríky",
+   "medvedíky",
+   "želé",
+   "gumídci",
+   "Haribo"
+  ],
+  "note": ""
+ },
+ {
+  "id": "horalky",
+  "nameSk": "Horalky (oblátka s arašidovou náplňou)",
+  "nameEn": "Horalky (wafer with peanut filling)",
+  "group": "tuky-ochucovadla-sladkosti",
+  "subcategory": "sušienky a oblátky",
+  "state": "as_sold",
+  "source": "open_food_facts",
+  "barcode": "8584004040108",
+  "offProductName": "Horalky",
+  "offBrand": "Sedita",
+  "offCountries": [
+   "en:czech-republic",
+   "en:france",
+   "en:slovakia"
+  ],
+  "alternates": [
+   "8584004040702"
+  ],
+  "matchNote": "Hodnoty z výrobku Sedita Horalky 50 g.",
+  "portions": [
+   {
+    "labelSk": "1 tyčinka (50 g)",
+    "grams": 50,
+    "offField": "quantity"
+   }
+  ],
+  "aliasesSk": [
+   "horalka",
+   "oblátka",
+   "oblátky",
+   "oplátka",
+   "Sedita Horalky"
+  ],
+  "note": ""
+ },
+ {
+  "id": "tatranky",
+  "nameSk": "Tatranky (oblátka s lieskovoorieškovou náplňou)",
+  "nameEn": "Tatranky (wafer with hazelnut filling)",
+  "group": "tuky-ochucovadla-sladkosti",
+  "subcategory": "sušienky a oblátky",
+  "state": "as_sold",
+  "source": "open_food_facts",
+  "barcode": "8584004024603",
+  "offProductName": "Tatranky",
+  "offBrand": "Sedita",
+  "offCountries": [
+   "en:czech-republic",
+   "en:slovakia"
+  ],
+  "alternates": [],
+  "matchNote": "Hodnoty z výrobku Sedita Tatranky 30 g (lieskovoorieškové).",
+  "portions": [
+   {
+    "labelSk": "1 tyčinka (30 g)",
+    "grams": 30,
+    "offField": "quantity"
+   }
+  ],
+  "aliasesSk": [
+   "tatranka",
+   "oblátka",
+   "oblátky",
+   "Opavia Tatranky"
+  ],
+  "note": "Výrobca v Open Food Facts je Sedita, nie Opavia."
+ },
+ {
+  "id": "palacinky",
+  "nameSk": "Palacinky (tenké, bez plnky)",
+  "nameEn": "Pancakes (thin crêpes, unfilled)",
+  "group": "tuky-ochucovadla-sladkosti",
+  "subcategory": "koláče a dezerty",
+  "state": "prepared",
+  "source": "open_food_facts",
+  "barcode": "8590001001028",
+  "offProductName": "Palačinky",
+  "offBrand": "Gastronoma",
+  "offCountries": [
+   "en:czech-republic"
+  ],
+  "alternates": [],
+  "matchNote": "Hodnoty z výrobku Gastronoma Palačinky (hotové, bez plnky).",
+  "portions": [],
+  "aliasesSk": [
+   "palacinka",
+   "crepes",
+   "tenké palacinky",
+   "francúzske palacinky"
+  ],
+  "note": ""
+ },
+ {
+  "id": "arasidove-chrumky",
+  "nameSk": "Arašidové chrumky",
+  "nameEn": "Peanut puffs (corn snack)",
+  "group": "tuky-ochucovadla-sladkosti",
+  "subcategory": "slané snacky",
+  "state": "as_sold",
+  "source": "open_food_facts",
+  "barcode": "8590421626634",
+  "offProductName": "Arašídové křupky",
+  "offBrand": "Finecrispy",
+  "offCountries": [
+   "en:czech-republic"
+  ],
+  "alternates": [
+   "8588000013760"
+  ],
+  "matchNote": "Hodnoty z výrobku Finecrispy Arašidové chrumky (Albert).",
+  "portions": [
+   {
+    "labelSk": "1 porcia (10 g)",
+    "grams": 10,
+    "offField": "serving_size"
+   }
+  ],
+  "aliasesSk": [
+   "chrumky",
+   "křupky",
+   "kukuričné chrumky",
+   "Curly"
+  ],
+  "note": ""
+ },
+ {
+  "id": "tekvica-hokkaido-surova",
+  "nameSk": "Tekvica hokkaido, surová",
+  "nameEn": "Hokkaido squash, raw",
+  "group": "zelenina",
+  "subcategory": "plodová zelenina",
+  "state": "as_sold",
+  "source": "open_food_facts",
+  "barcode": "8595160138110",
+  "offProductName": "Tekvica Hokkaido lúpaná kocky",
+  "offBrand": "no brand",
+  "offCountries": [
+   "en:germany",
+   "en:slovakia"
+  ],
+  "alternates": [],
+  "matchNote": "Hodnoty z výrobku Tekvica Hokkaido lúpaná, kocky (surová, bez značky).",
+  "portions": [],
+  "aliasesSk": [
+   "hokkaido",
+   "hokaido",
+   "tekvica hokaido",
+   "oranžová tekvica"
+  ],
+  "note": "Energia je o asi 12 % vyššia ako súčet makroživín, vlákninu záznam neuvádza."
+ },
+ {
+  "id": "petrzlen-koren-surovy",
+  "nameSk": "Petržlen koreň, surový",
+  "nameEn": "Parsley root, raw",
+  "group": "zelenina",
+  "subcategory": "koreňová zelenina",
+  "state": "as_sold",
+  "source": "open_food_facts",
+  "barcode": "8595160138219",
+  "offProductName": "Petržlen lúpaný celý plátky",
+  "offBrand": "no brand",
+  "offCountries": [
+   "en:germany",
+   "en:slovakia"
+  ],
+  "alternates": [
+   "8595160142278"
+  ],
+  "matchNote": "Hodnoty z výrobku Petržlen lúpaný celý, plátky (surový, bez značky).",
+  "portions": [],
+  "aliasesSk": [
+   "petržlen",
+   "koreňový petržlen",
+   "petržlenový koreň"
+  ],
+  "note": "Energia je o asi 12 % vyššia ako súčet makroživín, vlákninu záznam neuvádza."
+ },
+ {
+  "id": "uhorky-sterilizovane",
+  "nameSk": "Uhorky sterilizované v sladkokyslom náleve",
+  "nameEn": "Pickled cucumbers in sweet-sour brine",
+  "group": "zelenina",
+  "subcategory": "konzervovaná a kvasená zelenina",
+  "state": "as_sold",
+  "source": "open_food_facts",
+  "barcode": "8588000016143",
+  "offProductName": "uhorky 6-9cm",
+  "offBrand": "ady",
+  "offCountries": [
+   "en:slovakia"
+  ],
+  "alternates": [
+   "8594012797314"
+  ],
+  "matchNote": "Hodnoty z výrobku Ady uhorky 6-9 cm.",
+  "portions": [],
+  "aliasesSk": [
+   "sterilizované uhorky",
+   "kyslé uhorky",
+   "nakladané uhorky",
+   "zavárané uhorky",
+   "uhorky v náleve"
+  ],
+  "note": ""
+ },
+ {
+  "id": "leco-sterilizovane",
+  "nameSk": "Lečo sterilizované (zeleninové, v pohári)",
+  "nameEn": "Lecsó (vegetable stew, jarred)",
+  "group": "zelenina",
+  "subcategory": "konzervovaná a kvasená zelenina",
+  "state": "as_sold",
+  "source": "open_food_facts",
+  "barcode": "8588000016334",
+  "offProductName": "Letscho",
+  "offBrand": "ADY, Ady",
+  "offCountries": [
+   "en:germany",
+   "en:slovakia"
+  ],
+  "alternates": [
+   "8588000116805"
+  ],
+  "matchNote": "Hodnoty z výrobku Ady Lečo.",
+  "portions": [
+   {
+    "labelSk": "1 pohár (720 g)",
+    "grams": 720,
+    "offField": "quantity"
+   }
+  ],
+  "aliasesSk": [
+   "lečo",
+   "zeleninové lečo",
+   "lečo v pohári"
+  ],
+  "note": ""
+ },
+ {
+  "id": "bryndzove-pirohy",
+  "nameSk": "Bryndzové pirohy",
+  "nameEn": "Pierogi with potato and bryndza filling",
+  "group": "hotove-jedla",
+  "subcategory": "slovenské a české jedlá",
+  "state": "as_sold",
+  "source": "open_food_facts",
+  "barcode": "8588001079468",
+  "offProductName": "Pirohy so zemiakovou-bryndzovou náplňou",
+  "offBrand": "Stará mamq",
+  "offCountries": [
+   "en:slovakia"
+  ],
+  "alternates": [
+   "8588008470534",
+   "4056489855743"
+  ],
+  "matchNote": "Hodnoty z výrobku Stará mama Pirohy so zemiakovo-bryndzovou náplňou (balené, pred varením).",
+  "portions": [],
+  "aliasesSk": [
+   "pirohy",
+   "pirohy s bryndzou",
+   "zemiakové pirohy"
+  ],
+  "note": ""
+ },
+ {
+  "id": "hovadzi-gulas",
+  "nameSk": "Hovädzí guláš, samotný (hotové jedlo, chudší výrobok)",
+  "nameEn": "Beef goulash (without side)",
+  "group": "hotove-jedla",
+  "subcategory": "slovenské a české jedlá",
+  "state": "as_sold",
+  "source": "open_food_facts",
+  "barcode": "8595692201962",
+  "offProductName": "Hovězí guláš",
+  "offBrand": "",
+  "offCountries": [
+   "en:czech-republic"
+  ],
+  "alternates": [],
+  "matchNote": "Hodnoty z výrobku Hovězí guláš (hotové jedlo, český trh, bez značky).",
+  "portions": [
+   {
+    "labelSk": "1 porcia (250 g)",
+    "grams": 250,
+    "offField": "serving_size"
+   }
+  ],
+  "aliasesSk": [
+   "guláš",
+   "hovězí guláš",
+   "gulášik",
+   "perkelt hovädzí"
+  ],
+  "note": "Pochybné: 73 kcal na 100 g je nízka hodnota, domáci guláš mýva viac tuku."
+ },
+ {
+  "id": "kapustnica",
+  "nameSk": "Kapustnica",
+  "nameEn": "Sauerkraut soup (kapustnica)",
+  "group": "hotove-jedla",
+  "subcategory": "polievky",
+  "state": "as_sold",
+  "source": "not_found",
+  "barcode": null,
+  "offProductName": null,
+  "offBrand": null,
+  "offCountries": [],
+  "alternates": [],
+  "matchNote": "",
+  "portions": [],
+  "aliasesSk": [
+   "vianočná kapustnica",
+   "kapustová polievka",
+   "zelňačka",
+   "kyslá kapustnica"
+  ],
+  "note": "Nenájdené: kapustnica ani zelňačka so živinami v Open Food Facts nie je (jediný záznam Rohlík Bistro zelňačka je bez živín)."
+ },
+ {
+  "id": "ovsena-kasa-instantna",
+  "nameSk": "Ovsená kaša instantná (suchá zmes vo vrecúšku)",
+  "nameEn": "Instant oat porridge, flavoured (dry mix)",
+  "group": "hotove-jedla",
+  "subcategory": "raňajkové jedlá",
+  "state": "as_sold",
+  "source": "open_food_facts",
+  "barcode": "8595564520658",
+  "offProductName": "Ovesná Kaše Malina",
+  "offBrand": "Bonavita",
+  "offCountries": [
+   "en:czech-republic"
+  ],
+  "alternates": [
+   "8595229923640",
+   "8590421048757"
+  ],
+  "matchNote": "Hodnoty z výrobku Bonavita Ovsená kaša malina (suchá zmes).",
+  "portions": [
+   {
+    "labelSk": "1 vrecúško (55 g)",
+    "grams": 55,
+    "offField": "serving_size"
+   }
+  ],
+  "aliasesSk": [
+   "instantná kaša",
+   "kaša vo vrecúšku",
+   "emco kaša",
+   "ovesná kaše"
+  ],
+  "note": ""
+ },
+ {
+  "id": "parene-buchty",
+  "nameSk": "Parené buchty s lekvárom alebo ovocím",
+  "nameEn": "Steamed yeast buns with plum jam or fruit",
+  "group": "hotove-jedla",
+  "subcategory": "slovenské a české jedlá",
+  "state": "as_sold",
+  "source": "open_food_facts",
+  "barcode": "8586013740574",
+  "offProductName": "Parené buchty lekvár",
+  "offBrand": "Eri exclusive",
+  "offCountries": [
+   "en:slovakia"
+  ],
+  "alternates": [
+   "8585053400271"
+  ],
+  "matchNote": "Hodnoty z výrobku Eri exclusive Parené buchty s lekvárom.",
+  "portions": [
+   {
+    "labelSk": "1 kus (83 g)",
+    "grams": 83,
+    "offField": "serving_size"
+   }
+  ],
+  "aliasesSk": [
+   "parená buchta",
+   "kynuté knedlíky",
+   "buchty na pare",
+   "germknödel"
+  ],
+  "note": ""
+ },
+ {
+  "id": "pizza-mrazena-so-sunkou",
+  "nameSk": "Pizza mrazená so šunkou (balená)",
+  "nameEn": "Frozen ham pizza (packaged)",
+  "group": "hotove-jedla",
+  "subcategory": "pizza",
+  "state": "as_sold",
+  "source": "open_food_facts",
+  "barcode": "4001724819202",
+  "offProductName": "Ristorante Pizza Prosciutto",
+  "offBrand": "Dr. Oetker",
+  "offCountries": [
+   "en:austria",
+   "en:belgium",
+   "en:france",
+   "en:germany",
+   "en:spain",
+   "en:sweden",
+   "en:switzerland"
+  ],
+  "alternates": [
+   "4001724022442"
+  ],
+  "matchNote": "Hodnoty z výrobku Dr. Oetker Ristorante Pizza Prosciutto.",
+  "portions": [
+   {
+    "labelSk": "1 pizza (330 g)",
+    "grams": 330,
+    "offField": "quantity"
+   }
+  ],
+  "aliasesSk": [
+   "mrazená pizza",
+   "pizza ristorante",
+   "guseppe pizza",
+   "pizza z mrazničky"
+  ],
+  "note": ""
+ },
+ {
+  "id": "plnena-paprika",
+  "nameSk": "Plnená paprika v paradajkovej omáčke",
+  "nameEn": "Stuffed pepper in tomato sauce",
+  "group": "hotove-jedla",
+  "subcategory": "slovenské a české jedlá",
+  "state": "as_sold",
+  "source": "not_found",
+  "barcode": null,
+  "offProductName": null,
+  "offBrand": null,
+  "offCountries": [],
+  "alternates": [],
+  "matchNote": "",
+  "portions": [],
+  "aliasesSk": [
+   "plnené papriky",
+   "paprika plnená mäsom",
+   "plněná paprika",
+   "rajská s plnenou paprikou"
+  ],
+  "note": "Nenájdené: plnená paprika v Open Food Facts nie je (hľadané slovensky, česky aj celosvetovo)."
+ },
+ {
+  "id": "segedinsky-gulas",
+  "nameSk": "Segedínsky guláš s knedľou (hotové jedlo)",
+  "nameEn": "Szeged goulash",
+  "group": "hotove-jedla",
+  "subcategory": "slovenské a české jedlá",
+  "state": "as_sold",
+  "source": "open_food_facts",
+  "barcode": "8595139794651",
+  "offProductName": "Segedínský guláš s houskovým knedlíkem",
+  "offBrand": "",
+  "offCountries": [
+   "en:czech-republic"
+  ],
+  "alternates": [],
+  "matchNote": "Hodnoty z výrobku Segedínský guláš s houskovým knedlíkem (hotové jedlo, český trh).",
+  "portions": [],
+  "aliasesSk": [
+   "segedín",
+   "segedínský guláš",
+   "segedínsky"
+  ],
+  "note": "Pochybné: hodnoty sú pre guláš vrátane žemľovej knedle, nie samotný guláš."
+ },
+ {
+  "id": "sushi",
+  "nameSk": "Sushi, balené (maki a nigiri, mix)",
+  "nameEn": "Sushi, packaged (maki and nigiri mix)",
+  "group": "hotove-jedla",
+  "subcategory": "ázijské jedlá",
+  "state": "as_sold",
+  "source": "open_food_facts",
+  "barcode": "8588005548113",
+  "offProductName": "California Sushi Set",
+  "offBrand": "Sushi Time",
+  "offCountries": [
+   "en:slovakia"
+  ],
+  "alternates": [
+   "5905386403610"
+  ],
+  "matchNote": "Hodnoty z výrobku Sushi Time California Sushi Set.",
+  "portions": [
+   {
+    "labelSk": "1 balenie (260 g)",
+    "grams": 260,
+    "offField": "quantity"
+   }
+  ],
+  "aliasesSk": [
+   "suši",
+   "maki",
+   "nigiri",
+   "sushi box",
+   "california roll"
+  ],
+  "note": ""
+ },
+ {
+  "id": "svieckova-na-smotane",
+  "nameSk": "Sviečková na smotane s knedľou (hotové jedlo)",
+  "nameEn": "Beef sirloin in cream sauce (svíčková)",
+  "group": "hotove-jedla",
+  "subcategory": "slovenské a české jedlá",
+  "state": "as_sold",
+  "source": "open_food_facts",
+  "barcode": "4335619061538",
+  "offProductName": "Svíčková na smetaně",
+  "offBrand": "Lidl",
+  "offCountries": [
+   "en:czech-republic"
+  ],
+  "alternates": [],
+  "matchNote": "Hodnoty z výrobku Lidl Svíčková na smetaně (hotové jedlo).",
+  "portions": [],
+  "aliasesSk": [
+   "sviečková",
+   "svíčková",
+   "svíčková na smetaně",
+   "sviečková s knedľou"
+  ],
+  "note": "Pravdepodobne vrátane knedle (18 g sacharidov na 100 g)."
+ },
+ {
+  "id": "vyprazany-syr",
+  "nameSk": "Vyprážaný syr (obaľovaný, mrazený)",
+  "nameEn": "Breaded cheese (frozen, for frying)",
+  "group": "hotove-jedla",
+  "subcategory": "vyprážané jedlá",
+  "state": "as_sold",
+  "source": "open_food_facts",
+  "barcode": "0797677706709",
+  "offProductName": "Obalovaný Sýr",
+  "offBrand": "Nowaco",
+  "offCountries": [
+   "en:czech-republic"
+  ],
+  "alternates": [
+   "8595692202136"
+  ],
+  "matchNote": "Hodnoty z výrobku Nowaco Obaľovaný syr (pred vyprážaním).",
+  "portions": [],
+  "aliasesSk": [
+   "vyprážaný syr",
+   "smažák",
+   "syr v trojobale",
+   "vyprážaný eidam",
+   "smažený sýr"
+  ],
+  "note": ""
+ },
+ {
+  "id": "zemiakovy-salat-baleny",
+  "nameSk": "Zemiakový šalát s majonézou, balený",
+  "nameEn": "Potato salad with mayonnaise, packaged",
+  "group": "hotove-jedla",
+  "subcategory": "šaláty",
+  "state": "as_sold",
+  "source": "not_found",
+  "barcode": null,
+  "offProductName": null,
+  "offBrand": null,
+  "offCountries": [],
+  "alternates": [],
+  "matchNote": "",
+  "portions": [],
+  "aliasesSk": [
+   "zemiakový šalát z obchodu",
+   "bramborový salát",
+   "majonézový šalát"
+  ],
+  "note": "Nenájdené: balený zemiakový ani bramborový šalát v Open Food Facts nie je."
+ },
+ {
+  "id": "bryndzove-halusky",
+  "nameSk": "Bryndzové halušky",
+  "nameEn": "Bryndza halušky",
+  "group": "hotove-jedla",
+  "subcategory": "slovenské a české jedlá",
+  "state": "as_sold",
+  "source": "not_found",
+  "barcode": null,
+  "offProductName": null,
+  "offBrand": null,
+  "offCountries": [],
+  "alternates": [],
+  "matchNote": "",
+  "portions": [],
+  "aliasesSk": [
+   "halušky s bryndzou",
+   "bryndzáky",
+   "strapačky"
+  ],
+  "note": "Nenájdené: hotové bryndzové halušky v Open Food Facts nie sú."
+ }
+]

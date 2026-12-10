@@ -1,0 +1,5103 @@
+[
+ {
+  "id": "lower-back-curl",
+  "sourceId": "Lower_Back_Curl",
+  "nameSk": "Zdvíhanie hrudníka v ľahu na bruchu",
+  "nameEn": "Lower Back Curl",
+  "aliases": [
+   "Lower back curl",
+   "Prone chest raise"
+  ],
+  "primaryMuscles": [
+   "lower back"
+  ],
+  "secondaryMuscles": [],
+  "mechanic": "isolation",
+  "force": "pull",
+  "pattern": "back_extension",
+  "tier": "home",
+  "equipment": {
+   "required": [
+    "bodyweight",
+    "mat"
+   ],
+   "alternatives": []
+  },
+  "difficulty": "beginner",
+  "unilateral": false,
+  "progression": {
+   "easier": null,
+   "harder": "superman"
+  },
+  "loadType": "bodyweight",
+  "repProfile": "bodyweight_reps",
+  "wrist": {
+   "palmsOnFloor": false,
+   "handlesOk": false,
+   "forearmsOk": false,
+   "fistsOk": false,
+   "note": "Zápästie nie je zaťažené."
+  },
+  "restrictions": [],
+  "pelvisNote": null,
+  "technique": [
+   "Ľahni si na brucho a roztiahni ruky do strán ako písmeno T.",
+   "Bez opory rúk zdvihni hrudník od podložky prácou chrbtových svalov, pohľad mierne dopredu.",
+   "Hore na chvíľu zastav a pomaly sa polož späť."
+  ],
+  "commonMistakes": [],
+  "safety": [],
+  "media": {
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Lower_Back_Curl/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Lower_Back_Curl/1.jpg"
+   ],
+   "imagesProvenance": "uncertain",
+   "video": "https://www.youtube.com/results?search_query=Lower%20Back%20Curl%20technique"
+  },
+  "sources": [
+   {
+    "what": "exercise",
+    "title": "free-exercise-db (štruktúrované polia, Unlicense)",
+    "url": "https://github.com/yuhonas/free-exercise-db",
+    "licence": "Unlicense"
+   },
+   {
+    "what": "pelvis",
+    "title": "NASM (Cherry H., 2021, akt. 2026): Pelvic Tilt: How Personal Trainers Can Assess and Address It in Clients",
+    "url": "https://www.nasm.org/resource-center/blog/recovery/pelvic-tilt-how-personal-trainers-can-assess-and-address-it-in-clients",
+    "licence": "citované parafrázou"
+   }
+  ],
+  "corrective": [
+   "pelvic_tilt_posterior"
+  ],
+  "implements": null
+ },
+ {
+  "id": "superman",
+  "sourceId": "Superman",
+  "nameSk": "Superman",
+  "nameEn": "Superman",
+  "aliases": [
+   "Superman",
+   "Prone superman"
+  ],
+  "primaryMuscles": [
+   "lower back"
+  ],
+  "secondaryMuscles": [
+   "glutes",
+   "hamstrings"
+  ],
+  "mechanic": "compound",
+  "force": "static",
+  "pattern": "back_extension",
+  "tier": "home",
+  "equipment": {
+   "required": [
+    "bodyweight",
+    "mat"
+   ],
+   "alternatives": []
+  },
+  "difficulty": "beginner",
+  "unilateral": false,
+  "progression": {
+   "easier": "lower-back-curl",
+   "harder": "weighted-ball-hyperextension"
+  },
+  "loadType": "bodyweight",
+  "repProfile": "bodyweight_reps",
+  "wrist": {
+   "palmsOnFloor": false,
+   "handlesOk": false,
+   "forearmsOk": false,
+   "fistsOk": false,
+   "note": "Zápästie nie je zaťažené."
+  },
+  "restrictions": [],
+  "pelvisNote": null,
+  "technique": [
+   "Ľahni si na brucho s rukami natiahnutými pred hlavou.",
+   "Naraz odlep od zeme ruky, hrudník aj nohy, akoby si letel, a asi 2 sekundy ich podrž.",
+   "Počas výdrže drž brucho spevnené a pri zdvihu vydýchni.",
+   "Kontrolovane sa vráť na podložku a pri tom sa nadýchni."
+  ],
+  "commonMistakes": [
+   "Prehnutie v driekoch navyše a zakláňanie hlavy, hlava má zostať v osi chrbtice.",
+   "Rotácia rúk alebo nôh počas zdvihu.",
+   "Pohyb v driekoch alebo bokoch pri spúšťaní namiesto kontrolovaného návratu."
+  ],
+  "safety": [],
+  "media": {
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Superman/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Superman/1.jpg"
+   ],
+   "imagesProvenance": "uncertain",
+   "video": "https://www.youtube.com/results?search_query=Superman%20technique"
+  },
+  "sources": [
+   {
+    "what": "exercise",
+    "title": "free-exercise-db (štruktúrované polia, Unlicense)",
+    "url": "https://github.com/yuhonas/free-exercise-db",
+    "licence": "Unlicense"
+   },
+   {
+    "what": "mistakes",
+    "title": "ACE Exercise Library: Supermans",
+    "url": "https://www.acefitness.org/resources/everyone/exercise-library/9/supermans/",
+    "licence": "citované parafrázou"
+   },
+   {
+    "what": "pelvis",
+    "title": "NASM (Cherry H., 2021, akt. 2026): Pelvic Tilt: How Personal Trainers Can Assess and Address It in Clients",
+    "url": "https://www.nasm.org/resource-center/blog/recovery/pelvic-tilt-how-personal-trainers-can-assess-and-address-it-in-clients",
+    "licence": "citované parafrázou"
+   }
+  ],
+  "corrective": [
+   "pelvic_tilt_posterior"
+  ],
+  "implements": null
+ },
+ {
+  "id": "weighted-ball-hyperextension",
+  "sourceId": "Weighted_Ball_Hyperextension",
+  "nameSk": "Záklon trupu na fitlopte",
+  "nameEn": "Weighted Ball Hyperextension",
+  "aliases": [
+   "Ball back extension",
+   "Weighted ball hyperextension"
+  ],
+  "primaryMuscles": [
+   "lower back"
+  ],
+  "secondaryMuscles": [
+   "glutes",
+   "hamstrings",
+   "middle back"
+  ],
+  "mechanic": "compound",
+  "force": "pull",
+  "pattern": "back_extension",
+  "tier": "future",
+  "equipment": {
+   "required": [
+    "exercise_ball",
+    "dumbbells"
+   ],
+   "alternatives": [
+    [
+     "exercise_ball",
+     "bodyweight"
+    ]
+   ]
+  },
+  "difficulty": "intermediate",
+  "unilateral": false,
+  "progression": {
+   "easier": "superman",
+   "harder": null
+  },
+  "loadType": "bodyweight_plus_external",
+  "repProfile": "bodyweight_reps",
+  "wrist": {
+   "palmsOnFloor": false,
+   "handlesOk": false,
+   "forearmsOk": false,
+   "fistsOk": false,
+   "note": "Zápästie nie je zaťažené."
+  },
+  "restrictions": [],
+  "pelvisNote": null,
+  "technique": [
+   "Polož sa bruchom a hrudníkom na fitloptu tak, aby trup smeroval vodorovne; špičkami sa opri o zem (alebo o stenu).",
+   "Ruky alebo jednoručku drž pri hrudníku; začiatočník bez záťaže.",
+   "Vystri sa v bedrách a chrbte a zdvihni trup, pri tom vydýchni.",
+   "Hore krátko podrž a pomaly klesni späť."
+  ],
+  "commonMistakes": [],
+  "safety": [],
+  "media": {
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Weighted_Ball_Hyperextension/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Weighted_Ball_Hyperextension/1.jpg"
+   ],
+   "imagesProvenance": "uncertain",
+   "video": "https://www.youtube.com/results?search_query=Weighted%20Ball%20Hyperextension%20technique"
+  },
+  "sources": [
+   {
+    "what": "exercise",
+    "title": "free-exercise-db (štruktúrované polia, Unlicense)",
+    "url": "https://github.com/yuhonas/free-exercise-db",
+    "licence": "Unlicense"
+   },
+   {
+    "what": "pelvis",
+    "title": "NASM (Cherry H., 2021, akt. 2026): Pelvic Tilt: How Personal Trainers Can Assess and Address It in Clients",
+    "url": "https://www.nasm.org/resource-center/blog/recovery/pelvic-tilt-how-personal-trainers-can-assess-and-address-it-in-clients",
+    "licence": "citované parafrázou"
+   }
+  ],
+  "corrective": [
+   "pelvic_tilt_posterior"
+  ],
+  "implements": 1
+ },
+ {
+  "id": "hyperextensions-back-extensions",
+  "sourceId": "Hyperextensions_Back_Extensions",
+  "nameSk": "Hyperextenzie (záklony na lavici)",
+  "nameEn": "Hyperextensions (Back Extensions)",
+  "aliases": [
+   "Back extension",
+   "Hyperextension",
+   "Spätné záklony"
+  ],
+  "primaryMuscles": [
+   "lower back"
+  ],
+  "secondaryMuscles": [
+   "glutes",
+   "hamstrings"
+  ],
+  "mechanic": "isolation",
+  "force": "pull",
+  "pattern": "back_extension",
+  "tier": "gym",
+  "equipment": {
+   "required": [
+    "back_extension_bench"
+   ],
+   "alternatives": []
+  },
+  "difficulty": "beginner",
+  "unilateral": false,
+  "progression": {
+   "easier": "superman",
+   "harder": null
+  },
+  "loadType": "bodyweight_plus_external",
+  "repProfile": "bodyweight_reps",
+  "wrist": {
+   "palmsOnFloor": false,
+   "handlesOk": false,
+   "forearmsOk": false,
+   "fistsOk": false,
+   "note": "Zápästie nie je zaťažené."
+  },
+  "restrictions": [],
+  "pelvisNote": null,
+  "technique": [
+   "Na lavici na hyperextenzie si nastav opierku tak, aby bedrá boli tesne nad jej okrajom, a zaprí päty pod valce.",
+   "Ruky prekrž na hrudi, prípadne v nich drž kotúč; telo je v jednej línii.",
+   "S rovným chrbtom sa sklápaj v bedrách nadol, kým cítiš zadnú stranu stehien a chrbát sa ešte nezaguľatí.",
+   "Zdvihni sa späť len po priamku tela, bez záklonu a bez švihu."
+  ],
+  "commonMistakes": [],
+  "safety": [],
+  "media": {
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Hyperextensions_Back_Extensions/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Hyperextensions_Back_Extensions/1.jpg"
+   ],
+   "imagesProvenance": "uncertain",
+   "video": "https://www.youtube.com/results?search_query=Hyperextensions%20(Back%20Extensions)%20technique"
+  },
+  "sources": [
+   {
+    "what": "exercise",
+    "title": "free-exercise-db (štruktúrované polia, Unlicense)",
+    "url": "https://github.com/yuhonas/free-exercise-db",
+    "licence": "Unlicense"
+   },
+   {
+    "what": "pelvis",
+    "title": "NASM (Cherry H., 2021, akt. 2026): Pelvic Tilt: How Personal Trainers Can Assess and Address It in Clients",
+    "url": "https://www.nasm.org/resource-center/blog/recovery/pelvic-tilt-how-personal-trainers-can-assess-and-address-it-in-clients",
+    "licence": "citované parafrázou"
+   }
+  ],
+  "corrective": [
+   "pelvic_tilt_posterior"
+  ],
+  "implements": null
+ },
+ {
+  "id": "butt-ups",
+  "sourceId": "Butt-Ups",
+  "nameSk": "Plank na predlaktiach so zdvihom panvy (butt-ups)",
+  "nameEn": "Butt-Ups",
+  "aliases": [
+   "Butt-ups",
+   "Forearm plank pike"
+  ],
+  "primaryMuscles": [
+   "abdominals"
+  ],
+  "secondaryMuscles": [],
+  "mechanic": "compound",
+  "force": "static",
+  "pattern": "core_anti_extension",
+  "tier": "home",
+  "equipment": {
+   "required": [
+    "bodyweight",
+    "mat"
+   ],
+   "alternatives": []
+  },
+  "difficulty": "beginner",
+  "unilateral": false,
+  "progression": {
+   "easier": null,
+   "harder": null
+  },
+  "loadType": "bodyweight",
+  "repProfile": "bodyweight_reps",
+  "wrist": {
+   "palmsOnFloor": false,
+   "handlesOk": false,
+   "forearmsOk": true,
+   "fistsOk": false,
+   "note": "Opora na predlaktiach, zápästie nie je v záklone."
+  },
+  "restrictions": [],
+  "pelvisNote": null,
+  "technique": [
+   "Začni v planku na predlaktiach, lakte pod ramenami.",
+   "Stiahni brucho a vytlač zadok vysoko hore do obráteného V, pri tom vydýchni.",
+   "Pomaly sa spusti späť do planku, chrbát nesmie prepadnúť."
+  ],
+  "commonMistakes": [],
+  "safety": [],
+  "media": {
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Butt-Ups/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Butt-Ups/1.jpg"
+   ],
+   "imagesProvenance": "uncertain",
+   "video": "https://www.youtube.com/results?search_query=Butt-Ups%20technique"
+  },
+  "sources": [
+   {
+    "what": "exercise",
+    "title": "free-exercise-db (štruktúrované polia, Unlicense)",
+    "url": "https://github.com/yuhonas/free-exercise-db",
+    "licence": "Unlicense"
+   }
+  ],
+  "implements": null
+ },
+ {
+  "id": "dead-bug",
+  "sourceId": "Dead_Bug",
+  "nameSk": "Mŕtvy chrobák (dead bug)",
+  "nameEn": "Dead Bug",
+  "aliases": [
+   "Dead bug",
+   "Supine dead bug"
+  ],
+  "primaryMuscles": [
+   "abdominals"
+  ],
+  "secondaryMuscles": [],
+  "mechanic": "compound",
+  "force": "pull",
+  "pattern": "core_anti_extension",
+  "tier": "home",
+  "equipment": {
+   "required": [
+    "bodyweight",
+    "mat"
+   ],
+   "alternatives": []
+  },
+  "difficulty": "beginner",
+  "unilateral": false,
+  "progression": {
+   "easier": "supine-pelvic-tilt",
+   "harder": "hollow-body-hold"
+  },
+  "loadType": "bodyweight",
+  "repProfile": "bodyweight_reps",
+  "wrist": {
+   "palmsOnFloor": false,
+   "handlesOk": false,
+   "forearmsOk": false,
+   "fistsOk": false,
+   "note": "Zápästie nie je zaťažené."
+  },
+  "restrictions": [],
+  "pelvisNote": "Pred pohybom stiahni brucho; pri spúšťaní ruky a nohy sa nesmie zväčšiť prehnutie v driekoch ani pohnúť boky a rebrá.",
+  "technique": [
+   "Ľahni si na chrbát a ruky vystri kolmo hore.",
+   "Nohy zdvihni do pravého uhla v bedrách aj kolenách.",
+   "Výdychom stiahni rebrá k panve a pritlač kríže k zemi; túto polohu drž celý čas.",
+   "Pomaly vystri jednu nohu tesne nad zem (neskôr spolu s opačnou rukou za hlavu) a vráť ju späť.",
+   "Striedaj strany bez toho, aby sa driek odlepil."
+  ],
+  "commonMistakes": [
+   "Prehnutie v driekoch pri vystieraní nohy, chrbát má tendenciu sa odlepiť.",
+   "Zadržiavanie dychu, dýchaj plynulo a drž stiahnuté brucho."
+  ],
+  "safety": [
+   "Na začiatok ACE odporúča ľahšiu verziu: ruky položené za hlavou a chodidlá ľahko na zemi, zdvíhaš len jednu končatinu."
+  ],
+  "media": {
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Dead_Bug/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Dead_Bug/1.jpg"
+   ],
+   "imagesProvenance": "uncertain",
+   "video": "https://www.youtube.com/results?search_query=Dead%20Bug%20technique"
+  },
+  "sources": [
+   {
+    "what": "exercise",
+    "title": "free-exercise-db (štruktúrované polia, Unlicense)",
+    "url": "https://github.com/yuhonas/free-exercise-db",
+    "licence": "Unlicense"
+   },
+   {
+    "what": "mistakes",
+    "title": "ACE Exercise Library: Supine Dead Bug",
+    "url": "https://www.acefitness.org/resources/everyone/exercise-library/147/supine-dead-bug/",
+    "licence": "citované parafrázou"
+   },
+   {
+    "what": "pelvis",
+    "title": "NASM (Cherry H., 2021, akt. 2026): Pelvic Tilt: How Personal Trainers Can Assess and Address It in Clients",
+    "url": "https://www.nasm.org/resource-center/blog/recovery/pelvic-tilt-how-personal-trainers-can-assess-and-address-it-in-clients",
+    "licence": "citované parafrázou"
+   }
+  ],
+  "corrective": [
+   "pelvic_tilt_anterior"
+  ],
+  "implements": null
+ },
+ {
+  "id": "plank",
+  "sourceId": "Plank",
+  "nameSk": "Plank na predlaktiach",
+  "nameEn": "Plank",
+  "aliases": [
+   "Plank",
+   "Forearm plank",
+   "Front plank",
+   "Doska"
+  ],
+  "primaryMuscles": [
+   "abdominals"
+  ],
+  "secondaryMuscles": [],
+  "mechanic": "isolation",
+  "force": "static",
+  "pattern": "core_anti_extension",
+  "tier": "home",
+  "equipment": {
+   "required": [
+    "bodyweight",
+    "mat"
+   ],
+   "alternatives": []
+  },
+  "difficulty": "beginner",
+  "unilateral": false,
+  "progression": {
+   "easier": null,
+   "harder": "stability-ball-stir-the-pot"
+  },
+  "loadType": "isometric",
+  "repProfile": "isometric_hold",
+  "wrist": {
+   "palmsOnFloor": false,
+   "handlesOk": false,
+   "forearmsOk": true,
+   "fistsOk": false,
+   "note": "Štandardne na predlaktiach, zápästie bez záťaže v záklone. Plank na vystretých rukách s dlaňami na zemi nepoužívaj."
+  },
+  "restrictions": [],
+  "pelvisNote": "Podsadenie panvy (posterior tilt) so stiahnutými sedacími svalmi zvýšilo v štúdii aktivitu šikmých brušných svalov oproti bežnému planku; driek neprehýbaj a boky nedvíhaj.",
+  "technique": [
+   "Ľahni si na brucho, lakte daj pod ramená a predlaktia polož rovnobežne dopredu.",
+   "Napni stehná a brucho a zdvihni telo na predlaktia a špičky do rovnej línie.",
+   "Pri korekčnom variante podsaď panvu, stiahni zadok a rebrá drž dole.",
+   "Pokojne dýchaj a drž polohu stanovený čas, potom sa kontrolovane polož."
+  ],
+  "commonMistakes": [
+   "Prehnutie (prepadnutie) v driekoch.",
+   "Dvíhanie bokov nahor.",
+   "Pokrčené kolená.",
+   "Ťahanie ramien k ušiam a ramená mimo línie nad lakťami."
+  ],
+  "safety": [
+   "Ak pri planku cítiš bolesť v krížoch, cvik hneď ukonči a poraď sa s lekárom."
+  ],
+  "media": {
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Plank/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Plank/1.jpg"
+   ],
+   "imagesProvenance": "uncertain",
+   "video": "https://www.youtube.com/results?search_query=Plank%20technique"
+  },
+  "sources": [
+   {
+    "what": "exercise",
+    "title": "free-exercise-db (štruktúrované polia, Unlicense)",
+    "url": "https://github.com/yuhonas/free-exercise-db",
+    "licence": "Unlicense"
+   },
+   {
+    "what": "technique",
+    "title": "ACE Exercise Library: Front Plank",
+    "url": "https://www.acefitness.org/resources/everyone/exercise-library/32/front-plank/",
+    "licence": "citované parafrázou"
+   },
+   {
+    "what": "mistakes",
+    "title": "ACE Exercise Library: Front Plank",
+    "url": "https://www.acefitness.org/resources/everyone/exercise-library/32/front-plank/",
+    "licence": "citované parafrázou"
+   },
+   {
+    "what": "safety",
+    "title": "ACE Exercise Library: Front Plank",
+    "url": "https://www.acefitness.org/resources/everyone/exercise-library/32/front-plank/",
+    "licence": "citované parafrázou"
+   },
+   {
+    "what": "pelvis",
+    "title": "Schoenfeld BJ et al. (2014) An electromyographic comparison of a modified version of the plank with a long lever and posterior tilt versus the traditional plank exercise. Sports Biomech 13(3):296-306",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/25325773/",
+    "licence": "citované parafrázou"
+   },
+   {
+    "what": "pelvis",
+    "title": "NASM (Cherry H., 2021, akt. 2026): Pelvic Tilt: How Personal Trainers Can Assess and Address It in Clients",
+    "url": "https://www.nasm.org/resource-center/blog/recovery/pelvic-tilt-how-personal-trainers-can-assess-and-address-it-in-clients",
+    "licence": "citované parafrázou"
+   },
+   {
+    "what": "wrist",
+    "title": "HSS / SilverSneakers, Karp A. (2018) What to Do If Pushups, Planks, and Other Exercises Hurt Your Wrists",
+    "url": "https://news.hss.edu/what-to-do-if-pushups-planks-and-other-exercises-hurt-your-wrists/",
+    "licence": "citované parafrázou"
+   }
+  ],
+  "corrective": [
+   "pelvic_tilt_anterior"
+  ],
+  "implements": null
+ },
+ {
+  "id": "ab-roller",
+  "sourceId": "Ab_Roller",
+  "nameSk": "Kolečko na brucho z kľaku (ab wheel)",
+  "nameEn": "Ab Roller",
+  "aliases": [
+   "Ab wheel rollout",
+   "Ab roller",
+   "Kolečko"
+  ],
+  "primaryMuscles": [
+   "abdominals"
+  ],
+  "secondaryMuscles": [
+   "shoulders"
+  ],
+  "mechanic": "compound",
+  "force": "pull",
+  "pattern": "core_anti_extension",
+  "tier": "future",
+  "equipment": {
+   "required": [
+    "ab_wheel",
+    "mat"
+   ],
+   "alternatives": []
+  },
+  "difficulty": "intermediate",
+  "unilateral": false,
+  "progression": {
+   "easier": "suspended-fallout",
+   "harder": null
+  },
+  "loadType": "bodyweight",
+  "repProfile": "bodyweight_reps",
+  "wrist": {
+   "palmsOnFloor": false,
+   "handlesOk": true,
+   "forearmsOk": false,
+   "fistsOk": false,
+   "note": "Ruky držia rúčky kolieska; drž zápästie rovné, nenechaj ho klesnúť do záklonu. Celú váhu nesie úchop, zaťažuj postupne."
+  },
+  "restrictions": [],
+  "pelvisNote": null,
+  "technique": [
+   "Kľakni si na podložku a chyť kolečko oboma rukami pred kolenami.",
+   "Stiahni brucho do jemne zaguľatenej polohy a drž ju po celý pohyb.",
+   "Pomaly sa vyroluj dopredu len tak ďaleko, ako udržíš trup bez prehnutia, telo sa nedotkne zeme.",
+   "Silou brucha sa pritiahni späť do kľaku."
+  ],
+  "commonMistakes": [
+   "Prehnutie drieku (hyperextenzia) v predĺženej polohe."
+  ],
+  "safety": [
+   "Choď len tak ďaleko, ako udržíš trup bez prehnutia; pri výške 198 cm je páka dlhá, začni krátkym rozsahom."
+  ],
+  "media": {
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Ab_Roller/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Ab_Roller/1.jpg"
+   ],
+   "imagesProvenance": "uncertain",
+   "video": "https://www.youtube.com/results?search_query=Ab%20Roller%20technique"
+  },
+  "sources": [
+   {
+    "what": "exercise",
+    "title": "free-exercise-db (štruktúrované polia, Unlicense)",
+    "url": "https://github.com/yuhonas/free-exercise-db",
+    "licence": "Unlicense"
+   },
+   {
+    "what": "mistakes",
+    "title": "Catalyst Athletics: Ab Rollout (trénerský web)",
+    "url": "https://catalystathletics.com/exercise/135/Ab-Rollout",
+    "licence": "citované parafrázou"
+   },
+   {
+    "what": "safety",
+    "title": "Catalyst Athletics: Ab Rollout (trénerský web)",
+    "url": "https://catalystathletics.com/exercise/135/Ab-Rollout",
+    "licence": "citované parafrázou"
+   }
+  ],
+  "implements": null
+ },
+ {
+  "id": "suspended-fallout",
+  "sourceId": "Suspended_Fallout",
+  "nameSk": "Fallout v závesnom systéme",
+  "nameEn": "Suspended Fallout",
+  "aliases": [
+   "Suspension fallout",
+   "TRX fallout"
+  ],
+  "primaryMuscles": [
+   "abdominals"
+  ],
+  "secondaryMuscles": [
+   "chest",
+   "lower back",
+   "shoulders"
+  ],
+  "mechanic": "isolation",
+  "force": "pull",
+  "pattern": "core_anti_extension",
+  "tier": "future",
+  "equipment": {
+   "required": [
+    "suspension"
+   ],
+   "alternatives": []
+  },
+  "difficulty": "intermediate",
+  "unilateral": false,
+  "progression": {
+   "easier": null,
+   "harder": "ab-roller"
+  },
+  "loadType": "bodyweight",
+  "repProfile": "bodyweight_reps",
+  "wrist": {
+   "palmsOnFloor": false,
+   "handlesOk": false,
+   "forearmsOk": false,
+   "fistsOk": false,
+   "note": "Rúčky držíš v úchope, zápästie bez záťaže v záklone."
+  },
+  "restrictions": [],
+  "pelvisNote": null,
+  "technique": [
+   "Popruhy skráť tak, aby rúčky boli nižšie ako pás.",
+   "Chyť rúčky a nakloň sa dopredu do šikmej opory, telo rovné.",
+   "S vystretými lakťami posúvaj ruky nad hlavu a nechaj telo klesať k zemi; hýbu sa len ramená.",
+   "Na konci krátko zastav a ťahom rúk dole sa vráť do šikmej opory."
+  ],
+  "commonMistakes": [],
+  "safety": [],
+  "media": {
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Suspended_Fallout/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Suspended_Fallout/1.jpg"
+   ],
+   "imagesProvenance": "uncertain",
+   "video": "https://www.youtube.com/results?search_query=Suspended%20Fallout%20technique"
+  },
+  "sources": [
+   {
+    "what": "exercise",
+    "title": "free-exercise-db (štruktúrované polia, Unlicense)",
+    "url": "https://github.com/yuhonas/free-exercise-db",
+    "licence": "Unlicense"
+   }
+  ],
+  "implements": null
+ },
+ {
+  "id": "barbell-ab-rollout-on-knees",
+  "sourceId": "Barbell_Ab_Rollout_-_On_Knees",
+  "nameSk": "Rollout s veľkou činkou z kľaku",
+  "nameEn": "Barbell Ab Rollout - On Knees",
+  "aliases": [
+   "Barbell rollout",
+   "Barbell ab rollout"
+  ],
+  "primaryMuscles": [
+   "abdominals"
+  ],
+  "secondaryMuscles": [
+   "lower back",
+   "shoulders"
+  ],
+  "mechanic": "compound",
+  "force": "pull",
+  "pattern": "core_anti_extension",
+  "tier": "gym",
+  "equipment": {
+   "required": [
+    "barbell",
+    "mat"
+   ],
+   "alternatives": [
+    [
+     "ab_wheel",
+     "mat"
+    ]
+   ]
+  },
+  "difficulty": "intermediate",
+  "unilateral": false,
+  "progression": {
+   "easier": null,
+   "harder": null
+  },
+  "loadType": "bodyweight",
+  "repProfile": "bodyweight_reps",
+  "wrist": {
+   "palmsOnFloor": false,
+   "handlesOk": true,
+   "forearmsOk": false,
+   "fistsOk": false,
+   "note": "Drž tyč s rovným zápästím, nenechaj ho klesnúť do záklonu."
+  },
+  "restrictions": [],
+  "pelvisNote": null,
+  "technique": [
+   "Na tyč daj ľahké kotúče a kľakni si s činkou pred kolenami.",
+   "Chyť tyč na šírku ramien a stiahni brucho.",
+   "Pomaly vyroluj činku dopredu, kým sa telo nevystrie, bez dotyku so zemou.",
+   "Po krátkej pauze sa silou brucha vráť späť."
+  ],
+  "commonMistakes": [
+   "Prehnutie drieku (hyperextenzia) v predĺženej polohe."
+  ],
+  "safety": [],
+  "media": {
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Barbell_Ab_Rollout_-_On_Knees/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Barbell_Ab_Rollout_-_On_Knees/1.jpg"
+   ],
+   "imagesProvenance": "uncertain",
+   "video": "https://www.youtube.com/results?search_query=Barbell%20Ab%20Rollout%20-%20On%20Knees%20technique"
+  },
+  "sources": [
+   {
+    "what": "exercise",
+    "title": "free-exercise-db (štruktúrované polia, Unlicense)",
+    "url": "https://github.com/yuhonas/free-exercise-db",
+    "licence": "Unlicense"
+   },
+   {
+    "what": "mistakes",
+    "title": "Catalyst Athletics: Ab Rollout (trénerský web)",
+    "url": "https://catalystathletics.com/exercise/135/Ab-Rollout",
+    "licence": "citované parafrázou"
+   }
+  ],
+  "implements": null
+ },
+ {
+  "id": "crunches",
+  "sourceId": "Crunches",
+  "nameSk": "Skracovačky (crunch)",
+  "nameEn": "Crunches",
+  "aliases": [
+   "Crunch",
+   "Brušáky"
+  ],
+  "primaryMuscles": [
+   "abdominals"
+  ],
+  "secondaryMuscles": [],
+  "mechanic": "isolation",
+  "force": "pull",
+  "pattern": "core_flexion",
+  "tier": "home",
+  "equipment": {
+   "required": [
+    "bodyweight",
+    "mat"
+   ],
+   "alternatives": []
+  },
+  "difficulty": "beginner",
+  "unilateral": false,
+  "progression": {
+   "easier": null,
+   "harder": "janda-sit-up"
+  },
+  "loadType": "bodyweight",
+  "repProfile": "bodyweight_reps",
+  "wrist": {
+   "palmsOnFloor": false,
+   "handlesOk": false,
+   "forearmsOk": false,
+   "fistsOk": false,
+   "note": "Zápästie nie je zaťažené."
+  },
+  "restrictions": [
+   {
+    "limitation": "pelvic_tilt_anterior",
+    "effect": "modify",
+    "substituteId": null,
+    "note": "Pomaly, bez švihu a bez ťahu flexormi bedra; driek pritlačený k podložke."
+   }
+  ],
+  "pelvisNote": "Kostrč a driek zostávajú na podložke; príliš rýchly pohyb zapája flexory bedra, ktoré preklápajú panvu dopredu a zvyšujú záťaž drieku. Ťahaj rebrá k panve.",
+  "technique": [
+   "Ľahni si na chrbát s pokrčenými kolenami, chodidlá na zemi alebo lýtka na stoličke.",
+   "Končeky prstov polož ľahko k spánkom, lakte drž vzadu.",
+   "S výdychom pritlač kríže k zemi a zroluj hlavu a ramená asi o dlaň nahor.",
+   "Hore na chvíľu stiahni brucho a pomaly sa odroluj späť."
+  ],
+  "commonMistakes": [
+   "Príliš rýchly pohyb, pri ktorom ťahajú flexory bedra a panva sa preklápa dopredu.",
+   "Napätý krk; krk má byť uvoľnený a brada len mierne pritiahnutá."
+  ],
+  "safety": [
+   "Správna forma je dôležitá, aby sa nepreťažoval driek."
+  ],
+  "media": {
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Crunches/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Crunches/1.jpg"
+   ],
+   "imagesProvenance": "uncertain",
+   "video": "https://www.youtube.com/results?search_query=Crunches%20technique"
+  },
+  "sources": [
+   {
+    "what": "exercise",
+    "title": "free-exercise-db (štruktúrované polia, Unlicense)",
+    "url": "https://github.com/yuhonas/free-exercise-db",
+    "licence": "Unlicense"
+   },
+   {
+    "what": "mistakes",
+    "title": "ACE Exercise Library: Crunch",
+    "url": "https://www.acefitness.org/resources/everyone/exercise-library/52/crunch/",
+    "licence": "citované parafrázou"
+   },
+   {
+    "what": "pelvis",
+    "title": "ACE Exercise Library: Crunch",
+    "url": "https://www.acefitness.org/resources/everyone/exercise-library/52/crunch/",
+    "licence": "citované parafrázou"
+   }
+  ],
+  "implements": null
+ },
+ {
+  "id": "flat-bench-lying-leg-raise",
+  "sourceId": "Flat_Bench_Lying_Leg_Raise",
+  "nameSk": "Zdvíhanie nôh v ľahu",
+  "nameEn": "Flat Bench Lying Leg Raise",
+  "aliases": [
+   "Lying leg raise",
+   "Flat bench leg raise"
+  ],
+  "primaryMuscles": [
+   "abdominals"
+  ],
+  "secondaryMuscles": [],
+  "mechanic": "isolation",
+  "force": "pull",
+  "pattern": "core_flexion",
+  "tier": "home",
+  "equipment": {
+   "required": [
+    "bodyweight",
+    "mat"
+   ],
+   "alternatives": [
+    [
+     "bench_flat"
+    ]
+   ]
+  },
+  "difficulty": "beginner",
+  "unilateral": false,
+  "progression": {
+   "easier": "leg-pull-in",
+   "harder": "hanging-knee-raise"
+  },
+  "loadType": "bodyweight",
+  "repProfile": "bodyweight_reps",
+  "wrist": {
+   "palmsOnFloor": false,
+   "handlesOk": false,
+   "forearmsOk": false,
+   "fistsOk": false,
+   "note": "Zápästie nie je zaťažené."
+  },
+  "restrictions": [
+   {
+    "limitation": "pelvic_tilt_anterior",
+    "effect": "modify",
+    "substituteId": "reverse-crunch",
+    "note": "Udrž panvu podsadenú, prípadne pokrč kolená alebo skráť rozsah."
+   }
+  ],
+  "pelvisNote": "Pri zdvihu nôh v podsadení alebo neutrále panvy bola aktivita priameho brušného svalu vyššia ako pri preklopení panvy dopredu; driek drž pri podložke a spúšťaj len dokiaľ sa neprehne.",
+  "technique": [
+   "Ľahni si na chrbát na podložku (alebo na lavičku), nohy vystreté.",
+   "Dlane daj pod zadok alebo sa chyť okrajov lavičky.",
+   "Takmer vystreté nohy zdvihni s výdychom do kolmice.",
+   "Krátko podrž a pomaly ich spúšťaj, len kým sa driek neodlepí."
+  ],
+  "commonMistakes": [],
+  "safety": [],
+  "media": {
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Flat_Bench_Lying_Leg_Raise/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Flat_Bench_Lying_Leg_Raise/1.jpg"
+   ],
+   "imagesProvenance": "uncertain",
+   "video": "https://www.youtube.com/results?search_query=Flat%20Bench%20Lying%20Leg%20Raise%20technique"
+  },
+  "sources": [
+   {
+    "what": "exercise",
+    "title": "free-exercise-db (štruktúrované polia, Unlicense)",
+    "url": "https://github.com/yuhonas/free-exercise-db",
+    "licence": "Unlicense"
+   },
+   {
+    "what": "pelvis",
+    "title": "Workman JC et al. (2008) Influence of pelvis position on the activation of abdominal and hip flexor muscles. J Strength Cond Res 22(5):1563-1569",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/18714231/",
+    "licence": "citované parafrázou"
+   }
+  ],
+  "implements": null
+ },
+ {
+  "id": "jackknife-sit-up",
+  "sourceId": "Jackknife_Sit-Up",
+  "nameSk": "Sklapovačky (jackknife, V-up)",
+  "nameEn": "Jackknife Sit-Up",
+  "aliases": [
+   "Jackknife sit-up",
+   "V-up"
+  ],
+  "primaryMuscles": [
+   "abdominals"
+  ],
+  "secondaryMuscles": [],
+  "mechanic": "compound",
+  "force": "pull",
+  "pattern": "core_flexion",
+  "tier": "home",
+  "equipment": {
+   "required": [
+    "bodyweight",
+    "mat"
+   ],
+   "alternatives": []
+  },
+  "difficulty": "beginner",
+  "unilateral": false,
+  "progression": {
+   "easier": null,
+   "harder": null
+  },
+  "loadType": "bodyweight",
+  "repProfile": "bodyweight_reps",
+  "wrist": {
+   "palmsOnFloor": false,
+   "handlesOk": false,
+   "forearmsOk": false,
+   "fistsOk": false,
+   "note": "Zápästie nie je zaťažené."
+  },
+  "restrictions": [],
+  "pelvisNote": null,
+  "technique": [
+   "Ľahni si na chrbát, ruky natiahni za hlavu a nohy vystri.",
+   "S výdychom naraz zdvihni vystreté nohy aj ruky a trup a stretni sa nad bokmi.",
+   "Pomaly sa rozlož späť na zem."
+  ],
+  "commonMistakes": [],
+  "safety": [],
+  "media": {
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Jackknife_Sit-Up/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Jackknife_Sit-Up/1.jpg"
+   ],
+   "imagesProvenance": "uncertain",
+   "video": "https://www.youtube.com/results?search_query=Jackknife%20Sit-Up%20technique"
+  },
+  "sources": [
+   {
+    "what": "exercise",
+    "title": "free-exercise-db (štruktúrované polia, Unlicense)",
+    "url": "https://github.com/yuhonas/free-exercise-db",
+    "licence": "Unlicense"
+   }
+  ],
+  "implements": null
+ },
+ {
+  "id": "janda-sit-up",
+  "sourceId": "Janda_Sit-Up",
+  "nameSk": "Jandov sed-ľah",
+  "nameEn": "Janda Sit-Up",
+  "aliases": [
+   "Janda sit-up"
+  ],
+  "primaryMuscles": [
+   "abdominals"
+  ],
+  "secondaryMuscles": [],
+  "mechanic": "isolation",
+  "force": "pull",
+  "pattern": "core_flexion",
+  "tier": "home",
+  "equipment": {
+   "required": [
+    "bodyweight",
+    "mat"
+   ],
+   "alternatives": []
+  },
+  "difficulty": "beginner",
+  "unilateral": false,
+  "progression": {
+   "easier": "crunches",
+   "harder": null
+  },
+  "loadType": "bodyweight",
+  "repProfile": "bodyweight_reps",
+  "wrist": {
+   "palmsOnFloor": false,
+   "handlesOk": false,
+   "forearmsOk": false,
+   "fistsOk": false,
+   "note": "Zápästie nie je zaťažené."
+  },
+  "restrictions": [],
+  "pelvisNote": "Súčasné napnutie hamstringov a sedacích svalov znížilo v EMG štúdii aktivitu priameho stehenného svalu (flexor bedra) a dalo najvyššiu aktivitu priameho brušného svalu.",
+  "technique": [
+   "Ľahni si s kolenami v pravom uhle a chodidlami na zemi, ruky prekrížené na hrudi.",
+   "Zatlač pätami do zeme a pevne napni zadok a zadnú stranu stehien.",
+   "Pomaly, asi 3 až 6 sekúnd, sa dvíhaj do sedu a plynulo vydychuj.",
+   "Kontrolovane sa vráť dole a pri tom sa nadýchni."
+  ],
+  "commonMistakes": [],
+  "safety": [],
+  "media": {
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Janda_Sit-Up/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Janda_Sit-Up/1.jpg"
+   ],
+   "imagesProvenance": "uncertain",
+   "video": "https://www.youtube.com/results?search_query=Janda%20Sit-Up%20technique"
+  },
+  "sources": [
+   {
+    "what": "exercise",
+    "title": "free-exercise-db (štruktúrované polia, Unlicense)",
+    "url": "https://github.com/yuhonas/free-exercise-db",
+    "licence": "Unlicense"
+   },
+   {
+    "what": "pelvis",
+    "title": "Workman JC et al. (2008) Influence of pelvis position on the activation of abdominal and hip flexor muscles. J Strength Cond Res 22(5):1563-1569",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/18714231/",
+    "licence": "citované parafrázou"
+   }
+  ],
+  "implements": null
+ },
+ {
+  "id": "leg-pull-in",
+  "sourceId": "Leg_Pull-In",
+  "nameSk": "Priťahovanie kolien v ľahu",
+  "nameEn": "Leg Pull-In",
+  "aliases": [
+   "Leg pull-in",
+   "Lying knee tuck"
+  ],
+  "primaryMuscles": [
+   "abdominals"
+  ],
+  "secondaryMuscles": [],
+  "mechanic": "compound",
+  "force": "pull",
+  "pattern": "core_flexion",
+  "tier": "home",
+  "equipment": {
+   "required": [
+    "bodyweight",
+    "mat"
+   ],
+   "alternatives": []
+  },
+  "difficulty": "beginner",
+  "unilateral": false,
+  "progression": {
+   "easier": null,
+   "harder": "flat-bench-lying-leg-raise"
+  },
+  "loadType": "bodyweight",
+  "repProfile": "bodyweight_reps",
+  "wrist": {
+   "palmsOnFloor": false,
+   "handlesOk": false,
+   "forearmsOk": false,
+   "fistsOk": false,
+   "note": "Zápästie nie je zaťažené."
+  },
+  "restrictions": [],
+  "pelvisNote": null,
+  "technique": [
+   "Ľahni si na chrbát, nohy vystreté, dlane pri bokoch alebo pod zadkom.",
+   "S výdychom pokrč kolená a pritiahni ich k hrudníku; lýtka ostávajú vodorovne.",
+   "Hore na chvíľu stiahni brucho a nohy znova vystri."
+  ],
+  "commonMistakes": [],
+  "safety": [],
+  "media": {
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Leg_Pull-In/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Leg_Pull-In/1.jpg"
+   ],
+   "imagesProvenance": "uncertain",
+   "video": "https://www.youtube.com/results?search_query=Leg%20Pull-In%20technique"
+  },
+  "sources": [
+   {
+    "what": "exercise",
+    "title": "free-exercise-db (štruktúrované polia, Unlicense)",
+    "url": "https://github.com/yuhonas/free-exercise-db",
+    "licence": "Unlicense"
+   }
+  ],
+  "implements": null
+ },
+ {
+  "id": "reverse-crunch",
+  "sourceId": "Reverse_Crunch",
+  "nameSk": "Spätné skracovačky (reverse crunch)",
+  "nameEn": "Reverse Crunch",
+  "aliases": [
+   "Reverse crunch"
+  ],
+  "primaryMuscles": [
+   "abdominals"
+  ],
+  "secondaryMuscles": [],
+  "mechanic": "isolation",
+  "force": "pull",
+  "pattern": "core_flexion",
+  "tier": "home",
+  "equipment": {
+   "required": [
+    "bodyweight",
+    "mat"
+   ],
+   "alternatives": []
+  },
+  "difficulty": "beginner",
+  "unilateral": false,
+  "progression": {
+   "easier": null,
+   "harder": null
+  },
+  "loadType": "bodyweight",
+  "repProfile": "bodyweight_reps",
+  "wrist": {
+   "palmsOnFloor": false,
+   "handlesOk": false,
+   "forearmsOk": false,
+   "fistsOk": false,
+   "note": "Ruky ležia vedľa tela len na rovnováhu, nenesú váhu."
+  },
+  "restrictions": [],
+  "pelvisNote": "Dôraz je na pritiahnutí panvy k rebrám (podsadenie a odvinutie panvy od podložky); pri návrate kolená nepúšťaj za úroveň bokov.",
+  "technique": [
+   "Ľahni si na chrbát, kolená pokrčené, ruky roztiahnuté dlaňami nadol na rovnováhu.",
+   "Spevni brucho a zdvihni nohy, kolená nad bokmi v uhle 90 stupňov.",
+   "S výdychom zroluj panvu a boky od podložky, akoby si ťahal kolená k hlave; uhol v kolenách sa nemení.",
+   "Krátko výdrž a s nádychom sa kontrolovane odvíjaj späť, kým sú kolená opäť nad bokmi."
+  ],
+  "commonMistakes": [
+   "Kolená pri návrate zachádzajú za úroveň bokov.",
+   "Mení sa uhol v kolenách počas zdvihu."
+  ],
+  "safety": [
+   "Správna forma je dôležitá, aby sa nepreťažoval driek."
+  ],
+  "media": {
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Reverse_Crunch/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Reverse_Crunch/1.jpg"
+   ],
+   "imagesProvenance": "uncertain",
+   "video": "https://www.youtube.com/results?search_query=Reverse%20Crunch%20technique"
+  },
+  "sources": [
+   {
+    "what": "exercise",
+    "title": "free-exercise-db (štruktúrované polia, Unlicense)",
+    "url": "https://github.com/yuhonas/free-exercise-db",
+    "licence": "Unlicense"
+   },
+   {
+    "what": "technique",
+    "title": "ACE Exercise Library: Reverse Crunch",
+    "url": "https://www.acefitness.org/resources/everyone/exercise-library/76/reverse-crunch/",
+    "licence": "citované parafrázou"
+   },
+   {
+    "what": "mistakes",
+    "title": "ACE Exercise Library: Reverse Crunch",
+    "url": "https://www.acefitness.org/resources/everyone/exercise-library/76/reverse-crunch/",
+    "licence": "citované parafrázou"
+   },
+   {
+    "what": "pelvis",
+    "title": "ACE Exercise Library: Reverse Crunch",
+    "url": "https://www.acefitness.org/resources/everyone/exercise-library/76/reverse-crunch/",
+    "licence": "citované parafrázou"
+   }
+  ],
+  "implements": null
+ },
+ {
+  "id": "exercise-ball-crunch",
+  "sourceId": "Exercise_Ball_Crunch",
+  "nameSk": "Skracovačky na fitlopte",
+  "nameEn": "Exercise Ball Crunch",
+  "aliases": [
+   "Swiss ball crunch",
+   "Stability ball crunch"
+  ],
+  "primaryMuscles": [
+   "abdominals"
+  ],
+  "secondaryMuscles": [],
+  "mechanic": "isolation",
+  "force": "pull",
+  "pattern": "core_flexion",
+  "tier": "future",
+  "equipment": {
+   "required": [
+    "exercise_ball"
+   ],
+   "alternatives": [
+    [
+     "exercise_ball",
+     "dumbbells"
+    ]
+   ]
+  },
+  "difficulty": "beginner",
+  "unilateral": false,
+  "progression": {
+   "easier": "crunches",
+   "harder": null
+  },
+  "loadType": "bodyweight",
+  "repProfile": "bodyweight_reps",
+  "wrist": {
+   "palmsOnFloor": false,
+   "handlesOk": false,
+   "forearmsOk": false,
+   "fistsOk": false,
+   "note": "Zápästie nie je zaťažené."
+  },
+  "restrictions": [],
+  "pelvisNote": null,
+  "technique": [
+   "Sadni si na fitloptu a zíď nižšie, kým sa o loptu neopiera spodná časť chrbta; chodidlá pevne na zemi.",
+   "Ruky prekrížiš na hrudi alebo ich necháš pri tele.",
+   "Nechaj trup zakloniť cez loptu do natiahnutia.",
+   "S výdychom zroluj trup nahor stiahnutím brucha, boky ostávajú na mieste, a pomaly sa vráť."
+  ],
+  "commonMistakes": [],
+  "safety": [],
+  "media": {
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Exercise_Ball_Crunch/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Exercise_Ball_Crunch/1.jpg"
+   ],
+   "imagesProvenance": "uncertain",
+   "video": "https://www.youtube.com/results?search_query=Exercise%20Ball%20Crunch%20technique"
+  },
+  "sources": [
+   {
+    "what": "exercise",
+    "title": "free-exercise-db (štruktúrované polia, Unlicense)",
+    "url": "https://github.com/yuhonas/free-exercise-db",
+    "licence": "Unlicense"
+   }
+  ],
+  "implements": 1
+ },
+ {
+  "id": "exercise-ball-pull-in",
+  "sourceId": "Exercise_Ball_Pull-In",
+  "nameSk": "Priťahovanie kolien s nohami na fitlopte",
+  "nameEn": "Exercise Ball Pull-In",
+  "aliases": [
+   "Stability ball knee tuck",
+   "Ball pull-in"
+  ],
+  "primaryMuscles": [
+   "abdominals"
+  ],
+  "secondaryMuscles": [],
+  "mechanic": "compound",
+  "force": "pull",
+  "pattern": "core_flexion",
+  "tier": "future",
+  "equipment": {
+   "required": [
+    "exercise_ball",
+    "pushup_handles"
+   ],
+   "alternatives": []
+  },
+  "difficulty": "beginner",
+  "unilateral": false,
+  "progression": {
+   "easier": null,
+   "harder": null
+  },
+  "loadType": "bodyweight",
+  "repProfile": "bodyweight_reps",
+  "wrist": {
+   "palmsOnFloor": true,
+   "handlesOk": true,
+   "forearmsOk": false,
+   "fistsOk": false,
+   "note": "Štandardne v polohe kľuku na dlaniach. Rob na podperách s rovným zápästím."
+  },
+  "restrictions": [
+   {
+    "limitation": "wrist_extension_load",
+    "effect": "modify",
+    "substituteId": null,
+    "note": "Ruky na podperách na kľuky, zápästie rovné."
+   }
+  ],
+  "pelvisNote": null,
+  "technique": [
+   "Postav sa do polohy kľuku s rukami na podperách a holene polož na fitloptu.",
+   "Trup drž pevný a rovný ako doska.",
+   "S výdychom pritiahni kolená k hrudníku, lopta sa prikotúľa k tebe.",
+   "Pomaly vystri nohy späť do východiskovej polohy."
+  ],
+  "commonMistakes": [
+   "Prehnutie drieku alebo dvíhanie bokov vo východiskovej polohe."
+  ],
+  "safety": [
+   "Brucho, chrbát a sedacie svaly drž napnuté, trup a nohy rovnobežne so zemou."
+  ],
+  "media": {
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Exercise_Ball_Pull-In/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Exercise_Ball_Pull-In/1.jpg"
+   ],
+   "imagesProvenance": "uncertain",
+   "video": "https://www.youtube.com/results?search_query=Exercise%20Ball%20Pull-In%20technique"
+  },
+  "sources": [
+   {
+    "what": "exercise",
+    "title": "free-exercise-db (štruktúrované polia, Unlicense)",
+    "url": "https://github.com/yuhonas/free-exercise-db",
+    "licence": "Unlicense"
+   },
+   {
+    "what": "mistakes",
+    "title": "ACE Exercise Library: Stability Ball Knee Tucks",
+    "url": "https://www.acefitness.org/resources/everyone/exercise-library/60/stability-ball-knee-tucks/",
+    "licence": "citované parafrázou"
+   },
+   {
+    "what": "wrist",
+    "title": "Greenblatt AB, The Philadelphia Inquirer (2021) If core-strengthening planks and push-ups are painful on your wrists, here are 5 modifications (osobná trénerka, nižšia sila zdroja)",
+    "url": "https://inquirer.com/health/wellness/wrist-pain-exercise-modifications-plank-pushup-20210209.html",
+    "licence": "citované parafrázou"
+   }
+  ],
+  "implements": null
+ },
+ {
+  "id": "hanging-leg-raise",
+  "sourceId": "Hanging_Leg_Raise",
+  "nameSk": "Zdvíhanie nôh vo vise",
+  "nameEn": "Hanging Leg Raise",
+  "aliases": [
+   "Hanging leg raise"
+  ],
+  "primaryMuscles": [
+   "abdominals"
+  ],
+  "secondaryMuscles": [],
+  "mechanic": "isolation",
+  "force": "pull",
+  "pattern": "core_flexion",
+  "tier": "future",
+  "equipment": {
+   "required": [
+    "pullup_bar"
+   ],
+   "alternatives": []
+  },
+  "difficulty": "expert",
+  "unilateral": false,
+  "progression": {
+   "easier": "hanging-knee-raise",
+   "harder": null
+  },
+  "loadType": "bodyweight",
+  "repProfile": "bodyweight_reps",
+  "wrist": {
+   "palmsOnFloor": false,
+   "handlesOk": false,
+   "forearmsOk": false,
+   "fistsOk": false,
+   "note": "Vis na hrazde, zápästie bez záťaže v záklone."
+  },
+  "restrictions": [],
+  "pelvisNote": "Panvu drž mierne podsadenú; pri zdvihu nôh s podsadenou panvou bola v EMG štúdii aktivita brušných svalov vyššia ako pri preklopení panvy dopredu.",
+  "technique": [
+   "Zaves sa na hrazdu s vystretými rukami.",
+   "Panvu mierne podsaď, nohy smerujú rovno dole.",
+   "S výdychom zdvihni vystreté nohy, kým nie sú v pravom uhle k trupu.",
+   "Krátko podrž a nohy pomaly spusti bez švihu."
+  ],
+  "commonMistakes": [],
+  "safety": [],
+  "media": {
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Hanging_Leg_Raise/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Hanging_Leg_Raise/1.jpg"
+   ],
+   "imagesProvenance": "uncertain",
+   "video": "https://www.youtube.com/results?search_query=Hanging%20Leg%20Raise%20technique"
+  },
+  "sources": [
+   {
+    "what": "exercise",
+    "title": "free-exercise-db (štruktúrované polia, Unlicense)",
+    "url": "https://github.com/yuhonas/free-exercise-db",
+    "licence": "Unlicense"
+   },
+   {
+    "what": "pelvis",
+    "title": "Workman JC et al. (2008) Influence of pelvis position on the activation of abdominal and hip flexor muscles. J Strength Cond Res 22(5):1563-1569",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/18714231/",
+    "licence": "citované parafrázou"
+   }
+  ],
+  "implements": null
+ },
+ {
+  "id": "suspended-reverse-crunch",
+  "sourceId": "Suspended_Reverse_Crunch",
+  "nameSk": "Priťahovanie kolien v závesnom systéme",
+  "nameEn": "Suspended Reverse Crunch",
+  "aliases": [
+   "Suspended knee tuck",
+   "TRX knee tuck",
+   "Suspended reverse crunch"
+  ],
+  "primaryMuscles": [
+   "abdominals"
+  ],
+  "secondaryMuscles": [],
+  "mechanic": "isolation",
+  "force": "pull",
+  "pattern": "core_flexion",
+  "tier": "future",
+  "equipment": {
+   "required": [
+    "suspension",
+    "pushup_handles",
+    "mat"
+   ],
+   "alternatives": []
+  },
+  "difficulty": "beginner",
+  "unilateral": false,
+  "progression": {
+   "easier": null,
+   "harder": null
+  },
+  "loadType": "bodyweight",
+  "repProfile": "bodyweight_reps",
+  "wrist": {
+   "palmsOnFloor": true,
+   "handlesOk": true,
+   "forearmsOk": false,
+   "fistsOk": false,
+   "note": "Štandardne v polohe kľuku na dlaniach. Rob na podperách s rovným zápästím."
+  },
+  "restrictions": [
+   {
+    "limitation": "wrist_extension_load",
+    "effect": "modify",
+    "substituteId": null,
+    "note": "Ruky na podperách na kľuky, zápästie rovné."
+   }
+  ],
+  "pelvisNote": null,
+  "technique": [
+   "Popruhy nastav asi 30 cm nad zem a vlož do nich chodidlá.",
+   "Opri sa rukami o podpery v polohe kľuku, boky neprepadajú.",
+   "Pritiahni kolená k hrudníku a pri tom zaguľať chrbát.",
+   "Kontrolovane vystri nohy späť."
+  ],
+  "commonMistakes": [],
+  "safety": [],
+  "media": {
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Suspended_Reverse_Crunch/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Suspended_Reverse_Crunch/1.jpg"
+   ],
+   "imagesProvenance": "uncertain",
+   "video": "https://www.youtube.com/results?search_query=Suspended%20Reverse%20Crunch%20technique"
+  },
+  "sources": [
+   {
+    "what": "exercise",
+    "title": "free-exercise-db (štruktúrované polia, Unlicense)",
+    "url": "https://github.com/yuhonas/free-exercise-db",
+    "licence": "Unlicense"
+   },
+   {
+    "what": "wrist",
+    "title": "Greenblatt AB, The Philadelphia Inquirer (2021) If core-strengthening planks and push-ups are painful on your wrists, here are 5 modifications (osobná trénerka, nižšia sila zdroja)",
+    "url": "https://inquirer.com/health/wellness/wrist-pain-exercise-modifications-plank-pushup-20210209.html",
+    "licence": "citované parafrázou"
+   }
+  ],
+  "implements": null
+ },
+ {
+  "id": "cable-crunch",
+  "sourceId": "Cable_Crunch",
+  "nameSk": "Skracovačky na kladke v kľaku",
+  "nameEn": "Cable Crunch",
+  "aliases": [
+   "Cable crunch",
+   "Rope crunch",
+   "Kneeling cable crunch"
+  ],
+  "primaryMuscles": [
+   "abdominals"
+  ],
+  "secondaryMuscles": [],
+  "mechanic": "isolation",
+  "force": "pull",
+  "pattern": "core_flexion",
+  "tier": "gym",
+  "equipment": {
+   "required": [
+    "cable"
+   ],
+   "alternatives": []
+  },
+  "difficulty": "beginner",
+  "unilateral": false,
+  "progression": {
+   "easier": null,
+   "harder": null
+  },
+  "loadType": "external",
+  "repProfile": "isolation",
+  "wrist": {
+   "palmsOnFloor": false,
+   "handlesOk": false,
+   "forearmsOk": false,
+   "fistsOk": false,
+   "note": "Zápästie nie je zaťažené."
+  },
+  "restrictions": [],
+  "pelvisNote": null,
+  "technique": [
+   "Na hornú kladku pripni lano a kľakni si pod ňu.",
+   "Lano drž pri tvári, boky mierne ohnuté.",
+   "S výdychom zaguľať trup a veď lakte k stehnám; boky sa nehýbu.",
+   "Pomaly sa narovnaj späť a napätie v bruchu nepúšťaj."
+  ],
+  "commonMistakes": [],
+  "safety": [],
+  "media": {
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Cable_Crunch/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Cable_Crunch/1.jpg"
+   ],
+   "imagesProvenance": "uncertain",
+   "video": "https://www.youtube.com/results?search_query=Cable%20Crunch%20technique"
+  },
+  "sources": [
+   {
+    "what": "exercise",
+    "title": "free-exercise-db (štruktúrované polia, Unlicense)",
+    "url": "https://github.com/yuhonas/free-exercise-db",
+    "licence": "Unlicense"
+   }
+  ],
+  "implements": null
+ },
+ {
+  "id": "decline-crunch",
+  "sourceId": "Decline_Crunch",
+  "nameSk": "Skracovačky na šikmej lavici",
+  "nameEn": "Decline Crunch",
+  "aliases": [
+   "Decline crunch"
+  ],
+  "primaryMuscles": [
+   "abdominals"
+  ],
+  "secondaryMuscles": [],
+  "mechanic": "isolation",
+  "force": "pull",
+  "pattern": "core_flexion",
+  "tier": "gym",
+  "equipment": {
+   "required": [
+    "bench_adjustable"
+   ],
+   "alternatives": []
+  },
+  "difficulty": "intermediate",
+  "unilateral": false,
+  "progression": {
+   "easier": "crunches",
+   "harder": null
+  },
+  "loadType": "bodyweight",
+  "repProfile": "bodyweight_reps",
+  "wrist": {
+   "palmsOnFloor": false,
+   "handlesOk": false,
+   "forearmsOk": false,
+   "fistsOk": false,
+   "note": "Zápästie nie je zaťažené."
+  },
+  "restrictions": [],
+  "pelvisNote": null,
+  "technique": [
+   "Zaprí nohy pod valce šikmej lavice a ľahni si.",
+   "Končeky prstov daj k spánkom, lakte vzad.",
+   "S výdychom zroluj ramená asi o dlaň nahor, kríže ostávajú na lavici.",
+   "Hore stiahni brucho a pomaly sa vráť."
+  ],
+  "commonMistakes": [],
+  "safety": [],
+  "media": {
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Decline_Crunch/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Decline_Crunch/1.jpg"
+   ],
+   "imagesProvenance": "uncertain",
+   "video": "https://www.youtube.com/results?search_query=Decline%20Crunch%20technique"
+  },
+  "sources": [
+   {
+    "what": "exercise",
+    "title": "free-exercise-db (štruktúrované polia, Unlicense)",
+    "url": "https://github.com/yuhonas/free-exercise-db",
+    "licence": "Unlicense"
+   }
+  ],
+  "implements": null
+ },
+ {
+  "id": "knee-hip-raise-on-parallel-bars",
+  "sourceId": "Knee_Hip_Raise_On_Parallel_Bars",
+  "nameSk": "Zdvíhanie nôh v opore o predlaktia (kapitánske kreslo)",
+  "nameEn": "Knee/Hip Raise On Parallel Bars",
+  "aliases": [
+   "Captain's chair leg raise",
+   "Vertical knee raise",
+   "Knee/hip raise"
+  ],
+  "primaryMuscles": [
+   "abdominals"
+  ],
+  "secondaryMuscles": [],
+  "mechanic": "isolation",
+  "force": "pull",
+  "pattern": "core_flexion",
+  "tier": "gym",
+  "equipment": {
+   "required": [
+    "dip_bars"
+   ],
+   "alternatives": []
+  },
+  "difficulty": "beginner",
+  "unilateral": false,
+  "progression": {
+   "easier": null,
+   "harder": "hanging-leg-raise"
+  },
+  "loadType": "bodyweight",
+  "repProfile": "bodyweight_reps",
+  "wrist": {
+   "palmsOnFloor": false,
+   "handlesOk": false,
+   "forearmsOk": false,
+   "fistsOk": false,
+   "note": "Váha leží na podložkách pod predlaktiami, zápästie nie je v záklone."
+  },
+  "restrictions": [],
+  "pelvisNote": "Driek drž opretý o operadlo a panvu skôr podsadenú; pri zdvihu nôh s podsadenou panvou bola aktivita brušných svalov vyššia ako pri preklopení dopredu.",
+  "technique": [
+   "Opri predlaktia o podložky stroja a chyť rúčky, chrbát sa opiera o operadlo.",
+   "Nohy nechaj voľne visieť.",
+   "S výdychom zdvihni nohy (vystreté alebo pokrčené) približne do vodorovnej polohy.",
+   "Krátko podrž a pomaly ich spusti bez hojdania."
+  ],
+  "commonMistakes": [],
+  "safety": [],
+  "media": {
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Knee_Hip_Raise_On_Parallel_Bars/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Knee_Hip_Raise_On_Parallel_Bars/1.jpg"
+   ],
+   "imagesProvenance": "uncertain",
+   "video": "https://www.youtube.com/results?search_query=Knee%2FHip%20Raise%20On%20Parallel%20Bars%20technique"
+  },
+  "sources": [
+   {
+    "what": "exercise",
+    "title": "free-exercise-db (štruktúrované polia, Unlicense)",
+    "url": "https://github.com/yuhonas/free-exercise-db",
+    "licence": "Unlicense"
+   },
+   {
+    "what": "pelvis",
+    "title": "Workman JC et al. (2008) Influence of pelvis position on the activation of abdominal and hip flexor muscles. J Strength Cond Res 22(5):1563-1569",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/18714231/",
+    "licence": "citované parafrázou"
+   }
+  ],
+  "implements": null
+ },
+ {
+  "id": "dumbbell-side-bend",
+  "sourceId": "Dumbbell_Side_Bend",
+  "nameSk": "Úklony s jednoručkou v stoji",
+  "nameEn": "Dumbbell Side Bend",
+  "aliases": [
+   "Dumbbell side bend"
+  ],
+  "primaryMuscles": [
+   "abdominals"
+  ],
+  "secondaryMuscles": [],
+  "mechanic": "isolation",
+  "force": "pull",
+  "pattern": "core_lateral",
+  "tier": "home",
+  "equipment": {
+   "required": [
+    "dumbbells"
+   ],
+   "alternatives": []
+  },
+  "difficulty": "beginner",
+  "unilateral": true,
+  "progression": {
+   "easier": null,
+   "harder": null
+  },
+  "loadType": "external",
+  "repProfile": "isolation",
+  "wrist": {
+   "palmsOnFloor": false,
+   "handlesOk": false,
+   "forearmsOk": false,
+   "fistsOk": false,
+   "note": "Zápästie nie je zaťažené."
+  },
+  "restrictions": [],
+  "pelvisNote": null,
+  "technique": [
+   "Postav sa na šírku ramien, jednoručku drž v jednej ruke pri stehne, druhú ruku v bok.",
+   "Uklon sa na stranu bez činky čo najďalej, chrbát rovný a pohľad dopredu.",
+   "Vráť sa do stoja a uklon sa aj na stranu s činkou; boky a nohy sa nehýbu.",
+   "Po sérii prehoď činku do druhej ruky."
+  ],
+  "commonMistakes": [],
+  "safety": [],
+  "media": {
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Dumbbell_Side_Bend/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Dumbbell_Side_Bend/1.jpg"
+   ],
+   "imagesProvenance": "uncertain",
+   "video": "https://www.youtube.com/results?search_query=Dumbbell%20Side%20Bend%20technique"
+  },
+  "sources": [
+   {
+    "what": "exercise",
+    "title": "free-exercise-db (štruktúrované polia, Unlicense)",
+    "url": "https://github.com/yuhonas/free-exercise-db",
+    "licence": "Unlicense"
+   }
+  ],
+  "implements": 1
+ },
+ {
+  "id": "oblique-crunches-on-the-floor",
+  "sourceId": "Oblique_Crunches_-_On_The_Floor",
+  "nameSk": "Šikmé skracovačky v ľahu na boku",
+  "nameEn": "Oblique Crunches - On The Floor",
+  "aliases": [
+   "Oblique crunch",
+   "Side-lying oblique crunch"
+  ],
+  "primaryMuscles": [
+   "abdominals"
+  ],
+  "secondaryMuscles": [],
+  "mechanic": "isolation",
+  "force": "pull",
+  "pattern": "core_lateral",
+  "tier": "home",
+  "equipment": {
+   "required": [
+    "bodyweight",
+    "mat"
+   ],
+   "alternatives": []
+  },
+  "difficulty": "beginner",
+  "unilateral": true,
+  "progression": {
+   "easier": null,
+   "harder": null
+  },
+  "loadType": "bodyweight",
+  "repProfile": "bodyweight_reps",
+  "wrist": {
+   "palmsOnFloor": false,
+   "handlesOk": false,
+   "forearmsOk": false,
+   "fistsOk": false,
+   "note": "Zápästie nie je zaťažené."
+  },
+  "restrictions": [],
+  "pelvisNote": null,
+  "technique": [
+   "Ľahni si na bok s mierne pokrčenými kolenami položenými na sebe.",
+   "Vrchnú ruku daj za hlavu.",
+   "Zdvíhaj vrchný lakeť a plece nahor do bočnej skracovačky s výdychom.",
+   "Na chvíľu podrž, pomaly sa vráť a po sérii sa otoč na druhý bok."
+  ],
+  "commonMistakes": [],
+  "safety": [],
+  "media": {
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Oblique_Crunches_-_On_The_Floor/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Oblique_Crunches_-_On_The_Floor/1.jpg"
+   ],
+   "imagesProvenance": "uncertain",
+   "video": "https://www.youtube.com/results?search_query=Oblique%20Crunches%20-%20On%20The%20Floor%20technique"
+  },
+  "sources": [
+   {
+    "what": "exercise",
+    "title": "free-exercise-db (štruktúrované polia, Unlicense)",
+    "url": "https://github.com/yuhonas/free-exercise-db",
+    "licence": "Unlicense"
+   }
+  ],
+  "implements": null
+ },
+ {
+  "id": "modified-side-plank",
+  "sourceId": null,
+  "nameSk": "Bočný plank na predlaktí a kolene",
+  "nameEn": "Modified Side Plank",
+  "aliases": [
+   "Side plank modified",
+   "Kneeling side plank"
+  ],
+  "primaryMuscles": [
+   "abdominals"
+  ],
+  "secondaryMuscles": [
+   "glutes"
+  ],
+  "mechanic": "compound",
+  "force": "static",
+  "pattern": "core_lateral",
+  "tier": "home",
+  "equipment": {
+   "required": [
+    "bodyweight",
+    "mat"
+   ],
+   "alternatives": []
+  },
+  "difficulty": "beginner",
+  "unilateral": true,
+  "progression": {
+   "easier": null,
+   "harder": "side-bridge"
+  },
+  "loadType": "isometric",
+  "repProfile": "isometric_hold",
+  "wrist": {
+   "palmsOnFloor": false,
+   "handlesOk": false,
+   "forearmsOk": true,
+   "fistsOk": false,
+   "note": "Opora na predlaktí, zápästie bez záťaže v záklone."
+  },
+  "restrictions": [],
+  "pelvisNote": null,
+  "technique": [
+   "Ľahni si na pravý bok, nohy vystreté, ľavá na pravej.",
+   "Spodnú (pravú) nohu pokrč do 90 stupňov, vrchná ostáva vystretá a vnútornou stranou chodidla na podložke.",
+   "Opri sa o pravé predlaktie, lakeť ohnutý do 90 stupňov priamo pod ramenom, hlava v osi chrbtice.",
+   "S výdychom spevni trup a zdvihni boky aj spodné koleno od podložky, lakeť ostáva pod ramenom.",
+   "S nádychom sa vráť späť; vymeň strany. Ťažšie: dlhšia výdrž hore."
+  ],
+  "commonMistakes": [],
+  "safety": [
+   "Ak cítiš nadmerný tlak na vnútornú stranu vrchného chodidla alebo kolena, cvik ukonči."
+  ],
+  "media": {
+   "images": [],
+   "imagesProvenance": "uncertain",
+   "video": "https://www.youtube.com/results?search_query=Modified%20Side%20Plank%20technique"
+  },
+  "sources": [
+   {
+    "what": "technique",
+    "title": "ACE Exercise Library: Side Plank (Modified)",
+    "url": "https://www.acefitness.org/resources/everyone/exercise-library/99/side-plank-modified/",
+    "licence": "citované parafrázou"
+   },
+   {
+    "what": "safety",
+    "title": "ACE Exercise Library: Side Plank (Modified)",
+    "url": "https://www.acefitness.org/resources/everyone/exercise-library/99/side-plank-modified/",
+    "licence": "citované parafrázou"
+   }
+  ],
+  "implements": null
+ },
+ {
+  "id": "side-bridge",
+  "sourceId": "Side_Bridge",
+  "nameSk": "Bočný plank na predlaktí",
+  "nameEn": "Side Bridge",
+  "aliases": [
+   "Side plank",
+   "Side bridge",
+   "Forearm side plank"
+  ],
+  "primaryMuscles": [
+   "abdominals"
+  ],
+  "secondaryMuscles": [
+   "shoulders"
+  ],
+  "mechanic": "compound",
+  "force": "static",
+  "pattern": "core_lateral",
+  "tier": "home",
+  "equipment": {
+   "required": [
+    "bodyweight",
+    "mat"
+   ],
+   "alternatives": []
+  },
+  "difficulty": "beginner",
+  "unilateral": true,
+  "progression": {
+   "easier": "modified-side-plank",
+   "harder": "forearm-side-plank-with-hip-dips"
+  },
+  "loadType": "isometric",
+  "repProfile": "isometric_hold",
+  "wrist": {
+   "palmsOnFloor": false,
+   "handlesOk": false,
+   "forearmsOk": true,
+   "fistsOk": false,
+   "note": "Opora na predlaktí, zápästie bez záťaže v záklone. Nepoužívaj verziu na vystretej ruke s dlaňou na zemi."
+  },
+  "restrictions": [],
+  "pelvisNote": null,
+  "technique": [
+   "Ľahni si na pravý bok, nohy vystreté a chodidlá na sebe.",
+   "Pravý lakeť daj priamo pod rameno, hlava v osi chrbtice.",
+   "S výdychom spevni trup a zdvihni boky aj kolená od podložky, na zemi ostáva predlaktie a bočná strana spodného chodidla.",
+   "Drž lakeť pod ramenom a telo v jednej línii; potom sa s nádychom vráť a vymeň strany.",
+   "Ťažšie: dlhšia výdrž, zdvih vrchnej nohy alebo zdvih spodnej nohy."
+  ],
+  "commonMistakes": [
+   "Lakeť mimo línie pod ramenom.",
+   "Hlava mimo osi chrbtice."
+  ],
+  "safety": [],
+  "media": {
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Side_Bridge/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Side_Bridge/1.jpg"
+   ],
+   "imagesProvenance": "uncertain",
+   "video": "https://www.youtube.com/results?search_query=Side%20Bridge%20technique"
+  },
+  "sources": [
+   {
+    "what": "exercise",
+    "title": "free-exercise-db (štruktúrované polia, Unlicense)",
+    "url": "https://github.com/yuhonas/free-exercise-db",
+    "licence": "Unlicense"
+   },
+   {
+    "what": "technique",
+    "title": "ACE Exercise Library: Side Plank with Straight Leg",
+    "url": "https://www.acefitness.org/resources/everyone/exercise-library/101/side-plank-with-straight-leg/",
+    "licence": "citované parafrázou"
+   },
+   {
+    "what": "mistakes",
+    "title": "ACE Exercise Library: Side Plank with Straight Leg",
+    "url": "https://www.acefitness.org/resources/everyone/exercise-library/101/side-plank-with-straight-leg/",
+    "licence": "citované parafrázou"
+   },
+   {
+    "what": "wrist",
+    "title": "Greenblatt AB, The Philadelphia Inquirer (2021) If core-strengthening planks and push-ups are painful on your wrists, here are 5 modifications (osobná trénerka, nižšia sila zdroja)",
+    "url": "https://inquirer.com/health/wellness/wrist-pain-exercise-modifications-plank-pushup-20210209.html",
+    "licence": "citované parafrázou"
+   }
+  ],
+  "implements": null
+ },
+ {
+  "id": "forearm-side-plank-with-hip-dips",
+  "sourceId": null,
+  "nameSk": "Bočný plank na predlaktí so spúšťaním panvy",
+  "nameEn": "Forearm Side Plank with Hip Dips",
+  "aliases": [
+   "Side plank hip dips",
+   "Side plank dips"
+  ],
+  "primaryMuscles": [
+   "abdominals"
+  ],
+  "secondaryMuscles": [
+   "shoulders"
+  ],
+  "mechanic": "compound",
+  "force": "static",
+  "pattern": "core_lateral",
+  "tier": "home",
+  "equipment": {
+   "required": [
+    "bodyweight",
+    "mat"
+   ],
+   "alternatives": []
+  },
+  "difficulty": "intermediate",
+  "unilateral": true,
+  "progression": {
+   "easier": "side-bridge",
+   "harder": "forearm-side-plank-with-top-leg-raise"
+  },
+  "loadType": "bodyweight",
+  "repProfile": "bodyweight_reps",
+  "wrist": {
+   "palmsOnFloor": false,
+   "handlesOk": false,
+   "forearmsOk": true,
+   "fistsOk": false,
+   "note": "Opora na lakti a predlaktí, zápästie bez záťaže v záklone."
+  },
+  "restrictions": [],
+  "pelvisNote": null,
+  "technique": [
+   "Ľahni si na bok.",
+   "Zdvihni sa do bočného planku s oporou o lakeť (nie o dlaň), hlava, trup a nohy v jednej línii.",
+   "Spusti boky tesne nad podložku.",
+   "Zdvihni boky späť do línie planku a opakuj; potom vymeň strany."
+  ],
+  "commonMistakes": [],
+  "safety": [],
+  "media": {
+   "images": [],
+   "imagesProvenance": "uncertain",
+   "video": "https://www.youtube.com/results?search_query=Forearm%20Side%20Plank%20with%20Hip%20Dips%20technique"
+  },
+  "sources": [
+   {
+    "what": "technique",
+    "title": "Physitrack: Side planking with dips (Plank, side (low), with dips)",
+    "url": "https://us.physitrack.com/home-exercise-video/side-planking-with-dips",
+    "licence": "citované parafrázou"
+   }
+  ],
+  "implements": null
+ },
+ {
+  "id": "forearm-side-plank-with-top-leg-raise",
+  "sourceId": null,
+  "nameSk": "Bočný plank na predlaktí s unožením vrchnej nohy",
+  "nameEn": "Forearm Side Plank with Top-Leg Raise",
+  "aliases": [
+   "Side plank leg raise",
+   "Side plank with leg lift"
+  ],
+  "primaryMuscles": [
+   "abdominals",
+   "abductors",
+   "glutes"
+  ],
+  "secondaryMuscles": [
+   "shoulders"
+  ],
+  "mechanic": "compound",
+  "force": "static",
+  "pattern": "core_lateral",
+  "tier": "home",
+  "equipment": {
+   "required": [
+    "bodyweight",
+    "mat"
+   ],
+   "alternatives": []
+  },
+  "difficulty": "intermediate",
+  "unilateral": true,
+  "progression": {
+   "easier": "forearm-side-plank-with-hip-dips",
+   "harder": null
+  },
+  "loadType": "isometric",
+  "repProfile": "isometric_hold",
+  "wrist": {
+   "palmsOnFloor": false,
+   "handlesOk": false,
+   "forearmsOk": true,
+   "fistsOk": false,
+   "note": "Opora na predlaktí, zápästie bez záťaže v záklone."
+  },
+  "restrictions": [],
+  "pelvisNote": null,
+  "technique": [
+   "Ľahni si na pravý bok, nohy vystreté a chodidlá na sebe, pravý lakeť pod ramenom, hlava v osi chrbtice.",
+   "S výdychom spevni trup a zdvihni boky a kolená, na zemi ostáva predlaktie a bok spodného chodidla.",
+   "V tejto polohe zdvihni vrchnú nohu od spodnej, nie vyššie ako rovnobežne so zemou.",
+   "Drž lakeť pod ramenom, potom nohu spusti, zľahni a vymeň strany."
+  ],
+  "commonMistakes": [],
+  "safety": [],
+  "media": {
+   "images": [],
+   "imagesProvenance": "uncertain",
+   "video": "https://www.youtube.com/results?search_query=Forearm%20Side%20Plank%20with%20Top-Leg%20Raise%20technique"
+  },
+  "sources": [
+   {
+    "what": "technique",
+    "title": "ACE Exercise Library: Side Plank with Straight Leg (variácia so zdvihom vrchnej nohy)",
+    "url": "https://www.acefitness.org/resources/everyone/exercise-library/101/side-plank-with-straight-leg/",
+    "licence": "citované parafrázou"
+   }
+  ],
+  "implements": null
+ },
+ {
+  "id": "one-arm-high-pulley-cable-side-bends",
+  "sourceId": "One-Arm_High-Pulley_Cable_Side_Bends",
+  "nameSk": "Úklony na hornej kladke jednou rukou",
+  "nameEn": "One-Arm High-Pulley Cable Side Bends",
+  "aliases": [
+   "Cable side bend",
+   "High pulley side bend"
+  ],
+  "primaryMuscles": [
+   "abdominals"
+  ],
+  "secondaryMuscles": [],
+  "mechanic": "isolation",
+  "force": "pull",
+  "pattern": "core_lateral",
+  "tier": "gym",
+  "equipment": {
+   "required": [
+    "cable"
+   ],
+   "alternatives": []
+  },
+  "difficulty": "beginner",
+  "unilateral": true,
+  "progression": {
+   "easier": null,
+   "harder": null
+  },
+  "loadType": "external",
+  "repProfile": "isolation",
+  "wrist": {
+   "palmsOnFloor": false,
+   "handlesOk": false,
+   "forearmsOk": false,
+   "fistsOk": false,
+   "note": "Zápästie nie je zaťažené."
+  },
+  "restrictions": [],
+  "pelvisNote": null,
+  "technique": [
+   "Na hornú kladku daj rúčku a postav sa k nej bokom.",
+   "Rúčku stiahni k ramenu, lakeť pri boku; ruka sa ďalej nehýbe.",
+   "Druhú ruku daj v bok a urob úklon smerom od kladky stiahnutím šikmých svalov brucha.",
+   "Pomaly sa vráť bez toho, aby závažie dosadlo; po sérii vymeň strany."
+  ],
+  "commonMistakes": [],
+  "safety": [],
+  "media": {
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/One-Arm_High-Pulley_Cable_Side_Bends/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/One-Arm_High-Pulley_Cable_Side_Bends/1.jpg"
+   ],
+   "imagesProvenance": "uncertain",
+   "video": "https://www.youtube.com/results?search_query=One-Arm%20High-Pulley%20Cable%20Side%20Bends%20technique"
+  },
+  "sources": [
+   {
+    "what": "exercise",
+    "title": "free-exercise-db (štruktúrované polia, Unlicense)",
+    "url": "https://github.com/yuhonas/free-exercise-db",
+    "licence": "Unlicense"
+   }
+  ],
+  "implements": null
+ },
+ {
+  "id": "side-bend-on-back-extension-bench",
+  "sourceId": null,
+  "nameSk": "Úklony na lavici na hyperextenzie",
+  "nameEn": "Side Bend on Back Extension Bench",
+  "aliases": [
+   "Roman chair side bend",
+   "45 degree side bend"
+  ],
+  "primaryMuscles": [
+   "abdominals"
+  ],
+  "secondaryMuscles": [],
+  "mechanic": "isolation",
+  "force": "pull",
+  "pattern": "core_lateral",
+  "tier": "gym",
+  "equipment": {
+   "required": [
+    "back_extension_bench"
+   ],
+   "alternatives": []
+  },
+  "difficulty": "intermediate",
+  "unilateral": true,
+  "progression": {
+   "easier": null,
+   "harder": null
+  },
+  "loadType": "bodyweight",
+  "repProfile": "bodyweight_reps",
+  "wrist": {
+   "palmsOnFloor": false,
+   "handlesOk": false,
+   "forearmsOk": false,
+   "fistsOk": false,
+   "note": "Zápästie nie je zaťažené."
+  },
+  "restrictions": [],
+  "pelvisNote": null,
+  "technique": [
+   "Ľahni si ľavým bokom na lavicu na hyperextenzie, chodidlá zaprí pod valce.",
+   "Ruky prekrž na hrudníku alebo daj za hlavu, pohľad neutrálny.",
+   "Spusti trup do boku k zemi ohnutím v bedrách.",
+   "Zdvihni sa späť len silou šikmých brušných svalov, hore krátko zastav a pomaly spúšťaj; potom vymeň strany."
+  ],
+  "commonMistakes": [],
+  "safety": [],
+  "media": {
+   "images": [],
+   "imagesProvenance": "uncertain",
+   "video": "https://www.youtube.com/results?search_query=Side%20Bend%20on%20Back%20Extension%20Bench%20technique"
+  },
+  "sources": [
+   {
+    "what": "technique",
+    "title": "WorkoutLabs: Roman Chair / Hyperextension Bench Side Bends (fitness web, nízka sila zdroja)",
+    "url": "https://workoutlabs.com/exercise-guide/roman-chair-hyperextension-bench-side-bends/",
+    "licence": "citované parafrázou"
+   }
+  ],
+  "implements": null
+ },
+ {
+  "id": "air-bike",
+  "sourceId": "Air_Bike",
+  "nameSk": "Bicykel (bicycle crunch)",
+  "nameEn": "Air Bike",
+  "aliases": [
+   "Bicycle crunch",
+   "Air bike"
+  ],
+  "primaryMuscles": [
+   "abdominals"
+  ],
+  "secondaryMuscles": [],
+  "mechanic": "compound",
+  "force": "pull",
+  "pattern": "core_rotation",
+  "tier": "home",
+  "equipment": {
+   "required": [
+    "bodyweight",
+    "mat"
+   ],
+   "alternatives": []
+  },
+  "difficulty": "beginner",
+  "unilateral": false,
+  "progression": {
+   "easier": null,
+   "harder": null
+  },
+  "loadType": "bodyweight",
+  "repProfile": "bodyweight_reps",
+  "wrist": {
+   "palmsOnFloor": false,
+   "handlesOk": false,
+   "forearmsOk": false,
+   "fistsOk": false,
+   "note": "Zápästie nie je zaťažené."
+  },
+  "restrictions": [],
+  "pelvisNote": "Driek ostáva pritlačený k podložke pri zdvíhaní aj spúšťaní trupu; rotácia ide z trupu, nie z bokov.",
+  "technique": [
+   "Ľahni si na chrbát, kríže pritlač k zemi, ruky ľahko pri hlave a ramená zdvihni ako pri skracovačke.",
+   "Kolená zdvihni nad boky, lýtka vodorovne.",
+   "Jednu nohu vystri a druhé koleno pritiahni; k nemu otoč opačný lakeť s výdychom.",
+   "Plynulo striedaj strany ako pri šliapaní na bicykli."
+  ],
+  "commonMistakes": [
+   "Ťahanie hlavy rukami dopredu.",
+   "Odlepenie drieku od podložky.",
+   "Rotácia z bokov namiesto z trupu.",
+   "Príliš rýchle tempo bez kontroly."
+  ],
+  "safety": [
+   "Kontroluj rýchlosť pohybu a sleduj zmeny v driekoch."
+  ],
+  "media": {
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Air_Bike/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Air_Bike/1.jpg"
+   ],
+   "imagesProvenance": "uncertain",
+   "video": "https://www.youtube.com/results?search_query=Air%20Bike%20technique"
+  },
+  "sources": [
+   {
+    "what": "exercise",
+    "title": "free-exercise-db (štruktúrované polia, Unlicense)",
+    "url": "https://github.com/yuhonas/free-exercise-db",
+    "licence": "Unlicense"
+   },
+   {
+    "what": "mistakes",
+    "title": "ACE Exercise Library: Supine Bicycle Crunches",
+    "url": "https://www.acefitness.org/resources/everyone/exercise-library/241/supine-bicycle-crunches/",
+    "licence": "citované parafrázou"
+   },
+   {
+    "what": "pelvis",
+    "title": "ACE Exercise Library: Supine Bicycle Crunches",
+    "url": "https://www.acefitness.org/resources/everyone/exercise-library/241/supine-bicycle-crunches/",
+    "licence": "citované parafrázou"
+   }
+  ],
+  "implements": null
+ },
+ {
+  "id": "russian-twist",
+  "sourceId": "Russian_Twist",
+  "nameSk": "Ruský twist",
+  "nameEn": "Russian Twist",
+  "aliases": [
+   "Russian twist"
+  ],
+  "primaryMuscles": [
+   "abdominals"
+  ],
+  "secondaryMuscles": [
+   "lower back"
+  ],
+  "mechanic": "compound",
+  "force": "pull",
+  "pattern": "core_rotation",
+  "tier": "home",
+  "equipment": {
+   "required": [
+    "bodyweight",
+    "mat"
+   ],
+   "alternatives": [
+    [
+     "dumbbells",
+     "mat"
+    ]
+   ]
+  },
+  "difficulty": "intermediate",
+  "unilateral": false,
+  "progression": {
+   "easier": null,
+   "harder": null
+  },
+  "loadType": "bodyweight_plus_external",
+  "repProfile": "bodyweight_reps",
+  "wrist": {
+   "palmsOnFloor": false,
+   "handlesOk": false,
+   "forearmsOk": false,
+   "fistsOk": false,
+   "note": "Zápästie nie je zaťažené."
+  },
+  "restrictions": [],
+  "pelvisNote": null,
+  "technique": [
+   "Sadni si s pokrčenými kolenami, chodidlá zaprí alebo nechaj voľne.",
+   "Zakloň trup tak, aby so stehnami tvoril V; ruky vystri pred seba, dlane spolu alebo s jednoručkou.",
+   "S výdychom otoč trup a ruky na jednu stranu.",
+   "Vráť sa do stredu a otoč sa na druhú stranu."
+  ],
+  "commonMistakes": [],
+  "safety": [],
+  "media": {
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Russian_Twist/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Russian_Twist/1.jpg"
+   ],
+   "imagesProvenance": "uncertain",
+   "video": "https://www.youtube.com/results?search_query=Russian%20Twist%20technique"
+  },
+  "sources": [
+   {
+    "what": "exercise",
+    "title": "free-exercise-db (štruktúrované polia, Unlicense)",
+    "url": "https://github.com/yuhonas/free-exercise-db",
+    "licence": "Unlicense"
+   }
+  ],
+  "implements": 1
+ },
+ {
+  "id": "spell-caster",
+  "sourceId": "Spell_Caster",
+  "nameSk": "Rotácie trupu s jednoručkami v stoji (spell caster)",
+  "nameEn": "Spell Caster",
+  "aliases": [
+   "Spell caster"
+  ],
+  "primaryMuscles": [
+   "abdominals"
+  ],
+  "secondaryMuscles": [
+   "glutes",
+   "shoulders"
+  ],
+  "mechanic": "compound",
+  "force": "pull",
+  "pattern": "core_rotation",
+  "tier": "home",
+  "equipment": {
+   "required": [
+    "dumbbells"
+   ],
+   "alternatives": []
+  },
+  "difficulty": "beginner",
+  "unilateral": false,
+  "progression": {
+   "easier": null,
+   "harder": null
+  },
+  "loadType": "external",
+  "repProfile": "isolation",
+  "wrist": {
+   "palmsOnFloor": false,
+   "handlesOk": false,
+   "forearmsOk": false,
+   "fistsOk": false,
+   "note": "Zápästie nie je zaťažené."
+  },
+  "restrictions": [],
+  "pelvisNote": null,
+  "technique": [
+   "V každej ruke drž jednoručku, stoj v širšom postoji s vystretými nohami.",
+   "Prenes obe činky k jednému boku a pri tom pootoč trup.",
+   "S vystretými rukami pretoč trup a prenes činky vo výške pása na druhú stranu.",
+   "Striedaj strany kontrolovane, bez hádzania."
+  ],
+  "commonMistakes": [],
+  "safety": [],
+  "media": {
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Spell_Caster/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Spell_Caster/1.jpg"
+   ],
+   "imagesProvenance": "uncertain",
+   "video": "https://www.youtube.com/results?search_query=Spell%20Caster%20technique"
+  },
+  "sources": [
+   {
+    "what": "exercise",
+    "title": "free-exercise-db (štruktúrované polia, Unlicense)",
+    "url": "https://github.com/yuhonas/free-exercise-db",
+    "licence": "Unlicense"
+   }
+  ],
+  "implements": 2
+ },
+ {
+  "id": "pallof-press",
+  "sourceId": "Pallof_Press",
+  "nameSk": "Pallofov tlak na kladke",
+  "nameEn": "Pallof Press",
+  "aliases": [
+   "Pallof press",
+   "Antirotačný tlak"
+  ],
+  "primaryMuscles": [
+   "abdominals"
+  ],
+  "secondaryMuscles": [
+   "chest",
+   "shoulders",
+   "triceps"
+  ],
+  "mechanic": "isolation",
+  "force": "pull",
+  "pattern": "core_rotation",
+  "tier": "gym",
+  "equipment": {
+   "required": [
+    "cable"
+   ],
+   "alternatives": [
+    [
+     "bands"
+    ]
+   ]
+  },
+  "difficulty": "beginner",
+  "unilateral": false,
+  "progression": {
+   "easier": null,
+   "harder": null
+  },
+  "loadType": "external",
+  "repProfile": "isolation",
+  "wrist": {
+   "palmsOnFloor": false,
+   "handlesOk": false,
+   "forearmsOk": false,
+   "fistsOk": false,
+   "note": "Zápästie nie je zaťažené."
+  },
+  "restrictions": [],
+  "pelvisNote": null,
+  "technique": [
+   "Kladku s rúčkou nastav do výšky hrudníka (alebo použi dolnú).",
+   "Postav sa bokom ku kladke, rúčku drž oboma rukami pri hrudi a odstúp, kým kábel nie je napnutý.",
+   "Kolená mierne povoľ a vytlač rúčku pred seba; trup odoláva otočeniu.",
+   "Pár sekúnd podrž, vráť ruky k hrudi a po sérii sa otoč."
+  ],
+  "commonMistakes": [],
+  "safety": [],
+  "media": {
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Pallof_Press/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Pallof_Press/1.jpg"
+   ],
+   "imagesProvenance": "uncertain",
+   "video": "https://www.youtube.com/results?search_query=Pallof%20Press%20technique"
+  },
+  "sources": [
+   {
+    "what": "exercise",
+    "title": "free-exercise-db (štruktúrované polia, Unlicense)",
+    "url": "https://github.com/yuhonas/free-exercise-db",
+    "licence": "Unlicense"
+   }
+  ],
+  "implements": null
+ },
+ {
+  "id": "band-pallof-press",
+  "sourceId": null,
+  "nameSk": "Pallofov tlak s gumou (antirotácia)",
+  "nameEn": "Band Pallof Press",
+  "aliases": [
+   "Band anti-rotation press",
+   "Pallof press band"
+  ],
+  "primaryMuscles": [
+   "abdominals"
+  ],
+  "secondaryMuscles": [
+   "shoulders"
+  ],
+  "mechanic": "isolation",
+  "force": "push",
+  "pattern": "core_rotation",
+  "tier": "future",
+  "equipment": {
+   "required": [
+    "bands"
+   ],
+   "alternatives": [
+    [
+     "cable"
+    ]
+   ]
+  },
+  "difficulty": "beginner",
+  "unilateral": true,
+  "progression": {
+   "easier": null,
+   "harder": null
+  },
+  "loadType": "external",
+  "repProfile": "isolation",
+  "wrist": {
+   "palmsOnFloor": false,
+   "handlesOk": false,
+   "forearmsOk": false,
+   "fistsOk": false,
+   "note": "Zápästie nie je zaťažené."
+  },
+  "restrictions": [],
+  "pelvisNote": null,
+  "technique": [
+   "Uviaž gumu vo výške ramien a postav sa bokom k ukotveniu.",
+   "Voľný koniec drž oboma rukami pri hrudníku a odstúp tak, aby bola guma napnutá už na začiatku.",
+   "Spevni trup; okrem rúk sa nič nehýbe.",
+   "Pomaly vytlač ruky rovno pred seba do vystretia a odolaj ťahu gumy do rotácie.",
+   "Vráť ruky k hrudníku (alebo drž vystreté izometricky) a potom otoč stranu. Dá sa robiť aj v polkľaku, v kľaku alebo v rozkročení."
+  ],
+  "commonMistakes": [],
+  "safety": [],
+  "media": {
+   "images": [],
+   "imagesProvenance": "uncertain",
+   "video": "https://www.youtube.com/results?search_query=Band%20Pallof%20Press%20technique"
+  },
+  "sources": [
+   {
+    "what": "technique",
+    "title": "Catalyst Athletics: Pallof Press (trénerský web)",
+    "url": "https://catalystathletics.com/exercise/526/Pallof-Press",
+    "licence": "citované parafrázou"
+   }
+  ],
+  "implements": null
+ },
+ {
+  "id": "standing-cable-wood-chop",
+  "sourceId": "Standing_Cable_Wood_Chop",
+  "nameSk": "Drevorubač na kladke (wood chop)",
+  "nameEn": "Standing Cable Wood Chop",
+  "aliases": [
+   "Cable wood chop",
+   "High-to-low chop"
+  ],
+  "primaryMuscles": [
+   "abdominals"
+  ],
+  "secondaryMuscles": [
+   "shoulders"
+  ],
+  "mechanic": "compound",
+  "force": "pull",
+  "pattern": "core_rotation",
+  "tier": "gym",
+  "equipment": {
+   "required": [
+    "cable"
+   ],
+   "alternatives": []
+  },
+  "difficulty": "beginner",
+  "unilateral": true,
+  "progression": {
+   "easier": null,
+   "harder": null
+  },
+  "loadType": "external",
+  "repProfile": "compound_accessory",
+  "wrist": {
+   "palmsOnFloor": false,
+   "handlesOk": false,
+   "forearmsOk": false,
+   "fistsOk": false,
+   "note": "Zápästie nie je zaťažené."
+  },
+  "restrictions": [],
+  "pelvisNote": null,
+  "technique": [
+   "Hornú kladku s rúčkou chyť oboma rukami a postav sa bokom, kábel napnutý.",
+   "Stoj na šírku ramien s vystretými rukami šikmo hore.",
+   "Jedným plynulým pohybom stiahni rúčku šikmo cez telo k opačnému kolenu, trup sa otáča a zadná päta sa vytáča.",
+   "Pomaly sa vráť hore a po sérii vymeň strany."
+  ],
+  "commonMistakes": [],
+  "safety": [],
+  "media": {
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Standing_Cable_Wood_Chop/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Standing_Cable_Wood_Chop/1.jpg"
+   ],
+   "imagesProvenance": "uncertain",
+   "video": "https://www.youtube.com/results?search_query=Standing%20Cable%20Wood%20Chop%20technique"
+  },
+  "sources": [
+   {
+    "what": "exercise",
+    "title": "free-exercise-db (štruktúrované polia, Unlicense)",
+    "url": "https://github.com/yuhonas/free-exercise-db",
+    "licence": "Unlicense"
+   }
+  ],
+  "implements": null
+ },
+ {
+  "id": "hollow-body-hold",
+  "sourceId": null,
+  "nameSk": "Hollow hold (výdrž v kolíske na chrbte)",
+  "nameEn": "Hollow Body Hold",
+  "aliases": [
+   "Hollow hold",
+   "Hollow body"
+  ],
+  "primaryMuscles": [
+   "abdominals"
+  ],
+  "secondaryMuscles": [],
+  "mechanic": "compound",
+  "force": "static",
+  "pattern": "core_anti_extension",
+  "tier": "home",
+  "equipment": {
+   "required": [
+    "bodyweight",
+    "mat"
+   ],
+   "alternatives": []
+  },
+  "difficulty": "intermediate",
+  "unilateral": false,
+  "progression": {
+   "easier": "dead-bug",
+   "harder": null
+  },
+  "loadType": "isometric",
+  "repProfile": "isometric_hold",
+  "wrist": {
+   "palmsOnFloor": false,
+   "handlesOk": false,
+   "forearmsOk": false,
+   "fistsOk": false,
+   "note": "Zápästie nie je zaťažené."
+  },
+  "restrictions": [],
+  "pelvisNote": "Driek ostáva pritlačený k podložke; na zemi sú len driek a sedacie svaly.",
+  "technique": [
+   "Ľahni si na chrbát, kolená pokrčené, chodidlá na zemi.",
+   "Pritlač driek k podložke a zdvihni ramená, lopatky, ruky a nohy od zeme.",
+   "Vystri nohy a ruky natiahni za hlavu; na zemi ostáva len driek a sedacie svaly.",
+   "Drž brucho stiahnuté počas celej výdrže, začni krátkymi výdržami.",
+   "Ľahšie: ruky pri tele a pokrčené kolená. Ťažšie: pomalé kmitanie nohami."
+  ],
+  "commonMistakes": [],
+  "safety": [],
+  "media": {
+   "images": [],
+   "imagesProvenance": "uncertain",
+   "video": "https://www.youtube.com/results?search_query=Hollow%20Body%20Hold%20technique"
+  },
+  "sources": [
+   {
+    "what": "technique",
+    "title": "Hinge Health (2025) How to do a hollow body hold",
+    "url": "https://www.hingehealth.com/gb/en/resources/articles/hollow-body-hold/",
+    "licence": "citované parafrázou"
+   }
+  ],
+  "implements": null
+ },
+ {
+  "id": "bird-dog",
+  "sourceId": null,
+  "nameSk": "Bird dog na podperách alebo predlaktiach",
+  "nameEn": "Bird Dog",
+  "aliases": [
+   "Bird dog",
+   "Quadruped opposite arm and leg raise"
+  ],
+  "primaryMuscles": [
+   "lower back",
+   "glutes",
+   "abdominals"
+  ],
+  "secondaryMuscles": [
+   "shoulders"
+  ],
+  "mechanic": "compound",
+  "force": "static",
+  "pattern": "core_anti_extension",
+  "tier": "home",
+  "equipment": {
+   "required": [
+    "bodyweight",
+    "mat"
+   ],
+   "alternatives": [
+    [
+     "pushup_handles",
+     "mat"
+    ]
+   ]
+  },
+  "difficulty": "intermediate",
+  "unilateral": false,
+  "progression": {
+   "easier": null,
+   "harder": null
+  },
+  "loadType": "bodyweight",
+  "repProfile": "bodyweight_reps",
+  "wrist": {
+   "palmsOnFloor": true,
+   "handlesOk": true,
+   "forearmsOk": true,
+   "fistsOk": false,
+   "note": "Štandardne na dlaniach so zápästím v záklone. Rob na podperách na kľuky s rovným zápästím alebo s oporou o predlaktia."
+  },
+  "restrictions": [
+   {
+    "limitation": "wrist_extension_load",
+    "effect": "modify",
+    "substituteId": "dead-bug",
+    "note": "Opora na podperách s rovným zápästím alebo na predlaktiach; ak to nejde, nahraď cvikom dead bug."
+   }
+  ],
+  "pelvisNote": "Chrbtica ostáva neutrálna, boky sú vodorovne a nerotujú; ak sa driek začne prehýbať, zdvíhaj končatiny len do výšky, ktorú udržíš.",
+  "technique": [
+   "Kľakni si na podložku, kolená a chodidlá na šírku bokov, kolená pod bokmi.",
+   "Ruky (na podperách alebo predlaktia) daj pod ramená.",
+   "Spevni brucho a drž chrbticu neutrálne, bez prehnutia aj zaguľatenia.",
+   "Pomaly vystri jednu nohu dozadu približne do roviny so zemou a súčasne zdvihni opačnú ruku; boky a ramená ostávajú vodorovne, hlava v osi.",
+   "Pomaly sa vráť a vystriedaj strany."
+  ],
+  "commonMistakes": [
+   "Prehnutie drieku pri zdvihu končatín.",
+   "Rotácia bokov alebo nakláňanie ramien.",
+   "Zdvih ruky a nohy vyššie, než dokážeš kontrolovať."
+  ],
+  "safety": [
+   "Nikdy neprekračuj schopnosť kontrolovať pohyb v driekoch; pomôže zrkadlo alebo ľahká tyč položená cez boky a ramená."
+  ],
+  "media": {
+   "images": [],
+   "imagesProvenance": "uncertain",
+   "video": "https://www.youtube.com/results?search_query=Bird%20Dog%20technique"
+  },
+  "sources": [
+   {
+    "what": "technique",
+    "title": "ACE Exercise Library: Bird Dog",
+    "url": "https://www.acefitness.org/resources/everyone/exercise-library/14/bird-dog/",
+    "licence": "citované parafrázou"
+   },
+   {
+    "what": "mistakes",
+    "title": "ACE Exercise Library: Bird Dog",
+    "url": "https://www.acefitness.org/resources/everyone/exercise-library/14/bird-dog/",
+    "licence": "citované parafrázou"
+   },
+   {
+    "what": "safety",
+    "title": "ACE Exercise Library: Bird Dog",
+    "url": "https://www.acefitness.org/resources/everyone/exercise-library/14/bird-dog/",
+    "licence": "citované parafrázou"
+   },
+   {
+    "what": "wrist",
+    "title": "HSS / SilverSneakers, Karp A. (2018) What to Do If Pushups, Planks, and Other Exercises Hurt Your Wrists",
+    "url": "https://news.hss.edu/what-to-do-if-pushups-planks-and-other-exercises-hurt-your-wrists/",
+    "licence": "citované parafrázou"
+   },
+   {
+    "what": "wrist",
+    "title": "Greenblatt AB, The Philadelphia Inquirer (2021) If core-strengthening planks and push-ups are painful on your wrists, here are 5 modifications (osobná trénerka, nižšia sila zdroja)",
+    "url": "https://inquirer.com/health/wellness/wrist-pain-exercise-modifications-plank-pushup-20210209.html",
+    "licence": "citované parafrázou"
+   }
+  ],
+  "implements": null
+ },
+ {
+  "id": "stability-ball-stir-the-pot",
+  "sourceId": null,
+  "nameSk": "Plank na predlaktiach na fitlopte s krúžením (stir the pot)",
+  "nameEn": "Stability Ball Stir the Pot",
+  "aliases": [
+   "Stir the pot",
+   "Swiss ball stir the pot",
+   "Forearm plank on ball"
+  ],
+  "primaryMuscles": [
+   "abdominals"
+  ],
+  "secondaryMuscles": [
+   "shoulders"
+  ],
+  "mechanic": "compound",
+  "force": "static",
+  "pattern": "core_anti_extension",
+  "tier": "future",
+  "equipment": {
+   "required": [
+    "exercise_ball"
+   ],
+   "alternatives": []
+  },
+  "difficulty": "intermediate",
+  "unilateral": false,
+  "progression": {
+   "easier": "plank",
+   "harder": null
+  },
+  "loadType": "isometric",
+  "repProfile": "isometric_hold",
+  "wrist": {
+   "palmsOnFloor": false,
+   "handlesOk": false,
+   "forearmsOk": true,
+   "fistsOk": false,
+   "note": "Opora na predlaktiach na lopte, zápästie bez záťaže v záklone."
+  },
+  "restrictions": [],
+  "pelvisNote": null,
+  "technique": [
+   "Kľakni si pred fitloptu a opri o ňu predlaktia; posuň boky dopredu, aby hlava a kolená boli v jednej línii, ramená pevné.",
+   "Zdvihni kolená od zeme, telo je rovné od piat po hlavu.",
+   "Drž polohu a predlaktiami urob loptou dva malé kruhy v smere hodinových ručičiek.",
+   "Potom dva kruhy opačne. Ľahšie: menšie kruhy; ťažšie: väčšie kruhy."
+  ],
+  "commonMistakes": [],
+  "safety": [],
+  "media": {
+   "images": [],
+   "imagesProvenance": "uncertain",
+   "video": "https://www.youtube.com/results?search_query=Stability%20Ball%20Stir%20the%20Pot%20technique"
+  },
+  "sources": [
+   {
+    "what": "technique",
+    "title": "Physitrack: Swiss Ball Stir the Pot",
+    "url": "https://www.physitrack.com/en-au/exercise-library/how-to-perform-the-swiss-ball-stir-the-pot",
+    "licence": "citované parafrázou"
+   },
+   {
+    "what": "exercise",
+    "title": "Youdas JW et al. (2018) Magnitudes of muscle activation of spine stabilizers in healthy adults during prone on elbow planking exercises with and without a fitness ball. Physiother Theory Pract 34(3):212-222",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/28922049/",
+    "licence": "citované parafrázou"
+   }
+  ],
+  "implements": null
+ },
+ {
+  "id": "supine-pelvic-tilt",
+  "sourceId": null,
+  "nameSk": "Podsadenie panvy v ľahu na chrbte",
+  "nameEn": "Supine Pelvic Tilt",
+  "aliases": [
+   "Posterior pelvic tilt",
+   "Pelvic tilt",
+   "Supine pelvic tilts"
+  ],
+  "primaryMuscles": [
+   "abdominals"
+  ],
+  "secondaryMuscles": [
+   "glutes"
+  ],
+  "mechanic": "isolation",
+  "force": "static",
+  "pattern": "stretch_mobility",
+  "tier": "home",
+  "equipment": {
+   "required": [
+    "bodyweight",
+    "mat"
+   ],
+   "alternatives": []
+  },
+  "difficulty": "beginner",
+  "unilateral": false,
+  "progression": {
+   "easier": null,
+   "harder": "pelvic-tilt-into-bridge"
+  },
+  "loadType": "mobility",
+  "repProfile": "mobility",
+  "wrist": {
+   "palmsOnFloor": false,
+   "handlesOk": false,
+   "forearmsOk": false,
+   "fistsOk": false,
+   "note": "Zápästie nie je zaťažené."
+  },
+  "restrictions": [],
+  "pelvisNote": "Výdychom a stiahnutím brucha (a sedacích svalov) pritlač driek k podložke; panva sa podsadí, boky sa od zeme nedvíhajú.",
+  "technique": [
+   "Ľahni si na chrbát, kolená pokrčené, chodidlá na zemi, kolená v línii s druhým prstom nohy; ruky voľne do strán.",
+   "S výdychom jemne stiahni brucho a sedacie svaly a pritlač driek k podložke; boky nedvíhaj.",
+   "Krátko výdrž a dýchaj plynulo.",
+   "S nádychom povoľ brucho a jemne zväčši prehnutie v driekoch, boky ostávajú na zemi.",
+   "Vráť sa do východiskovej polohy. Ťažšie: v podsadení striedavo dvíhaj a vystieraj jednu nohu tesne nad zem."
+  ],
+  "commonMistakes": [
+   "Dvíhanie bokov (kostrče) od podložky namiesto podsadenia panvy."
+  ],
+  "safety": [],
+  "media": {
+   "images": [],
+   "imagesProvenance": "uncertain",
+   "video": "https://www.youtube.com/results?search_query=Supine%20Pelvic%20Tilt%20technique"
+  },
+  "sources": [
+   {
+    "what": "technique",
+    "title": "ACE Exercise Library: Supine Pelvic Tilts",
+    "url": "https://www.acefitness.org/resources/everyone/exercise-library/7/supine-pelvic-tilts/",
+    "licence": "citované parafrázou"
+   },
+   {
+    "what": "mistakes",
+    "title": "ACE Exercise Library: Supine Pelvic Tilts",
+    "url": "https://www.acefitness.org/resources/everyone/exercise-library/7/supine-pelvic-tilts/",
+    "licence": "citované parafrázou"
+   },
+   {
+    "what": "technique",
+    "title": "Hinge Health (2024) How to Do Posterior Pelvic Tilt",
+    "url": "https://www.hingehealth.com/gb/en/resources/articles/posterior-pelvic-tilt/",
+    "licence": "citované parafrázou"
+   },
+   {
+    "what": "pelvis",
+    "title": "Hinge Health (2024) How to Do Posterior Pelvic Tilt",
+    "url": "https://www.hingehealth.com/gb/en/resources/articles/posterior-pelvic-tilt/",
+    "licence": "citované parafrázou"
+   }
+  ],
+  "corrective": [
+   "pelvic_tilt_anterior"
+  ],
+  "implements": null
+ },
+ {
+  "id": "pelvic-tilt-into-bridge",
+  "sourceId": "Pelvic_Tilt_Into_Bridge",
+  "nameSk": "Podsadenie panvy do mostíka",
+  "nameEn": "Pelvic Tilt Into Bridge",
+  "aliases": [
+   "Pelvic tilt into bridge",
+   "Segmental bridge"
+  ],
+  "primaryMuscles": [
+   "lower back"
+  ],
+  "secondaryMuscles": [],
+  "mechanic": "compound",
+  "force": "static",
+  "pattern": "stretch_mobility",
+  "tier": "home",
+  "equipment": {
+   "required": [
+    "bodyweight",
+    "mat"
+   ],
+   "alternatives": []
+  },
+  "difficulty": "intermediate",
+  "unilateral": false,
+  "progression": {
+   "easier": "supine-pelvic-tilt",
+   "harder": "gluteus-mostik"
+  },
+  "loadType": "mobility",
+  "repProfile": "mobility",
+  "wrist": {
+   "palmsOnFloor": false,
+   "handlesOk": false,
+   "forearmsOk": false,
+   "fistsOk": false,
+   "note": "Ruky ležia na zemi, nenesú váhu."
+  },
+  "restrictions": [],
+  "pelvisNote": "Najprv len podsaď panvu (kostrč k stropu) a stiahni brucho, až potom zdvíhaj chrbticu do mostíka.",
+  "technique": [
+   "Ľahni si na chrbát, chodidlá na zemi, päty pod kolenami.",
+   "Vtiahni brucho a podsaď panvu tak, že sa od zeme odlepí len kostrč.",
+   "Potom postupne odvíjaj chrbticu od zeme až do mostíka; krk a ramená ostávajú na zemi.",
+   "Pomaly sa stavec po stavci vráť späť."
+  ],
+  "commonMistakes": [],
+  "safety": [],
+  "media": {
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Pelvic_Tilt_Into_Bridge/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Pelvic_Tilt_Into_Bridge/1.jpg"
+   ],
+   "imagesProvenance": "uncertain",
+   "video": "https://www.youtube.com/results?search_query=Pelvic%20Tilt%20Into%20Bridge%20technique"
+  },
+  "sources": [
+   {
+    "what": "exercise",
+    "title": "free-exercise-db (štruktúrované polia, Unlicense)",
+    "url": "https://github.com/yuhonas/free-exercise-db",
+    "licence": "Unlicense"
+   },
+   {
+    "what": "pelvis",
+    "title": "NASM (Cherry H., 2021, akt. 2026): Pelvic Tilt: How Personal Trainers Can Assess and Address It in Clients",
+    "url": "https://www.nasm.org/resource-center/blog/recovery/pelvic-tilt-how-personal-trainers-can-assess-and-address-it-in-clients",
+    "licence": "citované parafrázou"
+   }
+  ],
+  "corrective": [
+   "pelvic_tilt_anterior"
+  ],
+  "implements": null
+ },
+ {
+  "id": "standing-pelvic-tilt",
+  "sourceId": "Standing_Pelvic_Tilt",
+  "nameSk": "Klopenie panvy v stoji",
+  "nameEn": "Standing Pelvic Tilt",
+  "aliases": [
+   "Standing pelvic tilt"
+  ],
+  "primaryMuscles": [
+   "lower back"
+  ],
+  "secondaryMuscles": [
+   "glutes"
+  ],
+  "mechanic": "isolation",
+  "force": "static",
+  "pattern": "stretch_mobility",
+  "tier": "home",
+  "equipment": {
+   "required": [
+    "bodyweight"
+   ],
+   "alternatives": []
+  },
+  "difficulty": "beginner",
+  "unilateral": false,
+  "progression": {
+   "easier": null,
+   "harder": null
+  },
+  "loadType": "mobility",
+  "repProfile": "mobility",
+  "wrist": {
+   "palmsOnFloor": false,
+   "handlesOk": false,
+   "forearmsOk": false,
+   "fistsOk": false,
+   "note": "Zápästie nie je zaťažené."
+  },
+  "restrictions": [],
+  "pelvisNote": null,
+  "technique": [
+   "Postav sa s chodidlami na šírku bokov a s mäkkými kolenami.",
+   "Niekoľkokrát vyklop panvu dopredu a dozadu.",
+   "Skonči v podsadení (kostrč dopredu) a chvíľu ho podrž."
+  ],
+  "commonMistakes": [],
+  "safety": [],
+  "media": {
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Standing_Pelvic_Tilt/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Standing_Pelvic_Tilt/1.jpg"
+   ],
+   "imagesProvenance": "uncertain",
+   "video": "https://www.youtube.com/results?search_query=Standing%20Pelvic%20Tilt%20technique"
+  },
+  "sources": [
+   {
+    "what": "exercise",
+    "title": "free-exercise-db (štruktúrované polia, Unlicense)",
+    "url": "https://github.com/yuhonas/free-exercise-db",
+    "licence": "Unlicense"
+   }
+  ],
+  "implements": null
+ },
+ {
+  "id": "cat-cow",
+  "sourceId": null,
+  "nameSk": "Mačka-krava na podperách",
+  "nameEn": "Cat-Cow",
+  "aliases": [
+   "Cat-cow",
+   "Cat camel",
+   "Mačací chrbát"
+  ],
+  "primaryMuscles": [
+   "lower back"
+  ],
+  "secondaryMuscles": [
+   "middle back",
+   "abdominals"
+  ],
+  "mechanic": "compound",
+  "force": "static",
+  "pattern": "stretch_mobility",
+  "tier": "home",
+  "equipment": {
+   "required": [
+    "bodyweight",
+    "mat"
+   ],
+   "alternatives": [
+    [
+     "pushup_handles",
+     "mat"
+    ]
+   ]
+  },
+  "difficulty": "beginner",
+  "unilateral": false,
+  "progression": {
+   "easier": null,
+   "harder": null
+  },
+  "loadType": "mobility",
+  "repProfile": "mobility",
+  "wrist": {
+   "palmsOnFloor": true,
+   "handlesOk": true,
+   "forearmsOk": false,
+   "fistsOk": false,
+   "note": "Štandardne na dlaniach so zápästím v záklone. Rob s rukami na podperách na kľuky s rovným zápästím; verziu na predlaktiach ani na pästiach zdroj neopisuje."
+  },
+  "restrictions": [
+   {
+    "limitation": "wrist_extension_load",
+    "effect": "modify",
+    "substituteId": null,
+    "note": "Ruky na podperách na kľuky, zápästie rovné."
+   }
+  ],
+  "pelvisNote": null,
+  "technique": [
+   "Kľakni si, kolená a chodidlá na šírku bokov.",
+   "Predkloň sa a polož ruky (na podperách) pod ramená na šírku ramien; kolená pod bokmi.",
+   "Jemne spevni trup a nastav chrbticu do neutrálu.",
+   "Mačka: s výdychom stiahni brucho, vytlač chrbát k stropu a hlavu nechaj klesnúť; výdrž 10 až 15 sekúnd.",
+   "Krava: pomaly povoľ, brucho nechaj klesnúť k zemi (driek sa prehne) a lopatky k sebe; výdrž 10 až 15 sekúnd a vráť sa."
+  ],
+  "commonMistakes": [],
+  "safety": [],
+  "media": {
+   "images": [],
+   "imagesProvenance": "uncertain",
+   "video": "https://www.youtube.com/results?search_query=Cat-Cow%20technique"
+  },
+  "sources": [
+   {
+    "what": "technique",
+    "title": "ACE Exercise Library: Cat-Cow",
+    "url": "https://www.acefitness.org/resources/everyone/exercise-library/15/cat-cow/",
+    "licence": "citované parafrázou"
+   },
+   {
+    "what": "wrist",
+    "title": "Greenblatt AB, The Philadelphia Inquirer (2021) If core-strengthening planks and push-ups are painful on your wrists, here are 5 modifications (osobná trénerka, nižšia sila zdroja)",
+    "url": "https://inquirer.com/health/wellness/wrist-pain-exercise-modifications-plank-pushup-20210209.html",
+    "licence": "citované parafrázou"
+   }
+  ],
+  "implements": null
+ },
+ {
+  "id": "external-rotation",
+  "sourceId": "External_Rotation",
+  "nameSk": "Vonkajšia rotácia ramena s jednoručkou v ľahu na boku",
+  "nameEn": "External Rotation",
+  "aliases": [
+   "Side-lying external rotation"
+  ],
+  "primaryMuscles": [
+   "shoulders"
+  ],
+  "secondaryMuscles": [],
+  "mechanic": "isolation",
+  "force": "pull",
+  "pattern": "other",
+  "tier": "home",
+  "equipment": {
+   "required": [
+    "dumbbells",
+    "mat"
+   ],
+   "alternatives": []
+  },
+  "difficulty": "beginner",
+  "unilateral": true,
+  "progression": {
+   "easier": null,
+   "harder": null
+  },
+  "loadType": "external",
+  "repProfile": "isolation",
+  "wrist": {
+   "palmsOnFloor": false,
+   "handlesOk": false,
+   "forearmsOk": false,
+   "fistsOk": false,
+   "note": "Zápästie nie je zaťažené."
+  },
+  "restrictions": [],
+  "pelvisNote": null,
+  "technique": [
+   "Ľahni si na bok, spodnou rukou si podopri hlavu, vrchná ruka drží ľahkú jednoručku.",
+   "Nadlaktie vrchnej ruky polož na bok, lakeť ohni do pravého uhla, činka je pred bruchom.",
+   "S výdychom otáčaj predlaktie nahor, lakeť ostáva pri tele.",
+   "Hore krátko podrž a pomaly vráť; po sérii vymeň strany."
+  ],
+  "commonMistakes": [],
+  "safety": [],
+  "media": {
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/External_Rotation/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/External_Rotation/1.jpg"
+   ],
+   "imagesProvenance": "uncertain",
+   "video": "https://www.youtube.com/results?search_query=External%20Rotation%20technique"
+  },
+  "sources": [
+   {
+    "what": "exercise",
+    "title": "free-exercise-db (štruktúrované polia, Unlicense)",
+    "url": "https://github.com/yuhonas/free-exercise-db",
+    "licence": "Unlicense"
+   }
+  ],
+  "implements": 1
+ },
+ {
+  "id": "mountain-climbers",
+  "sourceId": "Mountain_Climbers",
+  "nameSk": "Horolezec (mountain climbers) na podperách",
+  "nameEn": "Mountain Climbers",
+  "aliases": [
+   "Mountain climbers",
+   "Horolezec"
+  ],
+  "primaryMuscles": [
+   "quadriceps"
+  ],
+  "secondaryMuscles": [
+   "chest",
+   "hamstrings",
+   "shoulders"
+  ],
+  "mechanic": "compound",
+  "force": "pull",
+  "pattern": "other",
+  "tier": "home",
+  "equipment": {
+   "required": [
+    "bodyweight",
+    "pushup_handles"
+   ],
+   "alternatives": []
+  },
+  "difficulty": "beginner",
+  "unilateral": false,
+  "progression": {
+   "easier": null,
+   "harder": null
+  },
+  "loadType": "bodyweight",
+  "repProfile": "bodyweight_reps",
+  "wrist": {
+   "palmsOnFloor": true,
+   "handlesOk": true,
+   "forearmsOk": false,
+   "fistsOk": false,
+   "note": "Štandardne v polohe kľuku na dlaniach. Rob s rukami na podperách na kľuky s rovným zápästím."
+  },
+  "restrictions": [
+   {
+    "limitation": "wrist_extension_load",
+    "effect": "modify",
+    "substituteId": null,
+    "note": "Ruky na podperách na kľuky, zápästie rovné."
+   }
+  ],
+  "pelvisNote": null,
+  "technique": [
+   "Postav sa do polohy kľuku s rukami na podperách.",
+   "Jedno koleno pritiahni pod hrudník.",
+   "Rýchlo vymeň nohy, jednu vystri dozadu a druhú pritiahni.",
+   "Striedaj v svižnom tempe asi 20 až 30 sekúnd."
+  ],
+  "commonMistakes": [],
+  "safety": [],
+  "media": {
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Mountain_Climbers/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Mountain_Climbers/1.jpg"
+   ],
+   "imagesProvenance": "uncertain",
+   "video": "https://www.youtube.com/results?search_query=Mountain%20Climbers%20technique"
+  },
+  "sources": [
+   {
+    "what": "exercise",
+    "title": "free-exercise-db (štruktúrované polia, Unlicense)",
+    "url": "https://github.com/yuhonas/free-exercise-db",
+    "licence": "Unlicense"
+   },
+   {
+    "what": "wrist",
+    "title": "Greenblatt AB, The Philadelphia Inquirer (2021) If core-strengthening planks and push-ups are painful on your wrists, here are 5 modifications (osobná trénerka, nižšia sila zdroja)",
+    "url": "https://inquirer.com/health/wellness/wrist-pain-exercise-modifications-plank-pushup-20210209.html",
+    "licence": "citované parafrázou"
+   }
+  ],
+  "implements": null
+ },
+ {
+  "id": "external-rotation-with-band",
+  "sourceId": "External_Rotation_with_Band",
+  "nameSk": "Vonkajšia rotácia ramena s gumou",
+  "nameEn": "External Rotation with Band",
+  "aliases": [
+   "Band external rotation"
+  ],
+  "primaryMuscles": [
+   "shoulders"
+  ],
+  "secondaryMuscles": [],
+  "mechanic": "isolation",
+  "force": "pull",
+  "pattern": "other",
+  "tier": "future",
+  "equipment": {
+   "required": [
+    "bands"
+   ],
+   "alternatives": []
+  },
+  "difficulty": "beginner",
+  "unilateral": true,
+  "progression": {
+   "easier": null,
+   "harder": null
+  },
+  "loadType": "external",
+  "repProfile": "isolation",
+  "wrist": {
+   "palmsOnFloor": false,
+   "handlesOk": false,
+   "forearmsOk": false,
+   "fistsOk": false,
+   "note": "Zápästie nie je zaťažené."
+  },
+  "restrictions": [],
+  "pelvisNote": null,
+  "technique": [
+   "Gumu uviaž vo výške lakťa a postav sa k nej bokom.",
+   "Vzdialenejšou rukou chyť gumu, lakeť ohnutý do pravého uhla pritlač k boku (napr. so zloženým uterákom).",
+   "Otáčaj predlaktie smerom von, lakeť sa nehýbe.",
+   "Na konci rozsahu zastav a pomaly sa vráť."
+  ],
+  "commonMistakes": [],
+  "safety": [],
+  "media": {
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/External_Rotation_with_Band/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/External_Rotation_with_Band/1.jpg"
+   ],
+   "imagesProvenance": "uncertain",
+   "video": "https://www.youtube.com/results?search_query=External%20Rotation%20with%20Band%20technique"
+  },
+  "sources": [
+   {
+    "what": "exercise",
+    "title": "free-exercise-db (štruktúrované polia, Unlicense)",
+    "url": "https://github.com/yuhonas/free-exercise-db",
+    "licence": "Unlicense"
+   }
+  ],
+  "implements": null
+ },
+ {
+  "id": "external-rotation-with-cable",
+  "sourceId": "External_Rotation_with_Cable",
+  "nameSk": "Vonkajšia rotácia ramena na kladke",
+  "nameEn": "External Rotation with Cable",
+  "aliases": [
+   "Cable external rotation"
+  ],
+  "primaryMuscles": [
+   "shoulders"
+  ],
+  "secondaryMuscles": [],
+  "mechanic": "isolation",
+  "force": "pull",
+  "pattern": "other",
+  "tier": "gym",
+  "equipment": {
+   "required": [
+    "cable"
+   ],
+   "alternatives": [
+    [
+     "bands"
+    ]
+   ]
+  },
+  "difficulty": "beginner",
+  "unilateral": true,
+  "progression": {
+   "easier": null,
+   "harder": null
+  },
+  "loadType": "external",
+  "repProfile": "isolation",
+  "wrist": {
+   "palmsOnFloor": false,
+   "handlesOk": false,
+   "forearmsOk": false,
+   "fistsOk": false,
+   "note": "Zápästie nie je zaťažené."
+  },
+  "restrictions": [],
+  "pelvisNote": null,
+  "technique": [
+   "Kladku nastav do výšky lakťa a postav sa k nej bokom.",
+   "Vzdialenejšou rukou chyť rúčku, lakeť ohnutý do pravého uhla drž pri boku.",
+   "Otáčaj predlaktie von, nadlaktie sa nehýbe.",
+   "Pomaly sa vráť do východiskovej polohy."
+  ],
+  "commonMistakes": [],
+  "safety": [],
+  "media": {
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/External_Rotation_with_Cable/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/External_Rotation_with_Cable/1.jpg"
+   ],
+   "imagesProvenance": "uncertain",
+   "video": "https://www.youtube.com/results?search_query=External%20Rotation%20with%20Cable%20technique"
+  },
+  "sources": [
+   {
+    "what": "exercise",
+    "title": "free-exercise-db (štruktúrované polia, Unlicense)",
+    "url": "https://github.com/yuhonas/free-exercise-db",
+    "licence": "Unlicense"
+   }
+  ],
+  "implements": null
+ },
+ {
+  "id": "rope-jumping",
+  "sourceId": "Rope_Jumping",
+  "nameSk": "Švihadlo",
+  "nameEn": "Rope Jumping",
+  "aliases": [
+   "Jump rope",
+   "Rope skipping"
+  ],
+  "primaryMuscles": [
+   "quadriceps"
+  ],
+  "secondaryMuscles": [
+   "calves",
+   "hamstrings"
+  ],
+  "mechanic": "compound",
+  "force": "push",
+  "pattern": "other",
+  "tier": "future",
+  "equipment": {
+   "required": [
+    "jump_rope"
+   ],
+   "alternatives": []
+  },
+  "difficulty": "intermediate",
+  "unilateral": false,
+  "progression": {
+   "easier": null,
+   "harder": null
+  },
+  "loadType": "bodyweight",
+  "repProfile": "bodyweight_reps",
+  "wrist": {
+   "palmsOnFloor": false,
+   "handlesOk": false,
+   "forearmsOk": false,
+   "fistsOk": false,
+   "note": "Zápästie nie je zaťažené."
+  },
+  "restrictions": [],
+  "pelvisNote": null,
+  "technique": [
+   "Konce švihadla drž v rukách, švihadlo nechaj za pätami.",
+   "Krúživým pohybom zápästí ho prehoď cez hlavu dopredu.",
+   "Keď sa blíži k zemi pred tebou, ľahko ho preskoč na špičkách.",
+   "Udržuj rovnomerné tempo, ktoré zvládneš."
+  ],
+  "commonMistakes": [],
+  "safety": [],
+  "media": {
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Rope_Jumping/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Rope_Jumping/1.jpg"
+   ],
+   "imagesProvenance": "uncertain",
+   "video": "https://www.youtube.com/results?search_query=Rope%20Jumping%20technique"
+  },
+  "sources": [
+   {
+    "what": "exercise",
+    "title": "free-exercise-db (štruktúrované polia, Unlicense)",
+    "url": "https://github.com/yuhonas/free-exercise-db",
+    "licence": "Unlicense"
+   }
+  ],
+  "implements": null
+ },
+ {
+  "id": "90-90-hamstring",
+  "sourceId": "90_90_Hamstring",
+  "nameSk": "Aktívne vystieranie kolena 90/90 (hamstringy)",
+  "nameEn": "90/90 Hamstring",
+  "aliases": [
+   "90/90 hamstring",
+   "Active knee extension"
+  ],
+  "primaryMuscles": [
+   "hamstrings"
+  ],
+  "secondaryMuscles": [
+   "calves"
+  ],
+  "mechanic": "isolation",
+  "force": "push",
+  "pattern": "stretch_mobility",
+  "tier": "home",
+  "equipment": {
+   "required": [
+    "bodyweight",
+    "mat"
+   ],
+   "alternatives": []
+  },
+  "difficulty": "beginner",
+  "unilateral": true,
+  "progression": {
+   "easier": null,
+   "harder": null
+  },
+  "loadType": "mobility",
+  "repProfile": "mobility",
+  "wrist": {
+   "palmsOnFloor": false,
+   "handlesOk": false,
+   "forearmsOk": false,
+   "fistsOk": false,
+   "note": "Zápästie nie je zaťažené."
+  },
+  "restrictions": [],
+  "pelvisNote": null,
+  "technique": [
+   "Ľahni si na chrbát a jednu nohu nechaj vystretú na zemi.",
+   "Druhú nohu zdvihni tak, aby bedro aj koleno boli v pravom uhle; stehno si môžeš pridržať.",
+   "Vystri koleno smerom k stropu, krátko podrž a znova pokrč.",
+   "Po sérii vymeň nohy."
+  ],
+  "commonMistakes": [],
+  "safety": [],
+  "media": {
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/90_90_Hamstring/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/90_90_Hamstring/1.jpg"
+   ],
+   "imagesProvenance": "uncertain",
+   "video": "https://www.youtube.com/results?search_query=90%2F90%20Hamstring%20technique"
+  },
+  "sources": [
+   {
+    "what": "exercise",
+    "title": "free-exercise-db (štruktúrované polia, Unlicense)",
+    "url": "https://github.com/yuhonas/free-exercise-db",
+    "licence": "Unlicense"
+   },
+   {
+    "what": "pelvis",
+    "title": "NASM (Cherry H., 2021, akt. 2026): Pelvic Tilt: How Personal Trainers Can Assess and Address It in Clients",
+    "url": "https://www.nasm.org/resource-center/blog/recovery/pelvic-tilt-how-personal-trainers-can-assess-and-address-it-in-clients",
+    "licence": "citované parafrázou"
+   },
+   {
+    "what": "pelvis",
+    "title": "Han HI, Choi HS, Shin WS (2016) Effects of hamstring stretch with pelvic control on pain and work ability in standing workers. J Back Musculoskelet Rehabil 29(4):865-871",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/27197706/",
+    "licence": "citované parafrázou"
+   }
+  ],
+  "corrective": [
+   "pelvic_tilt_posterior"
+  ],
+  "implements": null
+ },
+ {
+  "id": "leg-up-hamstring-stretch",
+  "sourceId": "Leg-Up_Hamstring_Stretch",
+  "nameSk": "Strečing hamstringov v ľahu, noha hore",
+  "nameEn": "Leg-Up Hamstring Stretch",
+  "aliases": [
+   "Supine hamstring stretch",
+   "Leg-up hamstring stretch"
+  ],
+  "primaryMuscles": [
+   "hamstrings"
+  ],
+  "secondaryMuscles": [],
+  "mechanic": "isolation",
+  "force": "push",
+  "pattern": "stretch_mobility",
+  "tier": "home",
+  "equipment": {
+   "required": [
+    "bodyweight",
+    "mat"
+   ],
+   "alternatives": []
+  },
+  "difficulty": "beginner",
+  "unilateral": true,
+  "progression": {
+   "easier": null,
+   "harder": null
+  },
+  "loadType": "mobility",
+  "repProfile": "mobility",
+  "wrist": {
+   "palmsOnFloor": false,
+   "handlesOk": false,
+   "forearmsOk": false,
+   "fistsOk": false,
+   "note": "Zápästie nie je zaťažené."
+  },
+  "restrictions": [],
+  "pelvisNote": null,
+  "technique": [
+   "Ľahni si na chrbát, jednu nohu pokrč s chodidlom na zemi.",
+   "Druhú nohu zdvihni a vystieraj koleno, kým chodidlo nesmeruje k stropu, aj keď nie úplne.",
+   "Jemne si nohu pritiahni k sebe, kým necítiš ťah na zadnej strane stehna, a vymeň strany."
+  ],
+  "commonMistakes": [],
+  "safety": [],
+  "media": {
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Leg-Up_Hamstring_Stretch/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Leg-Up_Hamstring_Stretch/1.jpg"
+   ],
+   "imagesProvenance": "uncertain",
+   "video": "https://www.youtube.com/results?search_query=Leg-Up%20Hamstring%20Stretch%20technique"
+  },
+  "sources": [
+   {
+    "what": "exercise",
+    "title": "free-exercise-db (štruktúrované polia, Unlicense)",
+    "url": "https://github.com/yuhonas/free-exercise-db",
+    "licence": "Unlicense"
+   },
+   {
+    "what": "pelvis",
+    "title": "NASM (Cherry H., 2021, akt. 2026): Pelvic Tilt: How Personal Trainers Can Assess and Address It in Clients",
+    "url": "https://www.nasm.org/resource-center/blog/recovery/pelvic-tilt-how-personal-trainers-can-assess-and-address-it-in-clients",
+    "licence": "citované parafrázou"
+   },
+   {
+    "what": "pelvis",
+    "title": "Han HI, Choi HS, Shin WS (2016) Effects of hamstring stretch with pelvic control on pain and work ability in standing workers. J Back Musculoskelet Rehabil 29(4):865-871",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/27197706/",
+    "licence": "citované parafrázou"
+   }
+  ],
+  "corrective": [
+   "pelvic_tilt_posterior"
+  ],
+  "implements": null
+ },
+ {
+  "id": "ankle-on-the-knee",
+  "sourceId": "Ankle_On_The_Knee",
+  "nameSk": "Strečing sedacích svalov, členok na kolene",
+  "nameEn": "Ankle On The Knee",
+  "aliases": [
+   "Figure-four stretch",
+   "Ankle on the knee"
+  ],
+  "primaryMuscles": [
+   "glutes"
+  ],
+  "secondaryMuscles": [],
+  "mechanic": "isolation",
+  "force": "static",
+  "pattern": "stretch_mobility",
+  "tier": "home",
+  "equipment": {
+   "required": [
+    "bodyweight",
+    "mat"
+   ],
+   "alternatives": []
+  },
+  "difficulty": "beginner",
+  "unilateral": true,
+  "progression": {
+   "easier": null,
+   "harder": null
+  },
+  "loadType": "mobility",
+  "repProfile": "mobility",
+  "wrist": {
+   "palmsOnFloor": false,
+   "handlesOk": false,
+   "forearmsOk": false,
+   "fistsOk": false,
+   "note": "Zápästie nie je zaťažené."
+  },
+  "restrictions": [],
+  "pelvisNote": null,
+  "technique": [
+   "Ľahni si na chrbát s pokrčenými kolenami.",
+   "Polož členok jednej nohy na koleno druhej, ako číslo 4.",
+   "Chyť spodnú nohu za stehno a pritiahni obe nohy k hrudi; ramená a krk uvoľnené.",
+   "Podrž 10 až 20 sekúnd a vymeň strany."
+  ],
+  "commonMistakes": [],
+  "safety": [],
+  "media": {
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Ankle_On_The_Knee/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Ankle_On_The_Knee/1.jpg"
+   ],
+   "imagesProvenance": "uncertain",
+   "video": "https://www.youtube.com/results?search_query=Ankle%20On%20The%20Knee%20technique"
+  },
+  "sources": [
+   {
+    "what": "exercise",
+    "title": "free-exercise-db (štruktúrované polia, Unlicense)",
+    "url": "https://github.com/yuhonas/free-exercise-db",
+    "licence": "Unlicense"
+   }
+  ],
+  "implements": null
+ },
+ {
+  "id": "calf-stretch-elbows-against-wall",
+  "sourceId": "Calf_Stretch_Elbows_Against_Wall",
+  "nameSk": "Strečing lýtok s predlaktiami o stenu",
+  "nameEn": "Calf Stretch Elbows Against Wall",
+  "aliases": [
+   "Wall calf stretch"
+  ],
+  "primaryMuscles": [
+   "calves"
+  ],
+  "secondaryMuscles": [],
+  "mechanic": "isolation",
+  "force": "static",
+  "pattern": "stretch_mobility",
+  "tier": "home",
+  "equipment": {
+   "required": [
+    "bodyweight",
+    "wall"
+   ],
+   "alternatives": []
+  },
+  "difficulty": "beginner",
+  "unilateral": false,
+  "progression": {
+   "easier": null,
+   "harder": null
+  },
+  "loadType": "mobility",
+  "repProfile": "mobility",
+  "wrist": {
+   "palmsOnFloor": false,
+   "handlesOk": false,
+   "forearmsOk": true,
+   "fistsOk": false,
+   "note": "Opora o predlaktia, zápästie bez záťaže v záklone."
+  },
+  "restrictions": [],
+  "pelvisNote": null,
+  "technique": [
+   "Postav sa čelom k stene asi na dĺžku ruky.",
+   "Opri sa o stenu predlaktiami a prenes na ne váhu.",
+   "Päty drž na zemi a podrž 10 až 20 sekúnd.",
+   "Vzdialenosťou od steny upravíš silu strečingu."
+  ],
+  "commonMistakes": [],
+  "safety": [],
+  "media": {
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Calf_Stretch_Elbows_Against_Wall/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Calf_Stretch_Elbows_Against_Wall/1.jpg"
+   ],
+   "imagesProvenance": "uncertain",
+   "video": "https://www.youtube.com/results?search_query=Calf%20Stretch%20Elbows%20Against%20Wall%20technique"
+  },
+  "sources": [
+   {
+    "what": "exercise",
+    "title": "free-exercise-db (štruktúrované polia, Unlicense)",
+    "url": "https://github.com/yuhonas/free-exercise-db",
+    "licence": "Unlicense"
+   }
+  ],
+  "implements": null
+ },
+ {
+  "id": "dynamic-chest-stretch",
+  "sourceId": "Dynamic_Chest_Stretch",
+  "nameSk": "Dynamický strečing hrudníka (švihy rukami)",
+  "nameEn": "Dynamic Chest Stretch",
+  "aliases": [
+   "Arm swings",
+   "Dynamic chest stretch"
+  ],
+  "primaryMuscles": [
+   "chest"
+  ],
+  "secondaryMuscles": [
+   "middle back"
+  ],
+  "mechanic": "isolation",
+  "force": "pull",
+  "pattern": "stretch_mobility",
+  "tier": "home",
+  "equipment": {
+   "required": [
+    "bodyweight"
+   ],
+   "alternatives": []
+  },
+  "difficulty": "beginner",
+  "unilateral": false,
+  "progression": {
+   "easier": null,
+   "harder": null
+  },
+  "loadType": "mobility",
+  "repProfile": "mobility",
+  "wrist": {
+   "palmsOnFloor": false,
+   "handlesOk": false,
+   "forearmsOk": false,
+   "fistsOk": false,
+   "note": "Zápästie nie je zaťažené."
+  },
+  "restrictions": [],
+  "pelvisNote": null,
+  "technique": [
+   "Postav sa s rukami vystretými pred sebou.",
+   "Švihom roztiahni vystreté ruky čo najviac dozadu a vráť ich pred seba.",
+   "Zopakuj 5 až 10-krát a postupne zrýchľuj."
+  ],
+  "commonMistakes": [],
+  "safety": [],
+  "media": {
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Dynamic_Chest_Stretch/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Dynamic_Chest_Stretch/1.jpg"
+   ],
+   "imagesProvenance": "uncertain",
+   "video": "https://www.youtube.com/results?search_query=Dynamic%20Chest%20Stretch%20technique"
+  },
+  "sources": [
+   {
+    "what": "exercise",
+    "title": "free-exercise-db (štruktúrované polia, Unlicense)",
+    "url": "https://github.com/yuhonas/free-exercise-db",
+    "licence": "Unlicense"
+   }
+  ],
+  "implements": null
+ },
+ {
+  "id": "elbows-back",
+  "sourceId": "Elbows_Back",
+  "nameSk": "Strečing hrudníka, lakte vzad",
+  "nameEn": "Elbows Back",
+  "aliases": [
+   "Elbows back stretch"
+  ],
+  "primaryMuscles": [
+   "chest"
+  ],
+  "secondaryMuscles": [
+   "shoulders"
+  ],
+  "mechanic": "isolation",
+  "force": "static",
+  "pattern": "stretch_mobility",
+  "tier": "home",
+  "equipment": {
+   "required": [
+    "bodyweight"
+   ],
+   "alternatives": []
+  },
+  "difficulty": "beginner",
+  "unilateral": false,
+  "progression": {
+   "easier": null,
+   "harder": null
+  },
+  "loadType": "mobility",
+  "repProfile": "mobility",
+  "wrist": {
+   "palmsOnFloor": false,
+   "handlesOk": false,
+   "forearmsOk": false,
+   "fistsOk": false,
+   "note": "Zápästie nie je zaťažené."
+  },
+  "restrictions": [],
+  "pelvisNote": null,
+  "technique": [
+   "Postav sa rovno a dlane polož na kríže prstami nadol.",
+   "Lakte smerujú do strán.",
+   "Jemne ich ťahaj dozadu k sebe, kým necítiš ťah na hrudi."
+  ],
+  "commonMistakes": [],
+  "safety": [],
+  "media": {
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Elbows_Back/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Elbows_Back/1.jpg"
+   ],
+   "imagesProvenance": "uncertain",
+   "video": "https://www.youtube.com/results?search_query=Elbows%20Back%20technique"
+  },
+  "sources": [
+   {
+    "what": "exercise",
+    "title": "free-exercise-db (štruktúrované polia, Unlicense)",
+    "url": "https://github.com/yuhonas/free-exercise-db",
+    "licence": "Unlicense"
+   }
+  ],
+  "implements": null
+ },
+ {
+  "id": "doorway-chest-stretch",
+  "sourceId": null,
+  "nameSk": "Strečing prsných svalov o zárubňu (predlaktie na stene)",
+  "nameEn": "Doorway Chest Stretch",
+  "aliases": [
+   "Doorway pec stretch",
+   "Doorway pectoral stretch"
+  ],
+  "primaryMuscles": [
+   "chest"
+  ],
+  "secondaryMuscles": [
+   "shoulders"
+  ],
+  "mechanic": "isolation",
+  "force": "static",
+  "pattern": "stretch_mobility",
+  "tier": "home",
+  "equipment": {
+   "required": [
+    "bodyweight",
+    "wall"
+   ],
+   "alternatives": []
+  },
+  "difficulty": "beginner",
+  "unilateral": true,
+  "progression": {
+   "easier": null,
+   "harder": null
+  },
+  "loadType": "mobility",
+  "repProfile": "mobility",
+  "wrist": {
+   "palmsOnFloor": false,
+   "handlesOk": false,
+   "forearmsOk": true,
+   "fistsOk": false,
+   "note": "Opiera sa predlaktie, nie dlaň, zápästie bez záťaže v záklone."
+  },
+  "restrictions": [],
+  "pelvisNote": null,
+  "technique": [
+   "Postav sa vzpriamene do dverí.",
+   "Polož ruku vo výške ramena na zárubňu, lakeť ohnutý do 90 stupňov, predlaktie smeruje nahor po zárubni.",
+   "Jednu nohu daj dopredu a druhú dozadu kvôli stabilite.",
+   "S rovnou chrbticou otoč telo od zárubne a jemne sa posuň dopredu, kým cítiš ťah cez prednú stranu hrudníka.",
+   "Výdrž a vymeň strany."
+  ],
+  "commonMistakes": [
+   "Predkláňanie trupu namiesto vzpriameného postoja."
+  ],
+  "safety": [
+   "Ak je strečing bolestivý, posuň lakte trochu nižšie."
+  ],
+  "media": {
+   "images": [],
+   "imagesProvenance": "uncertain",
+   "video": "https://www.youtube.com/results?search_query=Doorway%20Chest%20Stretch%20technique"
+  },
+  "sources": [
+   {
+    "what": "technique",
+    "title": "Physitrack: Pectoralis stretching (middle fibers, arm bent, standing)",
+    "url": "https://us.physitrack.com/home-exercise-video/pectoralis-stretching",
+    "licence": "citované parafrázou"
+   },
+   {
+    "what": "mistakes",
+    "title": "UMass Memorial Health / WebMD Ignite: Doorway Pectoral Stretch (Flexibility)",
+    "url": "https://www.ummhealth.org/health-library/doorway-pectoral-stretch-flexibility",
+    "licence": "citované parafrázou"
+   },
+   {
+    "what": "safety",
+    "title": "UMass Memorial Health / WebMD Ignite: Doorway Pectoral Stretch (Flexibility)",
+    "url": "https://www.ummhealth.org/health-library/doorway-pectoral-stretch-flexibility",
+    "licence": "citované parafrázou"
+   }
+  ],
+  "implements": null
+ },
+ {
+  "id": "childs-pose",
+  "sourceId": "Childs_Pose",
+  "nameSk": "Pozícia dieťaťa (child's pose)",
+  "nameEn": "Child's Pose",
+  "aliases": [
+   "Child's pose",
+   "Balasana"
+  ],
+  "primaryMuscles": [
+   "lower back"
+  ],
+  "secondaryMuscles": [
+   "glutes",
+   "middle back"
+  ],
+  "mechanic": "isolation",
+  "force": "static",
+  "pattern": "stretch_mobility",
+  "tier": "home",
+  "equipment": {
+   "required": [
+    "bodyweight",
+    "mat"
+   ],
+   "alternatives": []
+  },
+  "difficulty": "beginner",
+  "unilateral": false,
+  "progression": {
+   "easier": null,
+   "harder": null
+  },
+  "loadType": "mobility",
+  "repProfile": "mobility",
+  "wrist": {
+   "palmsOnFloor": false,
+   "handlesOk": false,
+   "forearmsOk": false,
+   "fistsOk": false,
+   "note": "Do pozície prejdi z kľaku; ruky sa kĺžu po zemi a v konečnej polohe nenesú váhu."
+  },
+  "restrictions": [],
+  "pelvisNote": null,
+  "technique": [
+   "Kľakni si a sadni si zadkom na päty.",
+   "Predkloň sa a ruky nechaj kĺzať po zemi pred seba, kým sa chrbtica nenatiahne.",
+   "Čelo polož na podložku a ruky môžeš preložiť dozadu k chodidlám.",
+   "Pokojne dýchaj do chrbta."
+  ],
+  "commonMistakes": [],
+  "safety": [],
+  "media": {
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Childs_Pose/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Childs_Pose/1.jpg"
+   ],
+   "imagesProvenance": "uncertain",
+   "video": "https://www.youtube.com/results?search_query=Child's%20Pose%20technique"
+  },
+  "sources": [
+   {
+    "what": "exercise",
+    "title": "free-exercise-db (štruktúrované polia, Unlicense)",
+    "url": "https://github.com/yuhonas/free-exercise-db",
+    "licence": "Unlicense"
+   }
+  ],
+  "implements": null
+ },
+ {
+  "id": "kneeling-hip-flexor",
+  "sourceId": "Kneeling_Hip_Flexor",
+  "nameSk": "Strečing flexorov bedra v polkľaku",
+  "nameEn": "Kneeling Hip Flexor",
+  "aliases": [
+   "Half-kneeling hip flexor stretch",
+   "Kneeling hip flexor stretch"
+  ],
+  "primaryMuscles": [
+   "quadriceps"
+  ],
+  "secondaryMuscles": [],
+  "mechanic": "isolation",
+  "force": "static",
+  "pattern": "stretch_mobility",
+  "tier": "home",
+  "equipment": {
+   "required": [
+    "bodyweight",
+    "mat"
+   ],
+   "alternatives": []
+  },
+  "difficulty": "beginner",
+  "unilateral": true,
+  "progression": {
+   "easier": null,
+   "harder": null
+  },
+  "loadType": "mobility",
+  "repProfile": "mobility",
+  "wrist": {
+   "palmsOnFloor": false,
+   "handlesOk": false,
+   "forearmsOk": false,
+   "fistsOk": false,
+   "note": "Zápästie nie je zaťažené."
+  },
+  "restrictions": [],
+  "pelvisNote": "Spevni brucho, panvu drž vodorovne a nepreklop ju dopredu; podsadenie panvy so stiahnutým sedacím svalom zadnej nohy zosilní strečing flexorov bedra.",
+  "technique": [
+   "Kľakni si do polkľaku: zadné koleno pod bokom, predné chodidlo vpredu s kolenom nad členkom.",
+   "Ruky polož na predné stehno a narovnaj chrbát.",
+   "Spevni brucho, podsaď panvu a stiahni zadok na strane zadnej nohy.",
+   "Mierne sa presuň dopredu, kým necítiš ťah vpredu na bedre zadnej nohy; panva sa nepreklápa.",
+   "Podrž a vymeň strany."
+  ],
+  "commonMistakes": [
+   "Preklopenie panvy dopredu a prehnutie drieku, ktoré strečing stratí."
+  ],
+  "safety": [
+   "Ak bolí koleno na zemi, podlož ho zloženou podložkou."
+  ],
+  "media": {
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Kneeling_Hip_Flexor/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Kneeling_Hip_Flexor/1.jpg"
+   ],
+   "imagesProvenance": "uncertain",
+   "video": "https://www.youtube.com/results?search_query=Kneeling%20Hip%20Flexor%20technique"
+  },
+  "sources": [
+   {
+    "what": "exercise",
+    "title": "free-exercise-db (štruktúrované polia, Unlicense)",
+    "url": "https://github.com/yuhonas/free-exercise-db",
+    "licence": "Unlicense"
+   },
+   {
+    "what": "technique",
+    "title": "ACE Exercise Library: Kneeling Hip-flexor Stretch",
+    "url": "https://www.acefitness.org/resources/everyone/exercise-library/142/kneeling-hip-flexor-stretch/",
+    "licence": "citované parafrázou"
+   },
+   {
+    "what": "mistakes",
+    "title": "ACE Exercise Library: Kneeling Hip-flexor Stretch",
+    "url": "https://www.acefitness.org/resources/everyone/exercise-library/142/kneeling-hip-flexor-stretch/",
+    "licence": "citované parafrázou"
+   },
+   {
+    "what": "pelvis",
+    "title": "NASM (Cherry H., 2021, akt. 2026): Pelvic Tilt: How Personal Trainers Can Assess and Address It in Clients",
+    "url": "https://www.nasm.org/resource-center/blog/recovery/pelvic-tilt-how-personal-trainers-can-assess-and-address-it-in-clients",
+    "licence": "citované parafrázou"
+   },
+   {
+    "what": "pelvis",
+    "title": "Preece SJ et al. (2021) Comparison of Pelvic Tilt Before and After Hip Flexor Stretching in Healthy Adults. J Manipulative Physiol Ther 44(4):289-294",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/34090549/",
+    "licence": "citované parafrázou"
+   }
+  ],
+  "corrective": [
+   "pelvic_tilt_anterior"
+  ],
+  "implements": null
+ },
+ {
+  "id": "on-your-side-quad-stretch",
+  "sourceId": "On_Your_Side_Quad_Stretch",
+  "nameSk": "Strečing štvorhlavého svalu v ľahu na boku",
+  "nameEn": "On Your Side Quad Stretch",
+  "aliases": [
+   "Side-lying quad stretch",
+   "Rectus femoris stretch"
+  ],
+  "primaryMuscles": [
+   "quadriceps"
+  ],
+  "secondaryMuscles": [],
+  "mechanic": "isolation",
+  "force": "static",
+  "pattern": "stretch_mobility",
+  "tier": "home",
+  "equipment": {
+   "required": [
+    "bodyweight",
+    "mat"
+   ],
+   "alternatives": []
+  },
+  "difficulty": "beginner",
+  "unilateral": true,
+  "progression": {
+   "easier": null,
+   "harder": null
+  },
+  "loadType": "mobility",
+  "repProfile": "mobility",
+  "wrist": {
+   "palmsOnFloor": false,
+   "handlesOk": false,
+   "forearmsOk": false,
+   "fistsOk": false,
+   "note": "Zápästie nie je zaťažené."
+  },
+  "restrictions": [],
+  "pelvisNote": "Spevni brucho, aby chrbtica ostala neutrálna a panva stabilná; na strečing flexora bedra tlač vrchný bok dopredu.",
+  "technique": [
+   "Ľahni si na bok, spodné koleno pokrč pred seba na stabilitu.",
+   "Vrchnú nohu pokrč dozadu a chyť chodidlo vrchnou rukou.",
+   "Spevni brucho a pritiahni pätu k zadku.",
+   "Vrchný bok jemne tlač dopredu, aby si pocítil aj prednú stranu bedra; podrž a vymeň strany."
+  ],
+  "commonMistakes": [
+   "Strata spevnenia trupu, pri ktorej sa chrbtica a panva vychýlia."
+  ],
+  "safety": [],
+  "media": {
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/On_Your_Side_Quad_Stretch/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/On_Your_Side_Quad_Stretch/1.jpg"
+   ],
+   "imagesProvenance": "uncertain",
+   "video": "https://www.youtube.com/results?search_query=On%20Your%20Side%20Quad%20Stretch%20technique"
+  },
+  "sources": [
+   {
+    "what": "exercise",
+    "title": "free-exercise-db (štruktúrované polia, Unlicense)",
+    "url": "https://github.com/yuhonas/free-exercise-db",
+    "licence": "Unlicense"
+   },
+   {
+    "what": "mistakes",
+    "title": "ACE Exercise Library: Side Lying Quadriceps Stretch",
+    "url": "https://www.acefitness.org/resources/everyone/exercise-library/149/side-lying-quadriceps-stretch/",
+    "licence": "citované parafrázou"
+   },
+   {
+    "what": "pelvis",
+    "title": "ACE Exercise Library: Side Lying Quadriceps Stretch",
+    "url": "https://www.acefitness.org/resources/everyone/exercise-library/149/side-lying-quadriceps-stretch/",
+    "licence": "citované parafrázou"
+   },
+   {
+    "what": "pelvis",
+    "title": "NASM (Cherry H., 2021, akt. 2026): Pelvic Tilt: How Personal Trainers Can Assess and Address It in Clients",
+    "url": "https://www.nasm.org/resource-center/blog/recovery/pelvic-tilt-how-personal-trainers-can-assess-and-address-it-in-clients",
+    "licence": "citované parafrázou"
+   }
+  ],
+  "corrective": [
+   "pelvic_tilt_anterior"
+  ],
+  "implements": null
+ },
+ {
+  "id": "side-lying-groin-stretch",
+  "sourceId": "Side_Lying_Groin_Stretch",
+  "nameSk": "Strečing priťahovačov v ľahu na boku",
+  "nameEn": "Side Lying Groin Stretch",
+  "aliases": [
+   "Side-lying groin stretch",
+   "Adductor stretch"
+  ],
+  "primaryMuscles": [
+   "adductors"
+  ],
+  "secondaryMuscles": [
+   "hamstrings"
+  ],
+  "mechanic": "isolation",
+  "force": "static",
+  "pattern": "stretch_mobility",
+  "tier": "home",
+  "equipment": {
+   "required": [
+    "bodyweight",
+    "mat"
+   ],
+   "alternatives": []
+  },
+  "difficulty": "beginner",
+  "unilateral": true,
+  "progression": {
+   "easier": null,
+   "harder": null
+  },
+  "loadType": "mobility",
+  "repProfile": "mobility",
+  "wrist": {
+   "palmsOnFloor": false,
+   "handlesOk": false,
+   "forearmsOk": false,
+   "fistsOk": false,
+   "note": "Zápästie nie je zaťažené."
+  },
+  "restrictions": [],
+  "pelvisNote": null,
+  "technique": [
+   "Ľahni si na bok, spodné koleno pokrč pred seba a hlavu opri o ruku.",
+   "Vrchnú nohu zdvihni a chyť ju pod kolenom (ľahšie) alebo za chodidlo (ťažšie).",
+   "Ťahaj koleno k ramenu, kým necítiš ťah na vnútornej strane stehna.",
+   "Pre silnejší strečing vystri nohu; vymeň strany."
+  ],
+  "commonMistakes": [],
+  "safety": [],
+  "media": {
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Side_Lying_Groin_Stretch/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Side_Lying_Groin_Stretch/1.jpg"
+   ],
+   "imagesProvenance": "uncertain",
+   "video": "https://www.youtube.com/results?search_query=Side%20Lying%20Groin%20Stretch%20technique"
+  },
+  "sources": [
+   {
+    "what": "exercise",
+    "title": "free-exercise-db (štruktúrované polia, Unlicense)",
+    "url": "https://github.com/yuhonas/free-exercise-db",
+    "licence": "Unlicense"
+   }
+  ],
+  "implements": null
+ },
+ {
+  "id": "worlds-greatest-stretch",
+  "sourceId": "Worlds_Greatest_Stretch",
+  "nameSk": "World's greatest stretch (výpad s rotáciou)",
+  "nameEn": "World's Greatest Stretch",
+  "aliases": [
+   "World's greatest stretch"
+  ],
+  "primaryMuscles": [
+   "hamstrings"
+  ],
+  "secondaryMuscles": [
+   "calves",
+   "glutes",
+   "quadriceps"
+  ],
+  "mechanic": "compound",
+  "force": "static",
+  "pattern": "stretch_mobility",
+  "tier": "home",
+  "equipment": {
+   "required": [
+    "bodyweight",
+    "mat"
+   ],
+   "alternatives": [
+    [
+     "pushup_handles",
+     "mat"
+    ]
+   ]
+  },
+  "difficulty": "intermediate",
+  "unilateral": true,
+  "progression": {
+   "easier": null,
+   "harder": null
+  },
+  "loadType": "mobility",
+  "repProfile": "mobility",
+  "wrist": {
+   "palmsOnFloor": true,
+   "handlesOk": true,
+   "forearmsOk": false,
+   "fistsOk": false,
+   "note": "Opora rukou je štandardne na dlani. Opieraj sa o podperu na kľuky s rovným zápästím."
+  },
+  "restrictions": [
+   {
+    "limitation": "wrist_extension_load",
+    "effect": "modify",
+    "substituteId": null,
+    "note": "Opora rukou na podpere na kľuky, zápästie rovné."
+   }
+  ],
+  "pelvisNote": null,
+  "technique": [
+   "Urob hlboký výpad, predné chodidlo celé na zemi, zadné koleno takmer pri zemi; podrž 10 až 20 sekúnd.",
+   "Opri sa rukou o podperu vedľa predného chodidla a lakeť druhej ruky spusti k prednému chodidlu; podrž.",
+   "Daj obe ruky na podpery po stranách predného chodidla.",
+   "Zdvihni špičku prednej nohy a vystri koleno, kým necítiš zadnú stranu stehna; podrž a prejdi na druhú stranu."
+  ],
+  "commonMistakes": [],
+  "safety": [],
+  "media": {
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Worlds_Greatest_Stretch/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Worlds_Greatest_Stretch/1.jpg"
+   ],
+   "imagesProvenance": "uncertain",
+   "video": "https://www.youtube.com/results?search_query=World's%20Greatest%20Stretch%20technique"
+  },
+  "sources": [
+   {
+    "what": "exercise",
+    "title": "free-exercise-db (štruktúrované polia, Unlicense)",
+    "url": "https://github.com/yuhonas/free-exercise-db",
+    "licence": "Unlicense"
+   },
+   {
+    "what": "wrist",
+    "title": "Greenblatt AB, The Philadelphia Inquirer (2021) If core-strengthening planks and push-ups are painful on your wrists, here are 5 modifications (osobná trénerka, nižšia sila zdroja)",
+    "url": "https://inquirer.com/health/wellness/wrist-pain-exercise-modifications-plank-pushup-20210209.html",
+    "licence": "citované parafrázou"
+   }
+  ],
+  "implements": null
+ },
+ {
+  "id": "wrist-circles",
+  "sourceId": "Wrist_Circles",
+  "nameSk": "Krúženie zápästiami",
+  "nameEn": "Wrist Circles",
+  "aliases": [
+   "Wrist circles",
+   "Wrist rotations"
+  ],
+  "primaryMuscles": [
+   "forearms"
+  ],
+  "secondaryMuscles": [],
+  "mechanic": "isolation",
+  "force": "pull",
+  "pattern": "stretch_mobility",
+  "tier": "home",
+  "equipment": {
+   "required": [
+    "bodyweight"
+   ],
+   "alternatives": []
+  },
+  "difficulty": "beginner",
+  "unilateral": false,
+  "progression": {
+   "easier": null,
+   "harder": null
+  },
+  "loadType": "mobility",
+  "repProfile": "mobility",
+  "wrist": {
+   "palmsOnFloor": false,
+   "handlesOk": false,
+   "forearmsOk": false,
+   "fistsOk": false,
+   "note": "Bez záťaže; vhodná rozcvička zápästia."
+  },
+  "restrictions": [],
+  "pelvisNote": null,
+  "technique": [
+   "Postav sa a zdvihni ruky do strán do výšky ramien, dlane dole.",
+   "Telo drž v pokoji a krúž zápästiami, akoby si kreslil malé kruhy.",
+   "Po chvíli zmeň smer krúženia."
+  ],
+  "commonMistakes": [],
+  "safety": [],
+  "media": {
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Wrist_Circles/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Wrist_Circles/1.jpg"
+   ],
+   "imagesProvenance": "uncertain",
+   "video": "https://www.youtube.com/results?search_query=Wrist%20Circles%20technique"
+  },
+  "sources": [
+   {
+    "what": "exercise",
+    "title": "free-exercise-db (štruktúrované polia, Unlicense)",
+    "url": "https://github.com/yuhonas/free-exercise-db",
+    "licence": "Unlicense"
+   }
+  ],
+  "implements": null
+ },
+ {
+  "id": "standing-wrist-flexor-stretch",
+  "sourceId": null,
+  "nameSk": "Strečing ohýbačov zápästia v stoji",
+  "nameEn": "Standing Wrist Flexor Stretch",
+  "aliases": [
+   "Wrist flexor stretch",
+   "Forearm flexor stretch"
+  ],
+  "primaryMuscles": [
+   "forearms"
+  ],
+  "secondaryMuscles": [],
+  "mechanic": "isolation",
+  "force": "static",
+  "pattern": "stretch_mobility",
+  "tier": "home",
+  "equipment": {
+   "required": [
+    "bodyweight"
+   ],
+   "alternatives": []
+  },
+  "difficulty": "beginner",
+  "unilateral": true,
+  "progression": {
+   "easier": null,
+   "harder": null
+  },
+  "loadType": "mobility",
+  "repProfile": "mobility",
+  "wrist": {
+   "palmsOnFloor": false,
+   "handlesOk": false,
+   "forearmsOk": false,
+   "fistsOk": false,
+   "note": "Pasívny strečing bez váhy tela; zápästie ťahá len druhá ruka, jemne a bez bolesti."
+  },
+  "restrictions": [],
+  "pelvisNote": null,
+  "technique": [
+   "Vystri ruku pred seba dlaňou nadol.",
+   "Ohni zápästie dozadu, aby prsty smerovali nahor.",
+   "Druhou rukou jemne pritlač zápästie ďalej, kým cítiš mierny až stredný ťah v predlaktí; výdrž 15 až 30 sekúnd.",
+   "To isté urob s dlaňou nahor a prstami smerom dole; opakuj 2 až 4-krát a vymeň ruky."
+  ],
+  "commonMistakes": [],
+  "safety": [
+   "Ťahaj len do mierneho až stredného pocitu ťahu, nie silného."
+  ],
+  "media": {
+   "images": [],
+   "imagesProvenance": "uncertain",
+   "video": "https://www.youtube.com/results?search_query=Standing%20Wrist%20Flexor%20Stretch%20technique"
+  },
+  "sources": [
+   {
+    "what": "technique",
+    "title": "Kaiser Permanente / WebMD Ignite (2026) Wrist flexor stretch",
+    "url": "https://healthy.kaiserpermanente.org/health-wellness/health-encyclopedia/he.wrist-flexor-stretch.acn5459",
+    "licence": "citované parafrázou"
+   },
+   {
+    "what": "safety",
+    "title": "Kaiser Permanente / WebMD Ignite (2026) Wrist flexor stretch",
+    "url": "https://healthy.kaiserpermanente.org/health-wellness/health-encyclopedia/he.wrist-flexor-stretch.acn5459",
+    "licence": "citované parafrázou"
+   }
+  ],
+  "implements": null
+ },
+ {
+  "id": "standing-wrist-extensor-stretch",
+  "sourceId": null,
+  "nameSk": "Strečing vystieračov zápästia v stoji",
+  "nameEn": "Standing Wrist Extensor Stretch",
+  "aliases": [
+   "Wrist extensor stretch",
+   "Forearm extensor stretch"
+  ],
+  "primaryMuscles": [
+   "forearms"
+  ],
+  "secondaryMuscles": [],
+  "mechanic": "isolation",
+  "force": "static",
+  "pattern": "stretch_mobility",
+  "tier": "home",
+  "equipment": {
+   "required": [
+    "bodyweight"
+   ],
+   "alternatives": []
+  },
+  "difficulty": "beginner",
+  "unilateral": true,
+  "progression": {
+   "easier": null,
+   "harder": null
+  },
+  "loadType": "mobility",
+  "repProfile": "mobility",
+  "wrist": {
+   "palmsOnFloor": false,
+   "handlesOk": false,
+   "forearmsOk": false,
+   "fistsOk": false,
+   "note": "Zápästie ide do ohnutia (flexie), nie do záklonu; bez váhy tela."
+  },
+  "restrictions": [],
+  "pelvisNote": null,
+  "technique": [
+   "Vystri ruku pred seba, lakeť rovný.",
+   "Druhou rukou chyť ruku zo strany palca a ohni zápästie nadol.",
+   "Pre silnejší strečing vychýľ zápästie k malíčku a jemne ťahaj, prsty sa viac skrčia.",
+   "Výdrž asi 30 sekúnd a vymeň ruky."
+  ],
+  "commonMistakes": [],
+  "safety": [],
+  "media": {
+   "images": [],
+   "imagesProvenance": "uncertain",
+   "video": "https://www.youtube.com/results?search_query=Standing%20Wrist%20Extensor%20Stretch%20technique"
+  },
+  "sources": [
+   {
+    "what": "technique",
+    "title": "MSD Manual Professional, Tomah Memorial Hospital PT (2026) Video: Wrist Extensor Stretch",
+    "url": "https://www.msdmanuals.com/professional/multimedia/video/wrist-extensor-stretch",
+    "licence": "citované parafrázou"
+   }
+  ],
+  "implements": null
+ },
+ {
+  "id": "kettlebell-halo",
+  "sourceId": "Kettlebell_Halo",
+  "nameSk": "Halo s kettlebellom",
+  "nameEn": "Kettlebell Halo",
+  "aliases": [
+   "Kettlebell halo"
+  ],
+  "primaryMuscles": [
+   "shoulders"
+  ],
+  "secondaryMuscles": [
+   "traps",
+   "middle back",
+   "abdominals",
+   "triceps"
+  ],
+  "mechanic": "compound",
+  "force": "push",
+  "pattern": "stretch_mobility",
+  "tier": "home",
+  "equipment": {
+   "required": [
+    "kettlebell"
+   ],
+   "alternatives": [
+    [
+     "dumbbells"
+    ]
+   ]
+  },
+  "difficulty": "beginner",
+  "unilateral": false,
+  "progression": {
+   "easier": null,
+   "harder": null
+  },
+  "loadType": "external",
+  "repProfile": "mobility",
+  "wrist": {
+   "palmsOnFloor": false,
+   "handlesOk": false,
+   "forearmsOk": false,
+   "fistsOk": false,
+   "note": "Zápästie nie je zaťažené."
+  },
+  "restrictions": [],
+  "pelvisNote": null,
+  "technique": [
+   "Postav sa vzpriamene a drž kettlebell obrátený hore dnom za rúčku pred hrudníkom.",
+   "Spevni brucho a zadok, aby sa driek neprehýbal.",
+   "Veď kettlebell tesne okolo hlavy, popri uchu, za hlavou a popri druhom uchu späť pred hruď.",
+   "Urob kruhy jedným smerom a potom opačne, hlava a boky sú v pokoji."
+  ],
+  "commonMistakes": [],
+  "safety": [],
+  "media": {
+   "images": [],
+   "imagesProvenance": "uncertain",
+   "video": "https://www.youtube.com/results?search_query=Kettlebell%20Halo%20technique"
+  },
+  "sources": [
+   {
+    "what": "exercise",
+    "title": "free-exercise-db (štruktúrované polia, Unlicense)",
+    "url": "https://github.com/yuhonas/free-exercise-db",
+    "licence": "Unlicense"
+   }
+  ],
+  "implements": 1
+ },
+ {
+  "id": "one-handed-hang",
+  "sourceId": "One_Handed_Hang",
+  "nameSk": "Strečing najširšieho svalu vo vise na jednej ruke",
+  "nameEn": "One Handed Hang",
+  "aliases": [
+   "One-arm hang stretch",
+   "Lat hang stretch"
+  ],
+  "primaryMuscles": [
+   "lats"
+  ],
+  "secondaryMuscles": [
+   "biceps"
+  ],
+  "mechanic": "isolation",
+  "force": "static",
+  "pattern": "stretch_mobility",
+  "tier": "future",
+  "equipment": {
+   "required": [
+    "pullup_bar"
+   ],
+   "alternatives": []
+  },
+  "difficulty": "beginner",
+  "unilateral": true,
+  "progression": {
+   "easier": null,
+   "harder": null
+  },
+  "loadType": "mobility",
+  "repProfile": "mobility",
+  "wrist": {
+   "palmsOnFloor": false,
+   "handlesOk": false,
+   "forearmsOk": false,
+   "fistsOk": false,
+   "note": "Vis v úchope, zápästie bez záťaže v záklone."
+  },
+  "restrictions": [],
+  "pelvisNote": null,
+  "technique": [
+   "Chyť hrazdu jednou rukou nadhmatom, nohy nechaj na zemi alebo na schodíku.",
+   "Pokrč kolená a nechaj väčšinu váhy visieť na ruke, kým necítiš ťah pod pazuchou.",
+   "Podrž 10 až 20 sekúnd a vymeň ruky."
+  ],
+  "commonMistakes": [],
+  "safety": [],
+  "media": {
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/One_Handed_Hang/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/One_Handed_Hang/1.jpg"
+   ],
+   "imagesProvenance": "uncertain",
+   "video": "https://www.youtube.com/results?search_query=One%20Handed%20Hang%20technique"
+  },
+  "sources": [
+   {
+    "what": "exercise",
+    "title": "free-exercise-db (štruktúrované polia, Unlicense)",
+    "url": "https://github.com/yuhonas/free-exercise-db",
+    "licence": "Unlicense"
+   }
+  ],
+  "implements": null
+ },
+ {
+  "id": "hanging-knee-raise",
+  "sourceId": null,
+  "nameSk": "Zdvíhanie kolien vo vise",
+  "nameEn": "Hanging Knee Raise",
+  "aliases": [
+   "Hanging knee raise",
+   "Hanging knee tuck"
+  ],
+  "primaryMuscles": [
+   "abdominals"
+  ],
+  "secondaryMuscles": [
+   "forearms",
+   "shoulders"
+  ],
+  "mechanic": "isolation",
+  "force": "pull",
+  "pattern": "core_flexion",
+  "tier": "future",
+  "equipment": {
+   "required": [
+    "pullup_bar"
+   ],
+   "alternatives": []
+  },
+  "difficulty": "intermediate",
+  "unilateral": false,
+  "progression": {
+   "easier": "flat-bench-lying-leg-raise",
+   "harder": "hanging-leg-raise"
+  },
+  "loadType": "bodyweight",
+  "repProfile": "bodyweight_reps",
+  "wrist": {
+   "palmsOnFloor": false,
+   "handlesOk": false,
+   "forearmsOk": false,
+   "fistsOk": false,
+   "note": "Vis na hrazde nadhmatom, zápästie bez záťaže v záklone."
+  },
+  "restrictions": [],
+  "pelvisNote": "Pred zdvihom podsaď panvu smerom k rebrám a zľahka zapoj sedacie svaly; prehnutie drieku presúva prácu na flexory bedra.",
+  "technique": [
+   "Chyť hrazdu nadhmatom a zaves sa.",
+   "Pred zdvihom spevni spodnú časť brucha podsadením panvy k rebrám a zľahka zapoj sedacie svaly (nie príliš, inak kolená nezdvihneš).",
+   "So spevneným trupom zdvihni kolená k hrudníku.",
+   "Nohy pomaly spusti do východiskovej polohy a opakuj. Pri výške 198 cm na hrazde v zárubni treba mať kolená pokrčené."
+  ],
+  "commonMistakes": [
+   "Prehnutie drieku bez zapojenia spodného brucha a sedacích svalov; práca sa presúva na flexory bedra.",
+   "Švihanie nohami a využívanie hybnosti."
+  ],
+  "safety": [
+   "Drž driek neutrálne, najmä ak máš bolesti krížov; ak stratíš kontrolu, zníž počet opakovaní."
+  ],
+  "media": {
+   "images": [],
+   "imagesProvenance": "uncertain",
+   "video": "https://www.youtube.com/results?search_query=Hanging%20Knee%20Raise%20technique"
+  },
+  "sources": [
+   {
+    "what": "technique",
+    "title": "Healthline, Read T., rec. Bubnis D. (2021) Hanging Knee Raises (spotrebiteľský web, nižšia sila zdroja)",
+    "url": "https://www.healthline.com/health/fitness/hanging-knee-raises",
+    "licence": "citované parafrázou"
+   },
+   {
+    "what": "mistakes",
+    "title": "Healthline, Read T., rec. Bubnis D. (2021) Hanging Knee Raises (spotrebiteľský web, nižšia sila zdroja)",
+    "url": "https://www.healthline.com/health/fitness/hanging-knee-raises",
+    "licence": "citované parafrázou"
+   },
+   {
+    "what": "safety",
+    "title": "Healthline, Read T., rec. Bubnis D. (2021) Hanging Knee Raises (spotrebiteľský web, nižšia sila zdroja)",
+    "url": "https://www.healthline.com/health/fitness/hanging-knee-raises",
+    "licence": "citované parafrázou"
+   },
+   {
+    "what": "pelvis",
+    "title": "Workman JC et al. (2008) Influence of pelvis position on the activation of abdominal and hip flexor muscles. J Strength Cond Res 22(5):1563-1569",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/18714231/",
+    "licence": "citované parafrázou"
+   }
+  ],
+  "implements": null
+ }
+]

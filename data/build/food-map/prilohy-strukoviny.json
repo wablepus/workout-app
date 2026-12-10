@@ -1,0 +1,1378 @@
+[
+ {
+  "id": "zemiaky-surove",
+  "nameSk": "Zemiaky, surové",
+  "nameEn": "Potatoes, raw",
+  "group": "prilohy-strukoviny",
+  "subcategory": "zemiaky",
+  "state": "raw",
+  "source": "usda_sr_legacy",
+  "fdcId": 170026,
+  "usdaDescription": "Potatoes, flesh and skin, raw",
+  "matchQuality": "exact",
+  "matchNote": "Záznam USDA je pre zemiak vrátane šupky.",
+  "portions": [
+   {
+    "labelSk": "1 ks malý (priemer cca 4,5 až 6,5 cm)",
+    "grams": 170,
+    "usdaPortion": "1 Potato small (1-3/4\" to 2-1/2\" dia)"
+   },
+   {
+    "labelSk": "1 ks stredný (priemer cca 5,5 až 8 cm)",
+    "grams": 213,
+    "usdaPortion": "1 Potato medium (2-1/4\" to 3-1/4\" dia)"
+   },
+   {
+    "labelSk": "1 ks veľký (priemer cca 7,5 až 11 cm)",
+    "grams": 369,
+    "usdaPortion": "1 Potato large (3\" to 4-1/4\" dia)"
+   },
+   {
+    "labelSk": "0,5 šálky (US cup, 240 ml), kocky",
+    "grams": 75,
+    "usdaPortion": "0.5 cup, diced"
+   }
+  ],
+  "offSearch": null,
+  "aliasesSk": [
+   "zemiak",
+   "zemiaky čerstvé",
+   "krumple",
+   "bandurky"
+  ],
+  "note": ""
+ },
+ {
+  "id": "zemiaky-varene",
+  "nameSk": "Zemiaky, varené (bez šupky)",
+  "nameEn": "Potatoes, boiled, peeled",
+  "group": "prilohy-strukoviny",
+  "subcategory": "zemiaky",
+  "state": "cooked",
+  "source": "usda_sr_legacy",
+  "fdcId": 170440,
+  "usdaDescription": "Potatoes, boiled, cooked without skin, flesh, without salt",
+  "matchQuality": "exact",
+  "matchNote": "Varené ošúpané, bez soli.",
+  "portions": [
+   {
+    "labelSk": "1 ks malý (priemer cca 4,5 až 6,5 cm)",
+    "grams": 125,
+    "usdaPortion": "1 small (1-3/4\" to 2-1/2\" dia.)"
+   },
+   {
+    "labelSk": "1 ks stredný (priemer cca 5,5 až 8 cm)",
+    "grams": 167,
+    "usdaPortion": "1 medium (2-1/4\" to 3-1/4\" dia.)"
+   },
+   {
+    "labelSk": "1 ks veľký (priemer cca 7,5 až 11 cm)",
+    "grams": 300,
+    "usdaPortion": "1 large (3\" to 4-1/4\" dia.)"
+   },
+   {
+    "labelSk": "0,5 šálky (US cup, 240 ml)",
+    "grams": 78,
+    "usdaPortion": "0.5 cup"
+   }
+  ],
+  "offSearch": null,
+  "aliasesSk": [
+   "varené zemiaky",
+   "zemiaky varené v šupke",
+   "slané zemiaky"
+  ],
+  "note": ""
+ },
+ {
+  "id": "zemiaky-pecene-v-supke",
+  "nameSk": "Zemiaky, pečené v šupke (bez tuku)",
+  "nameEn": "Potatoes, baked, flesh and skin",
+  "group": "prilohy-strukoviny",
+  "subcategory": "zemiaky",
+  "state": "cooked",
+  "source": "usda_sr_legacy",
+  "fdcId": 170093,
+  "usdaDescription": "Potatoes, baked, flesh and skin, without salt",
+  "matchQuality": "exact",
+  "matchNote": "Pečené celé v šupke bez tuku a soli. Pri pečení na oleji zapíš olej zvlášť.",
+  "portions": [
+   {
+    "labelSk": "1 ks malý",
+    "grams": 138,
+    "usdaPortion": "1 potato small"
+   },
+   {
+    "labelSk": "1 ks stredný",
+    "grams": 173,
+    "usdaPortion": "1 potato medium"
+   },
+   {
+    "labelSk": "1 ks veľký",
+    "grams": 299,
+    "usdaPortion": "1 potato large"
+   }
+  ],
+  "offSearch": null,
+  "aliasesSk": [
+   "pečené zemiaky",
+   "zemiaky z rúry",
+   "pečený zemiak"
+  ],
+  "note": ""
+ },
+ {
+  "id": "zemiakova-kasa",
+  "nameSk": "Zemiaková kaša (s mliekom a maslom)",
+  "nameEn": "Mashed potatoes with whole milk and butter",
+  "group": "prilohy-strukoviny",
+  "subcategory": "zemiakové prílohy",
+  "state": "prepared",
+  "source": "usda_sr_legacy",
+  "fdcId": 168555,
+  "usdaDescription": "Potatoes, mashed, home-prepared, whole milk and butter added",
+  "matchQuality": "close",
+  "matchNote": "Domáci recept s plnotučným mliekom a maslom; skutočné hodnoty závisia od množstva masla a mlieka.",
+  "portions": [
+   {
+    "labelSk": "1 šálka (US cup, 240 ml)",
+    "grams": 210,
+    "usdaPortion": "1 cup"
+   }
+  ],
+  "offSearch": null,
+  "aliasesSk": [
+   "zemiakové pyré",
+   "pyré",
+   "kaša zemiaková"
+  ],
+  "note": ""
+ },
+ {
+  "id": "hranolky-mrazene",
+  "nameSk": "Hranolky, mrazené (pred prípravou)",
+  "nameEn": "French fries, frozen, as purchased",
+  "group": "prilohy-strukoviny",
+  "subcategory": "zemiakové prílohy",
+  "state": "as_sold",
+  "source": "usda_sr_legacy",
+  "fdcId": 170523,
+  "usdaDescription": "Potatoes, french fried, all types, salt not added in processing, frozen, as purchased",
+  "matchQuality": "exact",
+  "matchNote": "Predsmažené mrazené hranolky bez pridanej soli; obsah tuku sa líši podľa značky.",
+  "portions": [
+   {
+    "labelSk": "10 ks",
+    "grams": 65,
+    "usdaPortion": "10 strips"
+   }
+  ],
+  "offSearch": null,
+  "aliasesSk": [
+   "mrazené hranolky",
+   "hranolky do rúry",
+   "pomfritky"
+  ],
+  "note": ""
+ },
+ {
+  "id": "hranolky-z-rury",
+  "nameSk": "Hranolky, pečené v rúre",
+  "nameEn": "French fries, frozen, oven-heated",
+  "group": "prilohy-strukoviny",
+  "subcategory": "zemiakové prílohy",
+  "state": "cooked",
+  "source": "usda_sr_legacy",
+  "fdcId": 170118,
+  "usdaDescription": "Potatoes, french fried, all types, salt not added in processing, frozen, oven-heated",
+  "matchQuality": "exact",
+  "matchNote": "Mrazené predsmažené hranolky dopečené v rúre bez pridaného tuku a soli.",
+  "portions": [
+   {
+    "labelSk": "10 ks",
+    "grams": 74,
+    "usdaPortion": "10 strip"
+   }
+  ],
+  "offSearch": null,
+  "aliasesSk": [
+   "hranolky z rúry",
+   "pečené hranolky",
+   "hranolky z teplovzdušnej fritézy"
+  ],
+  "note": ""
+ },
+ {
+  "id": "hranolky-vyprazane",
+  "nameSk": "Hranolky, vyprážané v oleji",
+  "nameEn": "French fries, deep-fried (fast food)",
+  "group": "prilohy-strukoviny",
+  "subcategory": "zemiakové prílohy",
+  "state": "cooked",
+  "source": "usda_sr_legacy",
+  "fdcId": 170698,
+  "usdaDescription": "Fast foods, potato, french fried in vegetable oil",
+  "matchQuality": "close",
+  "matchNote": "Záznam USDA je pre hranolky z rýchleho občerstvenia vyprážané v rastlinnom oleji; domáce vyprážané hranolky môžu mať iný obsah tuku.",
+  "portions": [
+   {
+    "labelSk": "1 malá porcia (fast food)",
+    "grams": 71,
+    "usdaPortion": "1 serving small"
+   },
+   {
+    "labelSk": "1 stredná porcia (fast food)",
+    "grams": 117,
+    "usdaPortion": "1 serving medium"
+   },
+   {
+    "labelSk": "1 veľká porcia (fast food)",
+    "grams": 154,
+    "usdaPortion": "1 serving large"
+   }
+  ],
+  "offSearch": null,
+  "aliasesSk": [
+   "vyprážané hranolky",
+   "hranolky z fritézy",
+   "hranolky fast food",
+   "pomfritky"
+  ],
+  "note": ""
+ },
+ {
+  "id": "zemiakove-placky",
+  "nameSk": "Zemiakové placky, vyprážané",
+  "nameEn": "Potato pancakes",
+  "group": "prilohy-strukoviny",
+  "subcategory": "zemiakové prílohy",
+  "state": "prepared",
+  "source": "usda_sr_legacy",
+  "fdcId": 170092,
+  "usdaDescription": "Potato pancakes",
+  "matchQuality": "close",
+  "matchNote": "Americký recept (potato pancakes); slovenské placky sa líšia podielom múky, vajca a nasiaknutého tuku. Kusy v USDA sú menšie než bežné slovenské placky.",
+  "portions": [
+   {
+    "labelSk": "1 ks malá (priemer cca 7 cm)",
+    "grams": 22,
+    "usdaPortion": "1 small 2-3/4 in. dia., 5/8 in. thick."
+   },
+   {
+    "labelSk": "1 ks stredná (cca 8 x 9 cm)",
+    "grams": 37,
+    "usdaPortion": "1 medium 3-1/4 in. x 3-5/8 in., 5/8 in. thick."
+   }
+  ],
+  "offSearch": null,
+  "aliasesSk": [
+   "placky",
+   "haruľa",
+   "bramboráky"
+  ],
+  "note": ""
+ },
+ {
+  "id": "zemiakovy-salat",
+  "nameSk": "Zemiakový šalát s majonézou",
+  "nameEn": "Potato salad, home-prepared",
+  "group": "prilohy-strukoviny",
+  "subcategory": "zemiakové prílohy",
+  "state": "prepared",
+  "source": "usda_sr_legacy",
+  "fdcId": 169269,
+  "usdaDescription": "Potato salad, home-prepared",
+  "matchQuality": "close",
+  "matchNote": "Americký domáci recept (zemiaky, vajce, majonéza, zelenina); slovenský šalát sa líši množstvom majonézy a zeleniny. USDA neuvádza cukry.",
+  "portions": [
+   {
+    "labelSk": "1 šálka (US cup, 240 ml)",
+    "grams": 250,
+    "usdaPortion": "1 cup"
+   }
+  ],
+  "offSearch": null,
+  "aliasesSk": [
+   "zemiakový šalát",
+   "majonézový šalát",
+   "vianočný šalát"
+  ],
+  "note": ""
+ },
+ {
+  "id": "zemiakove-krokety-mrazene",
+  "nameSk": "Zemiakové krokety, mrazené",
+  "nameEn": "Potato croquettes, frozen",
+  "group": "prilohy-strukoviny",
+  "subcategory": "zemiakové prílohy",
+  "state": "as_sold",
+  "source": "needs_off",
+  "fdcId": null,
+  "usdaDescription": null,
+  "matchQuality": null,
+  "matchNote": "USDA má len americké potato puffs, ktoré majú iné zloženie než európske krokety.",
+  "portions": [],
+  "offSearch": {
+   "terms": [
+    "zemiakové krokety",
+    "krokety",
+    "krokety mrazené"
+   ],
+   "brands": [
+    "Harvest Basket",
+    "Aviko",
+    "McCain",
+    "Nowaco",
+    "Tesco"
+   ]
+  },
+  "aliasesSk": [
+   "krokety"
+  ],
+  "note": ""
+ },
+ {
+  "id": "bataty-surove",
+  "nameSk": "Batáty (sladké zemiaky), surové",
+  "nameEn": "Sweet potato, raw",
+  "group": "prilohy-strukoviny",
+  "subcategory": "batáty",
+  "state": "raw",
+  "source": "usda_sr_legacy",
+  "fdcId": 168482,
+  "usdaDescription": "Sweet potato, raw, unprepared (Includes foods for USDA's Food Distribution Program)",
+  "matchQuality": "exact",
+  "matchNote": "",
+  "portions": [
+   {
+    "labelSk": "1 ks (dĺžka cca 13 cm)",
+    "grams": 130,
+    "usdaPortion": "1 sweetpotato, 5\" long"
+   },
+   {
+    "labelSk": "1 šálka (US cup, 240 ml), kocky",
+    "grams": 133,
+    "usdaPortion": "1 cup, cubes"
+   }
+  ],
+  "offSearch": null,
+  "aliasesSk": [
+   "batát",
+   "sladké zemiaky",
+   "sladký zemiak"
+  ],
+  "note": ""
+ },
+ {
+  "id": "bataty-pecene",
+  "nameSk": "Batáty (sladké zemiaky), pečené v šupke",
+  "nameEn": "Sweet potato, baked in skin",
+  "group": "prilohy-strukoviny",
+  "subcategory": "batáty",
+  "state": "cooked",
+  "source": "usda_sr_legacy",
+  "fdcId": 168483,
+  "usdaDescription": "Sweet potato, cooked, baked in skin, flesh, without salt",
+  "matchQuality": "exact",
+  "matchNote": "Dužina batátu pečeného v šupke, bez soli a tuku.",
+  "portions": [
+   {
+    "labelSk": "1 ks malý",
+    "grams": 60,
+    "usdaPortion": "1 small"
+   },
+   {
+    "labelSk": "1 ks stredný (surový priemer cca 5 cm, dĺžka cca 13 cm)",
+    "grams": 114,
+    "usdaPortion": "1 medium (2\" dia, 5\" long, raw)"
+   },
+   {
+    "labelSk": "1 ks veľký",
+    "grams": 180,
+    "usdaPortion": "1 large"
+   },
+   {
+    "labelSk": "1 šálka (US cup, 240 ml)",
+    "grams": 200,
+    "usdaPortion": "1 cup"
+   }
+  ],
+  "offSearch": null,
+  "aliasesSk": [
+   "pečené batáty",
+   "batát pečený",
+   "sladké zemiaky pečené"
+  ],
+  "note": ""
+ },
+ {
+  "id": "knedla-kysnuta",
+  "nameSk": "Knedľa kysnutá (parená)",
+  "nameEn": "Steamed yeast dumpling (Czech/Slovak knedla)",
+  "group": "prilohy-strukoviny",
+  "subcategory": "knedle, halušky a gnocchi",
+  "state": "as_sold",
+  "source": "needs_off",
+  "fdcId": null,
+  "usdaDescription": null,
+  "matchQuality": null,
+  "matchNote": "Slovenská a česká špecialita, v USDA SR Legacy nie je.",
+  "portions": [],
+  "offSearch": {
+   "terms": [
+    "parená knedľa",
+    "kysnutá knedľa",
+    "knedľa"
+   ],
+   "brands": [
+    "Chodura",
+    "Penam",
+    "Tesco"
+   ]
+  },
+  "aliasesSk": [
+   "parená knedľa",
+   "knedľa",
+   "knedle",
+   "houskový knedlík"
+  ],
+  "note": ""
+ },
+ {
+  "id": "knedla-zemiakova",
+  "nameSk": "Knedľa zemiaková",
+  "nameEn": "Potato dumpling (Czech/Slovak knedla)",
+  "group": "prilohy-strukoviny",
+  "subcategory": "knedle, halušky a gnocchi",
+  "state": "as_sold",
+  "source": "needs_off",
+  "fdcId": null,
+  "usdaDescription": null,
+  "matchQuality": null,
+  "matchNote": "Slovenská a česká špecialita, v USDA SR Legacy nie je.",
+  "portions": [],
+  "offSearch": {
+   "terms": [
+    "zemiaková knedľa",
+    "zemiakové knedle"
+   ],
+   "brands": [
+    "Chodura"
+   ]
+  },
+  "aliasesSk": [
+   "zemiakové knedle",
+   "bramborový knedlík"
+  ],
+  "note": ""
+ },
+ {
+  "id": "halusky-zemiakove",
+  "nameSk": "Halušky zemiakové (hotové, bez bryndze)",
+  "nameEn": "Slovak potato dumplings (halusky), plain",
+  "group": "prilohy-strukoviny",
+  "subcategory": "knedle, halušky a gnocchi",
+  "state": "as_sold",
+  "source": "needs_off",
+  "fdcId": null,
+  "usdaDescription": null,
+  "matchQuality": null,
+  "matchNote": "Slovenská špecialita, v USDA SR Legacy nie je. Pri hľadaní pozor na stav: sušené cestovinové halušky a práškové zmesi majú hodnoty za suchý výrobok, nie za uvarené halušky.",
+  "portions": [],
+  "offSearch": {
+   "terms": [
+    "zemiakové halušky",
+    "halušky",
+    "halušky čerstvé"
+   ],
+   "brands": [
+    "Chodura",
+    "Liana"
+   ]
+  },
+  "aliasesSk": [
+   "halušky",
+   "zemiakové halušky",
+   "domáce halušky"
+  ],
+  "note": ""
+ },
+ {
+  "id": "gnocchi-zemiakove",
+  "nameSk": "Gnocchi zemiakové (balené, pred varením)",
+  "nameEn": "Potato gnocchi, packaged",
+  "group": "prilohy-strukoviny",
+  "subcategory": "knedle, halušky a gnocchi",
+  "state": "as_sold",
+  "source": "needs_off",
+  "fdcId": null,
+  "usdaDescription": null,
+  "matchQuality": null,
+  "matchNote": "USDA SR Legacy nemá záznam pre gnocchi.",
+  "portions": [],
+  "offSearch": {
+   "terms": [
+    "gnocchi",
+    "zemiakové gnocchi",
+    "gnocchi di patate"
+   ],
+   "brands": [
+    "Tesco",
+    "Italiamo",
+    "Giovanni Rana",
+    "De Cecco",
+    "K-Classic"
+   ]
+  },
+  "aliasesSk": [
+   "noky",
+   "ňoky",
+   "gnocchi"
+  ],
+  "note": ""
+ },
+ {
+  "id": "fazula-biela-sucha",
+  "nameSk": "Fazuľa biela, suchá",
+  "nameEn": "White beans, dry",
+  "group": "prilohy-strukoviny",
+  "subcategory": "fazuľa",
+  "state": "dry",
+  "source": "usda_sr_legacy",
+  "fdcId": 175202,
+  "usdaDescription": "Beans, white, mature seeds, raw",
+  "matchQuality": "exact",
+  "matchNote": "",
+  "portions": [
+   {
+    "labelSk": "1 šálka (US cup, 240 ml)",
+    "grams": 202,
+    "usdaPortion": "1 cup"
+   },
+   {
+    "labelSk": "1 lyžica",
+    "grams": 12.6,
+    "usdaPortion": "1 tbsp"
+   }
+  ],
+  "offSearch": null,
+  "aliasesSk": [
+   "biela fazuľa",
+   "fazuľa",
+   "fazuľa suchá"
+  ],
+  "note": ""
+ },
+ {
+  "id": "fazula-biela-varena",
+  "nameSk": "Fazuľa biela, varená",
+  "nameEn": "White beans, boiled",
+  "group": "prilohy-strukoviny",
+  "subcategory": "fazuľa",
+  "state": "cooked",
+  "source": "usda_sr_legacy",
+  "fdcId": 175203,
+  "usdaDescription": "Beans, white, mature seeds, cooked, boiled, without salt",
+  "matchQuality": "exact",
+  "matchNote": "Varená bez soli.",
+  "portions": [
+   {
+    "labelSk": "1 šálka (US cup, 240 ml)",
+    "grams": 179,
+    "usdaPortion": "1 cup"
+   },
+   {
+    "labelSk": "1 lyžica",
+    "grams": 11.2,
+    "usdaPortion": "1 tbsp"
+   }
+  ],
+  "offSearch": null,
+  "aliasesSk": [
+   "biela fazuľa varená",
+   "fazuľa varená"
+  ],
+  "note": ""
+ },
+ {
+  "id": "fazula-biela-konzervovana",
+  "nameSk": "Fazuľa biela, konzervovaná",
+  "nameEn": "White beans, canned",
+  "group": "prilohy-strukoviny",
+  "subcategory": "fazuľa",
+  "state": "as_sold",
+  "source": "usda_sr_legacy",
+  "fdcId": 175204,
+  "usdaDescription": "Beans, white, mature seeds, canned",
+  "matchQuality": "close",
+  "matchNote": "USDA neuvádza, či je obsah scedený; hmotnosť šálky (262 g) zodpovedá obsahu vrátane nálevu. Pre scedenú fazuľu sú bližšie hodnoty varenej fazule.",
+  "portions": [
+   {
+    "labelSk": "1 šálka (US cup, 240 ml)",
+    "grams": 262,
+    "usdaPortion": "1 cup"
+   }
+  ],
+  "offSearch": null,
+  "aliasesSk": [
+   "biela fazuľa v konzerve",
+   "fazuľa sterilizovaná",
+   "fazuľa v slanom náleve"
+  ],
+  "note": ""
+ },
+ {
+  "id": "fazula-cervena-sucha",
+  "nameSk": "Fazuľa červená (kidney), suchá",
+  "nameEn": "Red kidney beans, dry",
+  "group": "prilohy-strukoviny",
+  "subcategory": "fazuľa",
+  "state": "dry",
+  "source": "usda_sr_legacy",
+  "fdcId": 173744,
+  "usdaDescription": "Beans, kidney, red, mature seeds, raw",
+  "matchQuality": "exact",
+  "matchNote": "",
+  "portions": [
+   {
+    "labelSk": "1 šálka (US cup, 240 ml)",
+    "grams": 184,
+    "usdaPortion": "1 cup"
+   },
+   {
+    "labelSk": "1 lyžica",
+    "grams": 12.2,
+    "usdaPortion": "1 tbsp"
+   }
+  ],
+  "offSearch": null,
+  "aliasesSk": [
+   "červená fazuľa",
+   "kidney fazuľa",
+   "fazuľa kidney"
+  ],
+  "note": ""
+ },
+ {
+  "id": "fazula-cervena-varena",
+  "nameSk": "Fazuľa červená (kidney), varená",
+  "nameEn": "Red kidney beans, boiled",
+  "group": "prilohy-strukoviny",
+  "subcategory": "fazuľa",
+  "state": "cooked",
+  "source": "usda_sr_legacy",
+  "fdcId": 175194,
+  "usdaDescription": "Beans, kidney, red, mature seeds, cooked, boiled, without salt",
+  "matchQuality": "exact",
+  "matchNote": "Varená bez soli.",
+  "portions": [
+   {
+    "labelSk": "1 šálka (US cup, 240 ml)",
+    "grams": 177,
+    "usdaPortion": "1 cup"
+   },
+   {
+    "labelSk": "1 lyžica",
+    "grams": 11,
+    "usdaPortion": "1 tbsp"
+   }
+  ],
+  "offSearch": null,
+  "aliasesSk": [
+   "červená fazuľa varená",
+   "kidney fazuľa varená"
+  ],
+  "note": ""
+ },
+ {
+  "id": "fazula-cervena-konzervovana",
+  "nameSk": "Fazuľa červená (kidney), konzervovaná, scedená",
+  "nameEn": "Red kidney beans, canned, drained and rinsed",
+  "group": "prilohy-strukoviny",
+  "subcategory": "fazuľa",
+  "state": "as_sold",
+  "source": "usda_sr_legacy",
+  "fdcId": 175243,
+  "usdaDescription": "Beans, kidney, red, mature seeds, canned, drained solids, rinsed in tap water",
+  "matchQuality": "exact",
+  "matchNote": "Scedená a prepláchnutá vodou. USDA neuvádza cukry.",
+  "portions": [
+   {
+    "labelSk": "1 šálka (US cup, 240 ml), scedená",
+    "grams": 158,
+    "usdaPortion": "1 cup cup rinsed solids"
+   }
+  ],
+  "offSearch": null,
+  "aliasesSk": [
+   "červená fazuľa v konzerve",
+   "kidney fazuľa konzerva",
+   "fazuľa červená sterilizovaná"
+  ],
+  "note": ""
+ },
+ {
+  "id": "fazula-cierna-sucha",
+  "nameSk": "Fazuľa čierna, suchá",
+  "nameEn": "Black beans, dry",
+  "group": "prilohy-strukoviny",
+  "subcategory": "fazuľa",
+  "state": "dry",
+  "source": "usda_sr_legacy",
+  "fdcId": 173734,
+  "usdaDescription": "Beans, black, mature seeds, raw",
+  "matchQuality": "exact",
+  "matchNote": "",
+  "portions": [
+   {
+    "labelSk": "1 šálka (US cup, 240 ml)",
+    "grams": 194,
+    "usdaPortion": "1 cup"
+   },
+   {
+    "labelSk": "1 lyžica",
+    "grams": 12.1,
+    "usdaPortion": "1 tbsp"
+   }
+  ],
+  "offSearch": null,
+  "aliasesSk": [
+   "čierna fazuľa",
+   "black beans"
+  ],
+  "note": ""
+ },
+ {
+  "id": "fazula-cierna-varena",
+  "nameSk": "Fazuľa čierna, varená",
+  "nameEn": "Black beans, boiled",
+  "group": "prilohy-strukoviny",
+  "subcategory": "fazuľa",
+  "state": "cooked",
+  "source": "usda_sr_legacy",
+  "fdcId": 173735,
+  "usdaDescription": "Beans, black, mature seeds, cooked, boiled, without salt",
+  "matchQuality": "exact",
+  "matchNote": "Varená bez soli.",
+  "portions": [
+   {
+    "labelSk": "1 šálka (US cup, 240 ml)",
+    "grams": 172,
+    "usdaPortion": "1 cup"
+   }
+  ],
+  "offSearch": null,
+  "aliasesSk": [
+   "čierna fazuľa varená"
+  ],
+  "note": ""
+ },
+ {
+  "id": "fazula-cierna-konzervovana",
+  "nameSk": "Fazuľa čierna, konzervovaná (s nálevom)",
+  "nameEn": "Black beans, canned",
+  "group": "prilohy-strukoviny",
+  "subcategory": "fazuľa",
+  "state": "as_sold",
+  "source": "usda_sr_legacy",
+  "fdcId": 175188,
+  "usdaDescription": "Beans, black turtle, mature seeds, canned",
+  "matchQuality": "close",
+  "matchNote": "Záznam USDA (black turtle) je podľa hmotnosti šálky (240 g) a nízkej energie vrátane nálevu. Pre scedenú fazuľu použi radšej záznam varenej čiernej fazule.",
+  "portions": [
+   {
+    "labelSk": "1 šálka (US cup, 240 ml)",
+    "grams": 240,
+    "usdaPortion": "1 cup"
+   }
+  ],
+  "offSearch": null,
+  "aliasesSk": [
+   "čierna fazuľa v konzerve",
+   "čierna fazuľa sterilizovaná"
+  ],
+  "note": ""
+ },
+ {
+  "id": "fazula-strakata-sucha",
+  "nameSk": "Fazuľa strakatá (farebná), suchá",
+  "nameEn": "Pinto beans, dry",
+  "group": "prilohy-strukoviny",
+  "subcategory": "fazuľa",
+  "state": "dry",
+  "source": "usda_sr_legacy",
+  "fdcId": 175199,
+  "usdaDescription": "Beans, pinto, mature seeds, raw (Includes foods for USDA's Food Distribution Program)",
+  "matchQuality": "close",
+  "matchNote": "Záznam USDA je pre odrodu pinto; slovenská strakatá (farebná) fazuľa zahŕňa aj iné odrody (napr. borlotti) s podobným zložením.",
+  "portions": [
+   {
+    "labelSk": "1 šálka (US cup, 240 ml)",
+    "grams": 193,
+    "usdaPortion": "1 cup"
+   },
+   {
+    "labelSk": "1 lyžica",
+    "grams": 12,
+    "usdaPortion": "1 tbsp"
+   }
+  ],
+  "offSearch": null,
+  "aliasesSk": [
+   "strakatá fazuľa",
+   "fazuľa farebná",
+   "fazuľa pinto",
+   "fazuľa borlotti"
+  ],
+  "note": ""
+ },
+ {
+  "id": "fazula-strakata-varena",
+  "nameSk": "Fazuľa strakatá (farebná), varená",
+  "nameEn": "Pinto beans, boiled",
+  "group": "prilohy-strukoviny",
+  "subcategory": "fazuľa",
+  "state": "cooked",
+  "source": "usda_sr_legacy",
+  "fdcId": 175200,
+  "usdaDescription": "Beans, pinto, mature seeds, cooked, boiled, without salt",
+  "matchQuality": "close",
+  "matchNote": "Záznam USDA je pre odrodu pinto, varenú bez soli; slovenská strakatá fazuľa zahŕňa aj iné odrody s podobným zložením.",
+  "portions": [
+   {
+    "labelSk": "1 šálka (US cup, 240 ml)",
+    "grams": 171,
+    "usdaPortion": "1 cup"
+   },
+   {
+    "labelSk": "1 lyžica",
+    "grams": 10.6,
+    "usdaPortion": "1 tbsp"
+   }
+  ],
+  "offSearch": null,
+  "aliasesSk": [
+   "strakatá fazuľa varená",
+   "fazuľa farebná varená",
+   "fazuľa pinto varená"
+  ],
+  "note": ""
+ },
+ {
+  "id": "fazula-v-paradajkovej-omacke",
+  "nameSk": "Fazuľa v paradajkovej omáčke, konzervovaná",
+  "nameEn": "Beans in tomato sauce, canned",
+  "group": "prilohy-strukoviny",
+  "subcategory": "fazuľa",
+  "state": "as_sold",
+  "source": "needs_off",
+  "fdcId": null,
+  "usdaDescription": null,
+  "matchQuality": null,
+  "matchNote": "Americké baked beans v USDA sú sladšie a majú viac sacharidov než európske konzervy fazule v paradajkovej omáčke.",
+  "portions": [],
+  "offSearch": {
+   "terms": [
+    "fazuľa v paradajkovej omáčke",
+    "biela fazuľa v paradajkovej omáčke",
+    "baked beans"
+   ],
+   "brands": [
+    "Heinz",
+    "Bonduelle",
+    "Giana",
+    "Freshona",
+    "Tesco"
+   ]
+  },
+  "aliasesSk": [
+   "baked beans",
+   "fazuľa v tomatovej omáčke",
+   "pečená fazuľa"
+  ],
+  "note": ""
+ },
+ {
+  "id": "sosovica-hneda-sucha",
+  "nameSk": "Šošovica hnedá, suchá",
+  "nameEn": "Lentils (brown), dry",
+  "group": "prilohy-strukoviny",
+  "subcategory": "šošovica",
+  "state": "dry",
+  "source": "usda_sr_legacy",
+  "fdcId": 172420,
+  "usdaDescription": "Lentils, raw",
+  "matchQuality": "exact",
+  "matchNote": "Všeobecný záznam USDA pre šošovicu (hnedá a zelená).",
+  "portions": [
+   {
+    "labelSk": "1 šálka (US cup, 240 ml)",
+    "grams": 192,
+    "usdaPortion": "1 cup"
+   },
+   {
+    "labelSk": "1 lyžica",
+    "grams": 12,
+    "usdaPortion": "1 tablespoon"
+   }
+  ],
+  "offSearch": null,
+  "aliasesSk": [
+   "šošovica",
+   "hnedá šošovica",
+   "zelená šošovica",
+   "šošovica veľkozrnná"
+  ],
+  "note": ""
+ },
+ {
+  "id": "sosovica-hneda-varena",
+  "nameSk": "Šošovica hnedá, varená",
+  "nameEn": "Lentils (brown), boiled",
+  "group": "prilohy-strukoviny",
+  "subcategory": "šošovica",
+  "state": "cooked",
+  "source": "usda_sr_legacy",
+  "fdcId": 172421,
+  "usdaDescription": "Lentils, mature seeds, cooked, boiled, without salt",
+  "matchQuality": "exact",
+  "matchNote": "Všeobecný záznam USDA pre varenú šošovicu, bez soli.",
+  "portions": [
+   {
+    "labelSk": "1 šálka (US cup, 240 ml)",
+    "grams": 198,
+    "usdaPortion": "1 cup"
+   },
+   {
+    "labelSk": "1 lyžica",
+    "grams": 12.3,
+    "usdaPortion": "1 tbsp"
+   }
+  ],
+  "offSearch": null,
+  "aliasesSk": [
+   "šošovica varená",
+   "hnedá šošovica varená",
+   "zelená šošovica varená"
+  ],
+  "note": ""
+ },
+ {
+  "id": "sosovica-cervena-sucha",
+  "nameSk": "Šošovica červená, suchá",
+  "nameEn": "Red lentils, dry",
+  "group": "prilohy-strukoviny",
+  "subcategory": "šošovica",
+  "state": "dry",
+  "source": "usda_sr_legacy",
+  "fdcId": 174284,
+  "usdaDescription": "Lentils, pink or red, raw",
+  "matchQuality": "exact",
+  "matchNote": "USDA neuvádza cukry.",
+  "portions": [
+   {
+    "labelSk": "1 šálka (US cup, 240 ml)",
+    "grams": 192,
+    "usdaPortion": "1 cup"
+   }
+  ],
+  "offSearch": null,
+  "aliasesSk": [
+   "červená šošovica",
+   "šošovica červená lúpaná",
+   "šošovica lúpaná"
+  ],
+  "note": ""
+ },
+ {
+  "id": "sosovica-cervena-varena",
+  "nameSk": "Šošovica červená, varená",
+  "nameEn": "Red lentils, boiled",
+  "group": "prilohy-strukoviny",
+  "subcategory": "šošovica",
+  "state": "cooked",
+  "source": "usda_sr_legacy",
+  "fdcId": 172421,
+  "usdaDescription": "Lentils, mature seeds, cooked, boiled, without salt",
+  "matchQuality": "close",
+  "matchNote": "USDA nemá samostatný záznam pre varenú červenú šošovicu; použitý všeobecný záznam varenej šošovice (rovnaký ako pri hnedej). Červená lúpaná šošovica sa rozvára a môže mať iný obsah vody a vlákniny; presnejšie je vážiť ju suchú.",
+  "portions": [],
+  "offSearch": null,
+  "aliasesSk": [
+   "červená šošovica varená",
+   "šošovica lúpaná varená"
+  ],
+  "note": ""
+ },
+ {
+  "id": "cicer-suchy",
+  "nameSk": "Cícer, suchý",
+  "nameEn": "Chickpeas, dry",
+  "group": "prilohy-strukoviny",
+  "subcategory": "cícer",
+  "state": "dry",
+  "source": "usda_sr_legacy",
+  "fdcId": 173756,
+  "usdaDescription": "Chickpeas (garbanzo beans, bengal gram), mature seeds, raw",
+  "matchQuality": "exact",
+  "matchNote": "",
+  "portions": [
+   {
+    "labelSk": "1 šálka (US cup, 240 ml)",
+    "grams": 200,
+    "usdaPortion": "1 cup"
+   },
+   {
+    "labelSk": "1 lyžica",
+    "grams": 12.5,
+    "usdaPortion": "1 tbsp"
+   }
+  ],
+  "offSearch": null,
+  "aliasesSk": [
+   "cícer",
+   "cícer baraní",
+   "cizrna",
+   "garbanzo"
+  ],
+  "note": ""
+ },
+ {
+  "id": "cicer-vareny",
+  "nameSk": "Cícer, varený",
+  "nameEn": "Chickpeas, boiled",
+  "group": "prilohy-strukoviny",
+  "subcategory": "cícer",
+  "state": "cooked",
+  "source": "usda_sr_legacy",
+  "fdcId": 173757,
+  "usdaDescription": "Chickpeas (garbanzo beans, bengal gram), mature seeds, cooked, boiled, without salt",
+  "matchQuality": "exact",
+  "matchNote": "Varený bez soli.",
+  "portions": [
+   {
+    "labelSk": "1 šálka (US cup, 240 ml)",
+    "grams": 164,
+    "usdaPortion": "1 cup"
+   }
+  ],
+  "offSearch": null,
+  "aliasesSk": [
+   "cícer varený",
+   "cizrna varená"
+  ],
+  "note": ""
+ },
+ {
+  "id": "cicer-konzervovany",
+  "nameSk": "Cícer, konzervovaný, scedený",
+  "nameEn": "Chickpeas, canned, drained and rinsed",
+  "group": "prilohy-strukoviny",
+  "subcategory": "cícer",
+  "state": "as_sold",
+  "source": "usda_sr_legacy",
+  "fdcId": 173801,
+  "usdaDescription": "Chickpeas (garbanzo beans, bengal gram), mature seeds, canned, drained, rinsed in tap water",
+  "matchQuality": "exact",
+  "matchNote": "Scedený a prepláchnutý vodou.",
+  "portions": [
+   {
+    "labelSk": "1 šálka (US cup, 240 ml), scedený",
+    "grams": 152,
+    "usdaPortion": "1 cup drained, rinsed"
+   }
+  ],
+  "offSearch": null,
+  "aliasesSk": [
+   "cícer v konzerve",
+   "cícer sterilizovaný",
+   "cícer v náleve"
+  ],
+  "note": ""
+ },
+ {
+  "id": "hummus",
+  "nameSk": "Hummus (kupovaný)",
+  "nameEn": "Hummus, commercial",
+  "group": "prilohy-strukoviny",
+  "subcategory": "cícer",
+  "state": "as_sold",
+  "source": "usda_sr_legacy",
+  "fdcId": 174289,
+  "usdaDescription": "Hummus, commercial",
+  "matchQuality": "close",
+  "matchNote": "Americký komerčný hummus; výrobky na slovenskom trhu sa líšia podielom oleja a tahini, porovnaj s etiketou.",
+  "portions": [
+   {
+    "labelSk": "1 lyžica",
+    "grams": 15,
+    "usdaPortion": "1 tbsp"
+   }
+  ],
+  "offSearch": null,
+  "aliasesSk": [
+   "humus",
+   "cícerová nátierka",
+   "hummus natural"
+  ],
+  "note": ""
+ },
+ {
+  "id": "hrach-lupany-suchy",
+  "nameSk": "Hrach lúpaný (polený), suchý",
+  "nameEn": "Split peas, dry",
+  "group": "prilohy-strukoviny",
+  "subcategory": "hrach",
+  "state": "dry",
+  "source": "usda_sr_legacy",
+  "fdcId": 172428,
+  "usdaDescription": "Peas, green, split, mature seeds, raw",
+  "matchQuality": "exact",
+  "matchNote": "Záznam USDA je pre zelený lúpaný hrach; žltý lúpaný hrach je tá istá plodina inej farby.",
+  "portions": [
+   {
+    "labelSk": "1 šálka (US cup, 240 ml)",
+    "grams": 196,
+    "usdaPortion": "1 cup"
+   }
+  ],
+  "offSearch": null,
+  "aliasesSk": [
+   "hrach",
+   "hrach suchý",
+   "žltý hrach",
+   "hrach polený",
+   "hrach žltý lúpaný",
+   "hrach zelený lúpaný"
+  ],
+  "note": ""
+ },
+ {
+  "id": "hrach-lupany-vareny",
+  "nameSk": "Hrach lúpaný (polený), varený",
+  "nameEn": "Split peas, boiled",
+  "group": "prilohy-strukoviny",
+  "subcategory": "hrach",
+  "state": "cooked",
+  "source": "usda_sr_legacy",
+  "fdcId": 172429,
+  "usdaDescription": "Peas, split, mature seeds, cooked, boiled, without salt",
+  "matchQuality": "exact",
+  "matchNote": "Varený bez soli.",
+  "portions": [
+   {
+    "labelSk": "1 šálka (US cup, 240 ml)",
+    "grams": 196,
+    "usdaPortion": "1 cup"
+   },
+   {
+    "labelSk": "1 lyžica",
+    "grams": 12.2,
+    "usdaPortion": "1 tbsp"
+   }
+  ],
+  "offSearch": null,
+  "aliasesSk": [
+   "hrach varený",
+   "žltý hrach varený",
+   "hrachová kaša"
+  ],
+  "note": ""
+ },
+ {
+  "id": "sojove-boby-suche",
+  "nameSk": "Sójové bôby, suché",
+  "nameEn": "Soybeans, dry",
+  "group": "prilohy-strukoviny",
+  "subcategory": "sója a sójové výrobky",
+  "state": "dry",
+  "source": "usda_sr_legacy",
+  "fdcId": 174270,
+  "usdaDescription": "Soybeans, mature seeds, raw",
+  "matchQuality": "exact",
+  "matchNote": "",
+  "portions": [
+   {
+    "labelSk": "1 šálka (US cup, 240 ml)",
+    "grams": 186,
+    "usdaPortion": "1 cup"
+   }
+  ],
+  "offSearch": null,
+  "aliasesSk": [
+   "sója",
+   "sójové boby",
+   "sója suchá"
+  ],
+  "note": ""
+ },
+ {
+  "id": "sojove-boby-varene",
+  "nameSk": "Sójové bôby, varené",
+  "nameEn": "Soybeans, boiled",
+  "group": "prilohy-strukoviny",
+  "subcategory": "sója a sójové výrobky",
+  "state": "cooked",
+  "source": "usda_sr_legacy",
+  "fdcId": 174271,
+  "usdaDescription": "Soybeans, mature cooked, boiled, without salt",
+  "matchQuality": "exact",
+  "matchNote": "Varené bez soli.",
+  "portions": [
+   {
+    "labelSk": "1 šálka (US cup, 240 ml)",
+    "grams": 172,
+    "usdaPortion": "1 cup"
+   },
+   {
+    "labelSk": "1 lyžica",
+    "grams": 10.7,
+    "usdaPortion": "1 tbsp"
+   }
+  ],
+  "offSearch": null,
+  "aliasesSk": [
+   "sója varená",
+   "sójové boby varené"
+  ],
+  "note": ""
+ },
+ {
+  "id": "edamame-varene",
+  "nameSk": "Edamame (zelené sójové bôby), lúpané, varené",
+  "nameEn": "Edamame, shelled, cooked",
+  "group": "prilohy-strukoviny",
+  "subcategory": "sója a sójové výrobky",
+  "state": "cooked",
+  "source": "usda_sr_legacy",
+  "fdcId": 168411,
+  "usdaDescription": "Edamame, frozen, prepared",
+  "matchQuality": "exact",
+  "matchNote": "Mrazené edamame po príprave; hmotnosť bez strukov.",
+  "portions": [
+   {
+    "labelSk": "1 šálka (US cup, 240 ml)",
+    "grams": 155,
+    "usdaPortion": "1 cup"
+   }
+  ],
+  "offSearch": null,
+  "aliasesSk": [
+   "edamame",
+   "zelená sója",
+   "sójové struky",
+   "mukimame"
+  ],
+  "note": ""
+ },
+ {
+  "id": "tofu-natural",
+  "nameSk": "Tofu natural (tuhé)",
+  "nameEn": "Tofu, firm, plain",
+  "group": "prilohy-strukoviny",
+  "subcategory": "sója a sójové výrobky",
+  "state": "as_sold",
+  "source": "usda_sr_legacy",
+  "fdcId": 172475,
+  "usdaDescription": "Tofu, raw, firm, prepared with calcium sulfate",
+  "matchQuality": "close",
+  "matchNote": "Americké tuhé tofu zrážané síranom vápenatým; tofu na slovenskom trhu môže mať mierne iný obsah bielkovín a tuku, porovnaj s etiketou. USDA neuvádza cukry.",
+  "portions": [
+   {
+    "labelSk": "0,5 šálky (US cup, 240 ml)",
+    "grams": 126,
+    "usdaPortion": "0.5 cup"
+   }
+  ],
+  "offSearch": null,
+  "aliasesSk": [
+   "tofu",
+   "tofu biele",
+   "tofu natur",
+   "tofu neochutené"
+  ],
+  "note": ""
+ },
+ {
+  "id": "tofu-udene",
+  "nameSk": "Tofu údené",
+  "nameEn": "Smoked tofu",
+  "group": "prilohy-strukoviny",
+  "subcategory": "sója a sójové výrobky",
+  "state": "as_sold",
+  "source": "needs_off",
+  "fdcId": null,
+  "usdaDescription": null,
+  "matchQuality": null,
+  "matchNote": "USDA SR Legacy nemá záznam pre údené tofu.",
+  "portions": [],
+  "offSearch": {
+   "terms": [
+    "tofu údené",
+    "údené tofu"
+   ],
+   "brands": [
+    "Lunter",
+    "Alfa Bio",
+    "Sojaprodukt",
+    "Vemondo",
+    "K-take it veggie",
+    "dmBio"
+   ]
+  },
+  "aliasesSk": [
+   "údené tofu",
+   "tofu"
+  ],
+  "note": ""
+ },
+ {
+  "id": "tempeh",
+  "nameSk": "Tempeh",
+  "nameEn": "Tempeh",
+  "group": "prilohy-strukoviny",
+  "subcategory": "sója a sójové výrobky",
+  "state": "as_sold",
+  "source": "usda_sr_legacy",
+  "fdcId": 174272,
+  "usdaDescription": "Tempeh",
+  "matchQuality": "exact",
+  "matchNote": "USDA neuvádza vlákninu ani cukry.",
+  "portions": [
+   {
+    "labelSk": "1 šálka (US cup, 240 ml)",
+    "grams": 166,
+    "usdaPortion": "1 cup"
+   }
+  ],
+  "offSearch": null,
+  "aliasesSk": [
+   "tempeh natural",
+   "tempe"
+  ],
+  "note": ""
+ },
+ {
+  "id": "sojovy-granulat-suchy",
+  "nameSk": "Sójový granulát alebo kocky (sójové mäso), suché",
+  "nameEn": "Textured soy protein (granules, chunks), dry",
+  "group": "prilohy-strukoviny",
+  "subcategory": "sója a sójové výrobky",
+  "state": "dry",
+  "source": "usda_sr_legacy",
+  "fdcId": 174275,
+  "usdaDescription": "Soy flour, defatted",
+  "matchQuality": "close",
+  "matchNote": "USDA nemá záznam pre sójový texturát; použitá odtučnená sójová múka, z ktorej sa texturát (granulát, kocky, plátky) vyrába extrúziou. Porovnaj s etiketou výrobku.",
+  "portions": [],
+  "offSearch": null,
+  "aliasesSk": [
+   "sójové mäso",
+   "sójový granulát",
+   "sójové kocky",
+   "sójové plátky",
+   "sójový texturát"
+  ],
+  "note": ""
+ }
+]

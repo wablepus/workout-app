@@ -1,0 +1,546 @@
+{
+ "meta": {
+  "version": "2026-12-10",
+  "note": "Konštanty pravidiel aplikácie. Zdroj každej hodnoty: docs/02-pravidla-trening-a-vyziva.md a docs/research (R03-R09). 'evidence': S silná, M stredná, W slabá, P prax. Návrh na overenie človekom."
+ },
+ "repProfiles": {
+  "compound_main": {
+   "sets": 3,
+   "setsRange": [
+    2,
+    4
+   ],
+   "hypertrophyReps": [
+    6,
+    12
+   ],
+   "strengthReps": [
+    3,
+    6
+   ],
+   "restHypertrophySec": 120,
+   "restStrengthSec": 180,
+   "rir": [
+    1,
+    3
+   ],
+   "evidence": "M/P",
+   "source": "R03"
+  },
+  "compound_accessory": {
+   "sets": 3,
+   "setsRange": [
+    2,
+    4
+   ],
+   "hypertrophyReps": [
+    8,
+    15
+   ],
+   "strengthReps": [
+    6,
+    8
+   ],
+   "restHypertrophySec": 90,
+   "restStrengthSec": 120,
+   "rir": [
+    1,
+    2
+   ],
+   "evidence": "P",
+   "source": "R03"
+  },
+  "isolation": {
+   "sets": 3,
+   "setsRange": [
+    2,
+    4
+   ],
+   "hypertrophyReps": [
+    10,
+    20
+   ],
+   "strengthReps": null,
+   "restHypertrophySec": 90,
+   "rir": [
+    0,
+    2
+   ],
+   "evidence": "M/P",
+   "source": "R03"
+  },
+  "bodyweight_reps": {
+   "sets": 3,
+   "setsRange": [
+    2,
+    4
+   ],
+   "hypertrophyReps": [
+    8,
+    30
+   ],
+   "strengthReps": [
+    3,
+    8
+   ],
+   "restHypertrophySec": 90,
+   "rir": [
+    0,
+    2
+   ],
+   "evidence": "M/P",
+   "source": "R03, R05"
+  },
+  "isometric_hold": {
+   "sets": 3,
+   "setsRange": [
+    2,
+    4
+   ],
+   "holdSec": [
+    20,
+    60
+   ],
+   "restSec": 60,
+   "evidence": "W/P",
+   "source": "R03"
+  },
+  "mobility": {
+   "repetitions": [
+    2,
+    4
+   ],
+   "holdSec": [
+    10,
+    30
+   ],
+   "totalSecPerExercise": 60,
+   "minDaysPerWeek": 2,
+   "evidence": "M",
+   "source": "R03, R09"
+  }
+ },
+ "lightLoad": {
+  "repsAbove": 15,
+  "rirAbove": [
+   0,
+   1
+  ],
+  "rirAtOrBelow": [
+   1,
+   3
+  ],
+  "repCeiling": 30,
+  "evidence": "M/W",
+  "source": "R05"
+ },
+ "volume": {
+  "directSet": 1,
+  "indirectSet": 0.5,
+  "hardSetMaxRir": 3,
+  "weeklyTarget": [
+   10,
+   20
+  ],
+  "weeklyStart": [
+   10,
+   12
+  ],
+  "weeklyMinimum": 4,
+  "weeklyCap": 20,
+  "perSessionSoftCap": 11,
+  "minSetsPerExercise": 2,
+  "evidence": "M/W",
+  "source": "R03, R04"
+ },
+ "recovery": {
+  "minHoursSameMuscle": 48,
+  "below48h": "otherMusclesOrRirPlus1NoFailure",
+  "returnAfterDaysOff": 21,
+  "returnRirBonus": 2,
+  "evidence": "M/W/P",
+  "source": "R04"
+ },
+ "time": {
+  "workSecDefault": 40,
+  "transitionSec": 60,
+  "generalWarmupSec": 300,
+  "calibrateAfterSessions": 3,
+  "evidence": "P",
+  "source": "R06"
+ },
+ "warmupSpecific": {
+  "sets": [
+   {
+    "reps": 6,
+    "pctWorkLoad": [
+     40,
+     50
+    ]
+   },
+   {
+    "reps": [
+     3,
+     6
+    ],
+    "pctWorkLoad": 80
+   }
+  ],
+  "homeLightLoadSets": [
+   0,
+   1
+  ],
+  "evidence": "M",
+  "source": "R04"
+ },
+ "progression": {
+  "model": "double",
+  "increaseWhen": "allWorkSetsAtTopOfRangeAtTargetRir",
+  "stepPctMax": 10,
+  "bigJumpRule": "extendRepsTo30ThenAddSetThenJumpWhenInverseEpleyAllows",
+  "maxSets": 4,
+  "dropAfterLowSessions": 2,
+  "plateauSessions": 3,
+  "evidence": "ACSM 2009 / P",
+  "source": "R06"
+ },
+ "e1rm": {
+  "formula": "epley",
+  "validReps": [
+   1,
+   10
+  ],
+  "maxRir": 1,
+  "excludeBodyweight": true,
+  "source": "R06"
+ },
+ "deload": {
+  "optional": true,
+  "suggestAfterWeeks": [
+   4,
+   8
+  ],
+  "durationDays": 7,
+  "setsReductionPct": [
+   30,
+   50
+  ],
+  "rirBonus": 2,
+  "keepLoad": true,
+  "evidence": "W",
+  "source": "R06"
+ },
+ "methodsNoExtraLoad": [
+  "harder_variant",
+  "more_reps_to_30",
+  "longer_rom",
+  "drop_set",
+  "superset",
+  "eccentric_emphasis",
+  "rest_pause",
+  "slow_tempo",
+  "pauses",
+  "loaded_backpack"
+ ],
+ "supersets": {
+  "antagonistPairs": [
+   [
+    "horizontal_push",
+    "horizontal_pull"
+   ],
+   [
+    "vertical_push",
+    "vertical_pull"
+   ],
+   [
+    "elbow_flexion",
+    "elbow_extension"
+   ],
+   [
+    "knee_extension",
+    "knee_flexion"
+   ],
+   [
+    "chest_fly",
+    "rear_delt_fly"
+   ]
+  ],
+  "allowUpperLower": true,
+  "forbidSamePrimaryMuscle": true,
+  "forbidTwoHeavyFreeCompounds": true,
+  "evidence": "M",
+  "source": "R06"
+ },
+ "timeCutOrder": [
+  "dropGeneralWarmup",
+  "warmupOnlyFirstPerMuscleGroup",
+  "supersetAccessories",
+  "twoSetsForPriority2and3",
+  "dropPriority3",
+  "twoSetsForAll",
+  "dropPriority2",
+  "restMax90",
+  "supersetMain"
+ ],
+ "rotations": {
+  "2": [
+   "FB-A",
+   "FB-B"
+  ],
+  "3": [
+   "FB-A",
+   "FB-B"
+  ],
+  "4": [
+   "FB-A",
+   "FB-B"
+  ],
+  "options": {
+   "3": [
+    [
+     "FB-A",
+     "FB-B",
+     "FB-C"
+    ]
+   ],
+   "4": [
+    [
+     "UP-A",
+     "LO-A",
+     "UP-B",
+     "LO-B"
+    ]
+   ]
+  },
+  "carryOverHomeImpossiblePatterns": true,
+  "source": "R04"
+ },
+ "wrist": {
+  "forbidPalmsOnFloor": true,
+  "allowHandles": true,
+  "allowForearms": true,
+  "suggestDumbbellsAsHandles": false,
+  "source": "R08"
+ },
+ "corrective": {
+  "frequencyPerWeek": [
+   2,
+   3
+  ],
+  "blocks": {
+   "core": [
+    {
+     "exercise": "supine-pelvic-tilt",
+     "sets": 1,
+     "reps": 10,
+     "holdSec": 6,
+     "restSec": 15
+    },
+    {
+     "exercise": "gluteus-mostik",
+     "sets": 1,
+     "reps": 5,
+     "holdSec": 15,
+     "restSec": 15
+    },
+    {
+     "exercise": "dead-bug",
+     "sets": 1,
+     "reps": 15,
+     "restSec": 15
+    },
+    {
+     "exercise": "plank",
+     "sets": 3,
+     "holdSec": 30,
+     "restSec": 30
+    }
+   ],
+   "anteriorExtra": [
+    {
+     "exercise": "kneeling-hip-flexor",
+     "sets": 4,
+     "holdSec": 30,
+     "restSec": 5,
+     "note": "po 2 x 30 s na každú stranu"
+    }
+   ],
+   "posterior": [
+    {
+     "exercise": "supine-pelvic-tilt",
+     "sets": 1,
+     "reps": 12,
+     "holdSec": 3,
+     "restSec": 15
+    },
+    {
+     "exercise": "lower-back-curl",
+     "sets": 1,
+     "reps": 9,
+     "holdSec": 7,
+     "restSec": 15
+    },
+    {
+     "exercise": "gluteus-mostik",
+     "sets": 1,
+     "reps": 5,
+     "holdSec": 15,
+     "restSec": 15
+    },
+    {
+     "exercise": "leg-up-hamstring-stretch",
+     "sets": 4,
+     "holdSec": 30,
+     "restSec": 5,
+     "note": "po 2 x 30 s na každú stranu"
+    },
+    {
+     "exercise": "plank",
+     "sets": 2,
+     "holdSec": 30,
+     "restSec": 30
+    }
+   ],
+   "note": "Dávkovanie: prax podľa R09 (strečing spolu 60 s na cvik, posilňovanie 2-3x týždenne). Typ náklonu neznámy = jadro (core)."
+  },
+  "note": "Id cvikov v blokoch treba pri implementácii namapovať na id v data/exercises.json (pole corrective). Dávkovanie: prax podľa R09.",
+  "source": "R09"
+ },
+ "nutrition": {
+  "bmr": "mifflin_st_jeor",
+  "bmrMaleConst": 5,
+  "bmrFemaleConst": -161,
+  "pal": {
+   "sedentary": 1.4,
+   "default": 1.55,
+   "active": 1.75,
+   "veryActive": 2
+  },
+  "surplusPct": 10,
+  "surplusRangePct": [
+   5,
+   20
+  ],
+  "roundKcal": 50,
+  "gainRatePctPerWeek": {
+   "default": 0.3,
+   "range": [
+    0.25,
+    0.5
+   ]
+  },
+  "proteinGPerKg": {
+   "min": 1.6,
+   "default": 2,
+   "max": 2.2
+  },
+  "fatPctEnergy": {
+   "default": 25,
+   "range": [
+    20,
+    35
+   ]
+  },
+  "fatGPerKg": [
+   0.5,
+   1.5
+  ],
+  "carbsMinGPerKg": 3,
+  "fiberG": 25,
+  "proteinPerMealGPerKg": 0.4,
+  "adjust": {
+   "averageDays": 7,
+   "firstAfterWeeks": 2,
+   "everyWeeks": 2,
+   "kcalPerKg": 7700,
+   "stepKcal": [
+    100,
+    250
+   ],
+   "requireConfirmation": true
+  },
+  "kcalPerG": {
+   "protein": 4,
+   "carbs": 4,
+   "fat": 9
+  },
+  "source": "R07"
+ },
+ "defaultProfile": {
+  "sex": "male",
+  "ageYears": 26,
+  "heightCm": 198,
+  "weightKg": 95,
+  "activityLevel": "default",
+  "plannedSessionsPerWeek": 3,
+  "pelvicTiltType": "unknown",
+  "correctiveBlock": "core",
+  "limitations": [
+   "wrist_extension_load",
+   "pelvic_tilt"
+  ],
+  "homeEquipment": [
+   {
+    "token": "dumbbells",
+    "kind": "plate_loaded",
+    "count": 2,
+    "barKg": 3,
+    "barKgNote": "predpoklad používateľa (neodvážené), opraviť po odvážení",
+    "platesKg": [
+     {
+      "kg": 1.25,
+      "count": 4
+     },
+     {
+      "kg": 2.5,
+      "count": 4
+     }
+    ],
+    "maxPlatesPerSide": 4,
+    "maxPlatesPerSideNote": "predpoklad používateľa (neoverené)"
+   },
+   {
+    "token": "pushup_handles",
+    "fixed": true,
+    "deficitCm": 8,
+    "deficitNote": "hĺbka pod úroveň dlaní, predpoklad používateľa"
+   },
+   {
+    "token": "mat"
+   }
+  ],
+  "showExerciseImages": true,
+  "note": "Údaje od používateľa z 2026-12-10; hmotnosť tyče, počet kotúčov na stranu a hĺbka podpier sú predpoklady.",
+  "dumbbellLoadsKg": {
+   "pair": [
+    3,
+    5.5,
+    8,
+    10.5
+   ],
+   "single": [
+    3,
+    5.5,
+    8,
+    10.5,
+    13,
+    15.5,
+    18
+   ],
+   "note": "vypočítané zo symetrického nakladania pri tyči 3 kg"
+  },
+  "activityNote": "Sedavá práca pri počítači, väčšinou z domu, plus 2-4 tréningy: PAL 1,55 podľa popisu úrovní v R07. Práca z domu znamená menej chôdze, preto ak hmotnosť po 2 týždňoch nerastie, adaptívna úprava pridá kalórie."
+ },
+ "microBreak": {
+  "optional": true,
+  "durationMin": [
+   2,
+   5
+  ],
+  "content": "cviky z korekčného bloku a mobility zápästia/bedier, bez tvrdých sérií",
+  "countsAsCorrective": true,
+  "countsAsHardSets": false,
+  "evidence": "P",
+  "note": "Rozloženie strečingu do viacerých kratších výdrží zodpovedá ACSM (spolu 60 s na cvik, 2-4 opakovania, R03/R09). Účinok krátkych \"cvičebných prestávok\" na rast svalov sa nerešeršoval, preto sa nepočítajú do objemu."
+ }
+}

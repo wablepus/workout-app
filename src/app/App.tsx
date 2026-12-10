@@ -1,0 +1,79 @@
+import { useRegisterSW } from 'virtual:pwa-register/react'
+import { useApp } from './context'
+import { match, nav, usePath } from './router'
+import { Btn, cx } from '../ui/kit'
+import { Onboarding } from '../ui/screens/Onboarding'
+import { Today } from '../ui/screens/Today'
+import { Generate } from '../ui/screens/Generate'
+import { Workout } from '../ui/screens/Workout'
+import { Summary } from '../ui/screens/Summary'
+import { History, HistoryDetail } from '../ui/screens/History'
+import { Exercises, ExerciseScreen } from '../ui/screens/Exercises'
+import { Settings } from '../ui/screens/Settings'
+
+const ICON: Record<string, string> = {
+  home: 'M3 11l9-8 9 8M5 10v10h5v-6h4v6h5V10',
+  play: 'M7 4l13 8-13 8z',
+  list: 'M4 6h16M4 12h16M4 18h16',
+  grid: 'M12 3l2.5 6 6.5.5-5 4.3 1.6 6.4L12 16.8 6.4 20.2 8 13.8 3 9.5 9.5 9z',
+  cog: 'M12 8a4 4 0 100 8 4 4 0 000-8zM19 12l2-1-1-3-2 .5a7 7 0 00-1.5-1L16 5h-3l-.5 2.5a7 7 0 00-1.5 1L8 8 7 11l2 1a7 7 0 000 2l-2 1 1 3 2.5-.5a7 7 0 001.5 1L13 19h3l.5-2.5a7 7 0 001.5-1l2 .5 1-3-2-1a7 7 0 000-2z',
+}
+const NAV = [
+  { to: '/', label: 'Dnes', icon: 'home' },
+  { to: '/generate', label: 'Tréning', icon: 'play' },
+  { to: '/history', label: 'História', icon: 'list' },
+  { to: '/exercises', label: 'Cviky', icon: 'grid' },
+  { to: '/settings', label: 'Viac', icon: 'cog' },
+]
+
+export function App() {
+  const { settings } = useApp()
+  const path = usePath()
+  const { needRefresh: [needRefresh], updateServiceWorker } = useRegisterSW()
+
+  if (!settings.onboardingDone) return <Onboarding />
+
+  let m: Record<string, string> | null
+  let screen
+  if (path === '/') screen = <Today />
+  else if (path === '/generate') screen = <Generate />
+  else if ((m = match('/workout/:id', path))) screen = <Workout id={m.id} />
+  else if ((m = match('/summary/:id', path))) screen = <Summary id={m.id} />
+  else if (path === '/history') screen = <History />
+  else if ((m = match('/history/:id', path))) screen = <HistoryDetail id={m.id} />
+  else if (path === '/exercises') screen = <Exercises />
+  else if ((m = match('/exercises/:id', path))) screen = <ExerciseScreen id={m.id} />
+  else if (path === '/settings') screen = <Settings />
+  else if ((m = match('/settings/:section', path))) screen = <Settings section={m.section} />
+  else screen = <Today />
+
+  const hideNav = path.startsWith('/workout/')
+  return (
+    <>
+      {needRefresh && (
+        <div className="sticky top-0 z-40 flex items-center justify-between gap-2 bg-amber-100 px-4 py-2 text-sm text-amber-900">
+          <span>Je dostupná nová verzia aplikácie.</span>
+          <Btn size="sm" onClick={() => updateServiceWorker(true)}>Obnoviť</Btn>
+        </div>
+      )}
+      {screen}
+      {!hideNav && (
+        <nav className="fixed inset-x-0 bottom-0 z-30 border-t border-slate-200 bg-white/95 pb-[env(safe-area-inset-bottom)] backdrop-blur dark:border-slate-800 dark:bg-slate-900/95" aria-label="Hlavná navigácia">
+          <ul className="mx-auto grid max-w-xl grid-cols-5">
+            {NAV.map((n) => {
+              const on = n.to === '/' ? path === '/' : path.startsWith(n.to)
+              return (
+                <li key={n.to}>
+                  <button type="button" onClick={() => nav(n.to)} className={cx('flex h-16 w-full flex-col items-center justify-center gap-0.5 text-xs', on ? 'font-bold text-sky-600 dark:text-sky-300' : 'text-slate-500 dark:text-slate-400')} aria-current={on ? 'page' : undefined}>
+                    <svg viewBox="0 0 24 24" className="h-6 w-6" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden><path d={ICON[n.icon]} /></svg>
+                    {n.label}
+                  </button>
+                </li>
+              )
+            })}
+          </ul>
+        </nav>
+      )}
+    </>
+  )
+}

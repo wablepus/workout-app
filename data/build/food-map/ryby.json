@@ -1,0 +1,1070 @@
+[
+ {
+  "id": "losos-atlanticky-surovy",
+  "nameSk": "Losos atlantický, surový",
+  "nameEn": "Atlantic salmon, farmed, raw",
+  "group": "ryby",
+  "subcategory": "morské ryby",
+  "state": "raw",
+  "source": "usda_sr_legacy",
+  "fdcId": 175167,
+  "usdaDescription": "Fish, salmon, Atlantic, farmed, raw",
+  "matchQuality": "exact",
+  "matchNote": "",
+  "portions": [
+   {
+    "labelSk": "1/2 filé",
+    "grams": 198,
+    "usdaPortion": "0.5 fillet"
+   }
+  ],
+  "offSearch": null,
+  "aliasesSk": [
+   "losos",
+   "losos filé",
+   "filet z lososa",
+   "čerstvý losos",
+   "losos steak",
+   "nórsky losos"
+  ],
+  "note": ""
+ },
+ {
+  "id": "losos-atlanticky-peceny",
+  "nameSk": "Losos atlantický, pečený",
+  "nameEn": "Atlantic salmon, farmed, baked",
+  "group": "ryby",
+  "subcategory": "morské ryby",
+  "state": "cooked",
+  "source": "usda_sr_legacy",
+  "fdcId": 175168,
+  "usdaDescription": "Fish, salmon, Atlantic, farmed, cooked, dry heat",
+  "matchQuality": "exact",
+  "matchNote": "Úprava suchým teplom (pečenie, gril) bez pridaného tuku; olej alebo maslo použité pri príprave treba zapísať zvlášť.",
+  "portions": [
+   {
+    "labelSk": "1/2 filé (upečené)",
+    "grams": 178,
+    "usdaPortion": "0.5 fillet"
+   }
+  ],
+  "offSearch": null,
+  "aliasesSk": [
+   "pečený losos",
+   "grilovaný losos",
+   "losos na panvici",
+   "losos z rúry",
+   "losos steak pečený"
+  ],
+  "note": ""
+ },
+ {
+  "id": "losos-udeny",
+  "nameSk": "Losos údený (plátky)",
+  "nameEn": "Smoked salmon, sliced",
+  "group": "ryby",
+  "subcategory": "údené a marinované ryby",
+  "state": "as_sold",
+  "source": "needs_off",
+  "fdcId": null,
+  "usdaDescription": null,
+  "matchQuality": null,
+  "matchNote": "USDA má len údeného lososa čavyča (chinook, fdcId 173687), ktorý je výrazne chudší než chovaný atlantický losos, z ktorého sa vyrába údený losos predávaný na Slovensku; preto hodnoty z etikety (OFF).",
+  "portions": [],
+  "offSearch": {
+   "terms": [
+    "údený losos",
+    "losos údený plátky",
+    "losos atlantický údený",
+    "losos údený studeným dymom"
+   ],
+   "brands": [
+    "Ocean Sea",
+    "K-Classic",
+    "Tesco",
+    "Billa",
+    "Laschinger"
+   ]
+  },
+  "aliasesSk": [
+   "údený losos",
+   "losos údený",
+   "losos údený studeným dymom",
+   "údený losos plátky",
+   "smoked salmon"
+  ],
+  "note": ""
+ },
+ {
+  "id": "tuniak-vo-vlastnej-stave-konzerva",
+  "nameSk": "Tuniak vo vlastnej šťave (konzerva), odkvapkaný",
+  "nameEn": "Tuna, light, canned in water, drained",
+  "group": "ryby",
+  "subcategory": "rybie konzervy",
+  "state": "as_sold",
+  "source": "usda_sr_legacy",
+  "fdcId": 171986,
+  "usdaDescription": "Fish, tuna, light, canned in water, without salt, drained solids",
+  "matchQuality": "close",
+  "matchNote": "USDA záznam je variant bez pridanej soli - slovenské konzervy sú solené, obsah sodíka (soli) je preto podhodnotený. Hodnoty platia pre odkvapkaný podiel bez nálevu.",
+  "portions": [],
+  "offSearch": null,
+  "aliasesSk": [
+   "tuniak konzerva",
+   "tuniak vo vlastnej šťave",
+   "tuniak v náleve",
+   "tuniak kúsky",
+   "tuniak steak konzerva",
+   "tuniak vo vode"
+  ],
+  "note": ""
+ },
+ {
+  "id": "tuniak-v-oleji-konzerva",
+  "nameSk": "Tuniak v oleji (konzerva), odkvapkaný",
+  "nameEn": "Tuna, light, canned in oil, drained",
+  "group": "ryby",
+  "subcategory": "rybie konzervy",
+  "state": "as_sold",
+  "source": "usda_sr_legacy",
+  "fdcId": 173708,
+  "usdaDescription": "Fish, tuna, light, canned in oil, drained solids",
+  "matchQuality": "exact",
+  "matchNote": "Hodnoty platia pre odkvapkaný podiel bez oleja z konzervy; USDA nerozlišuje druh oleja (slnečnicový, olivový).",
+  "portions": [],
+  "offSearch": null,
+  "aliasesSk": [
+   "tuniak v oleji",
+   "tuniak v slnečnicovom oleji",
+   "tuniak v olivovom oleji",
+   "tuniak konzerva olej",
+   "tuniak kúsky v oleji"
+  ],
+  "note": ""
+ },
+ {
+  "id": "tuniak-zltoplutvy-surovy",
+  "nameSk": "Tuniak čerstvý (žltoplutvý), surový",
+  "nameEn": "Tuna, yellowfin, fresh, raw",
+  "group": "ryby",
+  "subcategory": "morské ryby",
+  "state": "raw",
+  "source": "usda_sr_legacy",
+  "fdcId": 175159,
+  "usdaDescription": "Fish, tuna, fresh, yellowfin, raw",
+  "matchQuality": "exact",
+  "matchNote": "",
+  "portions": [],
+  "offSearch": null,
+  "aliasesSk": [
+   "čerstvý tuniak",
+   "tuniak steak",
+   "steak z tuniaka",
+   "tuniak žltoplutvý",
+   "tuniak surový"
+  ],
+  "note": ""
+ },
+ {
+  "id": "treska-aljasska-file-surove",
+  "nameSk": "Treska aljašská (filé), surová",
+  "nameEn": "Alaska pollock fillet, raw",
+  "group": "ryby",
+  "subcategory": "morské ryby",
+  "state": "raw",
+  "source": "usda_sr_legacy",
+  "fdcId": 173725,
+  "usdaDescription": "Fish, pollock, Alaska, raw",
+  "matchQuality": "exact",
+  "matchNote": "Záznam bez prídavných látok; mrazené filé treba vážiť rozmrazené a bez glazúry.",
+  "portions": [],
+  "offSearch": null,
+  "aliasesSk": [
+   "treska filé",
+   "rybie filé",
+   "aljašská treska",
+   "filé z aljašskej tresky",
+   "mrazené rybie filé",
+   "treska"
+  ],
+  "note": ""
+ },
+ {
+  "id": "treska-aljasska-file-pecene",
+  "nameSk": "Treska aljašská (filé), pečená",
+  "nameEn": "Alaska pollock fillet, baked",
+  "group": "ryby",
+  "subcategory": "morské ryby",
+  "state": "cooked",
+  "source": "usda_sr_legacy",
+  "fdcId": 173681,
+  "usdaDescription": "Fish, pollock, Alaska, cooked, dry heat (may contain additives to retain moisture)",
+  "matchQuality": "exact",
+  "matchNote": "USDA vzorka môže obsahovať prídavné látky viažuce vodu (bežné aj pri mrazenom filé). Úprava suchým teplom bez pridaného tuku; olej alebo maslo treba zapísať zvlášť.",
+  "portions": [
+   {
+    "labelSk": "1 filé (upečené)",
+    "grams": 60,
+    "usdaPortion": "1 fillet"
+   }
+  ],
+  "offSearch": null,
+  "aliasesSk": [
+   "pečená treska",
+   "pečené rybie filé",
+   "rybie filé na masle",
+   "aljašská treska pečená",
+   "treska z rúry"
+  ],
+  "note": ""
+ },
+ {
+  "id": "treska-atlanticka-file-surove",
+  "nameSk": "Treska obyčajná (atlantická), filé, surové",
+  "nameEn": "Atlantic cod fillet, raw",
+  "group": "ryby",
+  "subcategory": "morské ryby",
+  "state": "raw",
+  "source": "usda_sr_legacy",
+  "fdcId": 171955,
+  "usdaDescription": "Fish, cod, Atlantic, raw",
+  "matchQuality": "exact",
+  "matchNote": "",
+  "portions": [
+   {
+    "labelSk": "1 filé",
+    "grams": 231,
+    "usdaPortion": "1 fillet"
+   }
+  ],
+  "offSearch": null,
+  "aliasesSk": [
+   "treska atlantická",
+   "treska obyčajná",
+   "treska chrbtové filety",
+   "filé z tresky"
+  ],
+  "note": ""
+ },
+ {
+  "id": "treska-atlanticka-file-pecene",
+  "nameSk": "Treska obyčajná (atlantická), filé, pečené",
+  "nameEn": "Atlantic cod fillet, baked",
+  "group": "ryby",
+  "subcategory": "morské ryby",
+  "state": "cooked",
+  "source": "usda_sr_legacy",
+  "fdcId": 171956,
+  "usdaDescription": "Fish, cod, Atlantic, cooked, dry heat",
+  "matchQuality": "exact",
+  "matchNote": "Úprava suchým teplom (pečenie, gril) bez pridaného tuku; olej alebo maslo použité pri príprave treba zapísať zvlášť.",
+  "portions": [
+   {
+    "labelSk": "1 filé (upečené)",
+    "grams": 180,
+    "usdaPortion": "1 fillet"
+   }
+  ],
+  "offSearch": null,
+  "aliasesSk": [
+   "pečená treska atlantická",
+   "treska na masle",
+   "treska z rúry",
+   "grilovaná treska"
+  ],
+  "note": ""
+ },
+ {
+  "id": "pstruh-duhovy-surovy",
+  "nameSk": "Pstruh dúhový, surový",
+  "nameEn": "Rainbow trout, farmed, raw",
+  "group": "ryby",
+  "subcategory": "sladkovodné ryby",
+  "state": "raw",
+  "source": "usda_sr_legacy",
+  "fdcId": 173717,
+  "usdaDescription": "Fish, trout, rainbow, farmed, raw",
+  "matchQuality": "exact",
+  "matchNote": "",
+  "portions": [
+   {
+    "labelSk": "1 filé",
+    "grams": 79,
+    "usdaPortion": "1 fillet"
+   }
+  ],
+  "offSearch": null,
+  "aliasesSk": [
+   "pstruh",
+   "pstruh dúhový",
+   "pstruh filé",
+   "čerstvý pstruh",
+   "pstruh pitvaný"
+  ],
+  "note": ""
+ },
+ {
+  "id": "pstruh-duhovy-peceny",
+  "nameSk": "Pstruh dúhový, pečený",
+  "nameEn": "Rainbow trout, farmed, baked",
+  "group": "ryby",
+  "subcategory": "sladkovodné ryby",
+  "state": "cooked",
+  "source": "usda_sr_legacy",
+  "fdcId": 173718,
+  "usdaDescription": "Fish, trout, rainbow, farmed, cooked, dry heat",
+  "matchQuality": "exact",
+  "matchNote": "Úprava suchým teplom (pečenie, gril) bez pridaného tuku; maslo alebo olej použité pri príprave treba zapísať zvlášť.",
+  "portions": [
+   {
+    "labelSk": "1 filé (upečené)",
+    "grams": 71,
+    "usdaPortion": "1 fillet"
+   }
+  ],
+  "offSearch": null,
+  "aliasesSk": [
+   "pečený pstruh",
+   "grilovaný pstruh",
+   "pstruh na masle",
+   "pstruh na rasci",
+   "pstruh z rúry"
+  ],
+  "note": ""
+ },
+ {
+  "id": "kapor-surovy",
+  "nameSk": "Kapor, surový",
+  "nameEn": "Carp, raw",
+  "group": "ryby",
+  "subcategory": "sladkovodné ryby",
+  "state": "raw",
+  "source": "usda_sr_legacy",
+  "fdcId": 171952,
+  "usdaDescription": "Fish, carp, raw",
+  "matchQuality": "exact",
+  "matchNote": "",
+  "portions": [
+   {
+    "labelSk": "1 filé",
+    "grams": 218,
+    "usdaPortion": "1 fillet"
+   }
+  ],
+  "offSearch": null,
+  "aliasesSk": [
+   "kapor",
+   "kapor filety",
+   "kapor podkovy",
+   "vianočný kapor",
+   "kapor obyčajný"
+  ],
+  "note": ""
+ },
+ {
+  "id": "kapor-peceny",
+  "nameSk": "Kapor, pečený",
+  "nameEn": "Carp, baked",
+  "group": "ryby",
+  "subcategory": "sladkovodné ryby",
+  "state": "cooked",
+  "source": "usda_sr_legacy",
+  "fdcId": 174185,
+  "usdaDescription": "Fish, carp, cooked, dry heat",
+  "matchQuality": "exact",
+  "matchNote": "Úprava suchým teplom (pečenie, gril) bez pridaného tuku a bez obalu; vyprážaný kapor v trojobale je samostatná položka.",
+  "portions": [
+   {
+    "labelSk": "1 filé (upečené)",
+    "grams": 170,
+    "usdaPortion": "1 fillet"
+   }
+  ],
+  "offSearch": null,
+  "aliasesSk": [
+   "pečený kapor",
+   "kapor na rasci",
+   "grilovaný kapor",
+   "kapor z rúry"
+  ],
+  "note": ""
+ },
+ {
+  "id": "ryba-vyprazana-v-trojobale",
+  "nameSk": "Ryba vyprážaná v trojobale (kapor, rybie filé)",
+  "nameEn": "Breaded fried fish (carp or fish fillet), home-made",
+  "group": "ryby",
+  "subcategory": "rybie jedlá",
+  "state": "cooked",
+  "source": "not_found",
+  "fdcId": null,
+  "usdaDescription": null,
+  "matchQuality": null,
+  "matchNote": "",
+  "portions": [],
+  "offSearch": null,
+  "aliasesSk": [
+   "vyprážaný kapor",
+   "kapor v trojobale",
+   "vyprážané rybie filé",
+   "vyprážaná treska",
+   "vyprážaná ryba",
+   "obaľovaná ryba"
+  ],
+  "note": "Domáce jedlo, ktoré sa nepredáva ako balený výrobok; USDA SR Legacy nemá záznam pre obaľovaného vyprážaného kapra ani tresku (obaľované záznamy sú len pre iné druhy rýb). Zapísať ako vlastný recept zo surovín: surová ryba + múka + vajce + strúhanka + olej nasiaknutý pri vyprážaní."
+ },
+ {
+  "id": "makrela-surova",
+  "nameSk": "Makrela atlantická, surová",
+  "nameEn": "Atlantic mackerel, raw",
+  "group": "ryby",
+  "subcategory": "morské ryby",
+  "state": "raw",
+  "source": "usda_sr_legacy",
+  "fdcId": 175119,
+  "usdaDescription": "Fish, mackerel, Atlantic, raw",
+  "matchQuality": "exact",
+  "matchNote": "",
+  "portions": [
+   {
+    "labelSk": "1 filé",
+    "grams": 112,
+    "usdaPortion": "1 fillet"
+   }
+  ],
+  "offSearch": null,
+  "aliasesSk": [
+   "makrela",
+   "čerstvá makrela",
+   "makrela obyčajná",
+   "makrela filé",
+   "makrela mrazená"
+  ],
+  "note": ""
+ },
+ {
+  "id": "makrela-pecena",
+  "nameSk": "Makrela atlantická, pečená",
+  "nameEn": "Atlantic mackerel, baked",
+  "group": "ryby",
+  "subcategory": "morské ryby",
+  "state": "cooked",
+  "source": "usda_sr_legacy",
+  "fdcId": 175120,
+  "usdaDescription": "Fish, mackerel, Atlantic, cooked, dry heat",
+  "matchQuality": "exact",
+  "matchNote": "Úprava suchým teplom (pečenie, gril) bez pridaného tuku; nejde o údenú makrelu.",
+  "portions": [
+   {
+    "labelSk": "1 filé (upečené)",
+    "grams": 88,
+    "usdaPortion": "1 fillet"
+   }
+  ],
+  "offSearch": null,
+  "aliasesSk": [
+   "pečená makrela",
+   "grilovaná makrela",
+   "makrela na grile",
+   "makrela z rúry"
+  ],
+  "note": ""
+ },
+ {
+  "id": "makrela-udena",
+  "nameSk": "Makrela údená",
+  "nameEn": "Smoked mackerel",
+  "group": "ryby",
+  "subcategory": "údené a marinované ryby",
+  "state": "as_sold",
+  "source": "needs_off",
+  "fdcId": null,
+  "usdaDescription": null,
+  "matchQuality": null,
+  "matchNote": "USDA SR Legacy nemá údenú makrelu; záznam solenej makrely (fdcId 168149) má neporovnateľne vyšší obsah soli, preto nie je použitý.",
+  "portions": [],
+  "offSearch": {
+   "terms": [
+    "údená makrela",
+    "makrela údená",
+    "makrela údená filety",
+    "makrela údená celá"
+   ],
+   "brands": [
+    "Ryba Košice",
+    "Ryba Žilina",
+    "Ocean Sea",
+    "K-Classic",
+    "Tesco"
+   ]
+  },
+  "aliasesSk": [
+   "údená makrela",
+   "makrela údená filety",
+   "údená makrela s korením"
+  ],
+  "note": ""
+ },
+ {
+  "id": "zavinace",
+  "nameSk": "Zavináče (marinovaný sleď)",
+  "nameEn": "Rollmops (marinated herring)",
+  "group": "ryby",
+  "subcategory": "údené a marinované ryby",
+  "state": "as_sold",
+  "source": "needs_off",
+  "fdcId": null,
+  "usdaDescription": null,
+  "matchQuality": null,
+  "matchNote": "USDA záznam Fish, herring, Atlantic, pickled (fdcId 175118) zodpovedá americkému sladkému nálevu s vysokým podielom cukru a tuku; zavináče na slovenskom trhu bývajú v kyslom náleve so zeleninou, preto hodnoty z etikety (OFF).",
+  "portions": [],
+  "offSearch": {
+   "terms": [
+    "zavináče",
+    "zavináč",
+    "marinovaný sleď",
+    "sleď marinovaný filety",
+    "zavináče v náleve"
+   ],
+   "brands": [
+    "Ryba Košice",
+    "Ryba Žilina",
+    "Lisner",
+    "Nautica",
+    "K-Classic",
+    "Tesco"
+   ]
+  },
+  "aliasesSk": [
+   "zavináč",
+   "zavináče",
+   "sleď",
+   "marinovaný sleď",
+   "sleď v náleve",
+   "rollmops",
+   "haringy"
+  ],
+  "note": ""
+ },
+ {
+  "id": "sardinky-v-oleji",
+  "nameSk": "Sardinky v oleji (konzerva), odkvapkané",
+  "nameEn": "Sardines, canned in oil, drained",
+  "group": "ryby",
+  "subcategory": "rybie konzervy",
+  "state": "as_sold",
+  "source": "usda_sr_legacy",
+  "fdcId": 175139,
+  "usdaDescription": "Fish, sardine, Atlantic, canned in oil, drained solids with bone",
+  "matchQuality": "exact",
+  "matchNote": "Hodnoty platia pre odkvapkané sardinky s kosťami, bez oleja z konzervy.",
+  "portions": [
+   {
+    "labelSk": "1 konzerva (3,75 oz, odkvapkaný obsah)",
+    "grams": 92,
+    "usdaPortion": "1 can (3.75 oz)"
+   },
+   {
+    "labelSk": "2 sardinky",
+    "grams": 24,
+    "usdaPortion": "2 sardines"
+   }
+  ],
+  "offSearch": null,
+  "aliasesSk": [
+   "sardinky",
+   "sardinky v oleji",
+   "sardinky konzerva",
+   "sardinky v slnečnicovom oleji",
+   "sardinky v olivovom oleji"
+  ],
+  "note": ""
+ },
+ {
+  "id": "sardinky-v-paradajkovej-omacke",
+  "nameSk": "Sardinky v paradajkovej omáčke (konzerva), odkvapkané",
+  "nameEn": "Sardines, canned in tomato sauce, drained",
+  "group": "ryby",
+  "subcategory": "rybie konzervy",
+  "state": "as_sold",
+  "source": "usda_sr_legacy",
+  "fdcId": 175140,
+  "usdaDescription": "Fish, sardine, Pacific, canned in tomato sauce, drained solids with bone",
+  "matchQuality": "close",
+  "matchNote": "USDA: tichomorské sardinky (väčší druh), odkvapkané bez omáčky; slovenské konzervy obsahujú európske sardinky a zvyčajne sa jedia aj s omáčkou, ktorá v hodnotách nie je započítaná.",
+  "portions": [],
+  "offSearch": null,
+  "aliasesSk": [
+   "sardinky v paradajkovej omáčke",
+   "sardinky v tomate",
+   "sardinky v rajčinovej omáčke",
+   "sardinky tomato"
+  ],
+  "note": ""
+ },
+ {
+  "id": "sproty-v-oleji",
+  "nameSk": "Šproty údené v oleji (konzerva)",
+  "nameEn": "Smoked sprats in oil, canned",
+  "group": "ryby",
+  "subcategory": "rybie konzervy",
+  "state": "as_sold",
+  "source": "needs_off",
+  "fdcId": null,
+  "usdaDescription": null,
+  "matchQuality": null,
+  "matchNote": "USDA SR Legacy nemá žiadny záznam pre šproty.",
+  "portions": [],
+  "offSearch": {
+   "terms": [
+    "šproty v oleji",
+    "údené šproty v oleji",
+    "šproty",
+    "šproty údené"
+   ],
+   "brands": [
+    "Hamé",
+    "Giana",
+    "Franz Josef Kaiser",
+    "Nixe",
+    "Riga Gold"
+   ]
+  },
+  "aliasesSk": [
+   "šproty",
+   "šproty v oleji",
+   "údené šproty",
+   "šprotky",
+   "rižské šproty"
+  ],
+  "note": ""
+ },
+ {
+  "id": "pangasius-file",
+  "nameSk": "Pangasius (filé), surový",
+  "nameEn": "Pangasius (basa) fillet, raw",
+  "group": "ryby",
+  "subcategory": "sladkovodné ryby",
+  "state": "raw",
+  "source": "needs_off",
+  "fdcId": null,
+  "usdaDescription": null,
+  "matchQuality": null,
+  "matchNote": "USDA SR Legacy nemá pangasiusa; americký sumček (channel catfish) je iný, tučnejší druh, preto nie je použitý.",
+  "portions": [],
+  "offSearch": {
+   "terms": [
+    "pangasius filety",
+    "pangasius",
+    "pangasius mrazený",
+    "pangasius filé bez kože"
+   ],
+   "brands": [
+    "Ocean Sea",
+    "K-Classic",
+    "Tesco",
+    "Nowaco",
+    "Clever"
+   ]
+  },
+  "aliasesSk": [
+   "pangasius",
+   "pangasius filé",
+   "pangas",
+   "sumček žraločí",
+   "mrazený pangasius"
+  ],
+  "note": ""
+ },
+ {
+  "id": "tilapia-surova",
+  "nameSk": "Tilapia (filé), surová",
+  "nameEn": "Tilapia fillet, raw",
+  "group": "ryby",
+  "subcategory": "sladkovodné ryby",
+  "state": "raw",
+  "source": "usda_sr_legacy",
+  "fdcId": 175176,
+  "usdaDescription": "Fish, tilapia, raw",
+  "matchQuality": "exact",
+  "matchNote": "",
+  "portions": [
+   {
+    "labelSk": "1 filé",
+    "grams": 116,
+    "usdaPortion": "1 fillet"
+   }
+  ],
+  "offSearch": null,
+  "aliasesSk": [
+   "tilapia",
+   "tilapia filé",
+   "tilapia nílska",
+   "mrazená tilapia"
+  ],
+  "note": ""
+ },
+ {
+  "id": "tilapia-pecena",
+  "nameSk": "Tilapia (filé), pečená",
+  "nameEn": "Tilapia fillet, baked",
+  "group": "ryby",
+  "subcategory": "sladkovodné ryby",
+  "state": "cooked",
+  "source": "usda_sr_legacy",
+  "fdcId": 175177,
+  "usdaDescription": "Fish, tilapia, cooked, dry heat",
+  "matchQuality": "exact",
+  "matchNote": "Úprava suchým teplom (pečenie, gril) bez pridaného tuku; olej alebo maslo použité pri príprave treba zapísať zvlášť.",
+  "portions": [
+   {
+    "labelSk": "1 filé (upečené)",
+    "grams": 87,
+    "usdaPortion": "1 fillet"
+   }
+  ],
+  "offSearch": null,
+  "aliasesSk": [
+   "pečená tilapia",
+   "grilovaná tilapia",
+   "tilapia na panvici",
+   "tilapia z rúry"
+  ],
+  "note": ""
+ },
+ {
+  "id": "zubac-surovy",
+  "nameSk": "Zubáč (filé), surový",
+  "nameEn": "Pikeperch (walleye) fillet, raw",
+  "group": "ryby",
+  "subcategory": "sladkovodné ryby",
+  "state": "raw",
+  "source": "usda_sr_legacy",
+  "fdcId": 175128,
+  "usdaDescription": "Fish, pike, walleye, raw",
+  "matchQuality": "close",
+  "matchNote": "USDA záznam je pre zubáča sklovitého (walleye, Sander vitreus), severoamerického príbuzného európskeho zubáča veľkoústeho (Sander lucioperca); ide o blízko príbuzný druh chudej bielej ryby.",
+  "portions": [
+   {
+    "labelSk": "1 filé",
+    "grams": 159,
+    "usdaPortion": "1 fillet"
+   }
+  ],
+  "offSearch": null,
+  "aliasesSk": [
+   "zubáč",
+   "zubáč filé",
+   "zubáč veľkoústy",
+   "candát"
+  ],
+  "note": ""
+ },
+ {
+  "id": "stuka-surova",
+  "nameSk": "Šťuka, surová",
+  "nameEn": "Northern pike, raw",
+  "group": "ryby",
+  "subcategory": "sladkovodné ryby",
+  "state": "raw",
+  "source": "usda_sr_legacy",
+  "fdcId": 173680,
+  "usdaDescription": "Fish, pike, northern, raw",
+  "matchQuality": "exact",
+  "matchNote": "",
+  "portions": [
+   {
+    "labelSk": "1/2 filé",
+    "grams": 198,
+    "usdaPortion": "0.5 fillet"
+   }
+  ],
+  "offSearch": null,
+  "aliasesSk": [
+   "šťuka",
+   "šťuka severná",
+   "šťuka filé",
+   "šťuka obyčajná"
+  ],
+  "note": ""
+ },
+ {
+  "id": "krevety-surove",
+  "nameSk": "Krevety, surové (lúpané)",
+  "nameEn": "Shrimp, raw",
+  "group": "ryby",
+  "subcategory": "morské plody",
+  "state": "raw",
+  "source": "usda_sr_legacy",
+  "fdcId": 174210,
+  "usdaDescription": "Crustaceans, shrimp, mixed species, raw (may contain additives to retain moisture)",
+  "matchQuality": "exact",
+  "matchNote": "USDA vzorka môže obsahovať prídavné látky viažuce vodu, čo je bežné aj pri mrazených krevetách; vážiť rozmrazené, bez glazúry a bez panciera.",
+  "portions": [
+   {
+    "labelSk": "1 ks (malá)",
+    "grams": 5,
+    "usdaPortion": "1 small"
+   },
+   {
+    "labelSk": "1 ks (stredná)",
+    "grams": 6,
+    "usdaPortion": "1 medium"
+   },
+   {
+    "labelSk": "4 ks (veľké)",
+    "grams": 28,
+    "usdaPortion": "4 large"
+   }
+  ],
+  "offSearch": null,
+  "aliasesSk": [
+   "krevety",
+   "krevety surové",
+   "garnáty",
+   "krevety mrazené",
+   "kráľovské krevety",
+   "krevety black tiger",
+   "krevety vannamei"
+  ],
+  "note": ""
+ },
+ {
+  "id": "krevety-varene",
+  "nameSk": "Krevety, varené (lúpané)",
+  "nameEn": "Shrimp, cooked (boiled or steamed)",
+  "group": "ryby",
+  "subcategory": "morské plody",
+  "state": "cooked",
+  "source": "usda_sr_legacy",
+  "fdcId": 171971,
+  "usdaDescription": "Crustaceans, shrimp, mixed species, cooked, moist heat (may contain additives to retain moisture)",
+  "matchQuality": "exact",
+  "matchNote": "Varené alebo dusené bez tuku. Predvarené mrazené krevety s glazúrou môžu mať podľa etikety nižšie hodnoty; vážiť rozmrazené a bez glazúry.",
+  "portions": [
+   {
+    "labelSk": "4 ks (veľké)",
+    "grams": 22,
+    "usdaPortion": "4 large"
+   }
+  ],
+  "offSearch": null,
+  "aliasesSk": [
+   "varené krevety",
+   "krevety predvarené",
+   "kokteilové krevety",
+   "krevety dusené",
+   "garnáty varené"
+  ],
+  "note": ""
+ },
+ {
+  "id": "kalamare-surove",
+  "nameSk": "Kalamáre, surové",
+  "nameEn": "Squid, raw",
+  "group": "ryby",
+  "subcategory": "morské plody",
+  "state": "raw",
+  "source": "usda_sr_legacy",
+  "fdcId": 174223,
+  "usdaDescription": "Mollusks, squid, mixed species, raw",
+  "matchQuality": "exact",
+  "matchNote": "",
+  "portions": [],
+  "offSearch": null,
+  "aliasesSk": [
+   "kalamáre",
+   "kalmáre",
+   "kalamáre krúžky",
+   "kalamáre trubice",
+   "kalamáre mrazené",
+   "kalmar"
+  ],
+  "note": ""
+ },
+ {
+  "id": "kalamare-vyprazane",
+  "nameSk": "Kalamáre vyprážané (obalené v múke)",
+  "nameEn": "Squid, floured and fried",
+  "group": "ryby",
+  "subcategory": "morské plody",
+  "state": "cooked",
+  "source": "usda_sr_legacy",
+  "fdcId": 171982,
+  "usdaDescription": "Mollusks, squid, mixed species, cooked, fried",
+  "matchQuality": "close",
+  "matchNote": "USDA: kalamáre ľahko obalené v múke a vyprážané. Mrazené krúžky v hrubom cestíčku alebo trojobale majú viac sacharidov a tuku - pri nich použiť hodnoty z etikety výrobku.",
+  "portions": [],
+  "offSearch": null,
+  "aliasesSk": [
+   "vyprážané kalamáre",
+   "kalamáre fritti",
+   "calamari fritti",
+   "kalamáre krúžky vyprážané",
+   "smažené kalamáre"
+  ],
+  "note": ""
+ },
+ {
+  "id": "musle-slavky-varene",
+  "nameSk": "Mušle slávky, varené (mäso bez lastúr)",
+  "nameEn": "Blue mussels, cooked (meat only)",
+  "group": "ryby",
+  "subcategory": "morské plody",
+  "state": "cooked",
+  "source": "usda_sr_legacy",
+  "fdcId": 174217,
+  "usdaDescription": "Mollusks, mussel, blue, cooked, moist heat",
+  "matchQuality": "exact",
+  "matchNote": "Hodnoty platia pre uvarené mäso mušlí bez lastúr a bez omáčky či nálevu.",
+  "portions": [],
+  "offSearch": null,
+  "aliasesSk": [
+   "mušle",
+   "slávky",
+   "slávka jedlá",
+   "mušle varené",
+   "mušle mrazené",
+   "mäso z mušlí"
+  ],
+  "note": ""
+ },
+ {
+  "id": "rybie-prsty",
+  "nameSk": "Rybie prsty obaľované (mrazené)",
+  "nameEn": "Fish fingers, breaded, frozen",
+  "group": "ryby",
+  "subcategory": "rybie výrobky",
+  "state": "as_sold",
+  "source": "needs_off",
+  "fdcId": null,
+  "usdaDescription": null,
+  "matchQuality": null,
+  "matchNote": "USDA záznam Fish, fish sticks, frozen, prepared (fdcId 174195) je americký výrobok s výrazne vyšším obsahom tuku než rybie prsty bežné na slovenskom trhu; preto hodnoty z etikety (OFF).",
+  "portions": [],
+  "offSearch": {
+   "terms": [
+    "rybie prsty",
+    "rybie prsty obaľované",
+    "rybie prsty z filé",
+    "rybie prsty mrazené"
+   ],
+   "brands": [
+    "Iglo",
+    "Frosta",
+    "Ocean Sea",
+    "K-Classic",
+    "Tesco"
+   ]
+  },
+  "aliasesSk": [
+   "rybie prsty",
+   "rybie tyčinky",
+   "rybie prstíky",
+   "fish fingers",
+   "obaľované rybie prsty"
+  ],
+  "note": ""
+ },
+ {
+  "id": "krabie-tycinky-surimi",
+  "nameSk": "Krabie tyčinky (surimi)",
+  "nameEn": "Crab sticks (surimi, imitation crab)",
+  "group": "ryby",
+  "subcategory": "rybie výrobky",
+  "state": "as_sold",
+  "source": "usda_sr_legacy",
+  "fdcId": 174203,
+  "usdaDescription": "Crustaceans, crab, alaska king, imitation, made from surimi",
+  "matchQuality": "close",
+  "matchNote": "Surimi výrobok imitujúci krabie mäso; podiel rybieho mäsa, škrobu a cukru sa líši podľa značky, presné hodnoty konkrétneho výrobku sú na etikete.",
+  "portions": [],
+  "offSearch": null,
+  "aliasesSk": [
+   "krabie tyčinky",
+   "surimi",
+   "surimi tyčinky",
+   "krabie mäso imitácia",
+   "krabie tyčinky mrazené"
+  ],
+  "note": ""
+ },
+ {
+  "id": "treska-v-majoneze",
+  "nameSk": "Treska v majonéze",
+  "nameEn": "Cod salad in mayonnaise (Slovak deli salad)",
+  "group": "ryby",
+  "subcategory": "rybie šaláty",
+  "state": "as_sold",
+  "source": "needs_off",
+  "fdcId": null,
+  "usdaDescription": null,
+  "matchQuality": null,
+  "matchNote": "Slovenská špecialita (šalát z rybieho mäsa, zeleniny a majonézy); USDA záznam neexistuje.",
+  "portions": [],
+  "offSearch": {
+   "terms": [
+    "treska v majonéze",
+    "treska exclusive",
+    "treska",
+    "treska šalát"
+   ],
+   "brands": [
+    "Ryba Košice",
+    "Ryba Žilina",
+    "Tesco",
+    "K-Classic"
+   ]
+  },
+  "aliasesSk": [
+   "treska",
+   "treska v majonéze",
+   "treska exclusive",
+   "košická treska",
+   "žilinská treska",
+   "treska šalát",
+   "rybí šalát"
+  ],
+  "note": ""
+ },
+ {
+  "id": "makrela-v-oleji-konzerva",
+  "nameSk": "Makrela filety v oleji (konzerva)",
+  "nameEn": "Mackerel fillets in oil, canned",
+  "group": "ryby",
+  "subcategory": "rybie konzervy",
+  "state": "as_sold",
+  "source": "needs_off",
+  "fdcId": null,
+  "usdaDescription": null,
+  "matchQuality": null,
+  "matchNote": "USDA má len konzervovanú stavridu (jack mackerel, fdcId 175121), čo je iný druh ryby než makrela obyčajná v oleji; preto nie je použitá.",
+  "portions": [],
+  "offSearch": {
+   "terms": [
+    "makrela filety v oleji",
+    "makrela v oleji",
+    "makrela konzerva",
+    "makrela vo vlastnej šťave",
+    "makrela v paradajkovej omáčke"
+   ],
+   "brands": [
+    "Hamé",
+    "Giana",
+    "Franz Josef Kaiser",
+    "Nixe",
+    "Rio Mare",
+    "K-Classic"
+   ]
+  },
+  "aliasesSk": [
+   "makrela konzerva",
+   "makrela v oleji",
+   "makrela filety",
+   "makrela v paradajkovej omáčke",
+   "makrela vo vlastnej šťave",
+   "makrela v tomate"
+  ],
+  "note": ""
+ }
+]

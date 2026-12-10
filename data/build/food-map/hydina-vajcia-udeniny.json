@@ -1,0 +1,1654 @@
+[
+ {
+  "id": "kuracie-prsia-bez-koze-surove",
+  "nameSk": "Kuracie prsia bez kože, surové",
+  "nameEn": "Chicken breast, skinless, raw",
+  "group": "hydina-vajcia-udeniny",
+  "subcategory": "hydina",
+  "state": "raw",
+  "source": "usda_sr_legacy",
+  "fdcId": 171077,
+  "usdaDescription": "Chicken, broiler or fryers, breast, skinless, boneless, meat only, raw",
+  "matchQuality": "exact",
+  "matchNote": "",
+  "portions": [
+   {
+    "labelSk": "1 ks (prsný rezeň)",
+    "grams": 272,
+    "usdaPortion": "1 piece"
+   }
+  ],
+  "offSearch": null,
+  "aliasesSk": [
+   "kuracie prsné rezne",
+   "kuracie prsné filety",
+   "kuracie filé",
+   "kuracie rezne",
+   "kura prsia"
+  ],
+  "note": ""
+ },
+ {
+  "id": "kuracie-prsia-bez-koze-grilovane",
+  "nameSk": "Kuracie prsia bez kože, grilované",
+  "nameEn": "Chicken breast, skinless, grilled",
+  "group": "hydina-vajcia-udeniny",
+  "subcategory": "hydina",
+  "state": "cooked",
+  "source": "usda_sr_legacy",
+  "fdcId": 171534,
+  "usdaDescription": "Chicken, broiler or fryers, breast, skinless, boneless, meat only, cooked, grilled",
+  "matchQuality": "exact",
+  "matchNote": "USDA: grilované bez pridaného tuku. Pri príprave na oleji alebo masle treba tuk pripočítať zvlášť.",
+  "portions": [
+   {
+    "labelSk": "1 ks (prsný rezeň)",
+    "grams": 196,
+    "usdaPortion": "1 piece"
+   }
+  ],
+  "offSearch": null,
+  "aliasesSk": [
+   "pečené kuracie prsia",
+   "kuracie prsia na prírodno",
+   "kuracie prsia na grile",
+   "kurací steak",
+   "kuracie prsia tepelne upravené"
+  ],
+  "note": ""
+ },
+ {
+  "id": "kuracie-stehna-cele-s-kozou-surove",
+  "nameSk": "Kuracie stehná celé s kožou, surové",
+  "nameEn": "Chicken leg (thigh and drumstick) with skin, raw",
+  "group": "hydina-vajcia-udeniny",
+  "subcategory": "hydina",
+  "state": "raw",
+  "source": "usda_sr_legacy",
+  "fdcId": 172378,
+  "usdaDescription": "Chicken, broilers or fryers, leg, meat and skin, raw",
+  "matchQuality": "close",
+  "matchNote": "US rez \"leg\" zahŕňa paličku, horné stehno aj časť chrbta (ako kuracie štvrte). Hodnoty sú na 100 g jedlého podielu bez kosti.",
+  "portions": [
+   {
+    "labelSk": "1 celé stehno s kožou (palička + horné stehno + časť chrbta)",
+    "grams": 344,
+    "usdaPortion": "1 leg, with skin (Sum of drumstick+thigh+back)"
+   }
+  ],
+  "offSearch": null,
+  "aliasesSk": [
+   "kuracie stehno",
+   "kuracie štvrte",
+   "kuracie stehná s kosťou",
+   "kuracie stehno s chrbtovou časťou"
+  ],
+  "note": ""
+ },
+ {
+  "id": "kuracie-horne-stehna-s-kozou-surove",
+  "nameSk": "Kuracie horné stehná s kožou, surové",
+  "nameEn": "Chicken thigh with skin, raw",
+  "group": "hydina-vajcia-udeniny",
+  "subcategory": "hydina",
+  "state": "raw",
+  "source": "usda_sr_legacy",
+  "fdcId": 172385,
+  "usdaDescription": "Chicken, broilers or fryers, thigh, meat and skin, raw",
+  "matchQuality": "exact",
+  "matchNote": "Hodnoty sú na 100 g jedlého podielu (mäso s kožou, bez kosti).",
+  "portions": [
+   {
+    "labelSk": "1 horné stehno s kožou",
+    "grams": 193,
+    "usdaPortion": "1 thigh with skin"
+   }
+  ],
+  "offSearch": null,
+  "aliasesSk": [
+   "kuracie horné stehno",
+   "kuracie stehná horné",
+   "kuracie stehno s kožou"
+  ],
+  "note": ""
+ },
+ {
+  "id": "kuracie-horne-stehna-s-kozou-pecene",
+  "nameSk": "Kuracie horné stehná s kožou, pečené",
+  "nameEn": "Chicken thigh with skin, roasted",
+  "group": "hydina-vajcia-udeniny",
+  "subcategory": "hydina",
+  "state": "cooked",
+  "source": "usda_sr_legacy",
+  "fdcId": 173625,
+  "usdaDescription": "Chicken, broilers or fryers, thigh, meat and skin, cooked, roasted",
+  "matchQuality": "exact",
+  "matchNote": "Hodnoty sú na 100 g jedlého podielu (mäso s kožou, bez kosti).",
+  "portions": [
+   {
+    "labelSk": "1 horné stehno s kožou",
+    "grams": 137,
+    "usdaPortion": "1 thigh with skin"
+   }
+  ],
+  "offSearch": null,
+  "aliasesSk": [
+   "pečené kuracie stehno",
+   "pečené kuracie stehná",
+   "kuracie stehno pečené s kožou",
+   "grilované kuracie stehno"
+  ],
+  "note": ""
+ },
+ {
+  "id": "kuracie-horne-stehna-bez-koze-surove",
+  "nameSk": "Kuracie horné stehná bez kože, surové",
+  "nameEn": "Chicken thigh, meat only, raw",
+  "group": "hydina-vajcia-udeniny",
+  "subcategory": "hydina",
+  "state": "raw",
+  "source": "usda_sr_legacy",
+  "fdcId": 173627,
+  "usdaDescription": "Chicken, broilers or fryers, dark meat, thigh, meat only, raw",
+  "matchQuality": "exact",
+  "matchNote": "",
+  "portions": [
+   {
+    "labelSk": "1 horné stehno bez kože",
+    "grams": 149,
+    "usdaPortion": "1 thigh without skin"
+   }
+  ],
+  "offSearch": null,
+  "aliasesSk": [
+   "kuracie stehenné rezne",
+   "kuracie stehná vykostené bez kože",
+   "kuracie stehenné mäso",
+   "kuracie stehná bez kosti a kože"
+  ],
+  "note": ""
+ },
+ {
+  "id": "kuracie-horne-stehna-bez-koze-pecene",
+  "nameSk": "Kuracie horné stehná bez kože, pečené",
+  "nameEn": "Chicken thigh, meat only, roasted",
+  "group": "hydina-vajcia-udeniny",
+  "subcategory": "hydina",
+  "state": "cooked",
+  "source": "usda_sr_legacy",
+  "fdcId": 172388,
+  "usdaDescription": "Chicken, broilers or fryers, thigh, meat only, cooked, roasted",
+  "matchQuality": "exact",
+  "matchNote": "",
+  "portions": [
+   {
+    "labelSk": "1 horné stehno bez kože",
+    "grams": 116,
+    "usdaPortion": "1 thigh without skin"
+   }
+  ],
+  "offSearch": null,
+  "aliasesSk": [
+   "pečené kuracie stehenné rezne",
+   "kuracie stehenné mäso pečené",
+   "kuracie stehno pečené bez kože"
+  ],
+  "note": ""
+ },
+ {
+  "id": "kuracie-palicky-s-kozou-surove",
+  "nameSk": "Kuracie paličky (dolné stehná) s kožou, surové",
+  "nameEn": "Chicken drumstick with skin, raw",
+  "group": "hydina-vajcia-udeniny",
+  "subcategory": "hydina",
+  "state": "raw",
+  "source": "usda_sr_legacy",
+  "fdcId": 172373,
+  "usdaDescription": "Chicken, broilers or fryers, drumstick, meat and skin, raw",
+  "matchQuality": "exact",
+  "matchNote": "Hodnoty sú na 100 g jedlého podielu (mäso s kožou, bez kosti).",
+  "portions": [
+   {
+    "labelSk": "1 palička s kožou",
+    "grams": 133,
+    "usdaPortion": "1 drumstick with skin"
+   }
+  ],
+  "offSearch": null,
+  "aliasesSk": [
+   "kuracie dolné stehná",
+   "kuracie paličky",
+   "kuracie stehná dolné",
+   "kuracie stehienka"
+  ],
+  "note": ""
+ },
+ {
+  "id": "kuracie-palicky-s-kozou-pecene",
+  "nameSk": "Kuracie paličky (dolné stehná) s kožou, pečené",
+  "nameEn": "Chicken drumstick with skin, roasted",
+  "group": "hydina-vajcia-udeniny",
+  "subcategory": "hydina",
+  "state": "cooked",
+  "source": "usda_sr_legacy",
+  "fdcId": 173612,
+  "usdaDescription": "Chicken, broilers or fryers, drumstick, meat and skin, cooked, roasted",
+  "matchQuality": "exact",
+  "matchNote": "Hodnoty sú na 100 g jedlého podielu (mäso s kožou, bez kosti).",
+  "portions": [
+   {
+    "labelSk": "1 palička s kožou",
+    "grams": 105,
+    "usdaPortion": "1 drumstick with skin (yield from 1 lb ready-to-cook chicken)"
+   }
+  ],
+  "offSearch": null,
+  "aliasesSk": [
+   "pečené kuracie paličky",
+   "kuracie dolné stehná pečené",
+   "grilované kuracie paličky"
+  ],
+  "note": ""
+ },
+ {
+  "id": "kuracie-kridla-s-kozou-surove",
+  "nameSk": "Kuracie krídla s kožou, surové",
+  "nameEn": "Chicken wing with skin, raw",
+  "group": "hydina-vajcia-udeniny",
+  "subcategory": "hydina",
+  "state": "raw",
+  "source": "usda_sr_legacy",
+  "fdcId": 172390,
+  "usdaDescription": "Chicken, broilers or fryers, wing, meat and skin, raw",
+  "matchQuality": "exact",
+  "matchNote": "Hodnoty sú na 100 g jedlého podielu (mäso s kožou, bez kosti).",
+  "portions": [
+   {
+    "labelSk": "1 ks (krídlo)",
+    "grams": 107,
+    "usdaPortion": "1 piece"
+   }
+  ],
+  "offSearch": null,
+  "aliasesSk": [
+   "kuracie krídelká",
+   "kuracie krídla",
+   "krídelká"
+  ],
+  "note": ""
+ },
+ {
+  "id": "kuracie-kridla-s-kozou-pecene",
+  "nameSk": "Kuracie krídla s kožou, pečené",
+  "nameEn": "Chicken wing with skin, roasted",
+  "group": "hydina-vajcia-udeniny",
+  "subcategory": "hydina",
+  "state": "cooked",
+  "source": "usda_sr_legacy",
+  "fdcId": 173630,
+  "usdaDescription": "Chicken, broilers or fryers, wing, meat and skin, cooked, roasted",
+  "matchQuality": "exact",
+  "matchNote": "Bez marinády a obalu. Hodnoty sú na 100 g jedlého podielu (mäso s kožou, bez kosti).",
+  "portions": [
+   {
+    "labelSk": "1 ks (krídlo)",
+    "grams": 85,
+    "usdaPortion": "1 piece"
+   }
+  ],
+  "offSearch": null,
+  "aliasesSk": [
+   "pečené kuracie krídelká",
+   "grilované kuracie krídla",
+   "kuracie krídelká pečené"
+  ],
+  "note": ""
+ },
+ {
+  "id": "kuracia-pecen-surova",
+  "nameSk": "Kuracia pečeň, surová",
+  "nameEn": "Chicken liver, raw",
+  "group": "hydina-vajcia-udeniny",
+  "subcategory": "hydina",
+  "state": "raw",
+  "source": "usda_sr_legacy",
+  "fdcId": 171060,
+  "usdaDescription": "Chicken, liver, all classes, raw",
+  "matchQuality": "exact",
+  "matchNote": "",
+  "portions": [
+   {
+    "labelSk": "1 ks (pečeň)",
+    "grams": 44,
+    "usdaPortion": "1 liver"
+   }
+  ],
+  "offSearch": null,
+  "aliasesSk": [
+   "kuracia pečienka",
+   "kuracie pečienky",
+   "hydinová pečeň"
+  ],
+  "note": ""
+ },
+ {
+  "id": "kuracia-pecen-opecena",
+  "nameSk": "Kuracia pečeň, opečená na panvici",
+  "nameEn": "Chicken liver, pan-fried",
+  "group": "hydina-vajcia-udeniny",
+  "subcategory": "hydina",
+  "state": "cooked",
+  "source": "usda_sr_legacy",
+  "fdcId": 174491,
+  "usdaDescription": "Chicken, liver, all classes, cooked, pan-fried",
+  "matchQuality": "exact",
+  "matchNote": "",
+  "portions": [
+   {
+    "labelSk": "1 ks (pečeň)",
+    "grams": 44,
+    "usdaPortion": "1 liver"
+   }
+  ],
+  "offSearch": null,
+  "aliasesSk": [
+   "kuracia pečienka na cibuľke",
+   "pečená kuracia pečeň",
+   "dusená kuracia pečeň",
+   "kuracie pečienky opečené"
+  ],
+  "note": ""
+ },
+ {
+  "id": "cele-kura-s-kozou-surove",
+  "nameSk": "Kura celé (mäso s kožou), surové",
+  "nameEn": "Whole chicken, meat and skin, raw",
+  "group": "hydina-vajcia-udeniny",
+  "subcategory": "hydina",
+  "state": "raw",
+  "source": "usda_sr_legacy",
+  "fdcId": 171447,
+  "usdaDescription": "Chicken, broilers or fryers, meat and skin, raw",
+  "matchQuality": "exact",
+  "matchNote": "Hodnoty sú na 100 g jedlého podielu (mäso s kožou, bez kostí a drobkov).",
+  "portions": [
+   {
+    "labelSk": "1/2 kuraťa, bez kostí",
+    "grams": 460,
+    "usdaPortion": "0.5 chicken, bone removed"
+   }
+  ],
+  "offSearch": null,
+  "aliasesSk": [
+   "celé kura",
+   "kurča",
+   "kura",
+   "kuracie mäso s kožou",
+   "brojler"
+  ],
+  "note": ""
+ },
+ {
+  "id": "cele-kura-s-kozou-pecene",
+  "nameSk": "Kura celé (mäso s kožou), pečené",
+  "nameEn": "Whole chicken, meat and skin, roasted",
+  "group": "hydina-vajcia-udeniny",
+  "subcategory": "hydina",
+  "state": "cooked",
+  "source": "usda_sr_legacy",
+  "fdcId": 171450,
+  "usdaDescription": "Chicken, broilers or fryers, meat and skin, cooked, roasted",
+  "matchQuality": "exact",
+  "matchNote": "Hodnoty sú na 100 g jedlého podielu (mäso s kožou, bez kostí).",
+  "portions": [
+   {
+    "labelSk": "šálka (US cup, 240 ml), nakrájané na kocky",
+    "grams": 140,
+    "usdaPortion": "1 cup, chopped or diced"
+   }
+  ],
+  "offSearch": null,
+  "aliasesSk": [
+   "pečené kura",
+   "grilované kura",
+   "pečené kurča",
+   "kura z grilu",
+   "kura na ražni"
+  ],
+  "note": ""
+ },
+ {
+  "id": "mlete-kuracie-maso-surove",
+  "nameSk": "Mleté kuracie mäso, surové",
+  "nameEn": "Ground chicken, raw",
+  "group": "hydina-vajcia-udeniny",
+  "subcategory": "hydina",
+  "state": "raw",
+  "source": "usda_sr_legacy",
+  "fdcId": 171116,
+  "usdaDescription": "Chicken, ground, raw",
+  "matchQuality": "close",
+  "matchNote": "USDA mleté kuracie má asi 8 % tuku (s podielom kože). Mleté čisto z pŕs je chudšie - pozri etiketu.",
+  "portions": [],
+  "offSearch": null,
+  "aliasesSk": [
+   "kuracie mleté mäso",
+   "mleté kuracie",
+   "kuracie mleté"
+  ],
+  "note": ""
+ },
+ {
+  "id": "mlete-kuracie-maso-opecene",
+  "nameSk": "Mleté kuracie mäso, opečené na panvici",
+  "nameEn": "Ground chicken, pan-browned",
+  "group": "hydina-vajcia-udeniny",
+  "subcategory": "hydina",
+  "state": "cooked",
+  "source": "usda_sr_legacy",
+  "fdcId": 171117,
+  "usdaDescription": "Chicken, ground, crumbles, cooked, pan-browned",
+  "matchQuality": "close",
+  "matchNote": "USDA mleté kuracie má v surovom stave asi 8 % tuku. Mleté čisto z pŕs je chudšie.",
+  "portions": [],
+  "offSearch": null,
+  "aliasesSk": [
+   "kuracie mleté mäso tepelne upravené",
+   "mleté kuracie pečené",
+   "kuracie mleté opražené"
+  ],
+  "note": ""
+ },
+ {
+  "id": "morcacie-prsia-bez-koze-surove",
+  "nameSk": "Morčacie prsia bez kože, surové",
+  "nameEn": "Turkey breast, meat only, raw",
+  "group": "hydina-vajcia-udeniny",
+  "subcategory": "hydina",
+  "state": "raw",
+  "source": "usda_sr_legacy",
+  "fdcId": 174515,
+  "usdaDescription": "Turkey, retail parts, breast, meat only, raw",
+  "matchQuality": "exact",
+  "matchNote": "",
+  "portions": [],
+  "offSearch": null,
+  "aliasesSk": [
+   "morčacie prsné rezne",
+   "morčacie prsné filety",
+   "morčacie rezne",
+   "morčacie mäso",
+   "morka prsia"
+  ],
+  "note": ""
+ },
+ {
+  "id": "morcacie-prsia-bez-koze-pecene",
+  "nameSk": "Morčacie prsia bez kože, pečené",
+  "nameEn": "Turkey breast, meat only, roasted",
+  "group": "hydina-vajcia-udeniny",
+  "subcategory": "hydina",
+  "state": "cooked",
+  "source": "usda_sr_legacy",
+  "fdcId": 174516,
+  "usdaDescription": "Turkey, retail parts, breast, meat only, cooked, roasted",
+  "matchQuality": "exact",
+  "matchNote": "Pečené bez pridaného tuku. Pri príprave na oleji treba tuk pripočítať zvlášť.",
+  "portions": [],
+  "offSearch": null,
+  "aliasesSk": [
+   "pečené morčacie prsia",
+   "morčacie prsia na prírodno",
+   "morčacie rezne pečené",
+   "grilované morčacie prsia"
+  ],
+  "note": ""
+ },
+ {
+  "id": "morcacie-stehno-bez-koze-surove",
+  "nameSk": "Morčacie horné stehno bez kože, surové",
+  "nameEn": "Turkey thigh, meat only, raw",
+  "group": "hydina-vajcia-udeniny",
+  "subcategory": "hydina",
+  "state": "raw",
+  "source": "usda_sr_legacy",
+  "fdcId": 174518,
+  "usdaDescription": "Turkey, retail parts, thigh, meat only, raw",
+  "matchQuality": "exact",
+  "matchNote": "",
+  "portions": [
+   {
+    "labelSk": "1 horné stehno (mäso bez kože)",
+    "grams": 454,
+    "usdaPortion": "1 thigh"
+   }
+  ],
+  "offSearch": null,
+  "aliasesSk": [
+   "morčacie stehenné rezne",
+   "morčacie stehno",
+   "morčacie stehenné mäso",
+   "morčacie stehno bez kosti"
+  ],
+  "note": ""
+ },
+ {
+  "id": "morcacie-stehno-bez-koze-pecene",
+  "nameSk": "Morčacie horné stehno bez kože, pečené",
+  "nameEn": "Turkey thigh, meat only, roasted",
+  "group": "hydina-vajcia-udeniny",
+  "subcategory": "hydina",
+  "state": "cooked",
+  "source": "usda_sr_legacy",
+  "fdcId": 172877,
+  "usdaDescription": "Turkey, retail parts, thigh, meat only, cooked, roasted",
+  "matchQuality": "exact",
+  "matchNote": "",
+  "portions": [
+   {
+    "labelSk": "1 horné stehno (mäso bez kože)",
+    "grams": 348,
+    "usdaPortion": "1 thigh"
+   }
+  ],
+  "offSearch": null,
+  "aliasesSk": [
+   "pečené morčacie stehno",
+   "morčacie stehenné mäso pečené",
+   "dusené morčacie stehno"
+  ],
+  "note": ""
+ },
+ {
+  "id": "mlete-morcacie-maso-surove",
+  "nameSk": "Mleté morčacie mäso, surové",
+  "nameEn": "Ground turkey, raw",
+  "group": "hydina-vajcia-udeniny",
+  "subcategory": "hydina",
+  "state": "raw",
+  "source": "usda_sr_legacy",
+  "fdcId": 171505,
+  "usdaDescription": "Turkey, Ground, raw",
+  "matchQuality": "close",
+  "matchNote": "USDA mleté morčacie má asi 7,7 % tuku. Obsah tuku sa líši podľa výrobcu - pozri etiketu.",
+  "portions": [],
+  "offSearch": null,
+  "aliasesSk": [
+   "morčacie mleté mäso",
+   "mleté morčacie",
+   "morčacie mleté"
+  ],
+  "note": ""
+ },
+ {
+  "id": "kacica-s-kozou-surova",
+  "nameSk": "Kačica (mäso s kožou), surová",
+  "nameEn": "Duck, meat and skin, raw",
+  "group": "hydina-vajcia-udeniny",
+  "subcategory": "hydina",
+  "state": "raw",
+  "source": "usda_sr_legacy",
+  "fdcId": 172408,
+  "usdaDescription": "Duck, domesticated, meat and skin, raw",
+  "matchQuality": "exact",
+  "matchNote": "Hodnoty sú na 100 g jedlého podielu (mäso s kožou a podkožným tukom, bez kostí).",
+  "portions": [
+   {
+    "labelSk": "1/2 kačice (mäso s kožou)",
+    "grams": 634,
+    "usdaPortion": "0.5 duck"
+   }
+  ],
+  "offSearch": null,
+  "aliasesSk": [
+   "kačka",
+   "celá kačica",
+   "kačacie mäso",
+   "kačica domáca"
+  ],
+  "note": ""
+ },
+ {
+  "id": "kacica-s-kozou-pecena",
+  "nameSk": "Kačica (mäso s kožou), pečená",
+  "nameEn": "Duck, meat and skin, roasted",
+  "group": "hydina-vajcia-udeniny",
+  "subcategory": "hydina",
+  "state": "cooked",
+  "source": "usda_sr_legacy",
+  "fdcId": 172409,
+  "usdaDescription": "Duck, domesticated, meat and skin, cooked, roasted",
+  "matchQuality": "exact",
+  "matchNote": "Hodnoty sú na 100 g jedlého podielu (mäso s kožou, bez kostí).",
+  "portions": [
+   {
+    "labelSk": "1/2 kačice (mäso s kožou)",
+    "grams": 382,
+    "usdaPortion": "0.5 duck"
+   },
+   {
+    "labelSk": "šálka (US cup, 240 ml), nakrájané na kocky",
+    "grams": 140,
+    "usdaPortion": "1 cup, chopped or diced"
+   }
+  ],
+  "offSearch": null,
+  "aliasesSk": [
+   "pečená kačica",
+   "pečená kačka",
+   "kačacina"
+  ],
+  "note": ""
+ },
+ {
+  "id": "kacacie-prsia-s-kozou-pecene",
+  "nameSk": "Kačacie prsia s kožou, pečené",
+  "nameEn": "Duck breast with skin, roasted",
+  "group": "hydina-vajcia-udeniny",
+  "subcategory": "hydina",
+  "state": "cooked",
+  "source": "usda_sr_legacy",
+  "fdcId": 171510,
+  "usdaDescription": "Duck, young duckling, domesticated, White Pekin, breast, meat and skin, boneless, cooked, roasted",
+  "matchQuality": "exact",
+  "matchNote": "Plemeno pekinská kačica (bežný chov).",
+  "portions": [
+   {
+    "labelSk": "1/2 pŕs, bez kosti",
+    "grams": 120,
+    "usdaPortion": "0.5 breast, bone removed"
+   }
+  ],
+  "offSearch": null,
+  "aliasesSk": [
+   "pečené kačacie prsia",
+   "kačacie prsia",
+   "kačacie prsné filety"
+  ],
+  "note": ""
+ },
+ {
+  "id": "kacacie-stehno-s-kozou-pecene",
+  "nameSk": "Kačacie stehno s kožou, pečené",
+  "nameEn": "Duck leg with skin, roasted",
+  "group": "hydina-vajcia-udeniny",
+  "subcategory": "hydina",
+  "state": "cooked",
+  "source": "usda_sr_legacy",
+  "fdcId": 171112,
+  "usdaDescription": "Duck, young duckling, domesticated, White Pekin, leg, meat and skin, bone in, cooked, roasted",
+  "matchQuality": "exact",
+  "matchNote": "Plemeno pekinská kačica (bežný chov). Hodnoty sú na 100 g jedlého podielu (mäso s kožou, bez kosti).",
+  "portions": [
+   {
+    "labelSk": "1 stehno, bez kosti (po upečení)",
+    "grams": 92,
+    "usdaPortion": "1 leg, bone removed (yield after cooking)"
+   }
+  ],
+  "offSearch": null,
+  "aliasesSk": [
+   "pečené kačacie stehno",
+   "kačacie stehná",
+   "kačacie stehno"
+  ],
+  "note": ""
+ },
+ {
+  "id": "hus-s-kozou-surova",
+  "nameSk": "Hus (mäso s kožou), surová",
+  "nameEn": "Goose, meat and skin, raw",
+  "group": "hydina-vajcia-udeniny",
+  "subcategory": "hydina",
+  "state": "raw",
+  "source": "usda_sr_legacy",
+  "fdcId": 174470,
+  "usdaDescription": "Goose, domesticated, meat and skin, raw",
+  "matchQuality": "exact",
+  "matchNote": "Hodnoty sú na 100 g jedlého podielu (mäso s kožou a podkožným tukom, bez kostí).",
+  "portions": [],
+  "offSearch": null,
+  "aliasesSk": [
+   "husacie mäso",
+   "celá hus",
+   "husacina",
+   "hus domáca"
+  ],
+  "note": ""
+ },
+ {
+  "id": "hus-s-kozou-pecena",
+  "nameSk": "Hus (mäso s kožou), pečená",
+  "nameEn": "Goose, meat and skin, roasted",
+  "group": "hydina-vajcia-udeniny",
+  "subcategory": "hydina",
+  "state": "cooked",
+  "source": "usda_sr_legacy",
+  "fdcId": 172412,
+  "usdaDescription": "Goose, domesticated, meat and skin, cooked, roasted",
+  "matchQuality": "exact",
+  "matchNote": "Hodnoty sú na 100 g jedlého podielu (mäso s kožou, bez kostí).",
+  "portions": [
+   {
+    "labelSk": "šálka (US cup, 240 ml), nakrájané na kocky",
+    "grams": 140,
+    "usdaPortion": "1 cup, chopped or diced"
+   }
+  ],
+  "offSearch": null,
+  "aliasesSk": [
+   "pečená hus",
+   "husacina",
+   "husacie hody"
+  ],
+  "note": ""
+ },
+ {
+  "id": "vajce-slepacie-cele-surove",
+  "nameSk": "Vajce slepačie celé, surové",
+  "nameEn": "Egg, whole, raw",
+  "group": "hydina-vajcia-udeniny",
+  "subcategory": "vajcia",
+  "state": "raw",
+  "source": "usda_sr_legacy",
+  "fdcId": 171287,
+  "usdaDescription": "Egg, whole, raw, fresh",
+  "matchQuality": "exact",
+  "matchNote": "Hmotnosti kusov sú bez škrupiny a podľa amerických veľkostí (US large zodpovedá približne slovenskej veľkosti M).",
+  "portions": [
+   {
+    "labelSk": "1 ks (US small)",
+    "grams": 38,
+    "usdaPortion": "1 small"
+   },
+   {
+    "labelSk": "1 ks (US medium, pribl. veľkosť S)",
+    "grams": 44,
+    "usdaPortion": "1 medium"
+   },
+   {
+    "labelSk": "1 ks (US large, pribl. veľkosť M)",
+    "grams": 50,
+    "usdaPortion": "1 large"
+   },
+   {
+    "labelSk": "1 ks (US extra large, pribl. veľkosť L)",
+    "grams": 56,
+    "usdaPortion": "1 extra large"
+   },
+   {
+    "labelSk": "1 ks (US jumbo, pribl. veľkosť XL)",
+    "grams": 63,
+    "usdaPortion": "1 jumbo"
+   }
+  ],
+  "offSearch": null,
+  "aliasesSk": [
+   "vajcia",
+   "vajíčko",
+   "vajíčka",
+   "slepačie vajce",
+   "vajce"
+  ],
+  "note": ""
+ },
+ {
+  "id": "vajecny-bielok-surovy",
+  "nameSk": "Vaječný bielok, surový",
+  "nameEn": "Egg white, raw",
+  "group": "hydina-vajcia-udeniny",
+  "subcategory": "vajcia",
+  "state": "raw",
+  "source": "usda_sr_legacy",
+  "fdcId": 172183,
+  "usdaDescription": "Egg, white, raw, fresh",
+  "matchQuality": "exact",
+  "matchNote": "",
+  "portions": [
+   {
+    "labelSk": "bielok z 1 vajca (US large, pribl. veľkosť M)",
+    "grams": 33,
+    "usdaPortion": "1 large"
+   },
+   {
+    "labelSk": "šálka (US cup, 240 ml)",
+    "grams": 243,
+    "usdaPortion": "1 cup"
+   }
+  ],
+  "offSearch": null,
+  "aliasesSk": [
+   "bielok",
+   "bielky",
+   "vaječné bielky",
+   "tekuté bielky"
+  ],
+  "note": ""
+ },
+ {
+  "id": "vajecny-zltok-surovy",
+  "nameSk": "Vaječný žĺtok, surový",
+  "nameEn": "Egg yolk, raw",
+  "group": "hydina-vajcia-udeniny",
+  "subcategory": "vajcia",
+  "state": "raw",
+  "source": "usda_sr_legacy",
+  "fdcId": 172184,
+  "usdaDescription": "Egg, yolk, raw, fresh",
+  "matchQuality": "exact",
+  "matchNote": "",
+  "portions": [
+   {
+    "labelSk": "žĺtok z 1 vajca (US large, pribl. veľkosť M)",
+    "grams": 17,
+    "usdaPortion": "1 large"
+   }
+  ],
+  "offSearch": null,
+  "aliasesSk": [
+   "žĺtok",
+   "žĺtky",
+   "vaječné žĺtky"
+  ],
+  "note": ""
+ },
+ {
+  "id": "vajce-varene-natvrdo",
+  "nameSk": "Vajce varené natvrdo",
+  "nameEn": "Egg, hard-boiled",
+  "group": "hydina-vajcia-udeniny",
+  "subcategory": "vajcia",
+  "state": "cooked",
+  "source": "usda_sr_legacy",
+  "fdcId": 173424,
+  "usdaDescription": "Egg, whole, cooked, hard-boiled",
+  "matchQuality": "exact",
+  "matchNote": "Hmotnosť kusu je bez škrupiny (US large zodpovedá približne slovenskej veľkosti M).",
+  "portions": [
+   {
+    "labelSk": "1 ks (US large, pribl. veľkosť M)",
+    "grams": 50,
+    "usdaPortion": "1 large"
+   },
+   {
+    "labelSk": "šálka (US cup, 240 ml), nasekané",
+    "grams": 136,
+    "usdaPortion": "1 cup, chopped"
+   }
+  ],
+  "offSearch": null,
+  "aliasesSk": [
+   "varené vajce",
+   "vajíčko natvrdo",
+   "uvarené vajce",
+   "vajce na tvrdo"
+  ],
+  "note": ""
+ },
+ {
+  "id": "vajce-smazene-volske-oko",
+  "nameSk": "Vajce smažené (volské oko)",
+  "nameEn": "Egg, fried",
+  "group": "hydina-vajcia-udeniny",
+  "subcategory": "vajcia",
+  "state": "cooked",
+  "source": "usda_sr_legacy",
+  "fdcId": 173423,
+  "usdaDescription": "Egg, whole, cooked, fried",
+  "matchQuality": "exact",
+  "matchNote": "Hodnoty už zahŕňajú tuk použitý pri smažení.",
+  "portions": [
+   {
+    "labelSk": "1 ks (US large, pribl. veľkosť M)",
+    "grams": 46,
+    "usdaPortion": "1 large"
+   }
+  ],
+  "offSearch": null,
+  "aliasesSk": [
+   "volské oko",
+   "smažené vajce",
+   "pečené vajce",
+   "vajce na panvici"
+  ],
+  "note": ""
+ },
+ {
+  "id": "prazenica",
+  "nameSk": "Praženica (miešané vajcia)",
+  "nameEn": "Scrambled eggs",
+  "group": "hydina-vajcia-udeniny",
+  "subcategory": "vajcia",
+  "state": "cooked",
+  "source": "usda_sr_legacy",
+  "fdcId": 172187,
+  "usdaDescription": "Egg, whole, cooked, scrambled",
+  "matchQuality": "close",
+  "matchNote": "USDA recept na miešané vajcia obsahuje mlieko a tuk (menej bielkovín na 100 g). Slovenská praženica je bez mlieka; cibuľu, slaninu či klobásu treba pripočítať zvlášť.",
+  "portions": [
+   {
+    "labelSk": "praženica z 1 vajca (US large)",
+    "grams": 61,
+    "usdaPortion": "1 large"
+   },
+   {
+    "labelSk": "1 lyžica",
+    "grams": 13.7,
+    "usdaPortion": "1 tbsp"
+   },
+   {
+    "labelSk": "šálka (US cup, 240 ml)",
+    "grams": 220,
+    "usdaPortion": "1 cup"
+   }
+  ],
+  "offSearch": null,
+  "aliasesSk": [
+   "miešané vajcia",
+   "miešané vajíčka",
+   "praženica z vajec",
+   "vaječná praženica"
+  ],
+  "note": ""
+ },
+ {
+  "id": "sunka-bravcova-dusena",
+  "nameSk": "Šunka bravčová dusená, plátky",
+  "nameEn": "Pork ham, cooked, sliced",
+  "group": "hydina-vajcia-udeniny",
+  "subcategory": "šunky",
+  "state": "as_sold",
+  "source": "usda_sr_legacy",
+  "fdcId": 173863,
+  "usdaDescription": "Ham, sliced, pre-packaged, deli meat (96%fat free, water added)",
+  "matchQuality": "close",
+  "matchNote": "US balená krájaná šunka (4 % tuku, s pridanou vodou). Slovenské šunky sa líšia podielom mäsa (štandard, výberová, najvyššej kvality) - pozri etiketu.",
+  "portions": [
+   {
+    "labelSk": "1 plátok",
+    "grams": 13,
+    "usdaPortion": "1 slice"
+   }
+  ],
+  "offSearch": null,
+  "aliasesSk": [
+   "bravčová šunka",
+   "dusená šunka",
+   "šunka",
+   "šunka výberová",
+   "šunka najvyššej kvality",
+   "krájaná šunka"
+  ],
+  "note": ""
+ },
+ {
+  "id": "morcacia-sunka",
+  "nameSk": "Morčacia šunka, plátky",
+  "nameEn": "Turkey breast deli meat, sliced",
+  "group": "hydina-vajcia-udeniny",
+  "subcategory": "šunky",
+  "state": "as_sold",
+  "source": "usda_sr_legacy",
+  "fdcId": 172941,
+  "usdaDescription": "Turkey breast, sliced, prepackaged",
+  "matchQuality": "close",
+  "matchNote": "US krájané morčacie prsia (balený nárez). Slovenské morčacie šunky sa líšia podielom mäsa a obsahom bielkovín - pozri etiketu.",
+  "portions": [
+   {
+    "labelSk": "1 plátok",
+    "grams": 16,
+    "usdaPortion": "1 slice"
+   }
+  ],
+  "offSearch": null,
+  "aliasesSk": [
+   "morčacia prsná šunka",
+   "morčací nárez",
+   "hydinová šunka morčacia",
+   "morčacie prsia šunka"
+  ],
+  "note": ""
+ },
+ {
+  "id": "kuracia-sunka",
+  "nameSk": "Kuracia šunka, plátky",
+  "nameEn": "Chicken ham, sliced",
+  "group": "hydina-vajcia-udeniny",
+  "subcategory": "šunky",
+  "state": "as_sold",
+  "source": "needs_off",
+  "fdcId": null,
+  "usdaDescription": null,
+  "matchQuality": null,
+  "matchNote": "USDA má len beztukový krájaný kurací nárez (79 kcal, 0,4 g tuku) a kuraciu roládu (134 kcal), ktoré zložením nezodpovedajú slovenskej kuracej šunke.",
+  "portions": [],
+  "offSearch": {
+   "terms": [
+    "kuracia šunka",
+    "kuracia prsná šunka",
+    "hydinová šunka",
+    "kuracia šunka najvyššej kvality"
+   ],
+   "brands": [
+    "Hyza",
+    "Tauris",
+    "Mecom",
+    "Berto",
+    "Pikok",
+    "K-Classic",
+    "Tesco"
+   ]
+  },
+  "aliasesSk": [
+   "kuracia prsná šunka",
+   "hydinová šunka",
+   "kurací nárez",
+   "šunka kuracia"
+  ],
+  "note": ""
+ },
+ {
+  "id": "sucha-salama",
+  "nameSk": "Suchá saláma (trvanlivá), bravčovo-hovädzia",
+  "nameEn": "Dry salami, pork and beef",
+  "group": "hydina-vajcia-udeniny",
+  "subcategory": "salámy",
+  "state": "as_sold",
+  "source": "usda_sr_legacy",
+  "fdcId": 174582,
+  "usdaDescription": "Salami, dry or hard, pork, beef",
+  "matchQuality": "close",
+  "matchNote": "Všeobecná trvanlivá fermentovaná saláma. Slovenské suché salámy (Malokarpatská, Nitran, Lovecká) bývajú spravidla tučnejšie - pre konkrétny výrobok pozri etiketu.",
+  "portions": [
+   {
+    "labelSk": "1 plátok",
+    "grams": 9.8,
+    "usdaPortion": "1 slice"
+   },
+   {
+    "labelSk": "3 plátky (1 porcia)",
+    "grams": 27,
+    "usdaPortion": "3 slices 1 serving"
+   }
+  ],
+  "offSearch": null,
+  "aliasesSk": [
+   "trvanlivá saláma",
+   "suchý salám",
+   "saláma",
+   "Nitran",
+   "Lovecká saláma",
+   "Poličan",
+   "talianska saláma"
+  ],
+  "note": ""
+ },
+ {
+  "id": "malokarpatska-salama",
+  "nameSk": "Malokarpatská saláma",
+  "nameEn": "Malokarpatska dry salami (Slovak)",
+  "group": "hydina-vajcia-udeniny",
+  "subcategory": "salámy",
+  "state": "as_sold",
+  "source": "needs_off",
+  "fdcId": null,
+  "usdaDescription": null,
+  "matchQuality": null,
+  "matchNote": "Typická slovenská trvanlivá saláma, tučnejšia než americká suchá saláma v USDA.",
+  "portions": [],
+  "offSearch": {
+   "terms": [
+    "malokarpatská saláma",
+    "malokarpatská",
+    "trvanlivá saláma malokarpatská"
+   ],
+   "brands": [
+    "Mecom",
+    "Tauris",
+    "Berto",
+    "Pikok",
+    "K-Classic"
+   ]
+  },
+  "aliasesSk": [
+   "malokarpatská",
+   "malokarpatský salám",
+   "malokarpatka"
+  ],
+  "note": ""
+ },
+ {
+  "id": "salama-vysocina",
+  "nameSk": "Saláma Vysočina",
+  "nameEn": "Vysocina salami (Czech/Slovak, heat-treated durable)",
+  "group": "hydina-vajcia-udeniny",
+  "subcategory": "salámy",
+  "state": "as_sold",
+  "source": "needs_off",
+  "fdcId": null,
+  "usdaDescription": null,
+  "matchQuality": null,
+  "matchNote": "Česko-slovenská trvanlivá tepelne opracovaná saláma bez zodpovedajúceho záznamu v USDA.",
+  "portions": [],
+  "offSearch": {
+   "terms": [
+    "vysočina",
+    "saláma vysočina",
+    "salám vysočina",
+    "trvanlivá tepelne opracovaná saláma"
+   ],
+   "brands": [
+    "Mecom",
+    "Tauris",
+    "Berto",
+    "Kostelecké uzeniny",
+    "Krahulík",
+    "Pikok",
+    "K-Classic"
+   ]
+  },
+  "aliasesSk": [
+   "vysočina",
+   "salám vysočina",
+   "vysočina krájaná"
+  ],
+  "note": ""
+ },
+ {
+  "id": "makka-salama-parizska",
+  "nameSk": "Mäkká saláma (Parížska)",
+  "nameEn": "Soft salami, bologna type (pork)",
+  "group": "hydina-vajcia-udeniny",
+  "subcategory": "salámy",
+  "state": "as_sold",
+  "source": "usda_sr_legacy",
+  "fdcId": 173856,
+  "usdaDescription": "Bologna, pork",
+  "matchQuality": "close",
+  "matchNote": "US \"bologna\" je rovnaký typ jemne mletého mäkkého salámu. Slovenské mäkké salámy (Parížska, Gothajská, Junior) sa líšia obsahom bielkovín a tuku - pozri etiketu.",
+  "portions": [
+   {
+    "labelSk": "1 plátok (priemer 10 cm, hrúbka 3 mm)",
+    "grams": 23,
+    "usdaPortion": "1 slice (4\" dia x 1/8\" thick)"
+   },
+   {
+    "labelSk": "1 stredný plátok (priemer 11,5 cm, hrúbka 3 mm)",
+    "grams": 28,
+    "usdaPortion": "1 slice, medium (4-1/2\" dia x 1/8\" thick) (1 oz)"
+   }
+  ],
+  "offSearch": null,
+  "aliasesSk": [
+   "parížska saláma",
+   "parizer",
+   "parížsky salám",
+   "gothajská saláma",
+   "gothaj",
+   "jemná saláma",
+   "mäkký salám",
+   "saláma Junior"
+  ],
+  "note": ""
+ },
+ {
+  "id": "sunkova-salama",
+  "nameSk": "Šunková saláma",
+  "nameEn": "Ham salami (Slovak soft salami with ham pieces)",
+  "group": "hydina-vajcia-udeniny",
+  "subcategory": "salámy",
+  "state": "as_sold",
+  "source": "needs_off",
+  "fdcId": null,
+  "usdaDescription": null,
+  "matchQuality": null,
+  "matchNote": "Slovenská mäkká saláma s kúskami šunkového mäsa (chudšia než Parížska) bez zodpovedajúceho záznamu v USDA.",
+  "portions": [],
+  "offSearch": {
+   "terms": [
+    "šunková saláma",
+    "šunkový salám",
+    "saláma šunková"
+   ],
+   "brands": [
+    "Mecom",
+    "Tauris",
+    "Berto",
+    "Cimbaľák",
+    "Pikok",
+    "K-Classic"
+   ]
+  },
+  "aliasesSk": [
+   "šunkový salám",
+   "šunková",
+   "šunkový nárez"
+  ],
+  "note": ""
+ },
+ {
+  "id": "inovecka-salama",
+  "nameSk": "Inovecká saláma",
+  "nameEn": "Inovecka salami (Slovak soft salami)",
+  "group": "hydina-vajcia-udeniny",
+  "subcategory": "salámy",
+  "state": "as_sold",
+  "source": "needs_off",
+  "fdcId": null,
+  "usdaDescription": null,
+  "matchQuality": null,
+  "matchNote": "Typická slovenská mäkká saláma s kockami slaniny bez zodpovedajúceho záznamu v USDA.",
+  "portions": [],
+  "offSearch": {
+   "terms": [
+    "inovecká saláma",
+    "inovecká",
+    "inovecký salám"
+   ],
+   "brands": [
+    "Mecom",
+    "Tauris",
+    "Berto",
+    "Cimbaľák"
+   ]
+  },
+  "aliasesSk": [
+   "inovecká",
+   "inovecký salám",
+   "inovec"
+  ],
+  "note": ""
+ },
+ {
+  "id": "mortadela",
+  "nameSk": "Mortadela",
+  "nameEn": "Mortadella",
+  "group": "hydina-vajcia-udeniny",
+  "subcategory": "salámy",
+  "state": "as_sold",
+  "source": "usda_sr_legacy",
+  "fdcId": 174573,
+  "usdaDescription": "Mortadella, beef, pork",
+  "matchQuality": "close",
+  "matchNote": "USDA mortadela je hovädzo-bravčová; talianska a slovenská mortadela býva prevažne bravčová, hodnoty sú podobné.",
+  "portions": [
+   {
+    "labelSk": "1 plátok",
+    "grams": 15,
+    "usdaPortion": "1 slice (15 per 8 oz package)"
+   }
+  ],
+  "offSearch": null,
+  "aliasesSk": [
+   "mortadella",
+   "talianska mortadela",
+   "mortadela s pistáciami"
+  ],
+  "note": ""
+ },
+ {
+  "id": "klobasa-udena-bravcova",
+  "nameSk": "Klobása údená, bravčová",
+  "nameEn": "Smoked pork sausage (kielbasa type)",
+  "group": "hydina-vajcia-udeniny",
+  "subcategory": "párky a klobásy",
+  "state": "as_sold",
+  "source": "usda_sr_legacy",
+  "fdcId": 174577,
+  "usdaDescription": "Polish sausage, pork",
+  "matchQuality": "close",
+  "matchNote": "US \"Polish sausage\" je údená bravčová klobása podobného typu. Slovenské klobásy sa líšia podielom mäsa a stupňom vysušenia (sušené sú kalorickejšie) - pozri etiketu.",
+  "portions": [
+   {
+    "labelSk": "1 ks (dĺžka 25 cm, priemer 3 cm)",
+    "grams": 227,
+    "usdaPortion": "1 sausage (10\" long x 1-1/4\" dia)"
+   }
+  ],
+  "offSearch": null,
+  "aliasesSk": [
+   "klobása",
+   "domáca klobása",
+   "gazdovská klobása",
+   "spišská klobása",
+   "oravská klobása",
+   "papriková klobása",
+   "údená klobása"
+  ],
+  "note": ""
+ },
+ {
+  "id": "parky-bravcove",
+  "nameSk": "Párky bravčové",
+  "nameEn": "Frankfurter, pork",
+  "group": "hydina-vajcia-udeniny",
+  "subcategory": "párky a klobásy",
+  "state": "as_sold",
+  "source": "usda_sr_legacy",
+  "fdcId": 172964,
+  "usdaDescription": "Frankfurter, pork",
+  "matchQuality": "close",
+  "matchNote": "US bravčový párok. Slovenské párky sa líšia podielom mäsa a tuku podľa výrobcu - pozri etiketu.",
+  "portions": [
+   {
+    "labelSk": "1 ks",
+    "grams": 76,
+    "usdaPortion": "1 link"
+   }
+  ],
+  "offSearch": null,
+  "aliasesSk": [
+   "párky",
+   "párok",
+   "bravčové párky",
+   "jemné párky",
+   "bratislavské párky",
+   "frankfurtské párky"
+  ],
+  "note": ""
+ },
+ {
+  "id": "viedenske-parky",
+  "nameSk": "Viedenské párky",
+  "nameEn": "Vienna-style frankfurter (beef and pork)",
+  "group": "hydina-vajcia-udeniny",
+  "subcategory": "párky a klobásy",
+  "state": "as_sold",
+  "source": "usda_sr_legacy",
+  "fdcId": 172968,
+  "usdaDescription": "Frankfurter, meat",
+  "matchQuality": "close",
+  "matchNote": "US párok z hovädzieho a bravčového mäsa, rovnaký typ výrobku ako viedenské párky. Zloženie sa líši podľa výrobcu - pozri etiketu.",
+  "portions": [
+   {
+    "labelSk": "1 ks",
+    "grams": 52,
+    "usdaPortion": "1 serving (1 hot dog)"
+   }
+  ],
+  "offSearch": null,
+  "aliasesSk": [
+   "viedenské párky",
+   "viedenský párok",
+   "párky viedenské",
+   "hot dog párok"
+  ],
+  "note": ""
+ },
+ {
+  "id": "spisske-parky",
+  "nameSk": "Spišské párky",
+  "nameEn": "Spis frankfurters (Slovak paprika sausages)",
+  "group": "hydina-vajcia-udeniny",
+  "subcategory": "párky a klobásy",
+  "state": "as_sold",
+  "source": "needs_off",
+  "fdcId": null,
+  "usdaDescription": null,
+  "matchQuality": null,
+  "matchNote": "Typický slovenský výrobok (bravčovo-hovädzie párky s paprikou v baraňom čreve) bez zodpovedajúceho záznamu v USDA.",
+  "portions": [],
+  "offSearch": {
+   "terms": [
+    "spišské párky",
+    "spišské párky v baraňom čreve",
+    "párky spišské"
+   ],
+   "brands": [
+    "Mecom",
+    "Tauris",
+    "Berto",
+    "Cimbaľák",
+    "Pikok",
+    "K-Classic"
+   ]
+  },
+  "aliasesSk": [
+   "spišské",
+   "spišský párok",
+   "spišáky"
+  ],
+  "note": ""
+ },
+ {
+  "id": "hydinove-parky",
+  "nameSk": "Hydinové párky (kuracie)",
+  "nameEn": "Frankfurter, chicken",
+  "group": "hydina-vajcia-udeniny",
+  "subcategory": "párky a klobásy",
+  "state": "as_sold",
+  "source": "usda_sr_legacy",
+  "fdcId": 171624,
+  "usdaDescription": "Frankfurter, chicken",
+  "matchQuality": "close",
+  "matchNote": "US kurací párok. Slovenské hydinové párky sa líšia podielom mäsa a tuku podľa výrobcu - pozri etiketu.",
+  "portions": [
+   {
+    "labelSk": "1 ks",
+    "grams": 45,
+    "usdaPortion": "1 link"
+   }
+  ],
+  "offSearch": null,
+  "aliasesSk": [
+   "kuracie párky",
+   "hydinové párky",
+   "párky hydinové",
+   "detské párky kuracie"
+  ],
+  "note": ""
+ },
+ {
+  "id": "spekacky",
+  "nameSk": "Špekáčky",
+  "nameEn": "Knackwurst (spekacky type)",
+  "group": "hydina-vajcia-udeniny",
+  "subcategory": "párky a klobásy",
+  "state": "as_sold",
+  "source": "usda_sr_legacy",
+  "fdcId": 173867,
+  "usdaDescription": "Knackwurst, knockwurst, pork, beef",
+  "matchQuality": "close",
+  "matchNote": "Knackwurst je nemecký predchodca špekáčikov - rovnaký typ bravčovo-hovädzieho výrobku s podobným obsahom tuku. Slovenské špekáčky obsahujú viditeľné kocky slaniny.",
+  "portions": [
+   {
+    "labelSk": "1 ks",
+    "grams": 72,
+    "usdaPortion": "1 link"
+   }
+  ],
+  "offSearch": null,
+  "aliasesSk": [
+   "špekačky",
+   "špekáčik",
+   "špekáčiky",
+   "špekačka",
+   "buřty",
+   "špekáčky na opekanie"
+  ],
+  "note": ""
+ },
+ {
+  "id": "slanina-prerastena-surova",
+  "nameSk": "Slanina prerastená (anglická, bacon), surová",
+  "nameEn": "Bacon, streaky, raw",
+  "group": "hydina-vajcia-udeniny",
+  "subcategory": "slanina a oškvarky",
+  "state": "raw",
+  "source": "usda_sr_legacy",
+  "fdcId": 168277,
+  "usdaDescription": "Pork, cured, bacon, unprepared",
+  "matchQuality": "close",
+  "matchNote": "US bacon (solený údený bravčový bôčik) pred opečením. Slovenská anglická a oravská slanina býva už tepelne opracovaná a anglická býva chudšia - pozri etiketu.",
+  "portions": [
+   {
+    "labelSk": "1 plátok (surový)",
+    "grams": 28,
+    "usdaPortion": "1 slice raw"
+   }
+  ],
+  "offSearch": null,
+  "aliasesSk": [
+   "anglická slanina",
+   "oravská slanina",
+   "bacon",
+   "raňajková slanina",
+   "slanina",
+   "slaninka",
+   "bôčiková slanina"
+  ],
+  "note": ""
+ },
+ {
+  "id": "slanina-prerastena-opecena",
+  "nameSk": "Slanina prerastená (anglická, bacon), opečená",
+  "nameEn": "Bacon, pan-fried",
+  "group": "hydina-vajcia-udeniny",
+  "subcategory": "slanina a oškvarky",
+  "state": "cooked",
+  "source": "usda_sr_legacy",
+  "fdcId": 168322,
+  "usdaDescription": "Pork, cured, bacon, pre-sliced, cooked, pan-fried",
+  "matchQuality": "close",
+  "matchNote": "US bacon opečený na panvici, bez vypečeného tuku. Výsledok závisí od stupňa vypečenia.",
+  "portions": [
+   {
+    "labelSk": "1 plátok (opečený)",
+    "grams": 11.5,
+    "usdaPortion": "1 slice"
+   }
+  ],
+  "offSearch": null,
+  "aliasesSk": [
+   "opečená slanina",
+   "pečená slanina",
+   "chrumkavá slanina",
+   "opražená slanina",
+   "bacon opečený"
+  ],
+  "note": ""
+ },
+ {
+  "id": "oskvarky",
+  "nameSk": "Oškvarky bravčové",
+  "nameEn": "Pork cracklings (Slovak oskvarky)",
+  "group": "hydina-vajcia-udeniny",
+  "subcategory": "slanina a oškvarky",
+  "state": "as_sold",
+  "source": "needs_off",
+  "fdcId": null,
+  "usdaDescription": null,
+  "matchQuality": null,
+  "matchNote": "USDA má len \"pork skins\" (vyprážané bravčové kože, 61 % bielkovín), nie škvarenú slaninu - zloženie sa výrazne líši.",
+  "portions": [],
+  "offSearch": {
+   "terms": [
+    "oškvarky",
+    "bravčové oškvarky",
+    "škvarky",
+    "oškvarky domáce"
+   ],
+   "brands": [
+    "Mecom",
+    "Tauris",
+    "Berto",
+    "Cimbaľák",
+    "Pikok"
+   ]
+  },
+  "aliasesSk": [
+   "škvarky",
+   "oškvarok",
+   "škvarené oškvarky",
+   "domáce oškvarky"
+  ],
+  "note": ""
+ },
+ {
+  "id": "pecenova-pasteta",
+  "nameSk": "Pečeňová paštéta",
+  "nameEn": "Liver pate, canned",
+  "group": "hydina-vajcia-udeniny",
+  "subcategory": "paštéty a ostatné mäsové výrobky",
+  "state": "as_sold",
+  "source": "usda_sr_legacy",
+  "fdcId": 172930,
+  "usdaDescription": "Pate, liver, not specified, canned",
+  "matchQuality": "close",
+  "matchNote": "Všeobecná konzervovaná pečeňová paštéta. Slovenské a české paštéty (napr. Májka) sa líšia podielom pečene, mäsa a tuku - pozri etiketu.",
+  "portions": [
+   {
+    "labelSk": "1 lyžica",
+    "grams": 13,
+    "usdaPortion": "1 tbsp"
+   }
+  ],
+  "offSearch": null,
+  "aliasesSk": [
+   "paštéta",
+   "pečeňovka",
+   "Májka",
+   "bravčová paštéta",
+   "pečeňový syr",
+   "paštika"
+  ],
+  "note": ""
+ },
+ {
+  "id": "tlacenka",
+  "nameSk": "Tlačenka bravčová",
+  "nameEn": "Headcheese, pork",
+  "group": "hydina-vajcia-udeniny",
+  "subcategory": "paštéty a ostatné mäsové výrobky",
+  "state": "as_sold",
+  "source": "usda_sr_legacy",
+  "fdcId": 171630,
+  "usdaDescription": "Headcheese, pork",
+  "matchQuality": "close",
+  "matchNote": "Rovnaký typ výrobku (mäso z hlavy v aspiku). Slovenské tlačenky bývajú často tučnejšie - pozri etiketu.",
+  "portions": [
+   {
+    "labelSk": "1 plátok (10 x 10 cm, hrúbka 2,4 mm)",
+    "grams": 28,
+    "usdaPortion": "1 slice (1 oz) (4\" x 4\" x 3/32\" thick)"
+   }
+  ],
+  "offSearch": null,
+  "aliasesSk": [
+   "tlačenka",
+   "svetlá tlačenka",
+   "tmavá tlačenka",
+   "domáca tlačenka",
+   "presbuřt"
+  ],
+  "note": ""
+ },
+ {
+  "id": "luncheon-meat-bravcovy",
+  "nameSk": "Luncheon meat bravčový, konzerva",
+  "nameEn": "Luncheon meat, pork, canned",
+  "group": "hydina-vajcia-udeniny",
+  "subcategory": "paštéty a ostatné mäsové výrobky",
+  "state": "as_sold",
+  "source": "usda_sr_legacy",
+  "fdcId": 174571,
+  "usdaDescription": "Luncheon meat, pork, canned",
+  "matchQuality": "close",
+  "matchNote": "Rovnaký typ konzervy. Slovenské a české výrobky sa líšia podielom mäsa a tuku - pozri etiketu.",
+  "portions": [
+   {
+    "labelSk": "1 plátok (11 x 11 cm, hrúbka 1,6 mm)",
+    "grams": 21,
+    "usdaPortion": "1 slice (4-1/4\" x 4-1/4\" x 1/16\")"
+   }
+  ],
+  "offSearch": null,
+  "aliasesSk": [
+   "luncheon meat",
+   "lančmít",
+   "mäsová konzerva",
+   "lunchmeat"
+  ],
+  "note": ""
+ }
+]

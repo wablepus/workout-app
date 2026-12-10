@@ -1,0 +1,5820 @@
+[
+ {
+  "id": "bent-over-two-dumbbell-row",
+  "sourceId": "Bent_Over_Two-Dumbbell_Row",
+  "nameSk": "Predklonové veslovanie s dvoma jednoručkami",
+  "nameEn": "Bent Over Two-Dumbbell Row",
+  "aliases": [
+   "veslovanie v predklone s jednoručkami",
+   "Dumbbell Bent-Over Row"
+  ],
+  "primaryMuscles": [
+   "middle back"
+  ],
+  "secondaryMuscles": [
+   "biceps",
+   "lats",
+   "shoulders"
+  ],
+  "mechanic": "compound",
+  "force": "pull",
+  "pattern": "horizontal_pull",
+  "tier": "home",
+  "equipment": {
+   "required": [
+    "dumbbells"
+   ],
+   "alternatives": []
+  },
+  "difficulty": "beginner",
+  "unilateral": false,
+  "progression": {
+   "easier": null,
+   "harder": "one-arm-dumbbell-row"
+  },
+  "loadType": "external",
+  "repProfile": "compound_main",
+  "wrist": {
+   "palmsOnFloor": false,
+   "handlesOk": true,
+   "forearmsOk": false,
+   "fistsOk": false,
+   "note": "Úchop jednoručky alebo rukoväte, zápästie rovné v predĺžení predlaktia, bez opory o dlaň."
+  },
+  "restrictions": [],
+  "pelvisNote": "Chrbát drž rovný (plochý) počas celého pohybu, predklon z bedier s mierne pokrčenými kolenami (ACE).",
+  "technique": [
+   "Jednoručky v rukách, kolená jemne povoľ a sklop trup z bedier skoro do vodorovnej polohy; chrbát ostáva rovný.",
+   "Ruky nechaj visieť pod plecami, pohľad mierne pred seba.",
+   "Lakte veď dozadu tesne popri tele, kým činky nie sú pri bokoch; trup sa nehýbe.",
+   "V hornej polohe krátko pritlač lopatky k sebe a činky pomaly vráť dole."
+  ],
+  "commonMistakes": [
+   "Strata rovného chrbta počas predklonu a ťahu (ACE, verzia s veľkou činkou)."
+  ],
+  "safety": [],
+  "media": {
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Bent_Over_Two-Dumbbell_Row/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Bent_Over_Two-Dumbbell_Row/1.jpg"
+   ],
+   "imagesProvenance": "uncertain",
+   "video": "https://www.youtube.com/results?search_query=Bent%20Over%20Two-Dumbbell%20Row%20technique"
+  },
+  "sources": [
+   {
+    "what": "exercise",
+    "title": "free-exercise-db (štruktúrované polia, Unlicense)",
+    "url": "https://github.com/yuhonas/free-exercise-db",
+    "licence": "Unlicense"
+   },
+   {
+    "what": "mistakes",
+    "title": "ACE Exercise Library: Bent-Over Row",
+    "url": "https://www.acefitness.org/resources/everyone/exercise-library/12/bent-over-row/",
+    "licence": "citované parafrázou"
+   },
+   {
+    "what": "pelvis",
+    "title": "ACE Exercise Library: Bent-Over Row",
+    "url": "https://www.acefitness.org/resources/everyone/exercise-library/12/bent-over-row/",
+    "licence": "citované parafrázou"
+   }
+  ],
+  "implements": 2
+ },
+ {
+  "id": "bent-over-two-dumbbell-row-with-palms-in",
+  "sourceId": "Bent_Over_Two-Dumbbell_Row_With_Palms_In",
+  "nameSk": "Predklonové veslovanie s jednoručkami, neutrálny úchop",
+  "nameEn": "Bent Over Two-Dumbbell Row With Palms In",
+  "aliases": [
+   "veslovanie v predklone dlane k sebe"
+  ],
+  "primaryMuscles": [
+   "middle back"
+  ],
+  "secondaryMuscles": [
+   "biceps",
+   "lats"
+  ],
+  "mechanic": "compound",
+  "force": "pull",
+  "pattern": "horizontal_pull",
+  "tier": "home",
+  "equipment": {
+   "required": [
+    "dumbbells"
+   ],
+   "alternatives": []
+  },
+  "difficulty": "beginner",
+  "unilateral": false,
+  "progression": {
+   "easier": null,
+   "harder": "one-arm-dumbbell-row"
+  },
+  "loadType": "external",
+  "repProfile": "compound_main",
+  "wrist": {
+   "palmsOnFloor": false,
+   "handlesOk": true,
+   "forearmsOk": false,
+   "fistsOk": false,
+   "note": "Úchop jednoručky alebo rukoväte, zápästie rovné v predĺžení predlaktia, bez opory o dlaň."
+  },
+  "restrictions": [],
+  "pelvisNote": "Chrbát drž rovný (plochý) počas celého pohybu, predklon z bedier s mierne pokrčenými kolenami (ACE).",
+  "technique": [
+   "Uchop jednoručky tak, aby dlane smerovali k sebe, a sklop trup z bedier s rovným chrbtom, kolená mierne pokrčené.",
+   "Činky visia pod plecami.",
+   "Priťahuj ich k bokom a súčasne zbližuj lopatky.",
+   "Na vrchu chvíľu podrž a pod kontrolou spusti."
+  ],
+  "commonMistakes": [
+   "Strata rovného chrbta počas predklonu a ťahu (ACE, verzia s veľkou činkou)."
+  ],
+  "safety": [],
+  "media": {
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Bent_Over_Two-Dumbbell_Row_With_Palms_In/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Bent_Over_Two-Dumbbell_Row_With_Palms_In/1.jpg"
+   ],
+   "imagesProvenance": "uncertain",
+   "video": "https://www.youtube.com/results?search_query=Bent%20Over%20Two-Dumbbell%20Row%20With%20Palms%20In%20technique"
+  },
+  "sources": [
+   {
+    "what": "exercise",
+    "title": "free-exercise-db (štruktúrované polia, Unlicense)",
+    "url": "https://github.com/yuhonas/free-exercise-db",
+    "licence": "Unlicense"
+   },
+   {
+    "what": "mistakes",
+    "title": "ACE Exercise Library: Bent-Over Row",
+    "url": "https://www.acefitness.org/resources/everyone/exercise-library/12/bent-over-row/",
+    "licence": "citované parafrázou"
+   },
+   {
+    "what": "pelvis",
+    "title": "ACE Exercise Library: Bent-Over Row",
+    "url": "https://www.acefitness.org/resources/everyone/exercise-library/12/bent-over-row/",
+    "licence": "citované parafrázou"
+   }
+  ],
+  "implements": 2
+ },
+ {
+  "id": "one-arm-dumbbell-row",
+  "sourceId": "One-Arm_Dumbbell_Row",
+  "nameSk": "Jednoručné veslovanie s oporou",
+  "nameEn": "One-Arm Dumbbell Row",
+  "aliases": [
+   "veslovanie jednou rukou",
+   "Single-arm Row",
+   "Dumbbell Row"
+  ],
+  "primaryMuscles": [
+   "middle back"
+  ],
+  "secondaryMuscles": [
+   "biceps",
+   "lats",
+   "shoulders"
+  ],
+  "mechanic": "compound",
+  "force": "pull",
+  "pattern": "horizontal_pull",
+  "tier": "home",
+  "equipment": {
+   "required": [
+    "dumbbells",
+    "elevated_surface"
+   ],
+   "alternatives": [
+    [
+     "dumbbells",
+     "bench_flat"
+    ]
+   ]
+  },
+  "difficulty": "beginner",
+  "unilateral": true,
+  "progression": {
+   "easier": "bent-over-two-dumbbell-row",
+   "harder": "one-arm-kettlebell-row"
+  },
+  "loadType": "external",
+  "repProfile": "compound_main",
+  "wrist": {
+   "palmsOnFloor": true,
+   "handlesOk": false,
+   "forearmsOk": true,
+   "fistsOk": true,
+   "note": "Voľnú ruku neopieraj dlaňou so zakloneným zápästím; opri sa predlaktím (napr. o operadlo či stehno) alebo päsťou s rovným zápästím."
+  },
+  "restrictions": [
+   {
+    "limitation": "wrist_extension_load",
+    "effect": "modify",
+    "substituteId": null,
+    "note": "Opora o predlaktie alebo o päsť s rovným zápästím namiesto dlane."
+   }
+  ],
+  "pelvisNote": "Spevni stred tela, chrbát plochý, hlava v predĺžení chrbtice, nepreháňaj sa v driekovej časti a nerotuj trupom (ACE).",
+  "technique": [
+   "Jedno koleno a rovnostrannú ruku (predlaktie alebo päsť) daj na lavicu či pevnú stoličku, trup vodorovne, chrbát plochý.",
+   "Voľnou rukou zober jednoručku, ruka visí pod plecom.",
+   "Lakeť ťahaj dozadu popri tele, kým činka nie je pri rebrách; panva a trup sa neotáčajú.",
+   "Pomaly vystri ruku späť dole a po sérii vymeň stranu."
+  ],
+  "commonMistakes": [
+   "Rotácia trupu pri ťahu alebo klesnutie pleca pracujúcej ruky k zemi (ACE).",
+   "Prehýbanie v driekovej časti chrbta namiesto rovného chrbta (ACE).",
+   "Ťahanie vyššie, než sa dá bez rotácie trupu (ACE)."
+  ],
+  "safety": [
+   "Pri cvičení sa môžeš kontrolovať v zrkadle, či sa nemení poloha chrbta, ramena a či nerotuje trup (ACE)."
+  ],
+  "media": {
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/One-Arm_Dumbbell_Row/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/One-Arm_Dumbbell_Row/1.jpg"
+   ],
+   "imagesProvenance": "uncertain",
+   "video": "https://www.youtube.com/results?search_query=One-Arm%20Dumbbell%20Row%20technique"
+  },
+  "sources": [
+   {
+    "what": "exercise",
+    "title": "free-exercise-db (štruktúrované polia, Unlicense)",
+    "url": "https://github.com/yuhonas/free-exercise-db",
+    "licence": "Unlicense"
+   },
+   {
+    "what": "mistakes",
+    "title": "ACE Exercise Library: Single-arm Row",
+    "url": "https://www.acefitness.org/resources/everyone/exercise-library/126/single-arm-row/",
+    "licence": "citované parafrázou"
+   },
+   {
+    "what": "safety",
+    "title": "ACE Exercise Library: Single-arm Row",
+    "url": "https://www.acefitness.org/resources/everyone/exercise-library/126/single-arm-row/",
+    "licence": "citované parafrázou"
+   },
+   {
+    "what": "pelvis",
+    "title": "ACE Exercise Library: Single-arm Row",
+    "url": "https://www.acefitness.org/resources/everyone/exercise-library/126/single-arm-row/",
+    "licence": "citované parafrázou"
+   }
+  ],
+  "implements": 1
+ },
+ {
+  "id": "one-arm-kettlebell-row",
+  "sourceId": "One-Arm_Kettlebell_Row",
+  "nameSk": "Jednoručné veslovanie v predklone bez opory",
+  "nameEn": "One-Arm Kettlebell Row",
+  "aliases": [
+   "veslovanie jednou rukou bez opory",
+   "One-Arm Bent-Over Row"
+  ],
+  "primaryMuscles": [
+   "middle back"
+  ],
+  "secondaryMuscles": [
+   "biceps",
+   "lats"
+  ],
+  "mechanic": "compound",
+  "force": "pull",
+  "pattern": "horizontal_pull",
+  "tier": "home",
+  "equipment": {
+   "required": [
+    "dumbbells"
+   ],
+   "alternatives": [
+    [
+     "kettlebell"
+    ]
+   ]
+  },
+  "difficulty": "intermediate",
+  "unilateral": true,
+  "progression": {
+   "easier": "one-arm-dumbbell-row",
+   "harder": "alternating-renegade-row"
+  },
+  "loadType": "external",
+  "repProfile": "compound_accessory",
+  "wrist": {
+   "palmsOnFloor": false,
+   "handlesOk": true,
+   "forearmsOk": false,
+   "fistsOk": false,
+   "note": "Voľná ruka sa nemá opierať dlaňou; ak treba oporu, opri predlaktie o stehno. Úchop jednoručky alebo rukoväte, zápästie rovné v predĺžení predlaktia, bez opory o dlaň."
+  },
+  "restrictions": [],
+  "pelvisNote": "Chrbát drž rovný, predklon z bedier s mierne pokrčenými kolenami.",
+  "technique": [
+   "Záťaž polož pred chodidlá, kolená mierne pokrč a sklop sa z bedier s rovným chrbtom.",
+   "Uchop rukoväť jednou rukou; ak potrebuješ oporu, druhé predlaktie polož na stehno.",
+   "Priťahuj záťaž k brušku, lopatka ide dozadu, lakeť popri tele.",
+   "Spusti pod kontrolou, dokonči sériu a vymeň ruky."
+  ],
+  "commonMistakes": [],
+  "safety": [],
+  "media": {
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/One-Arm_Kettlebell_Row/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/One-Arm_Kettlebell_Row/1.jpg"
+   ],
+   "imagesProvenance": "uncertain",
+   "video": "https://www.youtube.com/results?search_query=One-Arm%20Kettlebell%20Row%20technique"
+  },
+  "sources": [
+   {
+    "what": "exercise",
+    "title": "free-exercise-db (štruktúrované polia, Unlicense)",
+    "url": "https://github.com/yuhonas/free-exercise-db",
+    "licence": "Unlicense"
+   }
+  ],
+  "implements": 1
+ },
+ {
+  "id": "alternating-renegade-row",
+  "sourceId": "Alternating_Renegade_Row",
+  "nameSk": "Striedavé veslovanie v polohe kľuku (renegade row)",
+  "nameEn": "Alternating Renegade Row",
+  "aliases": [
+   "renegade row",
+   "veslovanie v podpore"
+  ],
+  "primaryMuscles": [
+   "middle back"
+  ],
+  "secondaryMuscles": [
+   "abdominals",
+   "biceps",
+   "chest",
+   "lats",
+   "triceps"
+  ],
+  "mechanic": "compound",
+  "force": "pull",
+  "pattern": "horizontal_pull",
+  "tier": "home",
+  "equipment": {
+   "required": [
+    "dumbbells",
+    "pushup_handles"
+   ],
+   "alternatives": [
+    [
+     "kettlebell",
+     "pushup_handles"
+    ]
+   ]
+  },
+  "difficulty": "expert",
+  "unilateral": false,
+  "progression": {
+   "easier": "one-arm-kettlebell-row",
+   "harder": null
+  },
+  "loadType": "bodyweight_plus_external",
+  "repProfile": "compound_accessory",
+  "wrist": {
+   "palmsOnFloor": false,
+   "handlesOk": true,
+   "forearmsOk": false,
+   "fistsOk": false,
+   "note": "Opieraj sa len o rukoväte jednoručiek, kettlebellov alebo podpier v neutrálnom úchope s rovným zápästím, nikdy o dlaň na zemi. Jednoručky s okrúhlymi kotúčmi sa môžu kotúľať, oporná ruka nech je na podpere."
+  },
+  "restrictions": [
+   {
+    "limitation": "wrist_extension_load",
+    "effect": "modify",
+    "substituteId": "one-arm-kettlebell-row",
+    "note": "Len na rukovätiach s rovným zápästím; ak aj to zápästie neznesie, nahraď veslovaním jednou rukou bez opory."
+   }
+  ],
+  "pelvisNote": null,
+  "technique": [
+   "Dve záťaže s rukoväťami polož na šírku pliec a zaujmi vysokú polohu kľuku s rukami na rukovätiach a rovným telom; chodidlá môžu byť širšie.",
+   "Jednu rukoväť zatlač do podložky a druhú záťaž priťahuj k boku.",
+   "Polož ju späť bez prepadnutia bokov a zopakuj na druhej strane."
+  ],
+  "commonMistakes": [],
+  "safety": [],
+  "media": {
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Alternating_Renegade_Row/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Alternating_Renegade_Row/1.jpg"
+   ],
+   "imagesProvenance": "uncertain",
+   "video": "https://www.youtube.com/results?search_query=Alternating%20Renegade%20Row%20technique"
+  },
+  "sources": [
+   {
+    "what": "exercise",
+    "title": "free-exercise-db (štruktúrované polia, Unlicense)",
+    "url": "https://github.com/yuhonas/free-exercise-db",
+    "licence": "Unlicense"
+   }
+  ],
+  "implements": 2
+ },
+ {
+  "id": "straight-arm-dumbbell-pullover",
+  "sourceId": "Straight-Arm_Dumbbell_Pullover",
+  "nameSk": "Pullover s jednoručkou s vystretými rukami",
+  "nameEn": "Straight-Arm Dumbbell Pullover",
+  "aliases": [
+   "pullover s jednoručkou",
+   "Dumbbell Pullover"
+  ],
+  "primaryMuscles": [
+   "chest"
+  ],
+  "secondaryMuscles": [
+   "lats",
+   "shoulders",
+   "triceps"
+  ],
+  "mechanic": "compound",
+  "force": "pull",
+  "pattern": "pullover",
+  "tier": "home",
+  "equipment": {
+   "required": [
+    "dumbbells",
+    "elevated_surface"
+   ],
+   "alternatives": [
+    [
+     "dumbbells",
+     "bench_flat"
+    ]
+   ]
+  },
+  "difficulty": "intermediate",
+  "unilateral": false,
+  "progression": {
+   "easier": null,
+   "harder": null
+  },
+  "loadType": "external",
+  "repProfile": "isolation",
+  "wrist": {
+   "palmsOnFloor": false,
+   "handlesOk": false,
+   "forearmsOk": false,
+   "fistsOk": false,
+   "note": "Dataset drží jednoručku dlaňami zospodu kotúča, čo zapája zápästie v zaklonení. Drž radšej rukoväť jednoručky oboma rukami s rovným zápästím; pri nastaviteľných jednoručkách skontroluj poistky."
+  },
+  "restrictions": [
+   {
+    "limitation": "wrist_extension_load",
+    "effect": "modify",
+    "substituteId": null,
+    "note": "Úchop za rukoväť s rovným zápästím namiesto dlaní pod kotúčom."
+   }
+  ],
+  "pelvisNote": null,
+  "technique": [
+   "Opri sa plecami priečne o lavicu alebo iný stabilný povrch, boky nižšie, chodidlá pevne na zemi.",
+   "Jednoručku drž oboma rukami nad hrudníkom, lakte takmer vystreté.",
+   "V oblúku ju spúšťaj za hlavu, kým necítiš ťah v hrudníku a pod pazuchami.",
+   "Rovnakým oblúkom ju vráť nad hrudník."
+  ],
+  "commonMistakes": [],
+  "safety": [],
+  "media": {
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Straight-Arm_Dumbbell_Pullover/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Straight-Arm_Dumbbell_Pullover/1.jpg"
+   ],
+   "imagesProvenance": "uncertain",
+   "video": "https://www.youtube.com/results?search_query=Straight-Arm%20Dumbbell%20Pullover%20technique"
+  },
+  "sources": [
+   {
+    "what": "exercise",
+    "title": "free-exercise-db (štruktúrované polia, Unlicense)",
+    "url": "https://github.com/yuhonas/free-exercise-db",
+    "licence": "Unlicense"
+   }
+  ],
+  "implements": 1
+ },
+ {
+  "id": "bent-over-dumbbell-rear-delt-raise-with-head-on-bench",
+  "sourceId": "Bent_Over_Dumbbell_Rear_Delt_Raise_With_Head_On_Bench",
+  "nameSk": "Upažovanie v predklone s oporou hlavy",
+  "nameEn": "Bent Over Dumbbell Rear Delt Raise With Head On Bench",
+  "aliases": [
+   "rozpažovanie v predklone s oporou čela",
+   "Bent-Over Reverse Fly"
+  ],
+  "primaryMuscles": [
+   "shoulders"
+  ],
+  "secondaryMuscles": [],
+  "mechanic": "isolation",
+  "force": "pull",
+  "pattern": "rear_delt_fly",
+  "tier": "home",
+  "equipment": {
+   "required": [
+    "dumbbells",
+    "elevated_surface"
+   ],
+   "alternatives": [
+    [
+     "dumbbells",
+     "bench_adjustable"
+    ]
+   ]
+  },
+  "difficulty": "beginner",
+  "unilateral": false,
+  "progression": {
+   "easier": "prone-y-t-w-raise",
+   "harder": "seated-bent-over-rear-delt-raise"
+  },
+  "loadType": "external",
+  "repProfile": "isolation",
+  "wrist": {
+   "palmsOnFloor": false,
+   "handlesOk": false,
+   "forearmsOk": false,
+   "fistsOk": false,
+   "note": null
+  },
+  "restrictions": [],
+  "pelvisNote": null,
+  "technique": [
+   "Postav sa pred šikmú lavicu alebo operadlo a predkloň sa s rovným chrbtom, kým sa čelom neoprieš.",
+   "Jednoručky visia pod plecami, dlane k sebe, lakte jemne pokrčené.",
+   "Zdvíhaj ruky bočne až do výšky pliec, bez hojdania trupom.",
+   "Pomaly ich vráť dole."
+  ],
+  "commonMistakes": [],
+  "safety": [],
+  "media": {
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Bent_Over_Dumbbell_Rear_Delt_Raise_With_Head_On_Bench/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Bent_Over_Dumbbell_Rear_Delt_Raise_With_Head_On_Bench/1.jpg"
+   ],
+   "imagesProvenance": "uncertain",
+   "video": "https://www.youtube.com/results?search_query=Bent%20Over%20Dumbbell%20Rear%20Delt%20Raise%20With%20Head%20On%20Bench%20technique"
+  },
+  "sources": [
+   {
+    "what": "exercise",
+    "title": "free-exercise-db (štruktúrované polia, Unlicense)",
+    "url": "https://github.com/yuhonas/free-exercise-db",
+    "licence": "Unlicense"
+   }
+  ],
+  "implements": 2
+ },
+ {
+  "id": "seated-bent-over-rear-delt-raise",
+  "sourceId": "Seated_Bent-Over_Rear_Delt_Raise",
+  "nameSk": "Upažovanie v predklone v sede",
+  "nameEn": "Seated Bent-Over Rear Delt Raise",
+  "aliases": [
+   "rozpažovanie v sede v predklone"
+  ],
+  "primaryMuscles": [
+   "shoulders"
+  ],
+  "secondaryMuscles": [],
+  "mechanic": "isolation",
+  "force": "pull",
+  "pattern": "rear_delt_fly",
+  "tier": "home",
+  "equipment": {
+   "required": [
+    "dumbbells",
+    "elevated_surface"
+   ],
+   "alternatives": [
+    [
+     "dumbbells",
+     "bench_flat"
+    ]
+   ]
+  },
+  "difficulty": "intermediate",
+  "unilateral": false,
+  "progression": {
+   "easier": "bent-over-dumbbell-rear-delt-raise-with-head-on-bench",
+   "harder": null
+  },
+  "loadType": "external",
+  "repProfile": "isolation",
+  "wrist": {
+   "palmsOnFloor": false,
+   "handlesOk": false,
+   "forearmsOk": false,
+   "fistsOk": false,
+   "note": null
+  },
+  "restrictions": [],
+  "pelvisNote": null,
+  "technique": [
+   "Sadni si na kraj lavice alebo stoličky, kolená spolu, a predkloň sa s rovným chrbtom nad stehná.",
+   "Jednoručky drž za lýtkami, dlane k sebe.",
+   "Mierne pokrčené ruky dvíhaj do strán do výšky pliec; trup ostáva v predklone.",
+   "Pod kontrolou spusti."
+  ],
+  "commonMistakes": [],
+  "safety": [],
+  "media": {
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Seated_Bent-Over_Rear_Delt_Raise/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Seated_Bent-Over_Rear_Delt_Raise/1.jpg"
+   ],
+   "imagesProvenance": "uncertain",
+   "video": "https://www.youtube.com/results?search_query=Seated%20Bent-Over%20Rear%20Delt%20Raise%20technique"
+  },
+  "sources": [
+   {
+    "what": "exercise",
+    "title": "free-exercise-db (štruktúrované polia, Unlicense)",
+    "url": "https://github.com/yuhonas/free-exercise-db",
+    "licence": "Unlicense"
+   }
+  ],
+  "implements": 2
+ },
+ {
+  "id": "dumbbell-shrug",
+  "sourceId": "Dumbbell_Shrug",
+  "nameSk": "Krčenie pliec s jednoručkami",
+  "nameEn": "Dumbbell Shrug",
+  "aliases": [
+   "shrugs s jednoručkami",
+   "Standing Shrug"
+  ],
+  "primaryMuscles": [
+   "traps"
+  ],
+  "secondaryMuscles": [],
+  "mechanic": "isolation",
+  "force": "pull",
+  "pattern": "shrug",
+  "tier": "home",
+  "equipment": {
+   "required": [
+    "dumbbells"
+   ],
+   "alternatives": []
+  },
+  "difficulty": "beginner",
+  "unilateral": false,
+  "progression": {
+   "easier": null,
+   "harder": "barbell-shrug"
+  },
+  "loadType": "external",
+  "repProfile": "isolation",
+  "wrist": {
+   "palmsOnFloor": false,
+   "handlesOk": true,
+   "forearmsOk": false,
+   "fistsOk": false,
+   "note": "Neutrálny úchop, zápästia rovné bez ohýbania (ACE)."
+  },
+  "restrictions": [],
+  "pelvisNote": "Trup vzpriamený, bez prehýbania v driekovej časti, stred tela spevnený (ACE).",
+  "technique": [
+   "Stoj vzpriamene, jednoručky visia pri bokoch v neutrálnom úchope.",
+   "Plecia vytiahni rovno hore k ušiam bez krčenia lakťov a bez krúženia.",
+   "Na vrchu krátko podrž a plecia pomaly spusti."
+  ],
+  "commonMistakes": [
+   "Krúženie ramenami alebo pokrčovanie lakťov (ACE).",
+   "Prehýbanie v driekovej časti namiesto vzpriameného trupu (ACE).",
+   "Ohýbanie zápästí (ACE)."
+  ],
+  "safety": [],
+  "media": {
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Dumbbell_Shrug/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Dumbbell_Shrug/1.jpg"
+   ],
+   "imagesProvenance": "uncertain",
+   "video": "https://www.youtube.com/results?search_query=Dumbbell%20Shrug%20technique"
+  },
+  "sources": [
+   {
+    "what": "exercise",
+    "title": "free-exercise-db (štruktúrované polia, Unlicense)",
+    "url": "https://github.com/yuhonas/free-exercise-db",
+    "licence": "Unlicense"
+   },
+   {
+    "what": "mistakes",
+    "title": "ACE Exercise Library: Standing Shrug",
+    "url": "https://www.acefitness.org/resources/everyone/exercise-library/75/standing-shrug/",
+    "licence": "citované parafrázou"
+   },
+   {
+    "what": "wrist",
+    "title": "ACE Exercise Library: Standing Shrug",
+    "url": "https://www.acefitness.org/resources/everyone/exercise-library/75/standing-shrug/",
+    "licence": "citované parafrázou"
+   },
+   {
+    "what": "pelvis",
+    "title": "ACE Exercise Library: Standing Shrug",
+    "url": "https://www.acefitness.org/resources/everyone/exercise-library/75/standing-shrug/",
+    "licence": "citované parafrázou"
+   }
+  ],
+  "implements": 2
+ },
+ {
+  "id": "standing-dumbbell-upright-row",
+  "sourceId": "Standing_Dumbbell_Upright_Row",
+  "nameSk": "Priťahovanie jednoručiek k brade",
+  "nameEn": "Standing Dumbbell Upright Row",
+  "aliases": [
+   "upright row s jednoručkami",
+   "vzpriamené veslovanie"
+  ],
+  "primaryMuscles": [
+   "traps"
+  ],
+  "secondaryMuscles": [
+   "biceps",
+   "shoulders"
+  ],
+  "mechanic": "compound",
+  "force": "pull",
+  "pattern": "upright_row",
+  "tier": "home",
+  "equipment": {
+   "required": [
+    "dumbbells"
+   ],
+   "alternatives": []
+  },
+  "difficulty": "beginner",
+  "unilateral": false,
+  "progression": {
+   "easier": null,
+   "harder": "dumbbell-one-arm-upright-row"
+  },
+  "loadType": "external",
+  "repProfile": "compound_accessory",
+  "wrist": {
+   "palmsOnFloor": false,
+   "handlesOk": false,
+   "forearmsOk": false,
+   "fistsOk": false,
+   "note": null
+  },
+  "restrictions": [],
+  "pelvisNote": null,
+  "technique": [
+   "Jednoručky drž nadhmatom pred stehnami, kúsok užšie ako plecia.",
+   "Ťahaj ich tesne popri tele nahor, vedú lakte, ktoré sú stále vyššie ako zápästia.",
+   "Zastav zhruba pod bradou (ak rameno tlačí, skôr) a pomaly spusti."
+  ],
+  "commonMistakes": [],
+  "safety": [],
+  "media": {
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Standing_Dumbbell_Upright_Row/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Standing_Dumbbell_Upright_Row/1.jpg"
+   ],
+   "imagesProvenance": "uncertain",
+   "video": "https://www.youtube.com/results?search_query=Standing%20Dumbbell%20Upright%20Row%20technique"
+  },
+  "sources": [
+   {
+    "what": "exercise",
+    "title": "free-exercise-db (štruktúrované polia, Unlicense)",
+    "url": "https://github.com/yuhonas/free-exercise-db",
+    "licence": "Unlicense"
+   }
+  ],
+  "implements": 2
+ },
+ {
+  "id": "dumbbell-one-arm-upright-row",
+  "sourceId": "Dumbbell_One-Arm_Upright_Row",
+  "nameSk": "Priťahovanie jednoručky k brade jednou rukou",
+  "nameEn": "Dumbbell One-Arm Upright Row",
+  "aliases": [
+   "jednoručný upright row"
+  ],
+  "primaryMuscles": [
+   "shoulders"
+  ],
+  "secondaryMuscles": [
+   "biceps",
+   "traps"
+  ],
+  "mechanic": "compound",
+  "force": "pull",
+  "pattern": "upright_row",
+  "tier": "home",
+  "equipment": {
+   "required": [
+    "dumbbells"
+   ],
+   "alternatives": []
+  },
+  "difficulty": "intermediate",
+  "unilateral": true,
+  "progression": {
+   "easier": "standing-dumbbell-upright-row",
+   "harder": null
+  },
+  "loadType": "external",
+  "repProfile": "compound_accessory",
+  "wrist": {
+   "palmsOnFloor": false,
+   "handlesOk": false,
+   "forearmsOk": false,
+   "fistsOk": false,
+   "note": null
+  },
+  "restrictions": [],
+  "pelvisNote": null,
+  "technique": [
+   "Jednu jednoručku drž pred stehnom, druhou rukou sa môžeš pridržať opory.",
+   "Ťahaj činku popri tele nahor, lakeť vedie a ostáva nad zápästím.",
+   "Zastav pod bradou, pomaly spusti a po sérii vymeň ruky."
+  ],
+  "commonMistakes": [],
+  "safety": [],
+  "media": {
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Dumbbell_One-Arm_Upright_Row/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Dumbbell_One-Arm_Upright_Row/1.jpg"
+   ],
+   "imagesProvenance": "uncertain",
+   "video": "https://www.youtube.com/results?search_query=Dumbbell%20One-Arm%20Upright%20Row%20technique"
+  },
+  "sources": [
+   {
+    "what": "exercise",
+    "title": "free-exercise-db (štruktúrované polia, Unlicense)",
+    "url": "https://github.com/yuhonas/free-exercise-db",
+    "licence": "Unlicense"
+   }
+  ],
+  "implements": 1
+ },
+ {
+  "id": "dumbbell-bicep-curl",
+  "sourceId": "Dumbbell_Bicep_Curl",
+  "nameSk": "Bicepsový zdvih s jednoručkami v stoji",
+  "nameEn": "Dumbbell Bicep Curl",
+  "aliases": [
+   "bicepsový zdvih",
+   "Dumbbell Curl"
+  ],
+  "primaryMuscles": [
+   "biceps"
+  ],
+  "secondaryMuscles": [
+   "forearms"
+  ],
+  "mechanic": "isolation",
+  "force": "pull",
+  "pattern": "elbow_flexion",
+  "tier": "home",
+  "equipment": {
+   "required": [
+    "dumbbells"
+   ],
+   "alternatives": []
+  },
+  "difficulty": "beginner",
+  "unilateral": false,
+  "progression": {
+   "easier": null,
+   "harder": "concentration-curls"
+  },
+  "loadType": "external",
+  "repProfile": "isolation",
+  "wrist": {
+   "palmsOnFloor": false,
+   "handlesOk": false,
+   "forearmsOk": false,
+   "fistsOk": false,
+   "note": "Zápästie drž rovné; ak sa v dolnej polohe ohýba, zmeň polohu činiek (ACE)."
+  },
+  "restrictions": [],
+  "pelvisNote": "Neprehýbaj sa v driekovej časti chrbta (ACE).",
+  "technique": [
+   "Stoj vzpriamene, jednoručky v natiahnutých rukách, dlane dopredu, lakte pri bokoch.",
+   "Ohýbaj lakte a dvíhaj činky k pleciam; nadlaktia sa nehýbu.",
+   "Hore krátko stiahni biceps a pomaly spúšťaj do vystretia."
+  ],
+  "commonMistakes": [
+   "Príliš veľká váha, pri ktorej pohyb preberá švih tela (NASM).",
+   "Lakte sa vzďaľujú od tela alebo idú dopredu (NASM, ACE).",
+   "Prehýbanie v driekovej časti chrbta a krčenie pliec počas zdvihu (ACE).",
+   "Ohýbanie zápästí namiesto rovného zápästia (ACE).",
+   "Neúplný rozsah alebo rýchle, nekontrolované spúšťanie (NASM)."
+  ],
+  "safety": [
+   "Ak pri jednoručkách pri tele v dolnej polohe musíš ohýbať zápästie (stavba lakťa), zvoľ polohu činiek, pri ktorej je zápästie rovné v predĺžení predlaktia (ACE)."
+  ],
+  "media": {
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Dumbbell_Bicep_Curl/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Dumbbell_Bicep_Curl/1.jpg"
+   ],
+   "imagesProvenance": "uncertain",
+   "video": "https://www.youtube.com/results?search_query=Dumbbell%20Bicep%20Curl%20technique"
+  },
+  "sources": [
+   {
+    "what": "exercise",
+    "title": "free-exercise-db (štruktúrované polia, Unlicense)",
+    "url": "https://github.com/yuhonas/free-exercise-db",
+    "licence": "Unlicense"
+   },
+   {
+    "what": "mistakes",
+    "title": "NASM Exercise Library: Barbell Bicep Curl",
+    "url": "https://www.nasm.org/resource-center/exercise-library/barbell-bicep-curl",
+    "licence": "citované parafrázou"
+   },
+   {
+    "what": "mistakes",
+    "title": "ACE Exercise Library: Seated Biceps Curl",
+    "url": "https://www.acefitness.org/exerciselibrary/44/seated-dumbbell-bicep-curl",
+    "licence": "citované parafrázou"
+   },
+   {
+    "what": "safety",
+    "title": "ACE Exercise Library: Seated Biceps Curl",
+    "url": "https://www.acefitness.org/exerciselibrary/44/seated-dumbbell-bicep-curl",
+    "licence": "citované parafrázou"
+   },
+   {
+    "what": "wrist",
+    "title": "ACE Exercise Library: Seated Biceps Curl",
+    "url": "https://www.acefitness.org/exerciselibrary/44/seated-dumbbell-bicep-curl",
+    "licence": "citované parafrázou"
+   }
+  ],
+  "implements": 2
+ },
+ {
+  "id": "hammer-curls",
+  "sourceId": "Hammer_Curls",
+  "nameSk": "Kladivový zdvih",
+  "nameEn": "Hammer Curls",
+  "aliases": [
+   "hammer curl",
+   "bicepsový zdvih neutrálnym úchopom"
+  ],
+  "primaryMuscles": [
+   "biceps"
+  ],
+  "secondaryMuscles": [],
+  "mechanic": "isolation",
+  "force": "pull",
+  "pattern": "elbow_flexion",
+  "tier": "home",
+  "equipment": {
+   "required": [
+    "dumbbells"
+   ],
+   "alternatives": []
+  },
+  "difficulty": "beginner",
+  "unilateral": false,
+  "progression": {
+   "easier": null,
+   "harder": "standing-dumbbell-reverse-curl"
+  },
+  "loadType": "external",
+  "repProfile": "isolation",
+  "wrist": {
+   "palmsOnFloor": false,
+   "handlesOk": true,
+   "forearmsOk": false,
+   "fistsOk": false,
+   "note": "Neutrálny úchop, zápästie rovné (ACE)."
+  },
+  "restrictions": [],
+  "pelvisNote": "Stred tela spevnený, trup vzpriamený, neprehýbaj sa v driekovej časti (ACE).",
+  "technique": [
+   "Stoj s jednoručkami pri stehnách, palce smerujú dopredu (dlane k telu).",
+   "Ohni lakte a priveď činky k pleciam bez otáčania predlaktia; lakte zostávajú pri tele.",
+   "Pomaly vystri ruky späť."
+  ],
+  "commonMistakes": [
+   "Lakte sa posúvajú dopredu (ACE).",
+   "Prehýbanie v driekovej časti a krčenie pliec (ACE).",
+   "Ohýbanie zápästia namiesto neutrálnej polohy (ACE)."
+  ],
+  "safety": [
+   "Ak pri jednoručkách pri tele v dolnej polohe musíš ohýbať zápästie (stavba lakťa), zvoľ polohu činiek, pri ktorej je zápästie rovné v predĺžení predlaktia (ACE)."
+  ],
+  "media": {
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Hammer_Curls/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Hammer_Curls/1.jpg"
+   ],
+   "imagesProvenance": "uncertain",
+   "video": "https://www.youtube.com/results?search_query=Hammer%20Curls%20technique"
+  },
+  "sources": [
+   {
+    "what": "exercise",
+    "title": "free-exercise-db (štruktúrované polia, Unlicense)",
+    "url": "https://github.com/yuhonas/free-exercise-db",
+    "licence": "Unlicense"
+   },
+   {
+    "what": "mistakes",
+    "title": "ACE Exercise Library: Hammer Curl",
+    "url": "https://www.acefitness.org/resources/everyone/exercise-library/10/hammer-curl/",
+    "licence": "citované parafrázou"
+   },
+   {
+    "what": "safety",
+    "title": "ACE Exercise Library: Hammer Curl",
+    "url": "https://www.acefitness.org/resources/everyone/exercise-library/10/hammer-curl/",
+    "licence": "citované parafrázou"
+   },
+   {
+    "what": "wrist",
+    "title": "ACE Exercise Library: Hammer Curl",
+    "url": "https://www.acefitness.org/resources/everyone/exercise-library/10/hammer-curl/",
+    "licence": "citované parafrázou"
+   }
+  ],
+  "implements": 2
+ },
+ {
+  "id": "concentration-curls",
+  "sourceId": "Concentration_Curls",
+  "nameSk": "Koncentrovaný bicepsový zdvih",
+  "nameEn": "Concentration Curls",
+  "aliases": [
+   "koncentrovaný zdvih v sede"
+  ],
+  "primaryMuscles": [
+   "biceps"
+  ],
+  "secondaryMuscles": [
+   "forearms"
+  ],
+  "mechanic": "isolation",
+  "force": "pull",
+  "pattern": "elbow_flexion",
+  "tier": "home",
+  "equipment": {
+   "required": [
+    "dumbbells",
+    "elevated_surface"
+   ],
+   "alternatives": [
+    [
+     "dumbbells",
+     "bench_flat"
+    ]
+   ]
+  },
+  "difficulty": "beginner",
+  "unilateral": true,
+  "progression": {
+   "easier": "dumbbell-bicep-curl",
+   "harder": "dumbbell-prone-incline-curl"
+  },
+  "loadType": "external",
+  "repProfile": "isolation",
+  "wrist": {
+   "palmsOnFloor": false,
+   "handlesOk": false,
+   "forearmsOk": false,
+   "fistsOk": false,
+   "note": null
+  },
+  "restrictions": [],
+  "pelvisNote": null,
+  "technique": [
+   "Sadni si s roztiahnutými nohami, zadnú stranu nadlaktia opri o vnútornú stranu stehna.",
+   "Z vystretej ruky dvíhaj jednoručku k pleciu, nadlaktie ostáva na stehne.",
+   "Hore stlač biceps, potom pomaly spusti bez švihu.",
+   "Sériu zopakuj druhou rukou."
+  ],
+  "commonMistakes": [],
+  "safety": [],
+  "media": {
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Concentration_Curls/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Concentration_Curls/1.jpg"
+   ],
+   "imagesProvenance": "uncertain",
+   "video": "https://www.youtube.com/results?search_query=Concentration%20Curls%20technique"
+  },
+  "sources": [
+   {
+    "what": "exercise",
+    "title": "free-exercise-db (štruktúrované polia, Unlicense)",
+    "url": "https://github.com/yuhonas/free-exercise-db",
+    "licence": "Unlicense"
+   }
+  ],
+  "implements": 1
+ },
+ {
+  "id": "standing-dumbbell-reverse-curl",
+  "sourceId": "Standing_Dumbbell_Reverse_Curl",
+  "nameSk": "Zdvih jednoručiek nadhmatom",
+  "nameEn": "Standing Dumbbell Reverse Curl",
+  "aliases": [
+   "reverzný bicepsový zdvih",
+   "Reverse Curl"
+  ],
+  "primaryMuscles": [
+   "biceps"
+  ],
+  "secondaryMuscles": [
+   "forearms"
+  ],
+  "mechanic": "isolation",
+  "force": "pull",
+  "pattern": "elbow_flexion",
+  "tier": "home",
+  "equipment": {
+   "required": [
+    "dumbbells"
+   ],
+   "alternatives": []
+  },
+  "difficulty": "intermediate",
+  "unilateral": false,
+  "progression": {
+   "easier": "hammer-curls",
+   "harder": "zottman-curl"
+  },
+  "loadType": "external",
+  "repProfile": "isolation",
+  "wrist": {
+   "palmsOnFloor": false,
+   "handlesOk": false,
+   "forearmsOk": false,
+   "fistsOk": false,
+   "note": "Nadhmat zaťažuje vystierače zápästia; začni s ľahkou váhou a drž zápästie rovné."
+  },
+  "restrictions": [],
+  "pelvisNote": null,
+  "technique": [
+   "Stoj vzpriamene, jednoručky drž nadhmatom (dlane k zemi).",
+   "Ohýbaj lakte a dvíhaj činky k pleciam; zápästie drž rovné.",
+   "Pomaly ich vráť dole."
+  ],
+  "commonMistakes": [],
+  "safety": [],
+  "media": {
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Standing_Dumbbell_Reverse_Curl/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Standing_Dumbbell_Reverse_Curl/1.jpg"
+   ],
+   "imagesProvenance": "uncertain",
+   "video": "https://www.youtube.com/results?search_query=Standing%20Dumbbell%20Reverse%20Curl%20technique"
+  },
+  "sources": [
+   {
+    "what": "exercise",
+    "title": "free-exercise-db (štruktúrované polia, Unlicense)",
+    "url": "https://github.com/yuhonas/free-exercise-db",
+    "licence": "Unlicense"
+   }
+  ],
+  "implements": 2
+ },
+ {
+  "id": "zottman-curl",
+  "sourceId": "Zottman_Curl",
+  "nameSk": "Zottmanov zdvih",
+  "nameEn": "Zottman Curl",
+  "aliases": [
+   "Zottman curl"
+  ],
+  "primaryMuscles": [
+   "biceps"
+  ],
+  "secondaryMuscles": [
+   "forearms"
+  ],
+  "mechanic": "isolation",
+  "force": "pull",
+  "pattern": "elbow_flexion",
+  "tier": "home",
+  "equipment": {
+   "required": [
+    "dumbbells"
+   ],
+   "alternatives": []
+  },
+  "difficulty": "intermediate",
+  "unilateral": false,
+  "progression": {
+   "easier": "standing-dumbbell-reverse-curl",
+   "harder": null
+  },
+  "loadType": "external",
+  "repProfile": "isolation",
+  "wrist": {
+   "palmsOnFloor": false,
+   "handlesOk": false,
+   "forearmsOk": false,
+   "fistsOk": false,
+   "note": "Spúšťanie nadhmatom zaťažuje vystierače zápästia; začni ľahko a drž zápästie rovné."
+  },
+  "restrictions": [],
+  "pelvisNote": null,
+  "technique": [
+   "Začni s jednoručkami pri tele, dlane k sebe.",
+   "Počas zdvihu otáčaj dlane nahor a dvíhaj činky k pleciam.",
+   "Hore otoč dlane k zemi a spúšťaj činky v nadhmate.",
+   "Dole sa vráť do neutrálneho úchopu."
+  ],
+  "commonMistakes": [],
+  "safety": [],
+  "media": {
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Zottman_Curl/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Zottman_Curl/1.jpg"
+   ],
+   "imagesProvenance": "uncertain",
+   "video": "https://www.youtube.com/results?search_query=Zottman%20Curl%20technique"
+  },
+  "sources": [
+   {
+    "what": "exercise",
+    "title": "free-exercise-db (štruktúrované polia, Unlicense)",
+    "url": "https://github.com/yuhonas/free-exercise-db",
+    "licence": "Unlicense"
+   }
+  ],
+  "implements": 2
+ },
+ {
+  "id": "seated-dumbbell-palms-up-wrist-curl",
+  "sourceId": "Seated_Dumbbell_Palms-Up_Wrist_Curl",
+  "nameSk": "Ohýbanie zápästia s jednoručkami v sede (dlane hore)",
+  "nameEn": "Seated Dumbbell Palms-Up Wrist Curl",
+  "aliases": [
+   "wrist curl",
+   "flexia zápästia s jednoručkou"
+  ],
+  "primaryMuscles": [
+   "forearms"
+  ],
+  "secondaryMuscles": [],
+  "mechanic": "isolation",
+  "force": "pull",
+  "pattern": "wrist_forearm",
+  "tier": "home",
+  "equipment": {
+   "required": [
+    "dumbbells",
+    "elevated_surface"
+   ],
+   "alternatives": [
+    [
+     "dumbbells",
+     "bench_flat"
+    ]
+   ]
+  },
+  "difficulty": "beginner",
+  "unilateral": false,
+  "progression": {
+   "easier": null,
+   "harder": null
+  },
+  "loadType": "external",
+  "repProfile": "isolation",
+  "wrist": {
+   "palmsOnFloor": false,
+   "handlesOk": false,
+   "forearmsOk": true,
+   "fistsOk": false,
+   "note": "Nie je to opora, ale v dolnej polohe visí zápästie v zaklonení so záťažou. Začni z neutrálnej polohy zápästia a ľahkou váhou."
+  },
+  "restrictions": [
+   {
+    "limitation": "wrist_extension_load",
+    "effect": "modify",
+    "substituteId": null,
+    "note": "Obmedz rozsah: spúšťaj len po neutrálnu polohu zápästia (RBFT NHS začína cvik z neutrálu), ľahká váha, bez bolesti."
+   }
+  ],
+  "pelvisNote": null,
+  "technique": [
+   "Sadni si, predlaktia polož na stehná dlaňami nahor tak, aby zápästia presahovali cez kolená.",
+   "Ohni zápästia a zdvihni činky nahor; predlaktia ležia.",
+   "Pomaly spusti, pri obmedzení zápästia len po neutrálnu polohu."
+  ],
+  "commonMistakes": [],
+  "safety": [
+   "Posilňovanie zápästia začni podľa pokynov fyzioterapeuta; zápästie začína v neutrálnej polohe a ľahkú váhu pridávaj podľa možností (RBFT NHS).",
+   "Mierny diskomfort je pri cvičení normálny, pracuj však v rámci hranice bolesti (QVH NHS).",
+   "Pri ostrej bolesti zníž intenzitu cvičenia (CUH NHS)."
+  ],
+  "media": {
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Seated_Dumbbell_Palms-Up_Wrist_Curl/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Seated_Dumbbell_Palms-Up_Wrist_Curl/1.jpg"
+   ],
+   "imagesProvenance": "uncertain",
+   "video": "https://www.youtube.com/results?search_query=Seated%20Dumbbell%20Palms-Up%20Wrist%20Curl%20technique"
+  },
+  "sources": [
+   {
+    "what": "exercise",
+    "title": "free-exercise-db (štruktúrované polia, Unlicense)",
+    "url": "https://github.com/yuhonas/free-exercise-db",
+    "licence": "Unlicense"
+   },
+   {
+    "what": "wrist",
+    "title": "Royal Berkshire NHS FT, Hand Therapy (2023): Wrist strengthening exercises",
+    "url": "https://royalberkshire.nhs.uk/media/2nlmnkdu/wrist-strengthening-exercises_mar23.pdf",
+    "licence": "citované parafrázou"
+   },
+   {
+    "what": "safety",
+    "title": "Royal Berkshire NHS FT, Hand Therapy (2023): Wrist strengthening exercises",
+    "url": "https://royalberkshire.nhs.uk/media/2nlmnkdu/wrist-strengthening-exercises_mar23.pdf",
+    "licence": "citované parafrázou"
+   },
+   {
+    "what": "safety",
+    "title": "Queen Victoria Hospital NHS FT, Hand Therapy (2024): Wrist - Intermediate, Eccentric Flexion and Extension",
+    "url": "https://www.qvh.nhs.uk/wp-content/uploads/2026/05/Hand-therapy-Wrist-Intermediate-Eccentric-Flex-and-Ext-0144.pdf",
+    "licence": "citované parafrázou"
+   },
+   {
+    "what": "safety",
+    "title": "Cambridge University Hospitals NHS FT (2023): Hand Therapy Active Wrist exercises",
+    "url": "https://cuh.nhs.uk/patient-information/hand-therapy-active-wrist-exercises",
+    "licence": "citované parafrázou"
+   }
+  ],
+  "implements": 2
+ },
+ {
+  "id": "seated-dumbbell-palms-down-wrist-curl",
+  "sourceId": "Seated_Dumbbell_Palms-Down_Wrist_Curl",
+  "nameSk": "Vystieranie zápästia s jednoručkami v sede (dlane dole)",
+  "nameEn": "Seated Dumbbell Palms-Down Wrist Curl",
+  "aliases": [
+   "reverse wrist curl",
+   "extenzia zápästia s jednoručkou"
+  ],
+  "primaryMuscles": [
+   "forearms"
+  ],
+  "secondaryMuscles": [],
+  "mechanic": "isolation",
+  "force": "pull",
+  "pattern": "wrist_forearm",
+  "tier": "home",
+  "equipment": {
+   "required": [
+    "dumbbells",
+    "elevated_surface"
+   ],
+   "alternatives": [
+    [
+     "dumbbells",
+     "bench_flat"
+    ]
+   ]
+  },
+  "difficulty": "beginner",
+  "unilateral": false,
+  "progression": {
+   "easier": null,
+   "harder": null
+  },
+  "loadType": "external",
+  "repProfile": "isolation",
+  "wrist": {
+   "palmsOnFloor": false,
+   "handlesOk": false,
+   "forearmsOk": true,
+   "fistsOk": false,
+   "note": "Aktívny záklon zápästia so záťažou (nie opora). Začni z neutrálnej polohy, s veľmi ľahkou váhou a len bez bolesti."
+  },
+  "restrictions": [
+   {
+    "limitation": "wrist_extension_load",
+    "effect": "modify",
+    "substituteId": null,
+    "note": "Ľahká váha, štart z neutrálnej polohy zápästia (RBFT NHS), rozsah len bez bolesti."
+   }
+  ],
+  "pelvisNote": null,
+  "technique": [
+   "Sadni si, predlaktia polož na stehná dlaňami nadol, zápästia presahujú cez kolená.",
+   "Zdvihni chrbát ruky nahor (záklon zápästia), predlaktia sa nehýbu.",
+   "Pomaly vráť dole."
+  ],
+  "commonMistakes": [],
+  "safety": [
+   "Posilňovanie zápästia začni podľa pokynov fyzioterapeuta; zápästie začína v neutrálnej polohe a ľahkú váhu pridávaj podľa možností (RBFT NHS).",
+   "Mierny diskomfort je pri cvičení normálny, pracuj však v rámci hranice bolesti (QVH NHS).",
+   "Pri ostrej bolesti zníž intenzitu cvičenia (CUH NHS)."
+  ],
+  "media": {
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Seated_Dumbbell_Palms-Down_Wrist_Curl/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Seated_Dumbbell_Palms-Down_Wrist_Curl/1.jpg"
+   ],
+   "imagesProvenance": "uncertain",
+   "video": "https://www.youtube.com/results?search_query=Seated%20Dumbbell%20Palms-Down%20Wrist%20Curl%20technique"
+  },
+  "sources": [
+   {
+    "what": "exercise",
+    "title": "free-exercise-db (štruktúrované polia, Unlicense)",
+    "url": "https://github.com/yuhonas/free-exercise-db",
+    "licence": "Unlicense"
+   },
+   {
+    "what": "wrist",
+    "title": "Royal Berkshire NHS FT, Hand Therapy (2023): Wrist strengthening exercises",
+    "url": "https://royalberkshire.nhs.uk/media/2nlmnkdu/wrist-strengthening-exercises_mar23.pdf",
+    "licence": "citované parafrázou"
+   },
+   {
+    "what": "safety",
+    "title": "Royal Berkshire NHS FT, Hand Therapy (2023): Wrist strengthening exercises",
+    "url": "https://royalberkshire.nhs.uk/media/2nlmnkdu/wrist-strengthening-exercises_mar23.pdf",
+    "licence": "citované parafrázou"
+   },
+   {
+    "what": "safety",
+    "title": "Queen Victoria Hospital NHS FT, Hand Therapy (2024): Wrist - Intermediate, Eccentric Flexion and Extension",
+    "url": "https://www.qvh.nhs.uk/wp-content/uploads/2026/05/Hand-therapy-Wrist-Intermediate-Eccentric-Flex-and-Ext-0144.pdf",
+    "licence": "citované parafrázou"
+   },
+   {
+    "what": "safety",
+    "title": "Cambridge University Hospitals NHS FT (2023): Hand Therapy Active Wrist exercises",
+    "url": "https://cuh.nhs.uk/patient-information/hand-therapy-active-wrist-exercises",
+    "licence": "citované parafrázou"
+   }
+  ],
+  "implements": 2
+ },
+ {
+  "id": "dumbbell-forearm-pronation-and-supination",
+  "sourceId": null,
+  "nameSk": "Pronácia a supinácia predlaktia s jednoručkou",
+  "nameEn": "Dumbbell Forearm Pronation and Supination",
+  "aliases": [
+   "otáčanie predlaktia s jednoručkou",
+   "wrist pronation supination",
+   "forearm rotation"
+  ],
+  "primaryMuscles": [
+   "forearms"
+  ],
+  "secondaryMuscles": [],
+  "mechanic": "isolation",
+  "force": "pull",
+  "pattern": "wrist_forearm",
+  "tier": "home",
+  "equipment": {
+   "required": [
+    "dumbbells"
+   ],
+   "alternatives": []
+  },
+  "difficulty": "beginner",
+  "unilateral": true,
+  "progression": {
+   "easier": null,
+   "harder": null
+  },
+  "loadType": "external",
+  "repProfile": "isolation",
+  "wrist": {
+   "palmsOnFloor": false,
+   "handlesOk": false,
+   "forearmsOk": true,
+   "fistsOk": false,
+   "note": "Zápästie zostáva v neutrálnej polohe, otáča sa predlaktie. Začni s ľahkou váhou."
+  },
+  "restrictions": [],
+  "pelvisNote": null,
+  "technique": [
+   "Predlaktie opri o stôl tak, aby zápästie presahovalo cez hranu, zápästie v neutrálnej polohe a ruka na boku (palcom hore); alebo stoj s lakťom pri boku pokrčeným do pravého uhla.",
+   "Ľahkú záťaž vlož do ruky (pri výstredných opakovaniach ju podaj druhou rukou).",
+   "Pomaly otáčaj predlaktie dlaňou nahor (supinácia) a dlaňou dole (pronácia).",
+   "Pri výstrednej verzii otáčaj so záťažou len jedným smerom, záťaž odober druhou rukou a vráť sa do štartovej polohy bez nej."
+  ],
+  "commonMistakes": [],
+  "safety": [
+   "Cviky začni podľa pokynov fyzioterapeuta, ľahkú váhu pridávaj podľa možností (RBFT NHS).",
+   "Mierny diskomfort je normálny, pracuj však v rámci hranice bolesti (QVH NHS).",
+   "Pri ostrej bolesti zníž intenzitu cvičenia (CUH NHS)."
+  ],
+  "media": {
+   "images": [],
+   "imagesProvenance": null,
+   "video": "https://www.youtube.com/results?search_query=Dumbbell%20Forearm%20Pronation%20and%20Supination%20technique"
+  },
+  "sources": [
+   {
+    "what": "exercise",
+    "title": "Royal Berkshire NHS FT, Hand Therapy (2023): Wrist strengthening exercises",
+    "url": "https://royalberkshire.nhs.uk/media/2nlmnkdu/wrist-strengthening-exercises_mar23.pdf",
+    "licence": "citované parafrázou"
+   },
+   {
+    "what": "technique",
+    "title": "Royal Berkshire NHS FT, Hand Therapy (2023): Wrist strengthening exercises",
+    "url": "https://royalberkshire.nhs.uk/media/2nlmnkdu/wrist-strengthening-exercises_mar23.pdf",
+    "licence": "citované parafrázou"
+   },
+   {
+    "what": "technique",
+    "title": "Queen Victoria Hospital NHS FT, Hand Therapy (2024): Wrist - Intermediate, Eccentric Supination/Pronation",
+    "url": "https://www.qvh.nhs.uk/wp-content/uploads/2026/05/Hand-therapy-Wrist-Intermediate-Eccentric-Sup-and-Pro-0146.pdf",
+    "licence": "citované parafrázou"
+   },
+   {
+    "what": "safety",
+    "title": "Queen Victoria Hospital NHS FT, Hand Therapy (2024): Wrist - Intermediate, Eccentric Supination/Pronation",
+    "url": "https://www.qvh.nhs.uk/wp-content/uploads/2026/05/Hand-therapy-Wrist-Intermediate-Eccentric-Sup-and-Pro-0146.pdf",
+    "licence": "citované parafrázou"
+   },
+   {
+    "what": "safety",
+    "title": "Cambridge University Hospitals NHS FT (2023): Hand Therapy Active Wrist exercises",
+    "url": "https://cuh.nhs.uk/patient-information/hand-therapy-active-wrist-exercises",
+    "licence": "citované parafrázou"
+   }
+  ],
+  "implements": 1
+ },
+ {
+  "id": "farmers-walk",
+  "sourceId": "Farmers_Walk",
+  "nameSk": "Farmárska chôdza",
+  "nameEn": "Farmer's Walk",
+  "aliases": [
+   "Farmer's Carry",
+   "nosenie jednoručiek"
+  ],
+  "primaryMuscles": [
+   "forearms"
+  ],
+  "secondaryMuscles": [
+   "abdominals",
+   "glutes",
+   "hamstrings",
+   "lower back",
+   "quadriceps",
+   "traps"
+  ],
+  "mechanic": "compound",
+  "force": "static",
+  "pattern": "carry",
+  "tier": "home",
+  "equipment": {
+   "required": [
+    "dumbbells"
+   ],
+   "alternatives": [
+    [
+     "kettlebell"
+    ]
+   ]
+  },
+  "difficulty": "intermediate",
+  "unilateral": false,
+  "progression": {
+   "easier": null,
+   "harder": null
+  },
+  "loadType": "external",
+  "repProfile": "isometric_hold",
+  "wrist": {
+   "palmsOnFloor": false,
+   "handlesOk": true,
+   "forearmsOk": false,
+   "fistsOk": false,
+   "note": "Ťah v neutrálnom úchope, zápästie rovné."
+  },
+  "restrictions": [],
+  "pelvisNote": "Trup a chrbticu drž vzpriamene počas chôdze (ACE).",
+  "technique": [
+   "Zdvihni jednoručky zo zeme silou nôh, chrbát rovný, činky visia pri bokoch.",
+   "Postav sa vzpriamene, plecia dole, pohľad dopredu.",
+   "Choď krátkymi krokmi dohodnutú vzdialenosť a pravidelne dýchaj.",
+   "Otoč sa a vráť sa späť."
+  ],
+  "commonMistakes": [],
+  "safety": [],
+  "media": {
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Farmers_Walk/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Farmers_Walk/1.jpg"
+   ],
+   "imagesProvenance": "uncertain",
+   "video": "https://www.youtube.com/results?search_query=Farmer's%20Walk%20technique"
+  },
+  "sources": [
+   {
+    "what": "exercise",
+    "title": "free-exercise-db (štruktúrované polia, Unlicense)",
+    "url": "https://github.com/yuhonas/free-exercise-db",
+    "licence": "Unlicense"
+   },
+   {
+    "what": "technique",
+    "title": "ACE Exercise Library: Farmer's Carry",
+    "url": "https://www.acefitness.org/resources/everyone/exercise-library/359/farmer-s-carry",
+    "licence": "citované parafrázou"
+   }
+  ],
+  "implements": 2
+ },
+ {
+  "id": "suitcase-carry",
+  "sourceId": null,
+  "nameSk": "Kufríkové nosenie (jednostranné)",
+  "nameEn": "Suitcase Carry",
+  "aliases": [
+   "jednostranná farmárska chôdza",
+   "Kettlebell Suitcase Carry",
+   "nosenie záťaže v jednej ruke"
+  ],
+  "primaryMuscles": [
+   "forearms",
+   "abdominals"
+  ],
+  "secondaryMuscles": [
+   "traps"
+  ],
+  "mechanic": "compound",
+  "force": "static",
+  "pattern": "carry",
+  "tier": "home",
+  "equipment": {
+   "required": [
+    "dumbbells"
+   ],
+   "alternatives": [
+    [
+     "kettlebell"
+    ]
+   ]
+  },
+  "difficulty": "intermediate",
+  "unilateral": true,
+  "progression": {
+   "easier": "farmers-walk",
+   "harder": null
+  },
+  "loadType": "external",
+  "repProfile": "isometric_hold",
+  "wrist": {
+   "palmsOnFloor": false,
+   "handlesOk": true,
+   "forearmsOk": false,
+   "fistsOk": false,
+   "note": "Ťah v pevnom úchope, zápästie rovné."
+  },
+  "restrictions": [],
+  "pelvisNote": "Chrbát drž rovný počas chôdze (ACE).",
+  "technique": [
+   "Uchop jednu jednoručku (alebo kettlebell) pevne do jednej ruky.",
+   "Ruku nechaj voľne pri boku, záťaž je vedľa bedra.",
+   "S rovným chrbtom kráčaj vopred určenú vzdialenosť.",
+   "Na konci sa otoč, vráť sa na štart a vymeň ruky."
+  ],
+  "commonMistakes": [],
+  "safety": [],
+  "media": {
+   "images": [],
+   "imagesProvenance": null,
+   "video": "https://www.youtube.com/results?search_query=Suitcase%20Carry%20technique"
+  },
+  "sources": [
+   {
+    "what": "exercise",
+    "title": "ACE Exercise Library: Suitcase Carry",
+    "url": "https://www.acefitness.org/resources/everyone/exercise-library/358/suitcase-carry/",
+    "licence": "citované parafrázou"
+   },
+   {
+    "what": "technique",
+    "title": "ACE Exercise Library: Suitcase Carry",
+    "url": "https://www.acefitness.org/resources/everyone/exercise-library/358/suitcase-carry/",
+    "licence": "citované parafrázou"
+   }
+  ],
+  "implements": 1
+ },
+ {
+  "id": "isometric-neck-exercise-front-and-back",
+  "sourceId": "Isometric_Neck_Exercise_-_Front_And_Back",
+  "nameSk": "Izometrické posilňovanie krku dopredu a dozadu",
+  "nameEn": "Isometric Neck Exercise - Front And Back",
+  "aliases": [
+   "izometria krku"
+  ],
+  "primaryMuscles": [
+   "neck"
+  ],
+  "secondaryMuscles": [],
+  "mechanic": "isolation",
+  "force": "static",
+  "pattern": "neck",
+  "tier": "home",
+  "equipment": {
+   "required": [
+    "bodyweight"
+   ],
+   "alternatives": []
+  },
+  "difficulty": "beginner",
+  "unilateral": false,
+  "progression": {
+   "easier": null,
+   "harder": null
+  },
+  "loadType": "isometric",
+  "repProfile": "isometric_hold",
+  "wrist": {
+   "palmsOnFloor": false,
+   "handlesOk": false,
+   "forearmsOk": false,
+   "fistsOk": false,
+   "note": null
+  },
+  "restrictions": [],
+  "pelvisNote": null,
+  "technique": [
+   "Sadni si alebo postav vzpriamene, hlava v neutrálnej polohe; dlane polož na čelo.",
+   "Hlavou tlač do dlaní a dlane kladú rovnaký odpor, takže sa hlava nepohne; tlak pridávaj postupne a dýchaj.",
+   "Po výdrži tlak pomaly uvoľni.",
+   "Zopakuj s dlaňami na zátylku."
+  ],
+  "commonMistakes": [],
+  "safety": [],
+  "media": {
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Isometric_Neck_Exercise_-_Front_And_Back/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Isometric_Neck_Exercise_-_Front_And_Back/1.jpg"
+   ],
+   "imagesProvenance": "uncertain",
+   "video": "https://www.youtube.com/results?search_query=Isometric%20Neck%20Exercise%20-%20Front%20And%20Back%20technique"
+  },
+  "sources": [
+   {
+    "what": "exercise",
+    "title": "free-exercise-db (štruktúrované polia, Unlicense)",
+    "url": "https://github.com/yuhonas/free-exercise-db",
+    "licence": "Unlicense"
+   }
+  ],
+  "implements": null
+ },
+ {
+  "id": "isometric-neck-exercise-sides",
+  "sourceId": "Isometric_Neck_Exercise_-_Sides",
+  "nameSk": "Izometrické posilňovanie krku do strán",
+  "nameEn": "Isometric Neck Exercise - Sides",
+  "aliases": [
+   "izometria krku do strán"
+  ],
+  "primaryMuscles": [
+   "neck"
+  ],
+  "secondaryMuscles": [],
+  "mechanic": "isolation",
+  "force": "static",
+  "pattern": "neck",
+  "tier": "home",
+  "equipment": {
+   "required": [
+    "bodyweight"
+   ],
+   "alternatives": []
+  },
+  "difficulty": "beginner",
+  "unilateral": false,
+  "progression": {
+   "easier": null,
+   "harder": null
+  },
+  "loadType": "isometric",
+  "repProfile": "isometric_hold",
+  "wrist": {
+   "palmsOnFloor": false,
+   "handlesOk": false,
+   "forearmsOk": false,
+   "fistsOk": false,
+   "note": null
+  },
+  "restrictions": [],
+  "pelvisNote": null,
+  "technique": [
+   "Hlava v neutrálnej polohe, jednu dlaň polož na bok hlavy.",
+   "Tlač hlavou do dlane bez pohybu hlavy, napätie zvyšuj pomaly a dýchaj.",
+   "Uvoľni pozvoľna a zopakuj na druhej strane."
+  ],
+  "commonMistakes": [],
+  "safety": [],
+  "media": {
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Isometric_Neck_Exercise_-_Sides/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Isometric_Neck_Exercise_-_Sides/1.jpg"
+   ],
+   "imagesProvenance": "uncertain",
+   "video": "https://www.youtube.com/results?search_query=Isometric%20Neck%20Exercise%20-%20Sides%20technique"
+  },
+  "sources": [
+   {
+    "what": "exercise",
+    "title": "free-exercise-db (štruktúrované polia, Unlicense)",
+    "url": "https://github.com/yuhonas/free-exercise-db",
+    "licence": "Unlicense"
+   }
+  ],
+  "implements": null
+ },
+ {
+  "id": "scapular-pull-up",
+  "sourceId": "Scapular_Pull-Up",
+  "nameSk": "Lopatkové zhyby",
+  "nameEn": "Scapular Pull-Up",
+  "aliases": [
+   "scapular pull-up",
+   "stláčanie lopatiek vo vise"
+  ],
+  "primaryMuscles": [
+   "traps"
+  ],
+  "secondaryMuscles": [
+   "lats",
+   "middle back"
+  ],
+  "mechanic": "isolation",
+  "force": "pull",
+  "pattern": "vertical_pull",
+  "tier": "future",
+  "equipment": {
+   "required": [
+    "pullup_bar"
+   ],
+   "alternatives": []
+  },
+  "difficulty": "beginner",
+  "unilateral": false,
+  "progression": {
+   "easier": "dead-hang",
+   "harder": "band-assisted-pull-up"
+  },
+  "loadType": "bodyweight",
+  "repProfile": "bodyweight_reps",
+  "wrist": {
+   "palmsOnFloor": false,
+   "handlesOk": true,
+   "forearmsOk": false,
+   "fistsOk": false,
+   "note": "Vis s pevným úchopom, zápästie rovné v ťahu, bez záťaže v zaklonení."
+  },
+  "restrictions": [],
+  "pelvisNote": null,
+  "technique": [
+   "Zaves sa na hrazdu nadhmatom s vystretými rukami.",
+   "Bez ohnutia lakťov stiahni plecia dole, telo sa mierne nadvihne.",
+   "Krátko podrž a vráť sa do uvoľneného visu."
+  ],
+  "commonMistakes": [],
+  "safety": [],
+  "media": {
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Scapular_Pull-Up/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Scapular_Pull-Up/1.jpg"
+   ],
+   "imagesProvenance": "uncertain",
+   "video": "https://www.youtube.com/results?search_query=Scapular%20Pull-Up%20technique"
+  },
+  "sources": [
+   {
+    "what": "exercise",
+    "title": "free-exercise-db (štruktúrované polia, Unlicense)",
+    "url": "https://github.com/yuhonas/free-exercise-db",
+    "licence": "Unlicense"
+   },
+   {
+    "what": "exercise",
+    "title": "NASM (Cherry H., 2022, akt. 2026): Chin-Ups vs. Pull-Ups",
+    "url": "https://www.nasm.org/resource-center/blog/chin-ups-vs-pull-ups-the-difference-the-benefits-muscles-worked",
+    "licence": "citované parafrázou"
+   }
+  ],
+  "implements": null
+ },
+ {
+  "id": "band-assisted-pull-up",
+  "sourceId": "Band_Assisted_Pull-Up",
+  "nameSk": "Zhyby s gumou",
+  "nameEn": "Band Assisted Pull-Up",
+  "aliases": [
+   "zhyby s dopomocou gumy",
+   "band-assisted pull-up"
+  ],
+  "primaryMuscles": [
+   "lats"
+  ],
+  "secondaryMuscles": [
+   "abdominals",
+   "forearms",
+   "middle back"
+  ],
+  "mechanic": "compound",
+  "force": "pull",
+  "pattern": "vertical_pull",
+  "tier": "future",
+  "equipment": {
+   "required": [
+    "pullup_bar",
+    "bands"
+   ],
+   "alternatives": []
+  },
+  "difficulty": "beginner",
+  "unilateral": false,
+  "progression": {
+   "easier": "scapular-pull-up",
+   "harder": "negative-eccentric-pull-up"
+  },
+  "loadType": "bodyweight",
+  "repProfile": "bodyweight_reps",
+  "wrist": {
+   "palmsOnFloor": false,
+   "handlesOk": true,
+   "forearmsOk": false,
+   "fistsOk": false,
+   "note": "Vis s pevným úchopom, zápästie rovné v ťahu, bez záťaže v zaklonení."
+  },
+  "restrictions": [],
+  "pelvisNote": null,
+  "technique": [
+   "Slučku gumy upevni na hrazdu, koleno alebo chodidlo vlož do gumy a chyť hrazdu.",
+   "Lopatky stiahni dole, lakte ťahaj k bokom, kým nie je brada nad hrazdou.",
+   "Pomaly sa spusti do vystretých rúk; bez hojdania."
+  ],
+  "commonMistakes": [
+   "Hojdanie a švihanie telom (kipping) namiesto kontrolovaného ťahu (NASM, ACE).",
+   "Ťahanie len rukami bez zapojenia chrbta, lopatky nestiahnuté dole a dozadu (NASM, ACE).",
+   "Neúplný rozsah pohybu (NASM).",
+   "Trhané alebo nekontrolované spúšťanie (NASM).",
+   "Uvoľnený stred tela, telo sa odkláňa od zvislice (NASM, ACE)."
+  ],
+  "safety": [
+   "Cvik rob tak, aby nezaťažoval rameno: lopatky drž stiahnuté dole a dozadu, zápästia rovné (ACE).",
+   "Trhané spúšťanie zvyšuje riziko zranenia; únava výrazne zhoršuje techniku, kvalita má prednosť pred objemom (NASM).",
+   "Pridávaj objem postupne, aby sa predišlo preťaženiu (napr. podráždeniu šliach pri lakti). Pri pretrvávajúcej bolesti ramena alebo lakťa, necitlivosti alebo mravčení netrénuj cez bolesť a vyhľadaj lekára alebo fyzioterapeuta (NASM)."
+  ],
+  "media": {
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Band_Assisted_Pull-Up/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Band_Assisted_Pull-Up/1.jpg"
+   ],
+   "imagesProvenance": "uncertain",
+   "video": "https://www.youtube.com/results?search_query=Band%20Assisted%20Pull-Up%20technique"
+  },
+  "sources": [
+   {
+    "what": "exercise",
+    "title": "free-exercise-db (štruktúrované polia, Unlicense)",
+    "url": "https://github.com/yuhonas/free-exercise-db",
+    "licence": "Unlicense"
+   },
+   {
+    "what": "mistakes",
+    "title": "NASM Exercise Library: Pull-Up",
+    "url": "https://www.nasm.org/resource-center/exercise-library/pull-up",
+    "licence": "citované parafrázou"
+   },
+   {
+    "what": "safety",
+    "title": "NASM Exercise Library: Pull-Up",
+    "url": "https://www.nasm.org/resource-center/exercise-library/pull-up",
+    "licence": "citované parafrázou"
+   },
+   {
+    "what": "safety",
+    "title": "NASM (Cherry H., 2022, akt. 2026): Chin-Ups vs. Pull-Ups",
+    "url": "https://www.nasm.org/resource-center/blog/chin-ups-vs-pull-ups-the-difference-the-benefits-muscles-worked",
+    "licence": "citované parafrázou"
+   },
+   {
+    "what": "mistakes",
+    "title": "ACE Exercise Library: Pull-ups",
+    "url": "https://www.acefitness.org/resources/everyone/exercise-library/191/pull-ups/",
+    "licence": "citované parafrázou"
+   }
+  ],
+  "implements": null
+ },
+ {
+  "id": "negative-eccentric-pull-up",
+  "sourceId": null,
+  "nameSk": "Negatívny zhyb (pomalé spúšťanie)",
+  "nameEn": "Negative (Eccentric) Pull-Up",
+  "aliases": [
+   "excentrický zhyb",
+   "negative pull-up"
+  ],
+  "primaryMuscles": [
+   "lats"
+  ],
+  "secondaryMuscles": [
+   "biceps",
+   "middle back"
+  ],
+  "mechanic": "compound",
+  "force": "pull",
+  "pattern": "vertical_pull",
+  "tier": "future",
+  "equipment": {
+   "required": [
+    "pullup_bar",
+    "elevated_surface"
+   ],
+   "alternatives": []
+  },
+  "difficulty": "beginner",
+  "unilateral": false,
+  "progression": {
+   "easier": "band-assisted-pull-up",
+   "harder": "pullups"
+  },
+  "loadType": "bodyweight",
+  "repProfile": "bodyweight_reps",
+  "wrist": {
+   "palmsOnFloor": false,
+   "handlesOk": true,
+   "forearmsOk": false,
+   "fistsOk": false,
+   "note": "Vis s pevným úchopom, zápästie rovné v ťahu, bez záťaže v zaklonení."
+  },
+  "restrictions": [],
+  "pelvisNote": null,
+  "technique": [
+   "Vyskoč alebo vystúp (napr. zo stabilnej vyvýšenej plochy) do hornej polohy zhybu, brada nad hrazdou.",
+   "Spevni stred tela, lopatky stiahni dole a dozadu.",
+   "Pomaly a plynulo sa spúšťaj do úplného visu s vystretými rukami.",
+   "Vráť sa nohami na oporu a opakuj."
+  ],
+  "commonMistakes": [
+   "Trhané alebo nekontrolované spúšťanie (NASM).",
+   "Neúplný rozsah, hojdanie a predsúvanie krku (NASM)."
+  ],
+  "safety": [
+   "Cvik rob tak, aby nezaťažoval rameno: lopatky drž stiahnuté dole a dozadu, zápästia rovné (ACE).",
+   "Trhané spúšťanie zvyšuje riziko zranenia; únava výrazne zhoršuje techniku, kvalita má prednosť pred objemom (NASM).",
+   "Pridávaj objem postupne, aby sa predišlo preťaženiu (napr. podráždeniu šliach pri lakti). Pri pretrvávajúcej bolesti ramena alebo lakťa, necitlivosti alebo mravčení netrénuj cez bolesť a vyhľadaj lekára alebo fyzioterapeuta (NASM)."
+  ],
+  "media": {
+   "images": [],
+   "imagesProvenance": null,
+   "video": "https://www.youtube.com/results?search_query=Negative%20(Eccentric)%20Pull-Up%20technique"
+  },
+  "sources": [
+   {
+    "what": "exercise",
+    "title": "NASM (Cherry H., 2022, akt. 2026): Chin-Ups vs. Pull-Ups",
+    "url": "https://www.nasm.org/resource-center/blog/chin-ups-vs-pull-ups-the-difference-the-benefits-muscles-worked",
+    "licence": "citované parafrázou"
+   },
+   {
+    "what": "technique",
+    "title": "NASM (Cherry H., 2022, akt. 2026): Chin-Ups vs. Pull-Ups",
+    "url": "https://www.nasm.org/resource-center/blog/chin-ups-vs-pull-ups-the-difference-the-benefits-muscles-worked",
+    "licence": "citované parafrázou"
+   },
+   {
+    "what": "safety",
+    "title": "NASM (Cherry H., 2022, akt. 2026): Chin-Ups vs. Pull-Ups",
+    "url": "https://www.nasm.org/resource-center/blog/chin-ups-vs-pull-ups-the-difference-the-benefits-muscles-worked",
+    "licence": "citované parafrázou"
+   },
+   {
+    "what": "mistakes",
+    "title": "NASM Exercise Library: Pull-Up",
+    "url": "https://www.nasm.org/resource-center/exercise-library/pull-up",
+    "licence": "citované parafrázou"
+   }
+  ],
+  "implements": null
+ },
+ {
+  "id": "pullups",
+  "sourceId": "Pullups",
+  "nameSk": "Zhyby nadhmatom",
+  "nameEn": "Pullups",
+  "aliases": [
+   "zhyb",
+   "pull-up",
+   "príťahy na hrazde"
+  ],
+  "primaryMuscles": [
+   "lats"
+  ],
+  "secondaryMuscles": [
+   "biceps",
+   "middle back"
+  ],
+  "mechanic": "compound",
+  "force": "pull",
+  "pattern": "vertical_pull",
+  "tier": "future",
+  "equipment": {
+   "required": [
+    "pullup_bar"
+   ],
+   "alternatives": []
+  },
+  "difficulty": "beginner",
+  "unilateral": false,
+  "progression": {
+   "easier": "negative-eccentric-pull-up",
+   "harder": "weighted-pull-ups"
+  },
+  "loadType": "bodyweight",
+  "repProfile": "bodyweight_reps",
+  "wrist": {
+   "palmsOnFloor": false,
+   "handlesOk": true,
+   "forearmsOk": false,
+   "fistsOk": false,
+   "note": "Vis s pevným úchopom, zápästie rovné v ťahu, bez záťaže v zaklonení."
+  },
+  "restrictions": [],
+  "pelvisNote": "Spevni brucho a drž telo zvislo, bez hojdania (ACE).",
+  "technique": [
+   "Chyť hrazdu nadhmatom na šírku pliec alebo širšie a zaves sa s vystretými rukami.",
+   "Spevni brucho a začni stiahnutím lopatiek dole a dozadu.",
+   "Ťahaj lakte k bokom, kým sa hrudník nepriblíži k hrazde.",
+   "Plynulo sa spusti do úplného visu."
+  ],
+  "commonMistakes": [
+   "Hojdanie a švihanie telom (kipping) namiesto kontrolovaného ťahu (NASM, ACE).",
+   "Ťahanie len rukami bez zapojenia chrbta, lopatky nestiahnuté dole a dozadu (NASM, ACE).",
+   "Neúplný rozsah pohybu (NASM).",
+   "Trhané alebo nekontrolované spúšťanie (NASM).",
+   "Uvoľnený stred tela, telo sa odkláňa od zvislice (NASM, ACE)."
+  ],
+  "safety": [
+   "Cvik rob tak, aby nezaťažoval rameno: lopatky drž stiahnuté dole a dozadu, zápästia rovné (ACE).",
+   "Trhané spúšťanie zvyšuje riziko zranenia; únava výrazne zhoršuje techniku, kvalita má prednosť pred objemom (NASM).",
+   "Pridávaj objem postupne, aby sa predišlo preťaženiu (napr. podráždeniu šliach pri lakti). Pri pretrvávajúcej bolesti ramena alebo lakťa, necitlivosti alebo mravčení netrénuj cez bolesť a vyhľadaj lekára alebo fyzioterapeuta (NASM)."
+  ],
+  "media": {
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Pullups/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Pullups/1.jpg"
+   ],
+   "imagesProvenance": "uncertain",
+   "video": "https://www.youtube.com/results?search_query=Pullups%20technique"
+  },
+  "sources": [
+   {
+    "what": "exercise",
+    "title": "free-exercise-db (štruktúrované polia, Unlicense)",
+    "url": "https://github.com/yuhonas/free-exercise-db",
+    "licence": "Unlicense"
+   },
+   {
+    "what": "mistakes",
+    "title": "NASM Exercise Library: Pull-Up",
+    "url": "https://www.nasm.org/resource-center/exercise-library/pull-up",
+    "licence": "citované parafrázou"
+   },
+   {
+    "what": "safety",
+    "title": "NASM Exercise Library: Pull-Up",
+    "url": "https://www.nasm.org/resource-center/exercise-library/pull-up",
+    "licence": "citované parafrázou"
+   },
+   {
+    "what": "mistakes",
+    "title": "ACE Exercise Library: Pull-ups",
+    "url": "https://www.acefitness.org/resources/everyone/exercise-library/191/pull-ups/",
+    "licence": "citované parafrázou"
+   },
+   {
+    "what": "safety",
+    "title": "ACE Exercise Library: Pull-ups",
+    "url": "https://www.acefitness.org/resources/everyone/exercise-library/191/pull-ups/",
+    "licence": "citované parafrázou"
+   },
+   {
+    "what": "pelvis",
+    "title": "ACE Exercise Library: Pull-ups",
+    "url": "https://www.acefitness.org/resources/everyone/exercise-library/191/pull-ups/",
+    "licence": "citované parafrázou"
+   },
+   {
+    "what": "safety",
+    "title": "NASM (Cherry H., 2022, akt. 2026): Chin-Ups vs. Pull-Ups",
+    "url": "https://www.nasm.org/resource-center/blog/chin-ups-vs-pull-ups-the-difference-the-benefits-muscles-worked",
+    "licence": "citované parafrázou"
+   }
+  ],
+  "implements": null
+ },
+ {
+  "id": "chin-up",
+  "sourceId": "Chin-Up",
+  "nameSk": "Zhyby podhmatom",
+  "nameEn": "Chin-Up",
+  "aliases": [
+   "chin-up",
+   "bradové zhyby"
+  ],
+  "primaryMuscles": [
+   "lats"
+  ],
+  "secondaryMuscles": [
+   "biceps",
+   "forearms",
+   "middle back"
+  ],
+  "mechanic": "compound",
+  "force": "pull",
+  "pattern": "vertical_pull",
+  "tier": "future",
+  "equipment": {
+   "required": [
+    "pullup_bar"
+   ],
+   "alternatives": []
+  },
+  "difficulty": "beginner",
+  "unilateral": false,
+  "progression": {
+   "easier": "band-assisted-pull-up",
+   "harder": "weighted-pull-ups"
+  },
+  "loadType": "bodyweight",
+  "repProfile": "bodyweight_reps",
+  "wrist": {
+   "palmsOnFloor": false,
+   "handlesOk": true,
+   "forearmsOk": false,
+   "fistsOk": false,
+   "note": "Zápästia drž rovné (ACE). Ak rovná tyč v podhmate dráždi zápästie alebo lakeť, skús neutrálny úchop (V-Bar Pullup)."
+  },
+  "restrictions": [],
+  "pelvisNote": "Spevni brucho a drž telo zvislo, bez hojdania (ACE).",
+  "technique": [
+   "Chyť hrazdu podhmatom, ruky asi na šírku pliec alebo užšie.",
+   "Vo vise spevni brucho a stiahni lopatky dole.",
+   "Ťahaj sa hore s lakťami pred telom, kým brada nie je v úrovni hrazdy.",
+   "Pomaly sa spusti do vystretých rúk."
+  ],
+  "commonMistakes": [
+   "Hojdanie telom a strata zvislej polohy (ACE).",
+   "Ťahanie len rukami bez zapojenia chrbta, lopatky nestiahnuté dole a dozadu (NASM, ACE).",
+   "Neúplný rozsah pohybu (NASM).",
+   "Trhané alebo nekontrolované spúšťanie (NASM).",
+   "Uvoľnený stred tela, telo sa odkláňa od zvislice (NASM, ACE)."
+  ],
+  "safety": [
+   "Cvik rob tak, aby nezaťažoval rameno: lopatky drž stiahnuté dole a dozadu, zápästia rovné (ACE).",
+   "Trhané spúšťanie zvyšuje riziko zranenia; únava výrazne zhoršuje techniku, kvalita má prednosť pred objemom (NASM).",
+   "Pridávaj objem postupne, aby sa predišlo preťaženiu (napr. podráždeniu šliach pri lakti). Pri pretrvávajúcej bolesti ramena alebo lakťa, necitlivosti alebo mravčení netrénuj cez bolesť a vyhľadaj lekára alebo fyzioterapeuta (NASM)."
+  ],
+  "media": {
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Chin-Up/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Chin-Up/1.jpg"
+   ],
+   "imagesProvenance": "uncertain",
+   "video": "https://www.youtube.com/results?search_query=Chin-Up%20technique"
+  },
+  "sources": [
+   {
+    "what": "exercise",
+    "title": "free-exercise-db (štruktúrované polia, Unlicense)",
+    "url": "https://github.com/yuhonas/free-exercise-db",
+    "licence": "Unlicense"
+   },
+   {
+    "what": "mistakes",
+    "title": "ACE Exercise Library: Chin-ups",
+    "url": "https://www.acefitness.org/education-and-resources/lifestyle/exercise-library/190/chin-ups",
+    "licence": "citované parafrázou"
+   },
+   {
+    "what": "safety",
+    "title": "ACE Exercise Library: Chin-ups",
+    "url": "https://www.acefitness.org/education-and-resources/lifestyle/exercise-library/190/chin-ups",
+    "licence": "citované parafrázou"
+   },
+   {
+    "what": "pelvis",
+    "title": "ACE Exercise Library: Chin-ups",
+    "url": "https://www.acefitness.org/education-and-resources/lifestyle/exercise-library/190/chin-ups",
+    "licence": "citované parafrázou"
+   },
+   {
+    "what": "mistakes",
+    "title": "NASM Exercise Library: Pull-Up",
+    "url": "https://www.nasm.org/resource-center/exercise-library/pull-up",
+    "licence": "citované parafrázou"
+   },
+   {
+    "what": "safety",
+    "title": "NASM Exercise Library: Pull-Up",
+    "url": "https://www.nasm.org/resource-center/exercise-library/pull-up",
+    "licence": "citované parafrázou"
+   }
+  ],
+  "implements": null
+ },
+ {
+  "id": "v-bar-pullup",
+  "sourceId": "V-Bar_Pullup",
+  "nameSk": "Zhyby s neutrálnym úchopom (V-rukoväť)",
+  "nameEn": "V-Bar Pullup",
+  "aliases": [
+   "neutral grip pull-up",
+   "zhyby na paralelných úchopoch"
+  ],
+  "primaryMuscles": [
+   "lats"
+  ],
+  "secondaryMuscles": [
+   "biceps",
+   "middle back",
+   "shoulders"
+  ],
+  "mechanic": "compound",
+  "force": "pull",
+  "pattern": "vertical_pull",
+  "tier": "future",
+  "equipment": {
+   "required": [
+    "pullup_bar"
+   ],
+   "alternatives": []
+  },
+  "difficulty": "beginner",
+  "unilateral": false,
+  "progression": {
+   "easier": "band-assisted-pull-up",
+   "harder": "weighted-pull-ups"
+  },
+  "loadType": "bodyweight",
+  "repProfile": "bodyweight_reps",
+  "wrist": {
+   "palmsOnFloor": false,
+   "handlesOk": true,
+   "forearmsOk": false,
+   "fistsOk": false,
+   "note": "Neutrálny úchop, zápästie rovné v ťahu. Potrebuješ V-rukoväť zavesenú cez hrazdu alebo hrazdu s paralelnými úchopmi."
+  },
+  "restrictions": [],
+  "pelvisNote": null,
+  "technique": [
+   "Prehoď V-rukoväť cez hrazdu (alebo použi paralelné úchopy) a chyť ju neutrálnym úchopom.",
+   "Zaves sa, hrudník vypni a mierne sa zakloň.",
+   "Ťahaj sa, kým sa hrudník nepriblíži k rukoväti; hlavu drž mimo hrazdy.",
+   "Pod kontrolou sa spusti."
+  ],
+  "commonMistakes": [
+   "Hojdanie a švihanie telom (kipping) namiesto kontrolovaného ťahu (NASM, ACE).",
+   "Ťahanie len rukami bez zapojenia chrbta, lopatky nestiahnuté dole a dozadu (NASM, ACE).",
+   "Neúplný rozsah pohybu (NASM).",
+   "Trhané alebo nekontrolované spúšťanie (NASM).",
+   "Uvoľnený stred tela, telo sa odkláňa od zvislice (NASM, ACE)."
+  ],
+  "safety": [
+   "Cvik rob tak, aby nezaťažoval rameno: lopatky drž stiahnuté dole a dozadu, zápästia rovné (ACE).",
+   "Trhané spúšťanie zvyšuje riziko zranenia; únava výrazne zhoršuje techniku, kvalita má prednosť pred objemom (NASM).",
+   "Pridávaj objem postupne, aby sa predišlo preťaženiu (napr. podráždeniu šliach pri lakti). Pri pretrvávajúcej bolesti ramena alebo lakťa, necitlivosti alebo mravčení netrénuj cez bolesť a vyhľadaj lekára alebo fyzioterapeuta (NASM)."
+  ],
+  "media": {
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/V-Bar_Pullup/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/V-Bar_Pullup/1.jpg"
+   ],
+   "imagesProvenance": "uncertain",
+   "video": "https://www.youtube.com/results?search_query=V-Bar%20Pullup%20technique"
+  },
+  "sources": [
+   {
+    "what": "exercise",
+    "title": "free-exercise-db (štruktúrované polia, Unlicense)",
+    "url": "https://github.com/yuhonas/free-exercise-db",
+    "licence": "Unlicense"
+   },
+   {
+    "what": "mistakes",
+    "title": "NASM Exercise Library: Pull-Up",
+    "url": "https://www.nasm.org/resource-center/exercise-library/pull-up",
+    "licence": "citované parafrázou"
+   },
+   {
+    "what": "safety",
+    "title": "NASM Exercise Library: Pull-Up",
+    "url": "https://www.nasm.org/resource-center/exercise-library/pull-up",
+    "licence": "citované parafrázou"
+   },
+   {
+    "what": "safety",
+    "title": "NASM (Cherry H., 2022, akt. 2026): Chin-Ups vs. Pull-Ups",
+    "url": "https://www.nasm.org/resource-center/blog/chin-ups-vs-pull-ups-the-difference-the-benefits-muscles-worked",
+    "licence": "citované parafrázou"
+   }
+  ],
+  "implements": null
+ },
+ {
+  "id": "weighted-pull-ups",
+  "sourceId": "Weighted_Pull_Ups",
+  "nameSk": "Zhyby so záťažou",
+  "nameEn": "Weighted Pull Ups",
+  "aliases": [
+   "weighted pull-up",
+   "zhyby s batohom"
+  ],
+  "primaryMuscles": [
+   "lats"
+  ],
+  "secondaryMuscles": [
+   "biceps",
+   "middle back"
+  ],
+  "mechanic": "compound",
+  "force": "pull",
+  "pattern": "vertical_pull",
+  "tier": "future",
+  "equipment": {
+   "required": [
+    "pullup_bar",
+    "backpack"
+   ],
+   "alternatives": []
+  },
+  "difficulty": "intermediate",
+  "unilateral": false,
+  "progression": {
+   "easier": "pullups",
+   "harder": null
+  },
+  "loadType": "bodyweight_plus_external",
+  "repProfile": "compound_main",
+  "wrist": {
+   "palmsOnFloor": false,
+   "handlesOk": true,
+   "forearmsOk": false,
+   "fistsOk": false,
+   "note": "Vis s pevným úchopom, zápästie rovné v ťahu, bez záťaže v zaklonení."
+  },
+  "restrictions": [],
+  "pelvisNote": null,
+  "technique": [
+   "Záťaž upevni na opasok alebo daj do batohu a chyť hrazdu nadhmatom na šírku pliec.",
+   "Zo stabilného visu stiahni lopatky dole a dozadu.",
+   "Vytiahni sa, kým nie je brada nad rukami.",
+   "Pomaly sa spusti do vystretých rúk."
+  ],
+  "commonMistakes": [
+   "Hojdanie a švihanie telom (kipping) namiesto kontrolovaného ťahu (NASM, ACE).",
+   "Ťahanie len rukami bez zapojenia chrbta, lopatky nestiahnuté dole a dozadu (NASM, ACE).",
+   "Neúplný rozsah pohybu (NASM).",
+   "Trhané alebo nekontrolované spúšťanie (NASM).",
+   "Uvoľnený stred tela, telo sa odkláňa od zvislice (NASM, ACE)."
+  ],
+  "safety": [
+   "Záťaž (opasok) je podľa ACE spôsob, ako zvýšiť intenzitu; trhané spúšťanie zvyšuje riziko zranenia a únava zhoršuje techniku (NASM).",
+   "Pridávaj objem postupne, aby sa predišlo preťaženiu (napr. podráždeniu šliach pri lakti). Pri pretrvávajúcej bolesti ramena alebo lakťa, necitlivosti alebo mravčení netrénuj cez bolesť a vyhľadaj lekára alebo fyzioterapeuta (NASM)."
+  ],
+  "media": {
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Weighted_Pull_Ups/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Weighted_Pull_Ups/1.jpg"
+   ],
+   "imagesProvenance": "uncertain",
+   "video": "https://www.youtube.com/results?search_query=Weighted%20Pull%20Ups%20technique"
+  },
+  "sources": [
+   {
+    "what": "exercise",
+    "title": "free-exercise-db (štruktúrované polia, Unlicense)",
+    "url": "https://github.com/yuhonas/free-exercise-db",
+    "licence": "Unlicense"
+   },
+   {
+    "what": "mistakes",
+    "title": "NASM Exercise Library: Pull-Up",
+    "url": "https://www.nasm.org/resource-center/exercise-library/pull-up",
+    "licence": "citované parafrázou"
+   },
+   {
+    "what": "safety",
+    "title": "NASM Exercise Library: Pull-Up",
+    "url": "https://www.nasm.org/resource-center/exercise-library/pull-up",
+    "licence": "citované parafrázou"
+   },
+   {
+    "what": "safety",
+    "title": "ACE Exercise Library: Pull-ups",
+    "url": "https://www.acefitness.org/resources/everyone/exercise-library/191/pull-ups/",
+    "licence": "citované parafrázou"
+   },
+   {
+    "what": "safety",
+    "title": "NASM (Cherry H., 2022, akt. 2026): Chin-Ups vs. Pull-Ups",
+    "url": "https://www.nasm.org/resource-center/blog/chin-ups-vs-pull-ups-the-difference-the-benefits-muscles-worked",
+    "licence": "citované parafrázou"
+   }
+  ],
+  "implements": null
+ },
+ {
+  "id": "band-lat-pulldown",
+  "sourceId": null,
+  "nameSk": "Sťahovanie gumy zhora v kľaku",
+  "nameEn": "Band Lat Pulldown",
+  "aliases": [
+   "lat pulldown s gumou",
+   "tall kneeling band pulldown"
+  ],
+  "primaryMuscles": [
+   "lats"
+  ],
+  "secondaryMuscles": [
+   "middle back",
+   "biceps"
+  ],
+  "mechanic": "compound",
+  "force": "pull",
+  "pattern": "vertical_pull",
+  "tier": "future",
+  "equipment": {
+   "required": [
+    "bands"
+   ],
+   "alternatives": []
+  },
+  "difficulty": "beginner",
+  "unilateral": false,
+  "progression": {
+   "easier": null,
+   "harder": "band-assisted-pull-up"
+  },
+  "loadType": "external",
+  "repProfile": "compound_accessory",
+  "wrist": {
+   "palmsOnFloor": false,
+   "handlesOk": false,
+   "forearmsOk": false,
+   "fistsOk": false,
+   "note": null
+  },
+  "restrictions": [],
+  "pelvisNote": null,
+  "technique": [
+   "Gumu ukotvi vysoko pred sebou (napr. o hrazdu alebo vrch dverí).",
+   "Kľakni si čelom ku kotve do vzpriameného kľaku, boky vystreté, spevni sedacie svaly a brucho.",
+   "Chyť gumu oboma rukami nadhmatom pred sebou.",
+   "Ťahaj gumu dole popri tele k vreckám nohavíc a lopatky drž vzadu."
+  ],
+  "commonMistakes": [
+   "Krčenie pliec počas ťahu (The Prehab Guys)."
+  ],
+  "safety": [],
+  "media": {
+   "images": [],
+   "imagesProvenance": null,
+   "video": "https://www.youtube.com/results?search_query=Band%20Lat%20Pulldown%20technique"
+  },
+  "sources": [
+   {
+    "what": "exercise",
+    "title": "The Prehab Guys (2026): Tall Kneeling Lat Pull Down - Band",
+    "url": "https://theprehabguys.com/vimeo-video/tall-kneeling-lat-pull-down-band/",
+    "licence": "citované parafrázou"
+   },
+   {
+    "what": "technique",
+    "title": "The Prehab Guys (2026): Tall Kneeling Lat Pull Down - Band",
+    "url": "https://theprehabguys.com/vimeo-video/tall-kneeling-lat-pull-down-band/",
+    "licence": "citované parafrázou"
+   },
+   {
+    "what": "mistakes",
+    "title": "The Prehab Guys (2026): Tall Kneeling Lat Pull Down - Band",
+    "url": "https://theprehabguys.com/vimeo-video/tall-kneeling-lat-pull-down-band/",
+    "licence": "citované parafrázou"
+   }
+  ],
+  "implements": null
+ },
+ {
+  "id": "band-row",
+  "sourceId": null,
+  "nameSk": "Veslovanie s gumou v sede",
+  "nameEn": "Band Row",
+  "aliases": [
+   "seated band row",
+   "veslovanie s odporovou gumou"
+  ],
+  "primaryMuscles": [
+   "middle back"
+  ],
+  "secondaryMuscles": [
+   "lats",
+   "biceps"
+  ],
+  "mechanic": "compound",
+  "force": "pull",
+  "pattern": "horizontal_pull",
+  "tier": "future",
+  "equipment": {
+   "required": [
+    "bands"
+   ],
+   "alternatives": []
+  },
+  "difficulty": "beginner",
+  "unilateral": false,
+  "progression": {
+   "easier": null,
+   "harder": "suspended-row"
+  },
+  "loadType": "external",
+  "repProfile": "compound_accessory",
+  "wrist": {
+   "palmsOnFloor": false,
+   "handlesOk": true,
+   "forearmsOk": false,
+   "fistsOk": false,
+   "note": "Úchop jednoručky alebo rukoväte, zápästie rovné v predĺžení predlaktia, bez opory o dlaň."
+  },
+  "restrictions": [],
+  "pelvisNote": null,
+  "technique": [
+   "Sadni si na zem s nohami vystretými pred sebou.",
+   "Gumu prevleč okolo chodidiel a pevne chyť oba konce; sed vzpriamený.",
+   "Ťahaj gumu k bruchu, zostaň vzpriamený a sťahuj lopatky k sebe.",
+   "Gumu pomaly povoľ späť."
+  ],
+  "commonMistakes": [],
+  "safety": [],
+  "media": {
+   "images": [],
+   "imagesProvenance": null,
+   "video": "https://www.youtube.com/results?search_query=Band%20Row%20technique"
+  },
+  "sources": [
+   {
+    "what": "exercise",
+    "title": "University of Illinois Extension, Eat.Move.Save.: Seated Row (exercise band)",
+    "url": "https://eat-move-save.extension.illinois.edu/move/exercise/seated-row",
+    "licence": "citované parafrázou"
+   },
+   {
+    "what": "technique",
+    "title": "University of Illinois Extension, Eat.Move.Save.: Seated Row (exercise band)",
+    "url": "https://eat-move-save.extension.illinois.edu/move/exercise/seated-row",
+    "licence": "citované parafrázou"
+   }
+  ],
+  "implements": null
+ },
+ {
+  "id": "suspended-row",
+  "sourceId": "Suspended_Row",
+  "nameSk": "Veslovanie na závesnom systéme (vyššie postavenie)",
+  "nameEn": "Suspended Row",
+  "aliases": [
+   "TRX row",
+   "suspension row"
+  ],
+  "primaryMuscles": [
+   "middle back"
+  ],
+  "secondaryMuscles": [
+   "biceps",
+   "lats"
+  ],
+  "mechanic": "compound",
+  "force": "pull",
+  "pattern": "horizontal_pull",
+  "tier": "future",
+  "equipment": {
+   "required": [
+    "suspension"
+   ],
+   "alternatives": []
+  },
+  "difficulty": "beginner",
+  "unilateral": false,
+  "progression": {
+   "easier": "band-row",
+   "harder": "inverted-row-with-straps"
+  },
+  "loadType": "bodyweight",
+  "repProfile": "bodyweight_reps",
+  "wrist": {
+   "palmsOnFloor": false,
+   "handlesOk": true,
+   "forearmsOk": false,
+   "fistsOk": false,
+   "note": "Úchop jednoručky alebo rukoväte, zápästie rovné v predĺžení predlaktia, bez opory o dlaň."
+  },
+  "restrictions": [],
+  "pelvisNote": null,
+  "technique": [
+   "Popruhy nastav zhruba do výšky hrudníka, chyť rukoväte a zakloň sa s rovným telom.",
+   "Ruky sú vystreté, telo je ako doska.",
+   "Priťahuj hrudník k rukovätiam, lopatky ťahaj k sebe (nie od seba).",
+   "Pomaly sa vráť do vystretých rúk."
+  ],
+  "commonMistakes": [],
+  "safety": [],
+  "media": {
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Suspended_Row/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Suspended_Row/1.jpg"
+   ],
+   "imagesProvenance": "uncertain",
+   "video": "https://www.youtube.com/results?search_query=Suspended%20Row%20technique"
+  },
+  "sources": [
+   {
+    "what": "exercise",
+    "title": "free-exercise-db (štruktúrované polia, Unlicense)",
+    "url": "https://github.com/yuhonas/free-exercise-db",
+    "licence": "Unlicense"
+   }
+  ],
+  "implements": null
+ },
+ {
+  "id": "inverted-row-with-straps",
+  "sourceId": "Inverted_Row_with_Straps",
+  "nameSk": "Obrátené veslovanie na popruhoch",
+  "nameEn": "Inverted Row with Straps",
+  "aliases": [
+   "inverted row TRX",
+   "australské zhyby na popruhoch"
+  ],
+  "primaryMuscles": [
+   "middle back"
+  ],
+  "secondaryMuscles": [
+   "biceps",
+   "lats"
+  ],
+  "mechanic": "compound",
+  "force": "pull",
+  "pattern": "horizontal_pull",
+  "tier": "future",
+  "equipment": {
+   "required": [
+    "suspension"
+   ],
+   "alternatives": []
+  },
+  "difficulty": "beginner",
+  "unilateral": false,
+  "progression": {
+   "easier": "suspended-row",
+   "harder": null
+  },
+  "loadType": "bodyweight",
+  "repProfile": "bodyweight_reps",
+  "wrist": {
+   "palmsOnFloor": false,
+   "handlesOk": true,
+   "forearmsOk": false,
+   "fistsOk": false,
+   "note": "Úchop jednoručky alebo rukoväte, zápästie rovné v predĺžení predlaktia, bez opory o dlaň."
+  },
+  "restrictions": [],
+  "pelvisNote": null,
+  "technique": [
+   "Popruhy zaves nízko, chyť rukoväte a zaves sa pod nimi tvárou hore, päty na zemi.",
+   "Telo drž rovné od piat po hlavu.",
+   "Priťahuj hrudník k rukám a zbližuj lopatky.",
+   "Spusti sa do vystretých rúk."
+  ],
+  "commonMistakes": [],
+  "safety": [],
+  "media": {
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Inverted_Row_with_Straps/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Inverted_Row_with_Straps/1.jpg"
+   ],
+   "imagesProvenance": "uncertain",
+   "video": "https://www.youtube.com/results?search_query=Inverted%20Row%20with%20Straps%20technique"
+  },
+  "sources": [
+   {
+    "what": "exercise",
+    "title": "free-exercise-db (štruktúrované polia, Unlicense)",
+    "url": "https://github.com/yuhonas/free-exercise-db",
+    "licence": "Unlicense"
+   }
+  ],
+  "implements": null
+ },
+ {
+  "id": "dumbbell-incline-row",
+  "sourceId": "Dumbbell_Incline_Row",
+  "nameSk": "Veslovanie s jednoručkami s oporou hrudníka na šikmej lavici",
+  "nameEn": "Dumbbell Incline Row",
+  "aliases": [
+   "chest-supported row"
+  ],
+  "primaryMuscles": [
+   "middle back"
+  ],
+  "secondaryMuscles": [
+   "biceps",
+   "forearms",
+   "lats",
+   "shoulders"
+  ],
+  "mechanic": "compound",
+  "force": "pull",
+  "pattern": "horizontal_pull",
+  "tier": "future",
+  "equipment": {
+   "required": [
+    "dumbbells",
+    "bench_adjustable"
+   ],
+   "alternatives": []
+  },
+  "difficulty": "beginner",
+  "unilateral": false,
+  "progression": {
+   "easier": null,
+   "harder": null
+  },
+  "loadType": "external",
+  "repProfile": "compound_accessory",
+  "wrist": {
+   "palmsOnFloor": false,
+   "handlesOk": true,
+   "forearmsOk": false,
+   "fistsOk": false,
+   "note": "Úchop jednoručky alebo rukoväte, zápästie rovné v predĺžení predlaktia, bez opory o dlaň."
+  },
+  "restrictions": [],
+  "pelvisNote": null,
+  "technique": [
+   "Ľahni si bruchom na šikmú lavicu, jednoručky visia pod plecami v neutrálnom úchope.",
+   "Lopatky stiahni k sebe a lakte veď dozadu, kým činky nie sú pri bokoch.",
+   "Krátko podrž a spusti."
+  ],
+  "commonMistakes": [],
+  "safety": [],
+  "media": {
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Dumbbell_Incline_Row/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Dumbbell_Incline_Row/1.jpg"
+   ],
+   "imagesProvenance": "uncertain",
+   "video": "https://www.youtube.com/results?search_query=Dumbbell%20Incline%20Row%20technique"
+  },
+  "sources": [
+   {
+    "what": "exercise",
+    "title": "free-exercise-db (štruktúrované polia, Unlicense)",
+    "url": "https://github.com/yuhonas/free-exercise-db",
+    "licence": "Unlicense"
+   }
+  ],
+  "implements": 2
+ },
+ {
+  "id": "bent-arm-dumbbell-pullover",
+  "sourceId": "Bent-Arm_Dumbbell_Pullover",
+  "nameSk": "Pullover s jednoručkou s pokrčenými rukami",
+  "nameEn": "Bent-Arm Dumbbell Pullover",
+  "aliases": [
+   "bent-arm pullover"
+  ],
+  "primaryMuscles": [
+   "chest"
+  ],
+  "secondaryMuscles": [
+   "lats",
+   "shoulders",
+   "triceps"
+  ],
+  "mechanic": "compound",
+  "force": "pull",
+  "pattern": "pullover",
+  "tier": "future",
+  "equipment": {
+   "required": [
+    "dumbbells",
+    "bench_flat"
+   ],
+   "alternatives": []
+  },
+  "difficulty": "intermediate",
+  "unilateral": false,
+  "progression": {
+   "easier": null,
+   "harder": null
+  },
+  "loadType": "external",
+  "repProfile": "isolation",
+  "wrist": {
+   "palmsOnFloor": false,
+   "handlesOk": false,
+   "forearmsOk": false,
+   "fistsOk": false,
+   "note": "Dataset drží činku dlaňami zospodu kotúča (zápästie v zaklonení). Drž radšej rukoväť jednoručky s rovným zápästím."
+  },
+  "restrictions": [
+   {
+    "limitation": "wrist_extension_load",
+    "effect": "modify",
+    "substituteId": null,
+    "note": "Úchop za rukoväť s rovným zápästím namiesto dlaní pod kotúčom."
+   }
+  ],
+  "pelvisNote": null,
+  "technique": [
+   "Opri sa plecami priečne o lavicu, boky nižšie, chodidlá na zemi.",
+   "Jednoručku drž za rukoväť nad hrudníkom s lakťami pokrčenými.",
+   "Spúšťaj ju za hlavu v oblúku, uhol v lakťoch sa nemení.",
+   "Vráť ju rovnakou dráhou nad hrudník."
+  ],
+  "commonMistakes": [],
+  "safety": [],
+  "media": {
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Bent-Arm_Dumbbell_Pullover/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Bent-Arm_Dumbbell_Pullover/1.jpg"
+   ],
+   "imagesProvenance": "uncertain",
+   "video": "https://www.youtube.com/results?search_query=Bent-Arm%20Dumbbell%20Pullover%20technique"
+  },
+  "sources": [
+   {
+    "what": "exercise",
+    "title": "free-exercise-db (štruktúrované polia, Unlicense)",
+    "url": "https://github.com/yuhonas/free-exercise-db",
+    "licence": "Unlicense"
+   }
+  ],
+  "implements": 1
+ },
+ {
+  "id": "band-pull-apart",
+  "sourceId": "Band_Pull_Apart",
+  "nameSk": "Rozťahovanie gumy pred telom",
+  "nameEn": "Band Pull Apart",
+  "aliases": [
+   "band pull-apart"
+  ],
+  "primaryMuscles": [
+   "shoulders"
+  ],
+  "secondaryMuscles": [
+   "middle back",
+   "traps"
+  ],
+  "mechanic": "isolation",
+  "force": "pull",
+  "pattern": "rear_delt_fly",
+  "tier": "future",
+  "equipment": {
+   "required": [
+    "bands"
+   ],
+   "alternatives": []
+  },
+  "difficulty": "beginner",
+  "unilateral": false,
+  "progression": {
+   "easier": null,
+   "harder": null
+  },
+  "loadType": "external",
+  "repProfile": "isolation",
+  "wrist": {
+   "palmsOnFloor": false,
+   "handlesOk": false,
+   "forearmsOk": false,
+   "fistsOk": false,
+   "note": null
+  },
+  "restrictions": [],
+  "pelvisNote": null,
+  "technique": [
+   "Gumu drž pred sebou vo výške pliec vystretými rukami.",
+   "Rozťahuj ruky do strán, kým sa guma nedotkne hrudníka; plecia drž dole.",
+   "Pomaly sa vráť dopredu."
+  ],
+  "commonMistakes": [],
+  "safety": [],
+  "media": {
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Band_Pull_Apart/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Band_Pull_Apart/1.jpg"
+   ],
+   "imagesProvenance": "uncertain",
+   "video": "https://www.youtube.com/results?search_query=Band%20Pull%20Apart%20technique"
+  },
+  "sources": [
+   {
+    "what": "exercise",
+    "title": "free-exercise-db (štruktúrované polia, Unlicense)",
+    "url": "https://github.com/yuhonas/free-exercise-db",
+    "licence": "Unlicense"
+   }
+  ],
+  "implements": null
+ },
+ {
+  "id": "back-flyes-with-bands",
+  "sourceId": "Back_Flyes_-_With_Bands",
+  "nameSk": "Rozpažovanie s gumou ukotvenou pred telom",
+  "nameEn": "Back Flyes - With Bands",
+  "aliases": [
+   "reverse fly s gumou"
+  ],
+  "primaryMuscles": [
+   "shoulders"
+  ],
+  "secondaryMuscles": [
+   "middle back",
+   "triceps"
+  ],
+  "mechanic": "isolation",
+  "force": "pull",
+  "pattern": "rear_delt_fly",
+  "tier": "future",
+  "equipment": {
+   "required": [
+    "bands"
+   ],
+   "alternatives": []
+  },
+  "difficulty": "beginner",
+  "unilateral": false,
+  "progression": {
+   "easier": null,
+   "harder": null
+  },
+  "loadType": "external",
+  "repProfile": "isolation",
+  "wrist": {
+   "palmsOnFloor": false,
+   "handlesOk": false,
+   "forearmsOk": false,
+   "fistsOk": false,
+   "note": null
+  },
+  "restrictions": [],
+  "pelvisNote": null,
+  "technique": [
+   "Gumu ukotvi vo výške hrudníka a odstúp, aby bola napnutá; ruky vystreté pred telom.",
+   "Rozpaž vystreté ruky do strán až do línie s plecami.",
+   "Krátko podrž a pomaly vráť dopredu."
+  ],
+  "commonMistakes": [],
+  "safety": [],
+  "media": {
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Back_Flyes_-_With_Bands/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Back_Flyes_-_With_Bands/1.jpg"
+   ],
+   "imagesProvenance": "uncertain",
+   "video": "https://www.youtube.com/results?search_query=Back%20Flyes%20-%20With%20Bands%20technique"
+  },
+  "sources": [
+   {
+    "what": "exercise",
+    "title": "free-exercise-db (štruktúrované polia, Unlicense)",
+    "url": "https://github.com/yuhonas/free-exercise-db",
+    "licence": "Unlicense"
+   }
+  ],
+  "implements": null
+ },
+ {
+  "id": "dumbbell-lying-rear-lateral-raise",
+  "sourceId": "Dumbbell_Lying_Rear_Lateral_Raise",
+  "nameSk": "Upažovanie v ľahu na bruchu na šikmej lavici",
+  "nameEn": "Dumbbell Lying Rear Lateral Raise",
+  "aliases": [
+   "chest-supported reverse fly"
+  ],
+  "primaryMuscles": [
+   "shoulders"
+  ],
+  "secondaryMuscles": [],
+  "mechanic": "isolation",
+  "force": "pull",
+  "pattern": "rear_delt_fly",
+  "tier": "future",
+  "equipment": {
+   "required": [
+    "dumbbells",
+    "bench_adjustable"
+   ],
+   "alternatives": []
+  },
+  "difficulty": "intermediate",
+  "unilateral": false,
+  "progression": {
+   "easier": "seated-bent-over-rear-delt-raise",
+   "harder": null
+  },
+  "loadType": "external",
+  "repProfile": "isolation",
+  "wrist": {
+   "palmsOnFloor": false,
+   "handlesOk": false,
+   "forearmsOk": false,
+   "fistsOk": false,
+   "note": null
+  },
+  "restrictions": [],
+  "pelvisNote": null,
+  "technique": [
+   "Ľahni si hrudníkom na lavicu s malým sklonom, jednoručky visia, dlane k sebe.",
+   "Mierne pokrčené ruky dvíhaj bočne do výšky pliec.",
+   "Krátko podrž a pomaly spusti."
+  ],
+  "commonMistakes": [],
+  "safety": [],
+  "media": {
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Dumbbell_Lying_Rear_Lateral_Raise/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Dumbbell_Lying_Rear_Lateral_Raise/1.jpg"
+   ],
+   "imagesProvenance": "uncertain",
+   "video": "https://www.youtube.com/results?search_query=Dumbbell%20Lying%20Rear%20Lateral%20Raise%20technique"
+  },
+  "sources": [
+   {
+    "what": "exercise",
+    "title": "free-exercise-db (štruktúrované polia, Unlicense)",
+    "url": "https://github.com/yuhonas/free-exercise-db",
+    "licence": "Unlicense"
+   }
+  ],
+  "implements": 2
+ },
+ {
+  "id": "band-face-pull",
+  "sourceId": null,
+  "nameSk": "Face pull s gumou v sede",
+  "nameEn": "Band Face Pull",
+  "aliases": [
+   "priťahovanie gumy k tvári",
+   "long sitting face pull"
+  ],
+  "primaryMuscles": [
+   "shoulders"
+  ],
+  "secondaryMuscles": [
+   "middle back",
+   "biceps"
+  ],
+  "mechanic": "compound",
+  "force": "pull",
+  "pattern": "rear_delt_fly",
+  "tier": "future",
+  "equipment": {
+   "required": [
+    "bands"
+   ],
+   "alternatives": []
+  },
+  "difficulty": "beginner",
+  "unilateral": false,
+  "progression": {
+   "easier": null,
+   "harder": null
+  },
+  "loadType": "external",
+  "repProfile": "isolation",
+  "wrist": {
+   "palmsOnFloor": false,
+   "handlesOk": false,
+   "forearmsOk": false,
+   "fistsOk": false,
+   "note": null
+  },
+  "restrictions": [],
+  "pelvisNote": "Trup vzpriamený, nepreháňaj ani nekrč driekovú časť chrbta (The Prehab Guys).",
+  "technique": [
+   "Sadni si s vystretými nohami, gumu prevleč pod chodidlami a v každej ruke drž jeden koniec.",
+   "Trup drž vzpriamený a zvyšok tela nehybný.",
+   "Ťahaj ruky k čelu a spánkom, lakte veď hore a do strán a lopatky stiahni dozadu.",
+   "Krátko vydrž a pomaly sa vráť."
+  ],
+  "commonMistakes": [
+   "Prehýbanie alebo krčenie driekovej časti chrbta (The Prehab Guys).",
+   "Pohyb švihom namiesto pomalého ťahu (The Prehab Guys).",
+   "Klesanie lakťov pri únave (The Prehab Guys)."
+  ],
+  "safety": [],
+  "media": {
+   "images": [],
+   "imagesProvenance": null,
+   "video": "https://www.youtube.com/results?search_query=Band%20Face%20Pull%20technique"
+  },
+  "sources": [
+   {
+    "what": "exercise",
+    "title": "The Prehab Guys (2026): Long Sitting Face Pull - Band",
+    "url": "https://theprehabguys.com/vimeo-video/long-sitting-face-pull-band/",
+    "licence": "citované parafrázou"
+   },
+   {
+    "what": "technique",
+    "title": "The Prehab Guys (2026): Long Sitting Face Pull - Band",
+    "url": "https://theprehabguys.com/vimeo-video/long-sitting-face-pull-band/",
+    "licence": "citované parafrázou"
+   },
+   {
+    "what": "mistakes",
+    "title": "The Prehab Guys (2026): Long Sitting Face Pull - Band",
+    "url": "https://theprehabguys.com/vimeo-video/long-sitting-face-pull-band/",
+    "licence": "citované parafrázou"
+   },
+   {
+    "what": "pelvis",
+    "title": "The Prehab Guys (2026): Long Sitting Face Pull - Band",
+    "url": "https://theprehabguys.com/vimeo-video/long-sitting-face-pull-band/",
+    "licence": "citované parafrázou"
+   }
+  ],
+  "implements": null
+ },
+ {
+  "id": "suspension-face-pull",
+  "sourceId": null,
+  "nameSk": "Face pull na závesnom systéme",
+  "nameEn": "Suspension Face Pull",
+  "aliases": [
+   "TRX face pull"
+  ],
+  "primaryMuscles": [
+   "shoulders"
+  ],
+  "secondaryMuscles": [
+   "middle back"
+  ],
+  "mechanic": "compound",
+  "force": "pull",
+  "pattern": "rear_delt_fly",
+  "tier": "future",
+  "equipment": {
+   "required": [
+    "suspension"
+   ],
+   "alternatives": []
+  },
+  "difficulty": "intermediate",
+  "unilateral": false,
+  "progression": {
+   "easier": null,
+   "harder": null
+  },
+  "loadType": "bodyweight",
+  "repProfile": "bodyweight_reps",
+  "wrist": {
+   "palmsOnFloor": false,
+   "handlesOk": true,
+   "forearmsOk": false,
+   "fistsOk": false,
+   "note": "Ťah za rukoväte, zápästie rovné."
+  },
+  "restrictions": [],
+  "pelvisNote": null,
+  "technique": [
+   "Popruhy nastav na plnú dĺžku, postav sa čelom ku kotve a chyť rukoväte nadhmatom.",
+   "Nohami prejdi bližšie ku kotve pre väčší odpor; telo drž v rovnej línii od piat po hlavu.",
+   "Stiahni lopatky a ťahaj rukoväte k tvári s vysoko zdvihnutými lakťami, hore ruky do tvaru T.",
+   "Stiahni hornú časť chrbta a kontrolovane sa spusti späť."
+  ],
+  "commonMistakes": [
+   "Strata rovnej línie tela (TRX Training).",
+   "Opakovania švihom (TRX Training)."
+  ],
+  "safety": [],
+  "media": {
+   "images": [],
+   "imagesProvenance": null,
+   "video": "https://www.youtube.com/results?search_query=Suspension%20Face%20Pull%20technique"
+  },
+  "sources": [
+   {
+    "what": "exercise",
+    "title": "TRX Training (2023): Try These 8 TRX Shoulder Exercises (TRX Face Pulls)",
+    "url": "https://www.trxtraining.com/blogs/news/trx-shoulder-exercises",
+    "licence": "citované parafrázou"
+   },
+   {
+    "what": "technique",
+    "title": "TRX Training (2023): Try These 8 TRX Shoulder Exercises (TRX Face Pulls)",
+    "url": "https://www.trxtraining.com/blogs/news/trx-shoulder-exercises",
+    "licence": "citované parafrázou"
+   },
+   {
+    "what": "mistakes",
+    "title": "TRX Training (2023): Try These 8 TRX Shoulder Exercises (TRX Face Pulls)",
+    "url": "https://www.trxtraining.com/blogs/news/trx-shoulder-exercises",
+    "licence": "citované parafrázou"
+   }
+  ],
+  "implements": null
+ },
+ {
+  "id": "incline-dumbbell-curl",
+  "sourceId": "Incline_Dumbbell_Curl",
+  "nameSk": "Bicepsový zdvih na šikmej lavici",
+  "nameEn": "Incline Dumbbell Curl",
+  "aliases": [
+   "incline curl"
+  ],
+  "primaryMuscles": [
+   "biceps"
+  ],
+  "secondaryMuscles": [],
+  "mechanic": "isolation",
+  "force": "pull",
+  "pattern": "elbow_flexion",
+  "tier": "future",
+  "equipment": {
+   "required": [
+    "dumbbells",
+    "bench_adjustable"
+   ],
+   "alternatives": []
+  },
+  "difficulty": "beginner",
+  "unilateral": false,
+  "progression": {
+   "easier": "dumbbell-bicep-curl",
+   "harder": null
+  },
+  "loadType": "external",
+  "repProfile": "isolation",
+  "wrist": {
+   "palmsOnFloor": false,
+   "handlesOk": false,
+   "forearmsOk": false,
+   "fistsOk": false,
+   "note": null
+  },
+  "restrictions": [],
+  "pelvisNote": null,
+  "technique": [
+   "Sadni si na šikmú lavicu, chrbát opretý, ruky s jednoručkami visia, dlane dopredu.",
+   "Ohýbaj lakte a dvíhaj činky k pleciam, nadlaktia sa nehýbu.",
+   "Pomaly spusti do vystretia."
+  ],
+  "commonMistakes": [],
+  "safety": [],
+  "media": {
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Incline_Dumbbell_Curl/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Incline_Dumbbell_Curl/1.jpg"
+   ],
+   "imagesProvenance": "uncertain",
+   "video": "https://www.youtube.com/results?search_query=Incline%20Dumbbell%20Curl%20technique"
+  },
+  "sources": [
+   {
+    "what": "exercise",
+    "title": "free-exercise-db (štruktúrované polia, Unlicense)",
+    "url": "https://github.com/yuhonas/free-exercise-db",
+    "licence": "Unlicense"
+   }
+  ],
+  "implements": 2
+ },
+ {
+  "id": "dumbbell-prone-incline-curl",
+  "sourceId": "Dumbbell_Prone_Incline_Curl",
+  "nameSk": "Bicepsový zdvih v ľahu na bruchu na šikmej lavici",
+  "nameEn": "Dumbbell Prone Incline Curl",
+  "aliases": [
+   "spider curl s jednoručkami"
+  ],
+  "primaryMuscles": [
+   "biceps"
+  ],
+  "secondaryMuscles": [],
+  "mechanic": "isolation",
+  "force": "pull",
+  "pattern": "elbow_flexion",
+  "tier": "future",
+  "equipment": {
+   "required": [
+    "dumbbells",
+    "bench_adjustable"
+   ],
+   "alternatives": []
+  },
+  "difficulty": "intermediate",
+  "unilateral": false,
+  "progression": {
+   "easier": "concentration-curls",
+   "harder": null
+  },
+  "loadType": "external",
+  "repProfile": "isolation",
+  "wrist": {
+   "palmsOnFloor": false,
+   "handlesOk": false,
+   "forearmsOk": false,
+   "fistsOk": false,
+   "note": null
+  },
+  "restrictions": [],
+  "pelvisNote": null,
+  "technique": [
+   "Ľahni si bruchom na šikmú lavicu, ruky s jednoručkami visia kolmo dole, dlane dopredu.",
+   "Ohni lakte naplno bez pohybu nadlaktí.",
+   "Spusti do úplne vystretých rúk."
+  ],
+  "commonMistakes": [],
+  "safety": [],
+  "media": {
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Dumbbell_Prone_Incline_Curl/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Dumbbell_Prone_Incline_Curl/1.jpg"
+   ],
+   "imagesProvenance": "uncertain",
+   "video": "https://www.youtube.com/results?search_query=Dumbbell%20Prone%20Incline%20Curl%20technique"
+  },
+  "sources": [
+   {
+    "what": "exercise",
+    "title": "free-exercise-db (štruktúrované polia, Unlicense)",
+    "url": "https://github.com/yuhonas/free-exercise-db",
+    "licence": "Unlicense"
+   }
+  ],
+  "implements": 2
+ },
+ {
+  "id": "dead-hang",
+  "sourceId": null,
+  "nameSk": "Vis na hrazde",
+  "nameEn": "Dead Hang",
+  "aliases": [
+   "mŕtvy vis",
+   "passive hang"
+  ],
+  "primaryMuscles": [
+   "forearms"
+  ],
+  "secondaryMuscles": [
+   "lats",
+   "shoulders"
+  ],
+  "mechanic": "compound",
+  "force": "static",
+  "pattern": "wrist_forearm",
+  "tier": "future",
+  "equipment": {
+   "required": [
+    "pullup_bar"
+   ],
+   "alternatives": []
+  },
+  "difficulty": "beginner",
+  "unilateral": false,
+  "progression": {
+   "easier": null,
+   "harder": "scapular-pull-up"
+  },
+  "loadType": "isometric",
+  "repProfile": "isometric_hold",
+  "wrist": {
+   "palmsOnFloor": false,
+   "handlesOk": true,
+   "forearmsOk": false,
+   "fistsOk": false,
+   "note": "Vis s pevným úchopom, zápästie rovné v ťahu, bez záťaže v zaklonení."
+  },
+  "restrictions": [],
+  "pelvisNote": null,
+  "technique": [
+   "Chyť hrazdu rukami približne na šírku pliec.",
+   "S vystretými rukami pomaly zdvihni chodidlá zo zeme.",
+   "Pevne drž úchop, plynulo a zhlboka dýchaj, sedacie svaly spevni a vydrž."
+  ],
+  "commonMistakes": [
+   "Hojdanie alebo trhanie telom (Physitrack).",
+   "Zadržiavanie dychu (Physitrack).",
+   "Hlava a krk mimo neutrálnej polohy (Physitrack)."
+  ],
+  "safety": [
+   "Používaj pevnú, bezpečne uchytenú hrazdu (Physitrack).",
+   "Pri bolesti alebo nepríjemnom pocite prestaň (Physitrack)."
+  ],
+  "media": {
+   "images": [],
+   "imagesProvenance": null,
+   "video": "https://www.youtube.com/results?search_query=Dead%20Hang%20technique"
+  },
+  "sources": [
+   {
+    "what": "exercise",
+    "title": "Physitrack: How to perform the dead hang exercise",
+    "url": "https://www.physitrack.com/en-au/exercise-library/how-to-perform-the-dead-hang-exercise",
+    "licence": "citované parafrázou"
+   },
+   {
+    "what": "technique",
+    "title": "Physitrack: How to perform the dead hang exercise",
+    "url": "https://www.physitrack.com/en-au/exercise-library/how-to-perform-the-dead-hang-exercise",
+    "licence": "citované parafrázou"
+   },
+   {
+    "what": "mistakes",
+    "title": "Physitrack: How to perform the dead hang exercise",
+    "url": "https://www.physitrack.com/en-au/exercise-library/how-to-perform-the-dead-hang-exercise",
+    "licence": "citované parafrázou"
+   },
+   {
+    "what": "safety",
+    "title": "Physitrack: How to perform the dead hang exercise",
+    "url": "https://www.physitrack.com/en-au/exercise-library/how-to-perform-the-dead-hang-exercise",
+    "licence": "citované parafrázou"
+   },
+   {
+    "what": "exercise",
+    "title": "NASM (Cherry H., 2022, akt. 2026): Chin-Ups vs. Pull-Ups",
+    "url": "https://www.nasm.org/resource-center/blog/chin-ups-vs-pull-ups-the-difference-the-benefits-muscles-worked",
+    "licence": "citované parafrázou"
+   }
+  ],
+  "implements": null
+ },
+ {
+  "id": "machine-assisted-pull-up",
+  "sourceId": null,
+  "nameSk": "Zhyby na stroji s dopomocou",
+  "nameEn": "Machine-Assisted Pull-Up",
+  "aliases": [
+   "assisted pull-up machine"
+  ],
+  "primaryMuscles": [
+   "lats"
+  ],
+  "secondaryMuscles": [
+   "middle back",
+   "biceps"
+  ],
+  "mechanic": "compound",
+  "force": "pull",
+  "pattern": "vertical_pull",
+  "tier": "gym",
+  "equipment": {
+   "required": [
+    "assisted_pullup_machine"
+   ],
+   "alternatives": []
+  },
+  "difficulty": "beginner",
+  "unilateral": false,
+  "progression": {
+   "easier": "wide-grip-lat-pulldown",
+   "harder": "pullups"
+  },
+  "loadType": "bodyweight",
+  "repProfile": "bodyweight_reps",
+  "wrist": {
+   "palmsOnFloor": false,
+   "handlesOk": true,
+   "forearmsOk": false,
+   "fistsOk": false,
+   "note": "Vis s pevným úchopom, zápästie rovné v ťahu, bez záťaže v zaklonení."
+  },
+  "restrictions": [],
+  "pelvisNote": null,
+  "technique": [
+   "Nastav na stroji dopomoc tak, aby si zvládol čisté opakovania; chyť široké rukoväte.",
+   "Spevni brucho a stehná.",
+   "Začni stiahnutím pliec dole a dozadu.",
+   "Lakte ťahaj rovno dole k zemi, kým nie sú rukoväte vo výške hrudníka.",
+   "Pomaly a kontrolovane sa spusti rovnou dráhou dole."
+  ],
+  "commonMistakes": [
+   "Hojdanie a švihanie telom (kipping) namiesto kontrolovaného ťahu (NASM, ACE).",
+   "Ťahanie len rukami bez zapojenia chrbta, lopatky nestiahnuté dole a dozadu (NASM, ACE).",
+   "Neúplný rozsah pohybu (NASM).",
+   "Trhané alebo nekontrolované spúšťanie (NASM)."
+  ],
+  "safety": [
+   "Pridávaj objem postupne, aby sa predišlo preťaženiu (napr. podráždeniu šliach pri lakti). Pri pretrvávajúcej bolesti ramena alebo lakťa, necitlivosti alebo mravčení netrénuj cez bolesť a vyhľadaj lekára alebo fyzioterapeuta (NASM)."
+  ],
+  "media": {
+   "images": [],
+   "imagesProvenance": null,
+   "video": "https://www.youtube.com/results?search_query=Machine-Assisted%20Pull-Up%20technique"
+  },
+  "sources": [
+   {
+    "what": "exercise",
+    "title": "UNMC (unmc.edu/cfhl): Assisted pull-up video transcript",
+    "url": "https://www.unmc.edu/cfhl/_documents/assisted_pull-up_video_transcript.txt",
+    "licence": "citované parafrázou"
+   },
+   {
+    "what": "technique",
+    "title": "UNMC (unmc.edu/cfhl): Assisted pull-up video transcript",
+    "url": "https://www.unmc.edu/cfhl/_documents/assisted_pull-up_video_transcript.txt",
+    "licence": "citované parafrázou"
+   },
+   {
+    "what": "exercise",
+    "title": "NASM (Cherry H., 2022, akt. 2026): Chin-Ups vs. Pull-Ups",
+    "url": "https://www.nasm.org/resource-center/blog/chin-ups-vs-pull-ups-the-difference-the-benefits-muscles-worked",
+    "licence": "citované parafrázou"
+   },
+   {
+    "what": "mistakes",
+    "title": "NASM Exercise Library: Pull-Up",
+    "url": "https://www.nasm.org/resource-center/exercise-library/pull-up",
+    "licence": "citované parafrázou"
+   },
+   {
+    "what": "safety",
+    "title": "NASM (Cherry H., 2022, akt. 2026): Chin-Ups vs. Pull-Ups",
+    "url": "https://www.nasm.org/resource-center/blog/chin-ups-vs-pull-ups-the-difference-the-benefits-muscles-worked",
+    "licence": "citované parafrázou"
+   }
+  ],
+  "implements": null
+ },
+ {
+  "id": "wide-grip-lat-pulldown",
+  "sourceId": "Wide-Grip_Lat_Pulldown",
+  "nameSk": "Sťahovanie kladky širokým úchopom",
+  "nameEn": "Wide-Grip Lat Pulldown",
+  "aliases": [
+   "lat pulldown",
+   "sťahovanie hornej kladky"
+  ],
+  "primaryMuscles": [
+   "lats"
+  ],
+  "secondaryMuscles": [
+   "biceps",
+   "middle back",
+   "shoulders"
+  ],
+  "mechanic": "compound",
+  "force": "pull",
+  "pattern": "vertical_pull",
+  "tier": "gym",
+  "equipment": {
+   "required": [
+    "lat_pulldown"
+   ],
+   "alternatives": [
+    [
+     "cable"
+    ]
+   ]
+  },
+  "difficulty": "beginner",
+  "unilateral": false,
+  "progression": {
+   "easier": null,
+   "harder": "machine-assisted-pull-up"
+  },
+  "loadType": "external",
+  "repProfile": "compound_main",
+  "wrist": {
+   "palmsOnFloor": false,
+   "handlesOk": true,
+   "forearmsOk": false,
+   "fistsOk": false,
+   "note": "Zápästie rovné, ťah v úchope bez zaklonenia."
+  },
+  "restrictions": [],
+  "pelvisNote": "Spevni brucho, nepreháňaj sa v driekovej časti, mierny záklon najviac asi 30 stupňov a počas ťahu sa ďalej nezakláňaj (ACE).",
+  "technique": [
+   "Sadni si, stehná zaprieť pod opierku a chyť tyč nadhmatom širšie ako plecia.",
+   "Mierne sa zakloň, hrudník hore.",
+   "Stiahni lopatky dole a priťahuj tyč k hornej časti hrudníka.",
+   "Pomaly ju pusti hore do vystretých rúk."
+  ],
+  "commonMistakes": [
+   "Záklon trupu viac ako asi 30 stupňov alebo ďalší záklon počas ťahu (ACE).",
+   "Prehýbanie v driekovej časti chrbta (ACE).",
+   "Ťahanie ďalej, keď sa lakte už neposúvajú dole, ale idú dozadu (ACE)."
+  ],
+  "safety": [
+   "Ťah ukonči, keď sa lakte prestanú pohybovať nadol; ďalšie ťahanie zvyšuje záťaž ramenného kĺbu. Cvik má byť bez kompromisu pre rameno a driek (ACE)."
+  ],
+  "media": {
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Wide-Grip_Lat_Pulldown/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Wide-Grip_Lat_Pulldown/1.jpg"
+   ],
+   "imagesProvenance": "uncertain",
+   "video": "https://www.youtube.com/results?search_query=Wide-Grip%20Lat%20Pulldown%20technique"
+  },
+  "sources": [
+   {
+    "what": "exercise",
+    "title": "free-exercise-db (štruktúrované polia, Unlicense)",
+    "url": "https://github.com/yuhonas/free-exercise-db",
+    "licence": "Unlicense"
+   },
+   {
+    "what": "mistakes",
+    "title": "ACE Exercise Library: Seated Lat Pulldown",
+    "url": "https://www.acefitness.org/resources/everyone/exercise-library/158/seated-lat-pulldown/",
+    "licence": "citované parafrázou"
+   },
+   {
+    "what": "safety",
+    "title": "ACE Exercise Library: Seated Lat Pulldown",
+    "url": "https://www.acefitness.org/resources/everyone/exercise-library/158/seated-lat-pulldown/",
+    "licence": "citované parafrázou"
+   },
+   {
+    "what": "pelvis",
+    "title": "ACE Exercise Library: Seated Lat Pulldown",
+    "url": "https://www.acefitness.org/resources/everyone/exercise-library/158/seated-lat-pulldown/",
+    "licence": "citované parafrázou"
+   }
+  ],
+  "implements": null
+ },
+ {
+  "id": "underhand-cable-pulldowns",
+  "sourceId": "Underhand_Cable_Pulldowns",
+  "nameSk": "Sťahovanie kladky podhmatom",
+  "nameEn": "Underhand Cable Pulldowns",
+  "aliases": [
+   "reverse grip lat pulldown"
+  ],
+  "primaryMuscles": [
+   "lats"
+  ],
+  "secondaryMuscles": [
+   "biceps",
+   "middle back",
+   "shoulders"
+  ],
+  "mechanic": "compound",
+  "force": "pull",
+  "pattern": "vertical_pull",
+  "tier": "gym",
+  "equipment": {
+   "required": [
+    "lat_pulldown"
+   ],
+   "alternatives": [
+    [
+     "cable"
+    ]
+   ]
+  },
+  "difficulty": "beginner",
+  "unilateral": false,
+  "progression": {
+   "easier": null,
+   "harder": "chin-up"
+  },
+  "loadType": "external",
+  "repProfile": "compound_main",
+  "wrist": {
+   "palmsOnFloor": false,
+   "handlesOk": false,
+   "forearmsOk": false,
+   "fistsOk": false,
+   "note": null
+  },
+  "restrictions": [],
+  "pelvisNote": "Spevni brucho, nepreháňaj sa v driekovej časti, mierny záklon najviac asi 30 stupňov a počas ťahu sa ďalej nezakláňaj (ACE).",
+  "technique": [
+   "Sadni si pod kladku a chyť tyč podhmatom užšie ako plecia.",
+   "Mierne sa zakloň a lakte ťahaj dole k bokom, kým tyč nie je pri hrudníku.",
+   "Kontrolovane ju vráť hore."
+  ],
+  "commonMistakes": [
+   "Záklon trupu viac ako asi 30 stupňov alebo ďalší záklon počas ťahu (ACE).",
+   "Prehýbanie v driekovej časti chrbta (ACE).",
+   "Ťahanie ďalej, keď sa lakte už neposúvajú dole, ale idú dozadu (ACE)."
+  ],
+  "safety": [
+   "Ťah ukonči, keď sa lakte prestanú pohybovať nadol; ďalšie ťahanie zvyšuje záťaž ramenného kĺbu. Cvik má byť bez kompromisu pre rameno a driek (ACE)."
+  ],
+  "media": {
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Underhand_Cable_Pulldowns/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Underhand_Cable_Pulldowns/1.jpg"
+   ],
+   "imagesProvenance": "uncertain",
+   "video": "https://www.youtube.com/results?search_query=Underhand%20Cable%20Pulldowns%20technique"
+  },
+  "sources": [
+   {
+    "what": "exercise",
+    "title": "free-exercise-db (štruktúrované polia, Unlicense)",
+    "url": "https://github.com/yuhonas/free-exercise-db",
+    "licence": "Unlicense"
+   },
+   {
+    "what": "mistakes",
+    "title": "ACE Exercise Library: Seated Lat Pulldown",
+    "url": "https://www.acefitness.org/resources/everyone/exercise-library/158/seated-lat-pulldown/",
+    "licence": "citované parafrázou"
+   },
+   {
+    "what": "safety",
+    "title": "ACE Exercise Library: Seated Lat Pulldown",
+    "url": "https://www.acefitness.org/resources/everyone/exercise-library/158/seated-lat-pulldown/",
+    "licence": "citované parafrázou"
+   },
+   {
+    "what": "pelvis",
+    "title": "ACE Exercise Library: Seated Lat Pulldown",
+    "url": "https://www.acefitness.org/resources/everyone/exercise-library/158/seated-lat-pulldown/",
+    "licence": "citované parafrázou"
+   }
+  ],
+  "implements": null
+ },
+ {
+  "id": "v-bar-pulldown",
+  "sourceId": "V-Bar_Pulldown",
+  "nameSk": "Sťahovanie kladky s V-rukoväťou",
+  "nameEn": "V-Bar Pulldown",
+  "aliases": [
+   "close neutral grip pulldown"
+  ],
+  "primaryMuscles": [
+   "lats"
+  ],
+  "secondaryMuscles": [
+   "biceps",
+   "middle back",
+   "shoulders"
+  ],
+  "mechanic": "compound",
+  "force": "pull",
+  "pattern": "vertical_pull",
+  "tier": "gym",
+  "equipment": {
+   "required": [
+    "lat_pulldown"
+   ],
+   "alternatives": [
+    [
+     "cable"
+    ]
+   ]
+  },
+  "difficulty": "intermediate",
+  "unilateral": false,
+  "progression": {
+   "easier": null,
+   "harder": "v-bar-pullup"
+  },
+  "loadType": "external",
+  "repProfile": "compound_main",
+  "wrist": {
+   "palmsOnFloor": false,
+   "handlesOk": true,
+   "forearmsOk": false,
+   "fistsOk": false,
+   "note": "Neutrálny úchop, šetrný pre zápästie."
+  },
+  "restrictions": [],
+  "pelvisNote": "Spevni brucho, nepreháňaj sa v driekovej časti, mierny záklon najviac asi 30 stupňov a počas ťahu sa ďalej nezakláňaj (ACE).",
+  "technique": [
+   "Na hornú kladku pripni V-rukoväť, sadni si a zaprieť stehná.",
+   "Chyť rukoväť neutrálnym úchopom a mierne sa zakloň.",
+   "Ťahaj ju k hrudníku, lopatky dole a k sebe, trup sa nehýbe.",
+   "Pomaly ju pusti hore."
+  ],
+  "commonMistakes": [
+   "Záklon trupu viac ako asi 30 stupňov alebo ďalší záklon počas ťahu (ACE).",
+   "Prehýbanie v driekovej časti chrbta (ACE).",
+   "Ťahanie ďalej, keď sa lakte už neposúvajú dole, ale idú dozadu (ACE)."
+  ],
+  "safety": [
+   "Ťah ukonči, keď sa lakte prestanú pohybovať nadol; ďalšie ťahanie zvyšuje záťaž ramenného kĺbu. Cvik má byť bez kompromisu pre rameno a driek (ACE)."
+  ],
+  "media": {
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/V-Bar_Pulldown/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/V-Bar_Pulldown/1.jpg"
+   ],
+   "imagesProvenance": "uncertain",
+   "video": "https://www.youtube.com/results?search_query=V-Bar%20Pulldown%20technique"
+  },
+  "sources": [
+   {
+    "what": "exercise",
+    "title": "free-exercise-db (štruktúrované polia, Unlicense)",
+    "url": "https://github.com/yuhonas/free-exercise-db",
+    "licence": "Unlicense"
+   },
+   {
+    "what": "mistakes",
+    "title": "ACE Exercise Library: Seated Lat Pulldown",
+    "url": "https://www.acefitness.org/resources/everyone/exercise-library/158/seated-lat-pulldown/",
+    "licence": "citované parafrázou"
+   },
+   {
+    "what": "safety",
+    "title": "ACE Exercise Library: Seated Lat Pulldown",
+    "url": "https://www.acefitness.org/resources/everyone/exercise-library/158/seated-lat-pulldown/",
+    "licence": "citované parafrázou"
+   },
+   {
+    "what": "pelvis",
+    "title": "ACE Exercise Library: Seated Lat Pulldown",
+    "url": "https://www.acefitness.org/resources/everyone/exercise-library/158/seated-lat-pulldown/",
+    "licence": "citované parafrázou"
+   }
+  ],
+  "implements": null
+ },
+ {
+  "id": "seated-cable-rows",
+  "sourceId": "Seated_Cable_Rows",
+  "nameSk": "Veslovanie na dolnej kladke v sede",
+  "nameEn": "Seated Cable Rows",
+  "aliases": [
+   "seated cable row",
+   "kladka k bruchu"
+  ],
+  "primaryMuscles": [
+   "middle back"
+  ],
+  "secondaryMuscles": [
+   "biceps",
+   "lats",
+   "shoulders"
+  ],
+  "mechanic": "compound",
+  "force": "pull",
+  "pattern": "horizontal_pull",
+  "tier": "gym",
+  "equipment": {
+   "required": [
+    "cable"
+   ],
+   "alternatives": [
+    [
+     "row_machine"
+    ]
+   ]
+  },
+  "difficulty": "beginner",
+  "unilateral": false,
+  "progression": {
+   "easier": null,
+   "harder": null
+  },
+  "loadType": "external",
+  "repProfile": "compound_main",
+  "wrist": {
+   "palmsOnFloor": false,
+   "handlesOk": true,
+   "forearmsOk": false,
+   "fistsOk": false,
+   "note": "V-rukoväť s neutrálnym úchopom, zápästie v predĺžení predlaktia."
+  },
+  "restrictions": [],
+  "pelvisNote": "Chrbát rovný s prirodzeným zakrivením, nezakláňaj sa ani neprehýbaj počas ťahu (ACE, strojová verzia).",
+  "technique": [
+   "Sadni si k dolnej kladke s V-rukoväťou, chodidlá na opierke, kolená jemne pokrčené.",
+   "Chyť rukoväť a vzpriam trup, ruky vystreté, hrudník hore.",
+   "Priťahuj rukoväť k bruchu s lakťami pri tele, trup sa nekláti.",
+   "Pomaly vystri ruky späť."
+  ],
+  "commonMistakes": [
+   "Záklon trupu alebo prehnutie v driekovej časti počas ťahu (ACE).",
+   "Predsúvanie a zaguľatenie pliec pri návrate (ACE)."
+  ],
+  "safety": [],
+  "media": {
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Seated_Cable_Rows/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Seated_Cable_Rows/1.jpg"
+   ],
+   "imagesProvenance": "uncertain",
+   "video": "https://www.youtube.com/results?search_query=Seated%20Cable%20Rows%20technique"
+  },
+  "sources": [
+   {
+    "what": "exercise",
+    "title": "free-exercise-db (štruktúrované polia, Unlicense)",
+    "url": "https://github.com/yuhonas/free-exercise-db",
+    "licence": "Unlicense"
+   },
+   {
+    "what": "technique",
+    "title": "ACE Exercise Library: Seated Row (cable)",
+    "url": "https://www.acefitness.org/resources/everyone/exercise-library/48/seated-row/",
+    "licence": "citované parafrázou"
+   },
+   {
+    "what": "mistakes",
+    "title": "ACE Exercise Library: Seated Row (machine)",
+    "url": "https://www.acefitness.org/resources/everyone/exercise-library/168/seated-row/",
+    "licence": "citované parafrázou"
+   },
+   {
+    "what": "pelvis",
+    "title": "ACE Exercise Library: Seated Row (machine)",
+    "url": "https://www.acefitness.org/resources/everyone/exercise-library/168/seated-row/",
+    "licence": "citované parafrázou"
+   }
+  ],
+  "implements": null
+ },
+ {
+  "id": "leverage-iso-row",
+  "sourceId": "Leverage_Iso_Row",
+  "nameSk": "Veslovanie na páke s oporou hrudníka",
+  "nameEn": "Leverage Iso Row",
+  "aliases": [
+   "machine row",
+   "iso-lateral row"
+  ],
+  "primaryMuscles": [
+   "lats"
+  ],
+  "secondaryMuscles": [
+   "biceps",
+   "middle back"
+  ],
+  "mechanic": "compound",
+  "force": "pull",
+  "pattern": "horizontal_pull",
+  "tier": "gym",
+  "equipment": {
+   "required": [
+    "row_machine"
+   ],
+   "alternatives": []
+  },
+  "difficulty": "beginner",
+  "unilateral": false,
+  "progression": {
+   "easier": null,
+   "harder": null
+  },
+  "loadType": "external",
+  "repProfile": "compound_main",
+  "wrist": {
+   "palmsOnFloor": false,
+   "handlesOk": true,
+   "forearmsOk": false,
+   "fistsOk": false,
+   "note": "Zápästia drž v predĺžení predlaktí (ACE)."
+  },
+  "restrictions": [],
+  "pelvisNote": "Spevni stred tela, zachovaj prirodzené zakrivenie driekovej chrbtice, hrudník pri opierke (ACE).",
+  "technique": [
+   "Nastav sedadlo tak, aby rukoväte boli vo výške hrudníka, a opri sa hrudníkom o podložku.",
+   "Chyť rukoväte (neutrálne alebo nadhmatom).",
+   "Ťahaj ich k trupu, lopatky idú k sebe.",
+   "Vráť sa pomaly, záťaž neodkladaj na doraz."
+  ],
+  "commonMistakes": [
+   "Záklon trupu alebo prehnutie v driekovej časti počas ťahu (ACE).",
+   "Predsúvanie a zaguľatenie pliec pri návrate (ACE)."
+  ],
+  "safety": [],
+  "media": {
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Leverage_Iso_Row/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Leverage_Iso_Row/1.jpg"
+   ],
+   "imagesProvenance": "uncertain",
+   "video": "https://www.youtube.com/results?search_query=Leverage%20Iso%20Row%20technique"
+  },
+  "sources": [
+   {
+    "what": "exercise",
+    "title": "free-exercise-db (štruktúrované polia, Unlicense)",
+    "url": "https://github.com/yuhonas/free-exercise-db",
+    "licence": "Unlicense"
+   },
+   {
+    "what": "mistakes",
+    "title": "ACE Exercise Library: Seated Row (machine)",
+    "url": "https://www.acefitness.org/resources/everyone/exercise-library/168/seated-row/",
+    "licence": "citované parafrázou"
+   },
+   {
+    "what": "pelvis",
+    "title": "ACE Exercise Library: Seated Row (machine)",
+    "url": "https://www.acefitness.org/resources/everyone/exercise-library/168/seated-row/",
+    "licence": "citované parafrázou"
+   },
+   {
+    "what": "wrist",
+    "title": "ACE Exercise Library: Seated Row (machine)",
+    "url": "https://www.acefitness.org/resources/everyone/exercise-library/168/seated-row/",
+    "licence": "citované parafrázou"
+   }
+  ],
+  "implements": null
+ },
+ {
+  "id": "bent-over-barbell-row",
+  "sourceId": "Bent_Over_Barbell_Row",
+  "nameSk": "Predklonové veslovanie s veľkou činkou",
+  "nameEn": "Bent Over Barbell Row",
+  "aliases": [
+   "barbell row",
+   "veslovanie v predklone"
+  ],
+  "primaryMuscles": [
+   "middle back"
+  ],
+  "secondaryMuscles": [
+   "biceps",
+   "lats",
+   "shoulders"
+  ],
+  "mechanic": "compound",
+  "force": "pull",
+  "pattern": "horizontal_pull",
+  "tier": "gym",
+  "equipment": {
+   "required": [
+    "barbell"
+   ],
+   "alternatives": [
+    [
+     "ez_bar"
+    ]
+   ]
+  },
+  "difficulty": "beginner",
+  "unilateral": false,
+  "progression": {
+   "easier": "bent-over-two-dumbbell-row",
+   "harder": null
+  },
+  "loadType": "external",
+  "repProfile": "compound_main",
+  "wrist": {
+   "palmsOnFloor": false,
+   "handlesOk": false,
+   "forearmsOk": false,
+   "fistsOk": false,
+   "note": "Nadhmat, zápästia, lakte a plecia drž v jednej línii (ACE)."
+  },
+  "restrictions": [],
+  "pelvisNote": "Predklon z bedier s mierne pokrčenými kolenami, chrbát rovný a plochý (ACE).",
+  "technique": [
+   "Činku drž nadhmatom, kolená jemne pokrč a sklop trup z bedier s rovným chrbtom.",
+   "Činka visí pod plecami.",
+   "Priťahuj ju k spodnej časti brucha s lakťami pri tele, trup sa nedvíha.",
+   "Pomaly ju spusti."
+  ],
+  "commonMistakes": [
+   "Strata rovného chrbta počas ťahu (ACE)."
+  ],
+  "safety": [],
+  "media": {
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Bent_Over_Barbell_Row/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Bent_Over_Barbell_Row/1.jpg"
+   ],
+   "imagesProvenance": "uncertain",
+   "video": "https://www.youtube.com/results?search_query=Bent%20Over%20Barbell%20Row%20technique"
+  },
+  "sources": [
+   {
+    "what": "exercise",
+    "title": "free-exercise-db (štruktúrované polia, Unlicense)",
+    "url": "https://github.com/yuhonas/free-exercise-db",
+    "licence": "Unlicense"
+   },
+   {
+    "what": "mistakes",
+    "title": "ACE Exercise Library: Bent-Over Row",
+    "url": "https://www.acefitness.org/resources/everyone/exercise-library/12/bent-over-row/",
+    "licence": "citované parafrázou"
+   },
+   {
+    "what": "wrist",
+    "title": "ACE Exercise Library: Bent-Over Row",
+    "url": "https://www.acefitness.org/resources/everyone/exercise-library/12/bent-over-row/",
+    "licence": "citované parafrázou"
+   },
+   {
+    "what": "pelvis",
+    "title": "ACE Exercise Library: Bent-Over Row",
+    "url": "https://www.acefitness.org/resources/everyone/exercise-library/12/bent-over-row/",
+    "licence": "citované parafrázou"
+   }
+  ],
+  "implements": null
+ },
+ {
+  "id": "t-bar-row-with-handle",
+  "sourceId": "T-Bar_Row_with_Handle",
+  "nameSk": "T-veslovanie s rukoväťou (landmine)",
+  "nameEn": "T-Bar Row with Handle",
+  "aliases": [
+   "T-bar row",
+   "landmine row"
+  ],
+  "primaryMuscles": [
+   "middle back"
+  ],
+  "secondaryMuscles": [
+   "biceps",
+   "lats"
+  ],
+  "mechanic": "compound",
+  "force": "pull",
+  "pattern": "horizontal_pull",
+  "tier": "gym",
+  "equipment": {
+   "required": [
+    "barbell"
+   ],
+   "alternatives": []
+  },
+  "difficulty": "beginner",
+  "unilateral": false,
+  "progression": {
+   "easier": null,
+   "harder": null
+  },
+  "loadType": "external",
+  "repProfile": "compound_main",
+  "wrist": {
+   "palmsOnFloor": false,
+   "handlesOk": true,
+   "forearmsOk": false,
+   "fistsOk": false,
+   "note": "Úchop jednoručky alebo rukoväte, zápästie rovné v predĺžení predlaktia, bez opory o dlaň."
+  },
+  "restrictions": [],
+  "pelvisNote": null,
+  "technique": [
+   "Jeden koniec tyče zaisti v landmine držiaku alebo v rohu, druhý zaťaž kotúčmi.",
+   "Rukoväť nasaď pod tyč, postav sa obkročmo, boky vzad a chrbát rovný.",
+   "Priťahuj záťaž k hornej časti brucha bez trhania.",
+   "Kontrolovane spusti."
+  ],
+  "commonMistakes": [],
+  "safety": [],
+  "media": {
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/T-Bar_Row_with_Handle/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/T-Bar_Row_with_Handle/1.jpg"
+   ],
+   "imagesProvenance": "uncertain",
+   "video": "https://www.youtube.com/results?search_query=T-Bar%20Row%20with%20Handle%20technique"
+  },
+  "sources": [
+   {
+    "what": "exercise",
+    "title": "free-exercise-db (štruktúrované polia, Unlicense)",
+    "url": "https://github.com/yuhonas/free-exercise-db",
+    "licence": "Unlicense"
+   }
+  ],
+  "implements": null
+ },
+ {
+  "id": "inverted-row",
+  "sourceId": "Inverted_Row",
+  "nameSk": "Obrátené veslovanie pod tyčou",
+  "nameEn": "Inverted Row",
+  "aliases": [
+   "australské zhyby",
+   "inverted row"
+  ],
+  "primaryMuscles": [
+   "middle back"
+  ],
+  "secondaryMuscles": [
+   "lats"
+  ],
+  "mechanic": "compound",
+  "force": "pull",
+  "pattern": "horizontal_pull",
+  "tier": "gym",
+  "equipment": {
+   "required": [
+    "barbell",
+    "rack"
+   ],
+   "alternatives": [
+    [
+     "smith_machine"
+    ]
+   ]
+  },
+  "difficulty": "beginner",
+  "unilateral": false,
+  "progression": {
+   "easier": "suspended-row",
+   "harder": null
+  },
+  "loadType": "bodyweight",
+  "repProfile": "bodyweight_reps",
+  "wrist": {
+   "palmsOnFloor": false,
+   "handlesOk": true,
+   "forearmsOk": false,
+   "fistsOk": false,
+   "note": "Vis s pevným úchopom, zápästie rovné v ťahu, bez záťaže v zaklonení."
+  },
+  "restrictions": [],
+  "pelvisNote": null,
+  "technique": [
+   "Tyč nastav v stojane alebo Smithovom stroji do výšky pása.",
+   "Chyť ju o niečo širšie ako plecia a zaves sa pod ňou, telo rovné, päty na zemi.",
+   "Priťahuj hrudník k tyči a zbližuj lopatky.",
+   "Spusti sa do vystretých rúk."
+  ],
+  "commonMistakes": [],
+  "safety": [],
+  "media": {
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Inverted_Row/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Inverted_Row/1.jpg"
+   ],
+   "imagesProvenance": "uncertain",
+   "video": "https://www.youtube.com/results?search_query=Inverted%20Row%20technique"
+  },
+  "sources": [
+   {
+    "what": "exercise",
+    "title": "free-exercise-db (štruktúrované polia, Unlicense)",
+    "url": "https://github.com/yuhonas/free-exercise-db",
+    "licence": "Unlicense"
+   }
+  ],
+  "implements": null
+ },
+ {
+  "id": "bent-arm-barbell-pullover",
+  "sourceId": "Bent-Arm_Barbell_Pullover",
+  "nameSk": "Pullover s veľkou činkou s pokrčenými rukami",
+  "nameEn": "Bent-Arm Barbell Pullover",
+  "aliases": [
+   "barbell pullover"
+  ],
+  "primaryMuscles": [
+   "lats"
+  ],
+  "secondaryMuscles": [
+   "chest",
+   "shoulders",
+   "triceps"
+  ],
+  "mechanic": "compound",
+  "force": "pull",
+  "pattern": "pullover",
+  "tier": "gym",
+  "equipment": {
+   "required": [
+    "barbell",
+    "bench_flat"
+   ],
+   "alternatives": [
+    [
+     "ez_bar",
+     "bench_flat"
+    ]
+   ]
+  },
+  "difficulty": "intermediate",
+  "unilateral": false,
+  "progression": {
+   "easier": null,
+   "harder": null
+  },
+  "loadType": "external",
+  "repProfile": "isolation",
+  "wrist": {
+   "palmsOnFloor": false,
+   "handlesOk": false,
+   "forearmsOk": false,
+   "fistsOk": false,
+   "note": null
+  },
+  "restrictions": [],
+  "pelvisNote": null,
+  "technique": [
+   "Ľahni si na lavicu, činku drž nad hrudníkom v úchope na šírku pliec s pokrčenými lakťami.",
+   "Spúšťaj ju v oblúku za hlavu bez zmeny uhla v lakťoch.",
+   "Vráť ju späť nad hrudník."
+  ],
+  "commonMistakes": [],
+  "safety": [],
+  "media": {
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Bent-Arm_Barbell_Pullover/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Bent-Arm_Barbell_Pullover/1.jpg"
+   ],
+   "imagesProvenance": "uncertain",
+   "video": "https://www.youtube.com/results?search_query=Bent-Arm%20Barbell%20Pullover%20technique"
+  },
+  "sources": [
+   {
+    "what": "exercise",
+    "title": "free-exercise-db (štruktúrované polia, Unlicense)",
+    "url": "https://github.com/yuhonas/free-exercise-db",
+    "licence": "Unlicense"
+   }
+  ],
+  "implements": null
+ },
+ {
+  "id": "straight-arm-pulldown",
+  "sourceId": "Straight-Arm_Pulldown",
+  "nameSk": "Sťahovanie hornej kladky vystretými rukami",
+  "nameEn": "Straight-Arm Pulldown",
+  "aliases": [
+   "straight-arm lat pulldown"
+  ],
+  "primaryMuscles": [
+   "lats"
+  ],
+  "secondaryMuscles": [],
+  "mechanic": "isolation",
+  "force": "pull",
+  "pattern": "pullover",
+  "tier": "gym",
+  "equipment": {
+   "required": [
+    "cable"
+   ],
+   "alternatives": [
+    [
+     "lat_pulldown"
+    ]
+   ]
+  },
+  "difficulty": "beginner",
+  "unilateral": false,
+  "progression": {
+   "easier": null,
+   "harder": null
+  },
+  "loadType": "external",
+  "repProfile": "isolation",
+  "wrist": {
+   "palmsOnFloor": false,
+   "handlesOk": false,
+   "forearmsOk": false,
+   "fistsOk": false,
+   "note": null
+  },
+  "restrictions": [],
+  "pelvisNote": null,
+  "technique": [
+   "Chyť tyč na hornej kladke nadhmatom a ustúp, aby boli ruky vystreté.",
+   "Mierne sa predkloň, lakte len jemne pokrčené.",
+   "Takmer vystretými rukami stiahni tyč až k stehnám.",
+   "Pomaly ju vráť hore."
+  ],
+  "commonMistakes": [],
+  "safety": [],
+  "media": {
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Straight-Arm_Pulldown/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Straight-Arm_Pulldown/1.jpg"
+   ],
+   "imagesProvenance": "uncertain",
+   "video": "https://www.youtube.com/results?search_query=Straight-Arm%20Pulldown%20technique"
+  },
+  "sources": [
+   {
+    "what": "exercise",
+    "title": "free-exercise-db (štruktúrované polia, Unlicense)",
+    "url": "https://github.com/yuhonas/free-exercise-db",
+    "licence": "Unlicense"
+   }
+  ],
+  "implements": null
+ },
+ {
+  "id": "face-pull",
+  "sourceId": "Face_Pull",
+  "nameSk": "Face pull na kladke",
+  "nameEn": "Face Pull",
+  "aliases": [
+   "priťahovanie lana k tvári"
+  ],
+  "primaryMuscles": [
+   "shoulders"
+  ],
+  "secondaryMuscles": [
+   "middle back"
+  ],
+  "mechanic": "compound",
+  "force": "pull",
+  "pattern": "rear_delt_fly",
+  "tier": "gym",
+  "equipment": {
+   "required": [
+    "cable"
+   ],
+   "alternatives": []
+  },
+  "difficulty": "intermediate",
+  "unilateral": false,
+  "progression": {
+   "easier": null,
+   "harder": null
+  },
+  "loadType": "external",
+  "repProfile": "isolation",
+  "wrist": {
+   "palmsOnFloor": false,
+   "handlesOk": true,
+   "forearmsOk": false,
+   "fistsOk": false,
+   "note": "Lano v neutrálnom úchope, zápästie rovné."
+  },
+  "restrictions": [],
+  "pelvisNote": null,
+  "technique": [
+   "Lano pripni asi do výšky očí, chyť konce a ustúp, aby bolo napnuté; stred tela spevnený.",
+   "Ťahaj lano k tvári, lakte idú do strán a dozadu, ruky sa rozchádzajú.",
+   "Pomaly vystri ruky a drž plecia dole."
+  ],
+  "commonMistakes": [
+   "Príliš veľká váha na úkor techniky a rozsahu (NASM).",
+   "Ťahanie rukami namiesto zadných ramien (NASM).",
+   "Nedostatočný rozsah pohybu (NASM).",
+   "Trhaný, nekontrolovaný pohyb (NASM).",
+   "Krčenie pliec (NASM)."
+  ],
+  "safety": [],
+  "media": {
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Face_Pull/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Face_Pull/1.jpg"
+   ],
+   "imagesProvenance": "uncertain",
+   "video": "https://www.youtube.com/results?search_query=Face%20Pull%20technique"
+  },
+  "sources": [
+   {
+    "what": "exercise",
+    "title": "free-exercise-db (štruktúrované polia, Unlicense)",
+    "url": "https://github.com/yuhonas/free-exercise-db",
+    "licence": "Unlicense"
+   },
+   {
+    "what": "technique",
+    "title": "NASM Exercise Library: Face Pull",
+    "url": "https://www.nasm.org/resource-center/exercise-library/face-pull",
+    "licence": "citované parafrázou"
+   },
+   {
+    "what": "mistakes",
+    "title": "NASM Exercise Library: Face Pull",
+    "url": "https://www.nasm.org/resource-center/exercise-library/face-pull",
+    "licence": "citované parafrázou"
+   }
+  ],
+  "implements": null
+ },
+ {
+  "id": "cable-rear-delt-fly",
+  "sourceId": "Cable_Rear_Delt_Fly",
+  "nameSk": "Rozpažovanie na kladkách so skríženými lankami",
+  "nameEn": "Cable Rear Delt Fly",
+  "aliases": [
+   "cable reverse fly"
+  ],
+  "primaryMuscles": [
+   "shoulders"
+  ],
+  "secondaryMuscles": [],
+  "mechanic": "isolation",
+  "force": "pull",
+  "pattern": "rear_delt_fly",
+  "tier": "gym",
+  "equipment": {
+   "required": [
+    "cable"
+   ],
+   "alternatives": []
+  },
+  "difficulty": "beginner",
+  "unilateral": false,
+  "progression": {
+   "easier": null,
+   "harder": null
+  },
+  "loadType": "external",
+  "repProfile": "isolation",
+  "wrist": {
+   "palmsOnFloor": false,
+   "handlesOk": false,
+   "forearmsOk": false,
+   "fistsOk": false,
+   "note": null
+  },
+  "restrictions": [],
+  "pelvisNote": null,
+  "technique": [
+   "Postav sa medzi dve kladky, pravou rukou chyť ľavú rukoväť a ľavou pravú, ruky skrížené pred telom.",
+   "Vystretými rukami roztiahni lanká do strán a dozadu.",
+   "Krátko podrž a pomaly vráť do skríženia."
+  ],
+  "commonMistakes": [],
+  "safety": [],
+  "media": {
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Cable_Rear_Delt_Fly/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Cable_Rear_Delt_Fly/1.jpg"
+   ],
+   "imagesProvenance": "uncertain",
+   "video": "https://www.youtube.com/results?search_query=Cable%20Rear%20Delt%20Fly%20technique"
+  },
+  "sources": [
+   {
+    "what": "exercise",
+    "title": "free-exercise-db (štruktúrované polia, Unlicense)",
+    "url": "https://github.com/yuhonas/free-exercise-db",
+    "licence": "Unlicense"
+   },
+   {
+    "what": "technique",
+    "title": "ACE Exercise Library: Reverse Fly (cable)",
+    "url": "https://www.acefitness.org/resources/everyone/exercise-library/353/reverse-fly/",
+    "licence": "citované parafrázou"
+   }
+  ],
+  "implements": null
+ },
+ {
+  "id": "reverse-machine-flyes",
+  "sourceId": "Reverse_Machine_Flyes",
+  "nameSk": "Reverzné rozpažovanie na stroji (reverse pec deck)",
+  "nameEn": "Reverse Machine Flyes",
+  "aliases": [
+   "reverse pec deck"
+  ],
+  "primaryMuscles": [
+   "shoulders"
+  ],
+  "secondaryMuscles": [],
+  "mechanic": "isolation",
+  "force": "pull",
+  "pattern": "rear_delt_fly",
+  "tier": "gym",
+  "equipment": {
+   "required": [
+    "pec_deck"
+   ],
+   "alternatives": []
+  },
+  "difficulty": "beginner",
+  "unilateral": false,
+  "progression": {
+   "easier": null,
+   "harder": null
+  },
+  "loadType": "external",
+  "repProfile": "isolation",
+  "wrist": {
+   "palmsOnFloor": false,
+   "handlesOk": false,
+   "forearmsOk": false,
+   "fistsOk": false,
+   "note": null
+  },
+  "restrictions": [],
+  "pelvisNote": null,
+  "technique": [
+   "Nastav rukoväte úplne dozadu a sedadlo tak, aby boli vo výške pliec; sadni si čelom k opierke.",
+   "Mierne pokrčenými rukami veď rukoväte oblúkom do strán a dozadu.",
+   "Pomaly sa vráť dopredu."
+  ],
+  "commonMistakes": [],
+  "safety": [],
+  "media": {
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Reverse_Machine_Flyes/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Reverse_Machine_Flyes/1.jpg"
+   ],
+   "imagesProvenance": "uncertain",
+   "video": "https://www.youtube.com/results?search_query=Reverse%20Machine%20Flyes%20technique"
+  },
+  "sources": [
+   {
+    "what": "exercise",
+    "title": "free-exercise-db (štruktúrované polia, Unlicense)",
+    "url": "https://github.com/yuhonas/free-exercise-db",
+    "licence": "Unlicense"
+   }
+  ],
+  "implements": null
+ },
+ {
+  "id": "barbell-shrug",
+  "sourceId": "Barbell_Shrug",
+  "nameSk": "Krčenie pliec s veľkou činkou",
+  "nameEn": "Barbell Shrug",
+  "aliases": [
+   "barbell shrugs"
+  ],
+  "primaryMuscles": [
+   "traps"
+  ],
+  "secondaryMuscles": [],
+  "mechanic": "isolation",
+  "force": "pull",
+  "pattern": "shrug",
+  "tier": "gym",
+  "equipment": {
+   "required": [
+    "barbell"
+   ],
+   "alternatives": []
+  },
+  "difficulty": "beginner",
+  "unilateral": false,
+  "progression": {
+   "easier": "dumbbell-shrug",
+   "harder": null
+  },
+  "loadType": "external",
+  "repProfile": "isolation",
+  "wrist": {
+   "palmsOnFloor": false,
+   "handlesOk": false,
+   "forearmsOk": false,
+   "fistsOk": false,
+   "note": null
+  },
+  "restrictions": [],
+  "pelvisNote": null,
+  "technique": [
+   "Činku drž nadhmatom pred stehnami, ruky trochu širšie ako plecia; trhačky sú v poriadku.",
+   "Plecia vytiahni hore k ušiam, ruky ostávajú vystreté.",
+   "Krátko podrž a pomaly spusti."
+  ],
+  "commonMistakes": [],
+  "safety": [],
+  "media": {
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Barbell_Shrug/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Barbell_Shrug/1.jpg"
+   ],
+   "imagesProvenance": "uncertain",
+   "video": "https://www.youtube.com/results?search_query=Barbell%20Shrug%20technique"
+  },
+  "sources": [
+   {
+    "what": "exercise",
+    "title": "free-exercise-db (štruktúrované polia, Unlicense)",
+    "url": "https://github.com/yuhonas/free-exercise-db",
+    "licence": "Unlicense"
+   }
+  ],
+  "implements": null
+ },
+ {
+  "id": "cable-shrugs",
+  "sourceId": "Cable_Shrugs",
+  "nameSk": "Krčenie pliec na dolnej kladke",
+  "nameEn": "Cable Shrugs",
+  "aliases": [
+   "cable shrug"
+  ],
+  "primaryMuscles": [
+   "traps"
+  ],
+  "secondaryMuscles": [],
+  "mechanic": "isolation",
+  "force": "pull",
+  "pattern": "shrug",
+  "tier": "gym",
+  "equipment": {
+   "required": [
+    "cable"
+   ],
+   "alternatives": []
+  },
+  "difficulty": "beginner",
+  "unilateral": false,
+  "progression": {
+   "easier": null,
+   "harder": null
+  },
+  "loadType": "external",
+  "repProfile": "isolation",
+  "wrist": {
+   "palmsOnFloor": false,
+   "handlesOk": false,
+   "forearmsOk": false,
+   "fistsOk": false,
+   "note": null
+  },
+  "restrictions": [],
+  "pelvisNote": null,
+  "technique": [
+   "Postav sa tesne k dolnej kladke a chyť tyč nadhmatom.",
+   "S vystretými rukami zdvihni plecia čo najvyššie.",
+   "Podrž a pomaly spusti."
+  ],
+  "commonMistakes": [],
+  "safety": [],
+  "media": {
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Cable_Shrugs/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Cable_Shrugs/1.jpg"
+   ],
+   "imagesProvenance": "uncertain",
+   "video": "https://www.youtube.com/results?search_query=Cable%20Shrugs%20technique"
+  },
+  "sources": [
+   {
+    "what": "exercise",
+    "title": "free-exercise-db (štruktúrované polia, Unlicense)",
+    "url": "https://github.com/yuhonas/free-exercise-db",
+    "licence": "Unlicense"
+   }
+  ],
+  "implements": null
+ },
+ {
+  "id": "upright-barbell-row",
+  "sourceId": "Upright_Barbell_Row",
+  "nameSk": "Priťahovanie veľkej činky k brade",
+  "nameEn": "Upright Barbell Row",
+  "aliases": [
+   "upright row"
+  ],
+  "primaryMuscles": [
+   "shoulders"
+  ],
+  "secondaryMuscles": [
+   "traps"
+  ],
+  "mechanic": "compound",
+  "force": "pull",
+  "pattern": "upright_row",
+  "tier": "gym",
+  "equipment": {
+   "required": [
+    "barbell"
+   ],
+   "alternatives": [
+    [
+     "ez_bar"
+    ]
+   ]
+  },
+  "difficulty": "beginner",
+  "unilateral": false,
+  "progression": {
+   "easier": "standing-dumbbell-upright-row",
+   "harder": null
+  },
+  "loadType": "external",
+  "repProfile": "compound_accessory",
+  "wrist": {
+   "palmsOnFloor": false,
+   "handlesOk": false,
+   "forearmsOk": false,
+   "fistsOk": false,
+   "note": "Poznámka výberu (bez zdroja): rovná tyč v hornej polohe ohýba zápästia do strany; pohodlnejšia býva EZ tyč alebo kladka s lanom."
+  },
+  "restrictions": [],
+  "pelvisNote": null,
+  "technique": [
+   "Činku drž nadhmatom pred stehnami, kúsok užšie ako plecia.",
+   "Ťahaj ju tesne popri tele nahor, lakte vedú a sú vyššie ako zápästia.",
+   "Zastav pod bradou a pomaly spusti."
+  ],
+  "commonMistakes": [],
+  "safety": [],
+  "media": {
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Upright_Barbell_Row/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Upright_Barbell_Row/1.jpg"
+   ],
+   "imagesProvenance": "uncertain",
+   "video": "https://www.youtube.com/results?search_query=Upright%20Barbell%20Row%20technique"
+  },
+  "sources": [
+   {
+    "what": "exercise",
+    "title": "free-exercise-db (štruktúrované polia, Unlicense)",
+    "url": "https://github.com/yuhonas/free-exercise-db",
+    "licence": "Unlicense"
+   }
+  ],
+  "implements": null
+ },
+ {
+  "id": "upright-cable-row",
+  "sourceId": "Upright_Cable_Row",
+  "nameSk": "Priťahovanie dolnej kladky k brade",
+  "nameEn": "Upright Cable Row",
+  "aliases": [
+   "cable upright row"
+  ],
+  "primaryMuscles": [
+   "traps"
+  ],
+  "secondaryMuscles": [
+   "shoulders"
+  ],
+  "mechanic": "compound",
+  "force": "pull",
+  "pattern": "upright_row",
+  "tier": "gym",
+  "equipment": {
+   "required": [
+    "cable"
+   ],
+   "alternatives": []
+  },
+  "difficulty": "intermediate",
+  "unilateral": false,
+  "progression": {
+   "easier": null,
+   "harder": null
+  },
+  "loadType": "external",
+  "repProfile": "compound_accessory",
+  "wrist": {
+   "palmsOnFloor": false,
+   "handlesOk": false,
+   "forearmsOk": false,
+   "fistsOk": false,
+   "note": null
+  },
+  "restrictions": [],
+  "pelvisNote": null,
+  "technique": [
+   "Postav sa k dolnej kladke a chyť tyč (alebo lano) nadhmatom pred stehnami.",
+   "Ťahaj ju popri tele nahor s lakťami nad zápästiami.",
+   "Zastav pod bradou a pomaly vráť."
+  ],
+  "commonMistakes": [],
+  "safety": [],
+  "media": {
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Upright_Cable_Row/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Upright_Cable_Row/1.jpg"
+   ],
+   "imagesProvenance": "uncertain",
+   "video": "https://www.youtube.com/results?search_query=Upright%20Cable%20Row%20technique"
+  },
+  "sources": [
+   {
+    "what": "exercise",
+    "title": "free-exercise-db (štruktúrované polia, Unlicense)",
+    "url": "https://github.com/yuhonas/free-exercise-db",
+    "licence": "Unlicense"
+   }
+  ],
+  "implements": null
+ },
+ {
+  "id": "barbell-curl",
+  "sourceId": "Barbell_Curl",
+  "nameSk": "Bicepsový zdvih s veľkou činkou",
+  "nameEn": "Barbell Curl",
+  "aliases": [
+   "barbell curl"
+  ],
+  "primaryMuscles": [
+   "biceps"
+  ],
+  "secondaryMuscles": [
+   "forearms"
+  ],
+  "mechanic": "isolation",
+  "force": "pull",
+  "pattern": "elbow_flexion",
+  "tier": "gym",
+  "equipment": {
+   "required": [
+    "barbell"
+   ],
+   "alternatives": []
+  },
+  "difficulty": "beginner",
+  "unilateral": false,
+  "progression": {
+   "easier": null,
+   "harder": null
+  },
+  "loadType": "external",
+  "repProfile": "isolation",
+  "wrist": {
+   "palmsOnFloor": false,
+   "handlesOk": false,
+   "forearmsOk": false,
+   "fistsOk": false,
+   "note": "Rovná tyč vynúti plnú supináciu; ak zápästie protestuje, použi EZ tyč. Zápästie drž rovné."
+  },
+  "restrictions": [],
+  "pelvisNote": null,
+  "technique": [
+   "Stoj vzpriamene, činku drž podhmatom na šírku pliec, lakte pri bokoch.",
+   "Ohni lakte a priveď činku k pleciam bez záklonu trupu.",
+   "Pomaly ju spusti."
+  ],
+  "commonMistakes": [
+   "Príliš veľká váha, pri ktorej pohyb preberá švih tela (NASM).",
+   "Lakte sa vzďaľujú od tela alebo idú dopredu (NASM, ACE).",
+   "Neúplný rozsah alebo rýchle, nekontrolované spúšťanie (NASM)."
+  ],
+  "safety": [
+   "Zvoľ váhu, ktorú zvládneš kontrolovať, bez švihu v zdvíhaní aj spúšťaní (NASM)."
+  ],
+  "media": {
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Barbell_Curl/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Barbell_Curl/1.jpg"
+   ],
+   "imagesProvenance": "uncertain",
+   "video": "https://www.youtube.com/results?search_query=Barbell%20Curl%20technique"
+  },
+  "sources": [
+   {
+    "what": "exercise",
+    "title": "free-exercise-db (štruktúrované polia, Unlicense)",
+    "url": "https://github.com/yuhonas/free-exercise-db",
+    "licence": "Unlicense"
+   },
+   {
+    "what": "mistakes",
+    "title": "NASM Exercise Library: Barbell Bicep Curl",
+    "url": "https://www.nasm.org/resource-center/exercise-library/barbell-bicep-curl",
+    "licence": "citované parafrázou"
+   },
+   {
+    "what": "safety",
+    "title": "NASM Exercise Library: Barbell Bicep Curl",
+    "url": "https://www.nasm.org/resource-center/exercise-library/barbell-bicep-curl",
+    "licence": "citované parafrázou"
+   }
+  ],
+  "implements": null
+ },
+ {
+  "id": "ez-bar-curl",
+  "sourceId": "EZ-Bar_Curl",
+  "nameSk": "Bicepsový zdvih s EZ tyčou",
+  "nameEn": "EZ-Bar Curl",
+  "aliases": [
+   "EZ curl"
+  ],
+  "primaryMuscles": [
+   "biceps"
+  ],
+  "secondaryMuscles": [],
+  "mechanic": "isolation",
+  "force": "pull",
+  "pattern": "elbow_flexion",
+  "tier": "gym",
+  "equipment": {
+   "required": [
+    "ez_bar"
+   ],
+   "alternatives": []
+  },
+  "difficulty": "beginner",
+  "unilateral": false,
+  "progression": {
+   "easier": null,
+   "harder": null
+  },
+  "loadType": "external",
+  "repProfile": "isolation",
+  "wrist": {
+   "palmsOnFloor": false,
+   "handlesOk": false,
+   "forearmsOk": false,
+   "fistsOk": false,
+   "note": "Lomená tyč nakloní dlane mierne dovnútra (free-exercise-db), pre zápästie býva príjemnejšia ako rovná tyč."
+  },
+  "restrictions": [],
+  "pelvisNote": null,
+  "technique": [
+   "Chyť EZ tyč na vonkajšom zalomení podhmatom, lakte pri tele.",
+   "Ohni lakte a dvíhaj tyč k pleciam; pohybuje sa len predlaktie.",
+   "Pomaly spusti."
+  ],
+  "commonMistakes": [
+   "Príliš veľká váha, pri ktorej pohyb preberá švih tela (NASM).",
+   "Lakte sa vzďaľujú od tela alebo idú dopredu (NASM, ACE).",
+   "Neúplný rozsah alebo rýchle, nekontrolované spúšťanie (NASM)."
+  ],
+  "safety": [],
+  "media": {
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/EZ-Bar_Curl/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/EZ-Bar_Curl/1.jpg"
+   ],
+   "imagesProvenance": "uncertain",
+   "video": "https://www.youtube.com/results?search_query=EZ-Bar%20Curl%20technique"
+  },
+  "sources": [
+   {
+    "what": "exercise",
+    "title": "free-exercise-db (štruktúrované polia, Unlicense)",
+    "url": "https://github.com/yuhonas/free-exercise-db",
+    "licence": "Unlicense"
+   },
+   {
+    "what": "mistakes",
+    "title": "NASM Exercise Library: Barbell Bicep Curl",
+    "url": "https://www.nasm.org/resource-center/exercise-library/barbell-bicep-curl",
+    "licence": "citované parafrázou"
+   }
+  ],
+  "implements": null
+ },
+ {
+  "id": "preacher-curl",
+  "sourceId": "Preacher_Curl",
+  "nameSk": "Bicepsový zdvih na Scottovej lavici",
+  "nameEn": "Preacher Curl",
+  "aliases": [
+   "preacher curl",
+   "scott curl"
+  ],
+  "primaryMuscles": [
+   "biceps"
+  ],
+  "secondaryMuscles": [],
+  "mechanic": "isolation",
+  "force": "pull",
+  "pattern": "elbow_flexion",
+  "tier": "gym",
+  "equipment": {
+   "required": [
+    "ez_bar",
+    "preacher_bench"
+   ],
+   "alternatives": []
+  },
+  "difficulty": "beginner",
+  "unilateral": false,
+  "progression": {
+   "easier": null,
+   "harder": null
+  },
+  "loadType": "external",
+  "repProfile": "isolation",
+  "wrist": {
+   "palmsOnFloor": false,
+   "handlesOk": false,
+   "forearmsOk": false,
+   "fistsOk": false,
+   "note": "V dolnej natiahnutej polohe drž zápästia rovné."
+  },
+  "restrictions": [],
+  "pelvisNote": null,
+  "technique": [
+   "Sadni si k Scottovej lavici, nadlaktia polož na podložku a chyť EZ tyč na vnútornom zalomení.",
+   "Pomaly spúšťaj tyč, kým nie sú ruky takmer vystreté.",
+   "Ohni lakte a vráť tyč hore."
+  ],
+  "commonMistakes": [],
+  "safety": [],
+  "media": {
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Preacher_Curl/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Preacher_Curl/1.jpg"
+   ],
+   "imagesProvenance": "uncertain",
+   "video": "https://www.youtube.com/results?search_query=Preacher%20Curl%20technique"
+  },
+  "sources": [
+   {
+    "what": "exercise",
+    "title": "free-exercise-db (štruktúrované polia, Unlicense)",
+    "url": "https://github.com/yuhonas/free-exercise-db",
+    "licence": "Unlicense"
+   }
+  ],
+  "implements": null
+ },
+ {
+  "id": "standing-biceps-cable-curl",
+  "sourceId": "Standing_Biceps_Cable_Curl",
+  "nameSk": "Bicepsový zdvih na dolnej kladke",
+  "nameEn": "Standing Biceps Cable Curl",
+  "aliases": [
+   "cable curl"
+  ],
+  "primaryMuscles": [
+   "biceps"
+  ],
+  "secondaryMuscles": [],
+  "mechanic": "isolation",
+  "force": "pull",
+  "pattern": "elbow_flexion",
+  "tier": "gym",
+  "equipment": {
+   "required": [
+    "cable"
+   ],
+   "alternatives": []
+  },
+  "difficulty": "beginner",
+  "unilateral": false,
+  "progression": {
+   "easier": null,
+   "harder": null
+  },
+  "loadType": "external",
+  "repProfile": "isolation",
+  "wrist": {
+   "palmsOnFloor": false,
+   "handlesOk": false,
+   "forearmsOk": false,
+   "fistsOk": false,
+   "note": null
+  },
+  "restrictions": [],
+  "pelvisNote": null,
+  "technique": [
+   "Postav sa k dolnej kladke a chyť tyč podhmatom na šírku pliec, lakte pri tele.",
+   "Ohýbaj lakte a priveď tyč k pleciam.",
+   "Pomaly vystri ruky."
+  ],
+  "commonMistakes": [],
+  "safety": [],
+  "media": {
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Standing_Biceps_Cable_Curl/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Standing_Biceps_Cable_Curl/1.jpg"
+   ],
+   "imagesProvenance": "uncertain",
+   "video": "https://www.youtube.com/results?search_query=Standing%20Biceps%20Cable%20Curl%20technique"
+  },
+  "sources": [
+   {
+    "what": "exercise",
+    "title": "free-exercise-db (štruktúrované polia, Unlicense)",
+    "url": "https://github.com/yuhonas/free-exercise-db",
+    "licence": "Unlicense"
+   }
+  ],
+  "implements": null
+ },
+ {
+  "id": "palms-up-barbell-wrist-curl-over-a-bench",
+  "sourceId": "Palms-Up_Barbell_Wrist_Curl_Over_A_Bench",
+  "nameSk": "Ohýbanie zápästia s veľkou činkou cez lavicu (dlane hore)",
+  "nameEn": "Palms-Up Barbell Wrist Curl Over A Bench",
+  "aliases": [
+   "barbell wrist curl"
+  ],
+  "primaryMuscles": [
+   "forearms"
+  ],
+  "secondaryMuscles": [],
+  "mechanic": "isolation",
+  "force": "pull",
+  "pattern": "wrist_forearm",
+  "tier": "gym",
+  "equipment": {
+   "required": [
+    "barbell",
+    "bench_flat"
+   ],
+   "alternatives": []
+  },
+  "difficulty": "beginner",
+  "unilateral": false,
+  "progression": {
+   "easier": "seated-dumbbell-palms-up-wrist-curl",
+   "harder": null
+  },
+  "loadType": "external",
+  "repProfile": "isolation",
+  "wrist": {
+   "palmsOnFloor": false,
+   "handlesOk": false,
+   "forearmsOk": true,
+   "fistsOk": false,
+   "note": "V dolnej polohe visí zápästie v zaklonení so záťažou; spúšťaj len po neutrál, ľahko a bez bolesti."
+  },
+  "restrictions": [
+   {
+    "limitation": "wrist_extension_load",
+    "effect": "modify",
+    "substituteId": null,
+    "note": "Rozsah len od neutrálnej polohy zápästia (RBFT NHS), ľahká váha, bez bolesti."
+   }
+  ],
+  "pelvisNote": null,
+  "technique": [
+   "Kľakni si k lavici, predlaktia polož na ňu dlaňami hore, zápästia presahujú cez okraj.",
+   "Ohni zápästia a zdvihni činku; predlaktia ležia.",
+   "Pomaly spusti, pri obmedzení zápästia len po neutrál."
+  ],
+  "commonMistakes": [],
+  "safety": [
+   "Posilňovanie zápästia začni podľa pokynov fyzioterapeuta; zápästie začína v neutrálnej polohe a ľahkú váhu pridávaj podľa možností (RBFT NHS).",
+   "Mierny diskomfort je pri cvičení normálny, pracuj však v rámci hranice bolesti (QVH NHS).",
+   "Pri ostrej bolesti zníž intenzitu cvičenia (CUH NHS)."
+  ],
+  "media": {
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Palms-Up_Barbell_Wrist_Curl_Over_A_Bench/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Palms-Up_Barbell_Wrist_Curl_Over_A_Bench/1.jpg"
+   ],
+   "imagesProvenance": "uncertain",
+   "video": "https://www.youtube.com/results?search_query=Palms-Up%20Barbell%20Wrist%20Curl%20Over%20A%20Bench%20technique"
+  },
+  "sources": [
+   {
+    "what": "exercise",
+    "title": "free-exercise-db (štruktúrované polia, Unlicense)",
+    "url": "https://github.com/yuhonas/free-exercise-db",
+    "licence": "Unlicense"
+   },
+   {
+    "what": "wrist",
+    "title": "Royal Berkshire NHS FT, Hand Therapy (2023): Wrist strengthening exercises",
+    "url": "https://royalberkshire.nhs.uk/media/2nlmnkdu/wrist-strengthening-exercises_mar23.pdf",
+    "licence": "citované parafrázou"
+   },
+   {
+    "what": "safety",
+    "title": "Royal Berkshire NHS FT, Hand Therapy (2023): Wrist strengthening exercises",
+    "url": "https://royalberkshire.nhs.uk/media/2nlmnkdu/wrist-strengthening-exercises_mar23.pdf",
+    "licence": "citované parafrázou"
+   },
+   {
+    "what": "safety",
+    "title": "Queen Victoria Hospital NHS FT, Hand Therapy (2024): Wrist - Intermediate, Eccentric Flexion and Extension",
+    "url": "https://www.qvh.nhs.uk/wp-content/uploads/2026/05/Hand-therapy-Wrist-Intermediate-Eccentric-Flex-and-Ext-0144.pdf",
+    "licence": "citované parafrázou"
+   },
+   {
+    "what": "safety",
+    "title": "Cambridge University Hospitals NHS FT (2023): Hand Therapy Active Wrist exercises",
+    "url": "https://cuh.nhs.uk/patient-information/hand-therapy-active-wrist-exercises",
+    "licence": "citované parafrázou"
+   }
+  ],
+  "implements": null
+ },
+ {
+  "id": "palms-down-wrist-curl-over-a-bench",
+  "sourceId": "Palms-Down_Wrist_Curl_Over_A_Bench",
+  "nameSk": "Vystieranie zápästia s veľkou činkou cez lavicu (dlane dole)",
+  "nameEn": "Palms-Down Wrist Curl Over A Bench",
+  "aliases": [
+   "barbell reverse wrist curl"
+  ],
+  "primaryMuscles": [
+   "forearms"
+  ],
+  "secondaryMuscles": [],
+  "mechanic": "isolation",
+  "force": "pull",
+  "pattern": "wrist_forearm",
+  "tier": "gym",
+  "equipment": {
+   "required": [
+    "barbell",
+    "bench_flat"
+   ],
+   "alternatives": []
+  },
+  "difficulty": "beginner",
+  "unilateral": false,
+  "progression": {
+   "easier": "seated-dumbbell-palms-down-wrist-curl",
+   "harder": null
+  },
+  "loadType": "external",
+  "repProfile": "isolation",
+  "wrist": {
+   "palmsOnFloor": false,
+   "handlesOk": false,
+   "forearmsOk": true,
+   "fistsOk": false,
+   "note": "Aktívny záklon zápästia so záťažou (nie opora); veľmi ľahko, od neutrálnej polohy a bez bolesti."
+  },
+  "restrictions": [
+   {
+    "limitation": "wrist_extension_load",
+    "effect": "modify",
+    "substituteId": null,
+    "note": "Ľahká váha, štart z neutrálnej polohy zápästia (RBFT NHS), rozsah len bez bolesti."
+   }
+  ],
+  "pelvisNote": null,
+  "technique": [
+   "Kľakni si k lavici, predlaktia na nej dlaňami dole, zápästia za okrajom.",
+   "Zdvihni chrbty rúk nahor, predlaktia sa nehýbu.",
+   "Pomaly spusti."
+  ],
+  "commonMistakes": [],
+  "safety": [
+   "Posilňovanie zápästia začni podľa pokynov fyzioterapeuta; zápästie začína v neutrálnej polohe a ľahkú váhu pridávaj podľa možností (RBFT NHS).",
+   "Mierny diskomfort je pri cvičení normálny, pracuj však v rámci hranice bolesti (QVH NHS).",
+   "Pri ostrej bolesti zníž intenzitu cvičenia (CUH NHS)."
+  ],
+  "media": {
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Palms-Down_Wrist_Curl_Over_A_Bench/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Palms-Down_Wrist_Curl_Over_A_Bench/1.jpg"
+   ],
+   "imagesProvenance": "uncertain",
+   "video": "https://www.youtube.com/results?search_query=Palms-Down%20Wrist%20Curl%20Over%20A%20Bench%20technique"
+  },
+  "sources": [
+   {
+    "what": "exercise",
+    "title": "free-exercise-db (štruktúrované polia, Unlicense)",
+    "url": "https://github.com/yuhonas/free-exercise-db",
+    "licence": "Unlicense"
+   },
+   {
+    "what": "wrist",
+    "title": "Royal Berkshire NHS FT, Hand Therapy (2023): Wrist strengthening exercises",
+    "url": "https://royalberkshire.nhs.uk/media/2nlmnkdu/wrist-strengthening-exercises_mar23.pdf",
+    "licence": "citované parafrázou"
+   },
+   {
+    "what": "safety",
+    "title": "Royal Berkshire NHS FT, Hand Therapy (2023): Wrist strengthening exercises",
+    "url": "https://royalberkshire.nhs.uk/media/2nlmnkdu/wrist-strengthening-exercises_mar23.pdf",
+    "licence": "citované parafrázou"
+   },
+   {
+    "what": "safety",
+    "title": "Queen Victoria Hospital NHS FT, Hand Therapy (2024): Wrist - Intermediate, Eccentric Flexion and Extension",
+    "url": "https://www.qvh.nhs.uk/wp-content/uploads/2026/05/Hand-therapy-Wrist-Intermediate-Eccentric-Flex-and-Ext-0144.pdf",
+    "licence": "citované parafrázou"
+   },
+   {
+    "what": "safety",
+    "title": "Cambridge University Hospitals NHS FT (2023): Hand Therapy Active Wrist exercises",
+    "url": "https://cuh.nhs.uk/patient-information/hand-therapy-active-wrist-exercises",
+    "licence": "citované parafrázou"
+   }
+  ],
+  "implements": null
+ },
+ {
+  "id": "lying-face-down-plate-neck-resistance",
+  "sourceId": "Lying_Face_Down_Plate_Neck_Resistance",
+  "nameSk": "Zdvíhanie hlavy s kotúčom v ľahu na bruchu",
+  "nameEn": "Lying Face Down Plate Neck Resistance",
+  "aliases": [
+   "neck extension s kotúčom"
+  ],
+  "primaryMuscles": [
+   "neck"
+  ],
+  "secondaryMuscles": [],
+  "mechanic": "isolation",
+  "force": "pull",
+  "pattern": "neck",
+  "tier": "gym",
+  "equipment": {
+   "required": [
+    "bench_flat"
+   ],
+   "alternatives": []
+  },
+  "difficulty": "intermediate",
+  "unilateral": false,
+  "progression": {
+   "easier": "isometric-neck-exercise-front-and-back",
+   "harder": null
+  },
+  "loadType": "external",
+  "repProfile": "isolation",
+  "wrist": {
+   "palmsOnFloor": false,
+   "handlesOk": false,
+   "forearmsOk": false,
+   "fistsOk": false,
+   "note": null
+  },
+  "restrictions": [],
+  "pelvisNote": null,
+  "technique": [
+   "Ľahni si na bruchu na lavicu tak, aby hlava a krk presahovali okraj; malý kotúč pridrž na zátylku.",
+   "Pomaly skloň bradu k hrudníku.",
+   "Plynulo zdvihni hlavu späť do roviny s telom."
+  ],
+  "commonMistakes": [],
+  "safety": [],
+  "media": {
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Lying_Face_Down_Plate_Neck_Resistance/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Lying_Face_Down_Plate_Neck_Resistance/1.jpg"
+   ],
+   "imagesProvenance": "uncertain",
+   "video": "https://www.youtube.com/results?search_query=Lying%20Face%20Down%20Plate%20Neck%20Resistance%20technique"
+  },
+  "sources": [
+   {
+    "what": "exercise",
+    "title": "free-exercise-db (štruktúrované polia, Unlicense)",
+    "url": "https://github.com/yuhonas/free-exercise-db",
+    "licence": "Unlicense"
+   }
+  ],
+  "implements": null
+ },
+ {
+  "id": "lying-face-up-plate-neck-resistance",
+  "sourceId": "Lying_Face_Up_Plate_Neck_Resistance",
+  "nameSk": "Zdvíhanie hlavy s kotúčom v ľahu na chrbte",
+  "nameEn": "Lying Face Up Plate Neck Resistance",
+  "aliases": [
+   "neck flexion s kotúčom"
+  ],
+  "primaryMuscles": [
+   "neck"
+  ],
+  "secondaryMuscles": [],
+  "mechanic": "isolation",
+  "force": "pull",
+  "pattern": "neck",
+  "tier": "gym",
+  "equipment": {
+   "required": [
+    "bench_flat"
+   ],
+   "alternatives": []
+  },
+  "difficulty": "intermediate",
+  "unilateral": false,
+  "progression": {
+   "easier": "isometric-neck-exercise-front-and-back",
+   "harder": null
+  },
+  "loadType": "external",
+  "repProfile": "isolation",
+  "wrist": {
+   "palmsOnFloor": false,
+   "handlesOk": false,
+   "forearmsOk": false,
+   "fistsOk": false,
+   "note": null
+  },
+  "restrictions": [],
+  "pelvisNote": null,
+  "technique": [
+   "Ľahni si na chrbát na lavicu, hlava a krk presahujú okraj; malý kotúč pridrž na čele.",
+   "Hlavu pomaly spusti dozadu.",
+   "Zdvihni ju späť, brada mierne k hrudníku."
+  ],
+  "commonMistakes": [],
+  "safety": [],
+  "media": {
+   "images": [
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Lying_Face_Up_Plate_Neck_Resistance/0.jpg",
+    "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/Lying_Face_Up_Plate_Neck_Resistance/1.jpg"
+   ],
+   "imagesProvenance": "uncertain",
+   "video": "https://www.youtube.com/results?search_query=Lying%20Face%20Up%20Plate%20Neck%20Resistance%20technique"
+  },
+  "sources": [
+   {
+    "what": "exercise",
+    "title": "free-exercise-db (štruktúrované polia, Unlicense)",
+    "url": "https://github.com/yuhonas/free-exercise-db",
+    "licence": "Unlicense"
+   }
+  ],
+  "implements": null
+ },
+ {
+  "id": "prone-y-t-w-raise",
+  "sourceId": null,
+  "nameSk": "Zdvihy Y-T-W v ľahu na bruchu",
+  "nameEn": "Prone Y-T-W raise",
+  "aliases": [
+   "prone Y T W",
+   "I-Y-T-W v ľahu",
+   "prone scapular stabilization series"
+  ],
+  "primaryMuscles": [
+   "shoulders",
+   "middle back",
+   "traps"
+  ],
+  "secondaryMuscles": [],
+  "mechanic": "isolation",
+  "force": "pull",
+  "pattern": "rear_delt_fly",
+  "tier": "home",
+  "equipment": {
+   "required": [
+    "bodyweight",
+    "mat"
+   ],
+   "alternatives": []
+  },
+  "difficulty": "intermediate",
+  "unilateral": false,
+  "progression": {
+   "easier": "reverse-snow-angel",
+   "harder": "bent-over-dumbbell-rear-delt-raise-with-head-on-bench"
+  },
+  "loadType": "bodyweight",
+  "repProfile": "isometric_hold",
+  "wrist": {
+   "palmsOnFloor": false,
+   "handlesOk": false,
+   "forearmsOk": false,
+   "fistsOk": false,
+   "note": null
+  },
+  "restrictions": [],
+  "pelvisNote": "Spevni brucho, hlavu drž v predĺžení hrudnej chrbtice a zdvíhaj hlavne plecami, nie prehýbaním v drieku (ACE).",
+  "technique": [
+   "Ľahni si na bruchu na podložku, ruky aj nohy vystreté, dlane k sebe; spevni brucho a lopatky stiahni dozadu a dole.",
+   "Y: s výdychom zdvihni vystreté ruky v uhle asi 45 stupňov od hlavy, krátko vydrž a polož.",
+   "T: zdvihni ruky upažené do 90 stupňov, dlane dopredu, vydrž a polož.",
+   "W: lakte pokrč a stiahni k telu asi na 45 stupňov, zdvihni ruky, vydrž a polož.",
+   "Hlava zostáva v predĺžení chrbtice; pohyb vychádza z pliec."
+  ],
+  "commonMistakes": [
+   "Zdvíhanie prehýbaním v driekovej časti namiesto pohybu z pliec (ACE)."
+  ],
+  "safety": [],
+  "media": {
+   "images": [],
+   "imagesProvenance": null,
+   "video": "https://www.youtube.com/results?search_query=Prone%20Y-T-W%20raise%20technique"
+  },
+  "sources": [
+   {
+    "what": "exercise",
+    "title": "ACE Exercise Library: Prone Scapular (Shoulder) Stabilization Series - I, Y, T, W, O Formation",
+    "url": "https://www.acefitness.org/resources/everyone/exercise-library/249/prone-scapular-shoulder-stabilization-series-i-y-t-w-o-formation/",
+    "licence": "citované parafrázou"
+   },
+   {
+    "what": "technique",
+    "title": "ACE Exercise Library: Prone Scapular (Shoulder) Stabilization Series - I, Y, T, W, O Formation",
+    "url": "https://www.acefitness.org/resources/everyone/exercise-library/249/prone-scapular-shoulder-stabilization-series-i-y-t-w-o-formation/",
+    "licence": "citované parafrázou"
+   },
+   {
+    "what": "mistakes",
+    "title": "ACE Exercise Library: Prone Scapular (Shoulder) Stabilization Series - I, Y, T, W, O Formation",
+    "url": "https://www.acefitness.org/resources/everyone/exercise-library/249/prone-scapular-shoulder-stabilization-series-i-y-t-w-o-formation/",
+    "licence": "citované parafrázou"
+   },
+   {
+    "what": "pelvis",
+    "title": "ACE Exercise Library: Prone Scapular (Shoulder) Stabilization Series - I, Y, T, W, O Formation",
+    "url": "https://www.acefitness.org/resources/everyone/exercise-library/249/prone-scapular-shoulder-stabilization-series-i-y-t-w-o-formation/",
+    "licence": "citované parafrázou"
+   }
+  ],
+  "implements": null
+ },
+ {
+  "id": "reverse-snow-angel",
+  "sourceId": null,
+  "nameSk": "Obrátený snežný anjel v ľahu na bruchu",
+  "nameEn": "Reverse snow angel",
+  "aliases": [
+   "prone snow angel",
+   "reverse snow angels"
+  ],
+  "primaryMuscles": [
+   "shoulders",
+   "middle back",
+   "traps"
+  ],
+  "secondaryMuscles": [],
+  "mechanic": "isolation",
+  "force": "pull",
+  "pattern": "rear_delt_fly",
+  "tier": "home",
+  "equipment": {
+   "required": [
+    "bodyweight",
+    "mat"
+   ],
+   "alternatives": []
+  },
+  "difficulty": "beginner",
+  "unilateral": false,
+  "progression": {
+   "easier": null,
+   "harder": "prone-y-t-w-raise"
+  },
+  "loadType": "bodyweight",
+  "repProfile": "bodyweight_reps",
+  "wrist": {
+   "palmsOnFloor": false,
+   "handlesOk": false,
+   "forearmsOk": false,
+   "fistsOk": false,
+   "note": null
+  },
+  "restrictions": [],
+  "pelvisNote": "Spevni brucho a sedacie svaly; najčastejšou chybou je prehnutie v drieku pri rukách nad hlavou (The Prehab Guys).",
+  "technique": [
+   "Ľahni si na bruchu, čelo na uteráku.",
+   "Daj obe ruky úplne nad hlavu; ak je to ťažké, zostaň v tejto polohe.",
+   "Ak ju udržíš ľahko, pomaly veď ruky oblúkom k bokom a drž dlane čo najďalej od zeme.",
+   "Vráť ruky nad hlavu bez krčenia pliec."
+  ],
+  "commonMistakes": [
+   "Prehnutie v driekovej časti pri rukách nad hlavou, hlava sa dvíha zo zeme (The Prehab Guys).",
+   "Krčenie pliec pri dvíhaní rúk (The Prehab Guys)."
+  ],
+  "safety": [],
+  "media": {
+   "images": [],
+   "imagesProvenance": null,
+   "video": "https://www.youtube.com/results?search_query=Reverse%20snow%20angel%20technique"
+  },
+  "sources": [
+   {
+    "what": "exercise",
+    "title": "The Prehab Guys (2026): Reverse Snow Angel [Shoulder Control]",
+    "url": "https://theprehabguys.com/vimeo-video/reverse-snow-angel/",
+    "licence": "citované parafrázou"
+   },
+   {
+    "what": "technique",
+    "title": "The Prehab Guys (2026): Reverse Snow Angel [Shoulder Control]",
+    "url": "https://theprehabguys.com/vimeo-video/reverse-snow-angel/",
+    "licence": "citované parafrázou"
+   },
+   {
+    "what": "mistakes",
+    "title": "The Prehab Guys (2026): Reverse Snow Angel [Shoulder Control]",
+    "url": "https://theprehabguys.com/vimeo-video/reverse-snow-angel/",
+    "licence": "citované parafrázou"
+   },
+   {
+    "what": "pelvis",
+    "title": "The Prehab Guys (2026): Reverse Snow Angel [Shoulder Control]",
+    "url": "https://theprehabguys.com/vimeo-video/reverse-snow-angel/",
+    "licence": "citované parafrázou"
+   }
+  ],
+  "implements": null
+ }
+]

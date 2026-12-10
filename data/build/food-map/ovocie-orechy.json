@@ -1,0 +1,2273 @@
+[
+ {
+  "id": "jablko-cerstve",
+  "nameSk": "Jablko so šupkou, čerstvé",
+  "nameEn": "Apple, raw, with skin",
+  "group": "ovocie-orechy",
+  "subcategory": "jadrové ovocie",
+  "state": "raw",
+  "source": "usda_sr_legacy",
+  "fdcId": 171688,
+  "usdaDescription": "Apples, raw, with skin (Includes foods for USDA's Food Distribution Program)",
+  "matchQuality": "exact",
+  "matchNote": "",
+  "portions": [
+   {
+    "labelSk": "1 ks (veľmi malé, priemer cca 6,5 cm)",
+    "grams": 101,
+    "usdaPortion": "1 extra small (2-1/2\" dia)"
+   },
+   {
+    "labelSk": "1 ks (malé, priemer cca 7 cm)",
+    "grams": 149,
+    "usdaPortion": "1 small (2-3/4\" dia)"
+   },
+   {
+    "labelSk": "1 ks (stredné, priemer cca 7,5 cm)",
+    "grams": 182,
+    "usdaPortion": "1 medium (3\" dia)"
+   },
+   {
+    "labelSk": "1 ks (veľké, priemer cca 8 cm)",
+    "grams": 223,
+    "usdaPortion": "1 large (3-1/4\" dia)"
+   },
+   {
+    "labelSk": "1 šálka (US cup, 240 ml), plátky",
+    "grams": 109,
+    "usdaPortion": "1 cup slices"
+   }
+  ],
+  "offSearch": null,
+  "aliasesSk": [
+   "jablká",
+   "jabĺčko"
+  ],
+  "note": ""
+ },
+ {
+  "id": "banan-cerstvy",
+  "nameSk": "Banán, čerstvý (bez šupky)",
+  "nameEn": "Banana, raw",
+  "group": "ovocie-orechy",
+  "subcategory": "tropické a južné ovocie",
+  "state": "raw",
+  "source": "usda_sr_legacy",
+  "fdcId": 173944,
+  "usdaDescription": "Bananas, raw",
+  "matchQuality": "exact",
+  "matchNote": "",
+  "portions": [
+   {
+    "labelSk": "1 ks (malý, dĺžka 15 - 17,5 cm)",
+    "grams": 101,
+    "usdaPortion": "1 small (6\" to 6-7/8\" long)"
+   },
+   {
+    "labelSk": "1 ks (stredný, dĺžka 18 - 20 cm)",
+    "grams": 118,
+    "usdaPortion": "1 medium (7\" to 7-7/8\" long)"
+   },
+   {
+    "labelSk": "1 ks (veľký, dĺžka 20 - 22,5 cm)",
+    "grams": 136,
+    "usdaPortion": "1 large (8\" to 8-7/8\" long)"
+   },
+   {
+    "labelSk": "1 ks (veľmi veľký, dĺžka od 23 cm)",
+    "grams": 152,
+    "usdaPortion": "1 extra large (9\" or longer)"
+   },
+   {
+    "labelSk": "1 šálka (US cup, 240 ml), plátky",
+    "grams": 150,
+    "usdaPortion": "1 cup, sliced"
+   }
+  ],
+  "offSearch": null,
+  "aliasesSk": [
+   "banány"
+  ],
+  "note": ""
+ },
+ {
+  "id": "hruska-cerstva",
+  "nameSk": "Hruška, čerstvá",
+  "nameEn": "Pear, raw",
+  "group": "ovocie-orechy",
+  "subcategory": "jadrové ovocie",
+  "state": "raw",
+  "source": "usda_sr_legacy",
+  "fdcId": 169118,
+  "usdaDescription": "Pears, raw",
+  "matchQuality": "exact",
+  "matchNote": "",
+  "portions": [
+   {
+    "labelSk": "1 ks (malá)",
+    "grams": 148,
+    "usdaPortion": "1 small"
+   },
+   {
+    "labelSk": "1 ks (stredná)",
+    "grams": 178,
+    "usdaPortion": "1 medium"
+   },
+   {
+    "labelSk": "1 ks (veľká)",
+    "grams": 230,
+    "usdaPortion": "1 large"
+   },
+   {
+    "labelSk": "1 šálka (US cup, 240 ml), plátky",
+    "grams": 140,
+    "usdaPortion": "1 cup, slices"
+   }
+  ],
+  "offSearch": null,
+  "aliasesSk": [
+   "hrušky"
+  ],
+  "note": ""
+ },
+ {
+  "id": "pomaranc-cerstvy",
+  "nameSk": "Pomaranč, čerstvý (bez šupky)",
+  "nameEn": "Orange, raw",
+  "group": "ovocie-orechy",
+  "subcategory": "citrusy",
+  "state": "raw",
+  "source": "usda_sr_legacy",
+  "fdcId": 169097,
+  "usdaDescription": "Oranges, raw, all commercial varieties",
+  "matchQuality": "exact",
+  "matchNote": "",
+  "portions": [
+   {
+    "labelSk": "1 ks (malý, priemer cca 6 cm)",
+    "grams": 96,
+    "usdaPortion": "1 small (2-3/8\" dia)"
+   },
+   {
+    "labelSk": "1 ks (stredný, priemer cca 6,7 cm)",
+    "grams": 131,
+    "usdaPortion": "1 fruit (2-5/8\" dia)"
+   },
+   {
+    "labelSk": "1 ks (veľký, priemer cca 7,8 cm)",
+    "grams": 184,
+    "usdaPortion": "1 large (3-1/16\" dia)"
+   },
+   {
+    "labelSk": "1 šálka (US cup, 240 ml), mesiačiky",
+    "grams": 180,
+    "usdaPortion": "1 cup, sections"
+   }
+  ],
+  "offSearch": null,
+  "aliasesSk": [
+   "pomaranče"
+  ],
+  "note": ""
+ },
+ {
+  "id": "mandarinka-cerstva",
+  "nameSk": "Mandarínka, čerstvá (bez šupky)",
+  "nameEn": "Tangerine (mandarin orange), raw",
+  "group": "ovocie-orechy",
+  "subcategory": "citrusy",
+  "state": "raw",
+  "source": "usda_sr_legacy",
+  "fdcId": 169105,
+  "usdaDescription": "Tangerines, (mandarin oranges), raw",
+  "matchQuality": "exact",
+  "matchNote": "",
+  "portions": [
+   {
+    "labelSk": "1 ks (malá, priemer cca 5,7 cm)",
+    "grams": 76,
+    "usdaPortion": "1 small (2-1/4\" dia)"
+   },
+   {
+    "labelSk": "1 ks (stredná, priemer cca 6,5 cm)",
+    "grams": 88,
+    "usdaPortion": "1 medium (2-1/2\" dia)"
+   },
+   {
+    "labelSk": "1 ks (veľká, priemer cca 7 cm)",
+    "grams": 120,
+    "usdaPortion": "1 large (2-3/4\" dia)"
+   }
+  ],
+  "offSearch": null,
+  "aliasesSk": [
+   "mandarínky",
+   "klementínka",
+   "tangerínka"
+  ],
+  "note": ""
+ },
+ {
+  "id": "citron-cerstvy",
+  "nameSk": "Citrón, čerstvý (bez šupky)",
+  "nameEn": "Lemon, raw, without peel",
+  "group": "ovocie-orechy",
+  "subcategory": "citrusy",
+  "state": "raw",
+  "source": "usda_sr_legacy",
+  "fdcId": 167746,
+  "usdaDescription": "Lemons, raw, without peel",
+  "matchQuality": "exact",
+  "matchNote": "",
+  "portions": [
+   {
+    "labelSk": "1 ks (menší, priemer cca 5,5 cm)",
+    "grams": 58,
+    "usdaPortion": "1 fruit (2-1/8\" dia)"
+   },
+   {
+    "labelSk": "1 ks (väčší, priemer cca 6 cm)",
+    "grams": 84,
+    "usdaPortion": "1 fruit (2-3/8\" dia)"
+   },
+   {
+    "labelSk": "1 plátok alebo mesiačik (1/8 menšieho citróna)",
+    "grams": 7,
+    "usdaPortion": "1 wedge or slice (1/8 of one 2-1/8\" dia lemon)"
+   }
+  ],
+  "offSearch": null,
+  "aliasesSk": [
+   "citróny"
+  ],
+  "note": ""
+ },
+ {
+  "id": "limetka-cerstva",
+  "nameSk": "Limetka, čerstvá (bez šupky)",
+  "nameEn": "Lime, raw",
+  "group": "ovocie-orechy",
+  "subcategory": "citrusy",
+  "state": "raw",
+  "source": "usda_sr_legacy",
+  "fdcId": 168155,
+  "usdaDescription": "Limes, raw",
+  "matchQuality": "exact",
+  "matchNote": "",
+  "portions": [
+   {
+    "labelSk": "1 ks (priemer cca 5 cm)",
+    "grams": 67,
+    "usdaPortion": "1 fruit (2\" dia)"
+   }
+  ],
+  "offSearch": null,
+  "aliasesSk": [
+   "limetky",
+   "limeta",
+   "lime"
+  ],
+  "note": ""
+ },
+ {
+  "id": "grapefruit-cerveny-cerstvy",
+  "nameSk": "Grapefruit červený alebo ružový, čerstvý (bez šupky)",
+  "nameEn": "Grapefruit, pink and red, raw",
+  "group": "ovocie-orechy",
+  "subcategory": "citrusy",
+  "state": "raw",
+  "source": "usda_sr_legacy",
+  "fdcId": 174673,
+  "usdaDescription": "Grapefruit, raw, pink and red, all areas",
+  "matchQuality": "exact",
+  "matchNote": "",
+  "portions": [
+   {
+    "labelSk": "1/2 ks (priemer cca 9,5 cm)",
+    "grams": 123,
+    "usdaPortion": "0.5 fruit (3-3/4\" dia)"
+   },
+   {
+    "labelSk": "1 šálka (US cup, 240 ml), dieliky so šťavou",
+    "grams": 230,
+    "usdaPortion": "1 cup sections, with juice"
+   }
+  ],
+  "offSearch": null,
+  "aliasesSk": [
+   "grapefruit",
+   "grep",
+   "grepfruit"
+  ],
+  "note": ""
+ },
+ {
+  "id": "pomelo-cerstve",
+  "nameSk": "Pomelo, čerstvé (bez šupky)",
+  "nameEn": "Pummelo, raw",
+  "group": "ovocie-orechy",
+  "subcategory": "citrusy",
+  "state": "raw",
+  "source": "usda_sr_legacy",
+  "fdcId": 167754,
+  "usdaDescription": "Pummelo, raw",
+  "matchQuality": "exact",
+  "matchNote": "",
+  "portions": [
+   {
+    "labelSk": "1 ks (jedlý podiel bez šupky)",
+    "grams": 609,
+    "usdaPortion": "1 fruit without refuse"
+   },
+   {
+    "labelSk": "1 šálka (US cup, 240 ml), dieliky",
+    "grams": 190,
+    "usdaPortion": "1 cup, sections"
+   }
+  ],
+  "offSearch": null,
+  "aliasesSk": [
+   "pomelá"
+  ],
+  "note": ""
+ },
+ {
+  "id": "hrozno-stolove-cerstve",
+  "nameSk": "Hrozno stolové (biele alebo červené), čerstvé",
+  "nameEn": "Grapes, red or green, raw",
+  "group": "ovocie-orechy",
+  "subcategory": "bobuľové ovocie",
+  "state": "raw",
+  "source": "usda_sr_legacy",
+  "fdcId": 174683,
+  "usdaDescription": "Grapes, red or green (European type, such as Thompson seedless), raw",
+  "matchQuality": "exact",
+  "matchNote": "",
+  "portions": [
+   {
+    "labelSk": "10 bobúľ",
+    "grams": 49,
+    "usdaPortion": "10 grapes"
+   },
+   {
+    "labelSk": "1 šálka (US cup, 240 ml)",
+    "grams": 151,
+    "usdaPortion": "1 cup"
+   }
+  ],
+  "offSearch": null,
+  "aliasesSk": [
+   "hrozno",
+   "biele hrozno",
+   "červené hrozno",
+   "hrozno bez jadierok"
+  ],
+  "note": ""
+ },
+ {
+  "id": "jahody-cerstve",
+  "nameSk": "Jahody, čerstvé",
+  "nameEn": "Strawberries, raw",
+  "group": "ovocie-orechy",
+  "subcategory": "bobuľové ovocie",
+  "state": "raw",
+  "source": "usda_sr_legacy",
+  "fdcId": 167762,
+  "usdaDescription": "Strawberries, raw",
+  "matchQuality": "exact",
+  "matchNote": "",
+  "portions": [
+   {
+    "labelSk": "1 ks (malá, priemer cca 2,5 cm)",
+    "grams": 7,
+    "usdaPortion": "1 small (1\" dia)"
+   },
+   {
+    "labelSk": "1 ks (stredná, priemer cca 3 cm)",
+    "grams": 12,
+    "usdaPortion": "1 medium (1-1/4\" dia)"
+   },
+   {
+    "labelSk": "1 ks (veľká, priemer cca 3,5 cm)",
+    "grams": 18,
+    "usdaPortion": "1 large (1-3/8\" dia)"
+   },
+   {
+    "labelSk": "1 ks (veľmi veľká, priemer cca 4 cm)",
+    "grams": 27,
+    "usdaPortion": "1 extra large (1-5/8\" dia)"
+   },
+   {
+    "labelSk": "1 šálka (US cup, 240 ml), celé",
+    "grams": 144,
+    "usdaPortion": "1 cup, whole"
+   },
+   {
+    "labelSk": "1 šálka (US cup, 240 ml), plátky",
+    "grams": 166,
+    "usdaPortion": "1 cup, sliced"
+   }
+  ],
+  "offSearch": null,
+  "aliasesSk": [
+   "jahoda"
+  ],
+  "note": ""
+ },
+ {
+  "id": "maliny-cerstve",
+  "nameSk": "Maliny, čerstvé",
+  "nameEn": "Raspberries, raw",
+  "group": "ovocie-orechy",
+  "subcategory": "bobuľové ovocie",
+  "state": "raw",
+  "source": "usda_sr_legacy",
+  "fdcId": 167755,
+  "usdaDescription": "Raspberries, raw",
+  "matchQuality": "exact",
+  "matchNote": "",
+  "portions": [
+   {
+    "labelSk": "10 ks",
+    "grams": 19,
+    "usdaPortion": "10 raspberries"
+   },
+   {
+    "labelSk": "1 šálka (US cup, 240 ml)",
+    "grams": 123,
+    "usdaPortion": "1 cup"
+   }
+  ],
+  "offSearch": null,
+  "aliasesSk": [
+   "malina"
+  ],
+  "note": ""
+ },
+ {
+  "id": "cucoriedky-cerstve",
+  "nameSk": "Čučoriedky, čerstvé",
+  "nameEn": "Blueberries, raw",
+  "group": "ovocie-orechy",
+  "subcategory": "bobuľové ovocie",
+  "state": "raw",
+  "source": "usda_sr_legacy",
+  "fdcId": 171711,
+  "usdaDescription": "Blueberries, raw",
+  "matchQuality": "close",
+  "matchNote": "Záznam USDA je pre pestované (kanadské) čučoriedky, aké sa predávajú v obchodoch; lesné čučoriedky sú príbuzný druh a ich hodnoty sa môžu mierne líšiť.",
+  "portions": [
+   {
+    "labelSk": "50 ks",
+    "grams": 68,
+    "usdaPortion": "50 berries"
+   },
+   {
+    "labelSk": "1 šálka (US cup, 240 ml)",
+    "grams": 148,
+    "usdaPortion": "1 cup"
+   }
+  ],
+  "offSearch": null,
+  "aliasesSk": [
+   "kanadské čučoriedky",
+   "lesné čučoriedky",
+   "čučoriedka"
+  ],
+  "note": ""
+ },
+ {
+  "id": "cernice-cerstve",
+  "nameSk": "Černice, čerstvé",
+  "nameEn": "Blackberries, raw",
+  "group": "ovocie-orechy",
+  "subcategory": "bobuľové ovocie",
+  "state": "raw",
+  "source": "usda_sr_legacy",
+  "fdcId": 173946,
+  "usdaDescription": "Blackberries, raw",
+  "matchQuality": "exact",
+  "matchNote": "",
+  "portions": [
+   {
+    "labelSk": "1 šálka (US cup, 240 ml)",
+    "grams": 144,
+    "usdaPortion": "1 cup"
+   }
+  ],
+  "offSearch": null,
+  "aliasesSk": [
+   "černica",
+   "ostružiny"
+  ],
+  "note": ""
+ },
+ {
+  "id": "ribezle-cervene-cerstve",
+  "nameSk": "Ríbezle červené alebo biele, čerstvé",
+  "nameEn": "Currants, red and white, raw",
+  "group": "ovocie-orechy",
+  "subcategory": "bobuľové ovocie",
+  "state": "raw",
+  "source": "usda_sr_legacy",
+  "fdcId": 173964,
+  "usdaDescription": "Currants, red and white, raw",
+  "matchQuality": "exact",
+  "matchNote": "",
+  "portions": [
+   {
+    "labelSk": "1 šálka (US cup, 240 ml)",
+    "grams": 112,
+    "usdaPortion": "1 cup"
+   }
+  ],
+  "offSearch": null,
+  "aliasesSk": [
+   "ríbezle",
+   "červené ríbezle",
+   "biele ríbezle"
+  ],
+  "note": ""
+ },
+ {
+  "id": "ribezle-cierne-cerstve",
+  "nameSk": "Ríbezle čierne, čerstvé",
+  "nameEn": "Currants, black, raw",
+  "group": "ovocie-orechy",
+  "subcategory": "bobuľové ovocie",
+  "state": "raw",
+  "source": "usda_sr_legacy",
+  "fdcId": 173963,
+  "usdaDescription": "Currants, european black, raw",
+  "matchQuality": "exact",
+  "matchNote": "",
+  "portions": [
+   {
+    "labelSk": "1 šálka (US cup, 240 ml)",
+    "grams": 112,
+    "usdaPortion": "1 cup"
+   }
+  ],
+  "offSearch": null,
+  "aliasesSk": [
+   "čierne ríbezle"
+  ],
+  "note": ""
+ },
+ {
+  "id": "egrese-cerstve",
+  "nameSk": "Egreše, čerstvé",
+  "nameEn": "Gooseberries, raw",
+  "group": "ovocie-orechy",
+  "subcategory": "bobuľové ovocie",
+  "state": "raw",
+  "source": "usda_sr_legacy",
+  "fdcId": 173030,
+  "usdaDescription": "Gooseberries, raw",
+  "matchQuality": "exact",
+  "matchNote": "",
+  "portions": [
+   {
+    "labelSk": "1 šálka (US cup, 240 ml)",
+    "grams": 150,
+    "usdaPortion": "1 cup"
+   }
+  ],
+  "offSearch": null,
+  "aliasesSk": [
+   "egreš",
+   "angrešt"
+  ],
+  "note": ""
+ },
+ {
+  "id": "ceresne-cerstve",
+  "nameSk": "Čerešne, čerstvé",
+  "nameEn": "Cherries, sweet, raw",
+  "group": "ovocie-orechy",
+  "subcategory": "kôstkové ovocie",
+  "state": "raw",
+  "source": "usda_sr_legacy",
+  "fdcId": 171719,
+  "usdaDescription": "Cherries, sweet, raw",
+  "matchQuality": "exact",
+  "matchNote": "",
+  "portions": [
+   {
+    "labelSk": "1 ks",
+    "grams": 8.2,
+    "usdaPortion": "1 cherry"
+   },
+   {
+    "labelSk": "1 šálka (US cup, 240 ml), s kôstkami (jedlý podiel)",
+    "grams": 138,
+    "usdaPortion": "1 cup, with pits, yields"
+   },
+   {
+    "labelSk": "1 šálka (US cup, 240 ml), vykôstkované",
+    "grams": 154,
+    "usdaPortion": "1 cup, without pits"
+   }
+  ],
+  "offSearch": null,
+  "aliasesSk": [
+   "čerešňa"
+  ],
+  "note": ""
+ },
+ {
+  "id": "visne-cerstve",
+  "nameSk": "Višne, čerstvé",
+  "nameEn": "Cherries, sour, red, raw",
+  "group": "ovocie-orechy",
+  "subcategory": "kôstkové ovocie",
+  "state": "raw",
+  "source": "usda_sr_legacy",
+  "fdcId": 173954,
+  "usdaDescription": "Cherries, sour, red, raw",
+  "matchQuality": "exact",
+  "matchNote": "",
+  "portions": [
+   {
+    "labelSk": "1 šálka (US cup, 240 ml), s kôstkami (jedlý podiel)",
+    "grams": 103,
+    "usdaPortion": "1 cup, with pits, yields"
+   },
+   {
+    "labelSk": "1 šálka (US cup, 240 ml), vykôstkované",
+    "grams": 155,
+    "usdaPortion": "1 cup, without pits"
+   }
+  ],
+  "offSearch": null,
+  "aliasesSk": [
+   "višňa"
+  ],
+  "note": ""
+ },
+ {
+  "id": "marhule-cerstve",
+  "nameSk": "Marhule, čerstvé",
+  "nameEn": "Apricots, raw",
+  "group": "ovocie-orechy",
+  "subcategory": "kôstkové ovocie",
+  "state": "raw",
+  "source": "usda_sr_legacy",
+  "fdcId": 171697,
+  "usdaDescription": "Apricots, raw",
+  "matchQuality": "exact",
+  "matchNote": "",
+  "portions": [
+   {
+    "labelSk": "1 ks",
+    "grams": 35,
+    "usdaPortion": "1 apricot"
+   },
+   {
+    "labelSk": "1 šálka (US cup, 240 ml), polovice",
+    "grams": 155,
+    "usdaPortion": "1 cup, halves"
+   }
+  ],
+  "offSearch": null,
+  "aliasesSk": [
+   "marhuľa"
+  ],
+  "note": ""
+ },
+ {
+  "id": "broskyna-cerstva",
+  "nameSk": "Broskyňa, čerstvá",
+  "nameEn": "Peach, yellow, raw",
+  "group": "ovocie-orechy",
+  "subcategory": "kôstkové ovocie",
+  "state": "raw",
+  "source": "usda_sr_legacy",
+  "fdcId": 169928,
+  "usdaDescription": "Peaches, yellow, raw",
+  "matchQuality": "exact",
+  "matchNote": "",
+  "portions": [
+   {
+    "labelSk": "1 ks (malá, priemer cca 6,5 cm)",
+    "grams": 130,
+    "usdaPortion": "1 small (2-1/2\" dia)"
+   },
+   {
+    "labelSk": "1 ks (stredná, priemer cca 6,8 cm)",
+    "grams": 150,
+    "usdaPortion": "1 medium (2-2/3\" dia)"
+   },
+   {
+    "labelSk": "1 ks (veľká, priemer cca 7 cm)",
+    "grams": 175,
+    "usdaPortion": "1 large (2-3/4\" dia)"
+   },
+   {
+    "labelSk": "1 ks (veľmi veľká, priemer cca 7,5 cm)",
+    "grams": 224,
+    "usdaPortion": "1 extra large (3\" dia)"
+   },
+   {
+    "labelSk": "1 šálka (US cup, 240 ml), plátky",
+    "grams": 154,
+    "usdaPortion": "1 cup slices"
+   }
+  ],
+  "offSearch": null,
+  "aliasesSk": [
+   "broskyne"
+  ],
+  "note": ""
+ },
+ {
+  "id": "nektarinka-cerstva",
+  "nameSk": "Nektárinka, čerstvá",
+  "nameEn": "Nectarine, raw",
+  "group": "ovocie-orechy",
+  "subcategory": "kôstkové ovocie",
+  "state": "raw",
+  "source": "usda_sr_legacy",
+  "fdcId": 169914,
+  "usdaDescription": "Nectarines, raw",
+  "matchQuality": "exact",
+  "matchNote": "",
+  "portions": [
+   {
+    "labelSk": "1 ks (malá, priemer cca 6 cm)",
+    "grams": 129,
+    "usdaPortion": "1 small (2-1/3\" dia)"
+   },
+   {
+    "labelSk": "1 ks (stredná, priemer cca 6,5 cm)",
+    "grams": 142,
+    "usdaPortion": "1 medium (2-1/2\" dia)"
+   },
+   {
+    "labelSk": "1 ks (veľká, priemer cca 7 cm)",
+    "grams": 156,
+    "usdaPortion": "1 large (2-3/4\" dia)"
+   }
+  ],
+  "offSearch": null,
+  "aliasesSk": [
+   "nektárinky",
+   "nektarinka"
+  ],
+  "note": ""
+ },
+ {
+  "id": "slivky-cerstve",
+  "nameSk": "Slivky, čerstvé",
+  "nameEn": "Plums, raw",
+  "group": "ovocie-orechy",
+  "subcategory": "kôstkové ovocie",
+  "state": "raw",
+  "source": "usda_sr_legacy",
+  "fdcId": 169949,
+  "usdaDescription": "Plums, raw",
+  "matchQuality": "close",
+  "matchNote": "Záznam USDA je pre okrúhle slivky bežné v USA; domáce bystrické slivky (slivka domáca) sú iná odroda a sú menšie, porcia 1 ks platí len pre okrúhlu slivku.",
+  "portions": [
+   {
+    "labelSk": "1 ks (okrúhla slivka, priemer cca 5,5 cm)",
+    "grams": 66,
+    "usdaPortion": "1 fruit (2-1/8\" dia)"
+   },
+   {
+    "labelSk": "1 šálka (US cup, 240 ml), plátky",
+    "grams": 165,
+    "usdaPortion": "1 cup, sliced"
+   }
+  ],
+  "offSearch": null,
+  "aliasesSk": [
+   "slivka",
+   "bystrické slivky",
+   "ringloty"
+  ],
+  "note": ""
+ },
+ {
+  "id": "melon-cerveny-vodovy-cerstvy",
+  "nameSk": "Melón červený (vodový), čerstvý, bez šupky",
+  "nameEn": "Watermelon, raw",
+  "group": "ovocie-orechy",
+  "subcategory": "melóny",
+  "state": "raw",
+  "source": "usda_sr_legacy",
+  "fdcId": 167765,
+  "usdaDescription": "Watermelon, raw",
+  "matchQuality": "exact",
+  "matchNote": "",
+  "portions": [
+   {
+    "labelSk": "1 plátok (cca 1/16 melóna)",
+    "grams": 286,
+    "usdaPortion": "1 wedge (approx 1/16 of melon)"
+   },
+   {
+    "labelSk": "1 šálka (US cup, 240 ml), kocky",
+    "grams": 152,
+    "usdaPortion": "1 cup, diced"
+   }
+  ],
+  "offSearch": null,
+  "aliasesSk": [
+   "vodový melón",
+   "červený melón",
+   "dyňa",
+   "melón"
+  ],
+  "note": ""
+ },
+ {
+  "id": "melon-zlty-cukrovy-cerstvy",
+  "nameSk": "Melón žltý (cukrový), čerstvý, bez šupky",
+  "nameEn": "Melon, honeydew type, raw",
+  "group": "ovocie-orechy",
+  "subcategory": "melóny",
+  "state": "raw",
+  "source": "usda_sr_legacy",
+  "fdcId": 169911,
+  "usdaDescription": "Melons, honeydew, raw",
+  "matchQuality": "close",
+  "matchNote": "Záznam USDA je pre melón typu honeydew (hladká šupka, svetlá dužina), blízky žltému kanárskemu melónu; iné odrody cukrového melóna (Galia, Cantaloupe) sa môžu mierne líšiť.",
+  "portions": [
+   {
+    "labelSk": "1 plátok (1/8 melóna s priemerom cca 13 cm)",
+    "grams": 125,
+    "usdaPortion": "1 wedge (1/8 of 5-1/4\" dia melon)"
+   },
+   {
+    "labelSk": "1 plátok (1/8 melóna s priemerom 15 - 18 cm)",
+    "grams": 160,
+    "usdaPortion": "1 wedge (1/8 of 6\" to 7\" dia melon)"
+   },
+   {
+    "labelSk": "1 šálka (US cup, 240 ml), kocky",
+    "grams": 170,
+    "usdaPortion": "1 cup, diced (approx 20 pieces per cup)"
+   }
+  ],
+  "offSearch": null,
+  "aliasesSk": [
+   "žltý melón",
+   "cukrový melón",
+   "medový melón",
+   "melón Galia",
+   "melón Cantaloupe"
+  ],
+  "note": ""
+ },
+ {
+  "id": "ananas-cerstvy",
+  "nameSk": "Ananás, čerstvý (bez šupky)",
+  "nameEn": "Pineapple, raw",
+  "group": "ovocie-orechy",
+  "subcategory": "tropické a južné ovocie",
+  "state": "raw",
+  "source": "usda_sr_legacy",
+  "fdcId": 169124,
+  "usdaDescription": "Pineapple, raw, all varieties",
+  "matchQuality": "exact",
+  "matchNote": "",
+  "portions": [
+   {
+    "labelSk": "1 plátok (priemer cca 9 cm, hrúbka cca 2 cm)",
+    "grams": 84,
+    "usdaPortion": "1 slice (3-1/2\" dia x 3/4\" thick)"
+   },
+   {
+    "labelSk": "1 tenký plátok (priemer cca 9 cm, hrúbka cca 1,3 cm)",
+    "grams": 56,
+    "usdaPortion": "1 slice, thin (3-1/2\" dia x 1/2\" thick)"
+   },
+   {
+    "labelSk": "1 šálka (US cup, 240 ml), kúsky",
+    "grams": 165,
+    "usdaPortion": "1 cup, chunks"
+   },
+   {
+    "labelSk": "1 ks (celý ananás, jedlý podiel)",
+    "grams": 905,
+    "usdaPortion": "1 fruit"
+   }
+  ],
+  "offSearch": null,
+  "aliasesSk": [
+   "ananásy"
+  ],
+  "note": ""
+ },
+ {
+  "id": "mango-cerstve",
+  "nameSk": "Mango, čerstvé (bez šupky a kôstky)",
+  "nameEn": "Mango, raw",
+  "group": "ovocie-orechy",
+  "subcategory": "tropické a južné ovocie",
+  "state": "raw",
+  "source": "usda_sr_legacy",
+  "fdcId": 169910,
+  "usdaDescription": "Mangos, raw",
+  "matchQuality": "exact",
+  "matchNote": "",
+  "portions": [
+   {
+    "labelSk": "1 ks (jedlý podiel bez šupky a kôstky)",
+    "grams": 336,
+    "usdaPortion": "1 fruit without refuse"
+   },
+   {
+    "labelSk": "1 šálka (US cup, 240 ml), kúsky",
+    "grams": 165,
+    "usdaPortion": "1 cup pieces"
+   }
+  ],
+  "offSearch": null,
+  "aliasesSk": [
+   "mangá"
+  ],
+  "note": ""
+ },
+ {
+  "id": "kiwi-zelene-cerstve",
+  "nameSk": "Kiwi zelené, čerstvé (bez šupky)",
+  "nameEn": "Kiwifruit, green, raw",
+  "group": "ovocie-orechy",
+  "subcategory": "tropické a južné ovocie",
+  "state": "raw",
+  "source": "usda_sr_legacy",
+  "fdcId": 168153,
+  "usdaDescription": "Kiwifruit, green, raw",
+  "matchQuality": "exact",
+  "matchNote": "",
+  "portions": [
+   {
+    "labelSk": "1 ks (priemer cca 5 cm)",
+    "grams": 69,
+    "usdaPortion": "1 fruit (2\" dia)"
+   },
+   {
+    "labelSk": "1 šálka (US cup, 240 ml), plátky",
+    "grams": 180,
+    "usdaPortion": "1 cup, sliced"
+   }
+  ],
+  "offSearch": null,
+  "aliasesSk": [
+   "kiwi",
+   "kivi"
+  ],
+  "note": ""
+ },
+ {
+  "id": "avokado-cerstve",
+  "nameSk": "Avokádo, čerstvé (bez šupky a kôstky)",
+  "nameEn": "Avocado, raw",
+  "group": "ovocie-orechy",
+  "subcategory": "tropické a južné ovocie",
+  "state": "raw",
+  "source": "usda_sr_legacy",
+  "fdcId": 171706,
+  "usdaDescription": "Avocados, raw, California",
+  "matchQuality": "close",
+  "matchNote": "Záznam USDA je pre kalifornské avokádo (prevažne odroda Hass, ktorá prevláda aj na Slovensku); plody iných odrôd a z iných oblastí sa môžu líšiť obsahom tuku.",
+  "portions": [
+   {
+    "labelSk": "1 ks (bez šupky a kôstky)",
+    "grams": 136,
+    "usdaPortion": "1 fruit, without skin and seed"
+   }
+  ],
+  "offSearch": null,
+  "aliasesSk": [
+   "avokádo Hass",
+   "avokado"
+  ],
+  "note": ""
+ },
+ {
+  "id": "granatove-jablko-cerstve",
+  "nameSk": "Granátové jablko, čerstvé (jadierka)",
+  "nameEn": "Pomegranate, raw",
+  "group": "ovocie-orechy",
+  "subcategory": "tropické a južné ovocie",
+  "state": "raw",
+  "source": "usda_sr_legacy",
+  "fdcId": 169134,
+  "usdaDescription": "Pomegranates, raw",
+  "matchQuality": "exact",
+  "matchNote": "",
+  "portions": [
+   {
+    "labelSk": "1 ks (priemer cca 10 cm, jedlý podiel)",
+    "grams": 282,
+    "usdaPortion": "1 pomegranate (4\" dia)"
+   },
+   {
+    "labelSk": "1/2 šálky jadierok (US cup, 240 ml)",
+    "grams": 87,
+    "usdaPortion": "0.5 cup arils (seed/juice sacs)"
+   }
+  ],
+  "offSearch": null,
+  "aliasesSk": [
+   "granátové jablká",
+   "granát"
+  ],
+  "note": ""
+ },
+ {
+  "id": "figy-cerstve",
+  "nameSk": "Figy, čerstvé",
+  "nameEn": "Figs, raw",
+  "group": "ovocie-orechy",
+  "subcategory": "tropické a južné ovocie",
+  "state": "raw",
+  "source": "usda_sr_legacy",
+  "fdcId": 173021,
+  "usdaDescription": "Figs, raw",
+  "matchQuality": "exact",
+  "matchNote": "",
+  "portions": [
+   {
+    "labelSk": "1 ks (malá, priemer cca 4 cm)",
+    "grams": 40,
+    "usdaPortion": "1 small (1-1/2\" dia)"
+   },
+   {
+    "labelSk": "1 ks (stredná, priemer cca 5,7 cm)",
+    "grams": 50,
+    "usdaPortion": "1 medium (2-1/4\" dia)"
+   },
+   {
+    "labelSk": "1 ks (veľká, priemer cca 6,5 cm)",
+    "grams": 64,
+    "usdaPortion": "1 large (2-1/2\" dia)"
+   }
+  ],
+  "offSearch": null,
+  "aliasesSk": [
+   "figa",
+   "čerstvé figy"
+  ],
+  "note": ""
+ },
+ {
+  "id": "kaki-cerstve",
+  "nameSk": "Kaki (churma), čerstvé",
+  "nameEn": "Persimmon, Japanese, raw",
+  "group": "ovocie-orechy",
+  "subcategory": "tropické a južné ovocie",
+  "state": "raw",
+  "source": "usda_sr_legacy",
+  "fdcId": 169941,
+  "usdaDescription": "Persimmons, japanese, raw",
+  "matchQuality": "exact",
+  "matchNote": "",
+  "portions": [
+   {
+    "labelSk": "1 ks (priemer cca 6,5 cm)",
+    "grams": 168,
+    "usdaPortion": "1 fruit (2-1/2\" dia)"
+   }
+  ],
+  "offSearch": null,
+  "aliasesSk": [
+   "churma",
+   "persimón",
+   "sharon",
+   "hurmikaki"
+  ],
+  "note": ""
+ },
+ {
+  "id": "hrozienka",
+  "nameSk": "Hrozienka (tmavé, bez jadierok)",
+  "nameEn": "Raisins, dark, seedless",
+  "group": "ovocie-orechy",
+  "subcategory": "sušené ovocie",
+  "state": "dry",
+  "source": "usda_sr_legacy",
+  "fdcId": 168165,
+  "usdaDescription": "Raisins, dark, seedless (Includes foods for USDA's Food Distribution Program)",
+  "matchQuality": "exact",
+  "matchNote": "",
+  "portions": [
+   {
+    "labelSk": "50 ks",
+    "grams": 26,
+    "usdaPortion": "50 raisins"
+   },
+   {
+    "labelSk": "1 mini krabička (14 g)",
+    "grams": 14,
+    "usdaPortion": "1 miniature box (.5 oz)"
+   },
+   {
+    "labelSk": "1 malá krabička (43 g)",
+    "grams": 43,
+    "usdaPortion": "1 small box (1.5 oz)"
+   },
+   {
+    "labelSk": "1 šálka (US cup, 240 ml), voľne nasypané",
+    "grams": 145,
+    "usdaPortion": "1 cup (not packed)"
+   }
+  ],
+  "offSearch": null,
+  "aliasesSk": [
+   "sušené hrozno",
+   "sultánky",
+   "hrozienko"
+  ],
+  "note": ""
+ },
+ {
+  "id": "datle-susene-bez-kostky",
+  "nameSk": "Datle sušené, bez kôstky (Deglet Nour)",
+  "nameEn": "Dates, Deglet Noor",
+  "group": "ovocie-orechy",
+  "subcategory": "sušené ovocie",
+  "state": "dry",
+  "source": "usda_sr_legacy",
+  "fdcId": 171726,
+  "usdaDescription": "Dates, deglet noor",
+  "matchQuality": "exact",
+  "matchNote": "",
+  "portions": [
+   {
+    "labelSk": "1 ks (bez kôstky)",
+    "grams": 7.1,
+    "usdaPortion": "1 date, pitted"
+   },
+   {
+    "labelSk": "1 šálka (US cup, 240 ml), nasekané",
+    "grams": 147,
+    "usdaPortion": "1 cup, chopped"
+   }
+  ],
+  "offSearch": null,
+  "aliasesSk": [
+   "datle",
+   "ďatle",
+   "sušené datle"
+  ],
+  "note": ""
+ },
+ {
+  "id": "datle-medjool",
+  "nameSk": "Datle Medjool, bez kôstky",
+  "nameEn": "Dates, Medjool",
+  "group": "ovocie-orechy",
+  "subcategory": "sušené ovocie",
+  "state": "dry",
+  "source": "usda_sr_legacy",
+  "fdcId": 168191,
+  "usdaDescription": "Dates, medjool",
+  "matchQuality": "exact",
+  "matchNote": "",
+  "portions": [
+   {
+    "labelSk": "1 ks (bez kôstky)",
+    "grams": 24,
+    "usdaPortion": "1 date, pitted"
+   }
+  ],
+  "offSearch": null,
+  "aliasesSk": [
+   "medjool",
+   "medjool datle",
+   "datle Medjoul"
+  ],
+  "note": ""
+ },
+ {
+  "id": "slivky-susene",
+  "nameSk": "Sušené slivky, bez kôstky",
+  "nameEn": "Prunes (dried plums), uncooked",
+  "group": "ovocie-orechy",
+  "subcategory": "sušené ovocie",
+  "state": "dry",
+  "source": "usda_sr_legacy",
+  "fdcId": 168162,
+  "usdaDescription": "Plums, dried (prunes), uncooked",
+  "matchQuality": "exact",
+  "matchNote": "",
+  "portions": [
+   {
+    "labelSk": "1 ks (bez kôstky)",
+    "grams": 9.5,
+    "usdaPortion": "1 prune, pitted"
+   },
+   {
+    "labelSk": "1 šálka (US cup, 240 ml), bez kôstok",
+    "grams": 174,
+    "usdaPortion": "1 cup, pitted"
+   }
+  ],
+  "offSearch": null,
+  "aliasesSk": [
+   "slivky sušené",
+   "sušená slivka"
+  ],
+  "note": ""
+ },
+ {
+  "id": "marhule-susene",
+  "nameSk": "Sušené marhule (sírené)",
+  "nameEn": "Apricots, dried, sulfured, uncooked",
+  "group": "ovocie-orechy",
+  "subcategory": "sušené ovocie",
+  "state": "dry",
+  "source": "usda_sr_legacy",
+  "fdcId": 173941,
+  "usdaDescription": "Apricots, dried, sulfured, uncooked",
+  "matchQuality": "exact",
+  "matchNote": "",
+  "portions": [
+   {
+    "labelSk": "1 polovica marhule",
+    "grams": 3.5,
+    "usdaPortion": "1 half"
+   },
+   {
+    "labelSk": "1 šálka (US cup, 240 ml), polovice",
+    "grams": 130,
+    "usdaPortion": "1 cup, halves"
+   }
+  ],
+  "offSearch": null,
+  "aliasesSk": [
+   "marhule sušené",
+   "sušená marhuľa"
+  ],
+  "note": ""
+ },
+ {
+  "id": "brusnice-susene-sladene",
+  "nameSk": "Sušené brusnice, sladené",
+  "nameEn": "Cranberries, dried, sweetened",
+  "group": "ovocie-orechy",
+  "subcategory": "sušené ovocie",
+  "state": "dry",
+  "source": "usda_sr_legacy",
+  "fdcId": 171723,
+  "usdaDescription": "Cranberries, dried, sweetened (Includes foods for USDA's Food Distribution Program)",
+  "matchQuality": "exact",
+  "matchNote": "",
+  "portions": [
+   {
+    "labelSk": "1/4 šálky (US cup, 240 ml)",
+    "grams": 40,
+    "usdaPortion": "0.25 cup"
+   }
+  ],
+  "offSearch": null,
+  "aliasesSk": [
+   "brusnice sušené",
+   "kľukva sušená",
+   "cranberries"
+  ],
+  "note": ""
+ },
+ {
+  "id": "figy-susene",
+  "nameSk": "Sušené figy",
+  "nameEn": "Figs, dried, uncooked",
+  "group": "ovocie-orechy",
+  "subcategory": "sušené ovocie",
+  "state": "dry",
+  "source": "usda_sr_legacy",
+  "fdcId": 174665,
+  "usdaDescription": "Figs, dried, uncooked",
+  "matchQuality": "exact",
+  "matchNote": "",
+  "portions": [
+   {
+    "labelSk": "1 ks",
+    "grams": 8.4,
+    "usdaPortion": "1 fig"
+   },
+   {
+    "labelSk": "1 šálka (US cup, 240 ml)",
+    "grams": 149,
+    "usdaPortion": "1 cup"
+   }
+  ],
+  "offSearch": null,
+  "aliasesSk": [
+   "figy sušené",
+   "sušená figa"
+  ],
+  "note": ""
+ },
+ {
+  "id": "bananove-chipsy",
+  "nameSk": "Banánové chipsy (sušené banány, vyprážané)",
+  "nameEn": "Banana chips",
+  "group": "ovocie-orechy",
+  "subcategory": "sušené ovocie",
+  "state": "as_sold",
+  "source": "usda_sr_legacy",
+  "fdcId": 168849,
+  "usdaDescription": "Snacks, banana chips",
+  "matchQuality": "exact",
+  "matchNote": "",
+  "portions": [],
+  "offSearch": null,
+  "aliasesSk": [
+   "sušené banány",
+   "banánové lupienky",
+   "banánové plátky"
+  ],
+  "note": ""
+ },
+ {
+  "id": "broskynovy-kompot",
+  "nameSk": "Broskyňový kompót v mierne sladkom náleve (s nálevom)",
+  "nameEn": "Peaches, canned, light syrup, solids and liquids",
+  "group": "ovocie-orechy",
+  "subcategory": "kompóty a konzervované ovocie",
+  "state": "as_sold",
+  "source": "usda_sr_legacy",
+  "fdcId": 169111,
+  "usdaDescription": "Peaches, canned, light syrup pack, solids and liquids",
+  "matchQuality": "close",
+  "matchNote": "Záznam USDA je pre americkú konzervu v ľahkom sirupe (light syrup) vrátane nálevu; sladkosť nálevu slovenských kompótov sa líši podľa výrobcu.",
+  "portions": [
+   {
+    "labelSk": "1 polovica broskyne s nálevom",
+    "grams": 98,
+    "usdaPortion": "1 half, with liquid"
+   },
+   {
+    "labelSk": "1 šálka (US cup, 240 ml), polovice alebo plátky",
+    "grams": 251,
+    "usdaPortion": "1 cup, halves or slices"
+   }
+  ],
+  "offSearch": null,
+  "aliasesSk": [
+   "broskyne kompót",
+   "broskyne v konzerve",
+   "kompótované broskyne",
+   "kompót"
+  ],
+  "note": ""
+ },
+ {
+  "id": "ananas-konzervovany",
+  "nameSk": "Ananás konzervovaný v mierne sladkom náleve (s nálevom)",
+  "nameEn": "Pineapple, canned, light syrup, solids and liquids",
+  "group": "ovocie-orechy",
+  "subcategory": "kompóty a konzervované ovocie",
+  "state": "as_sold",
+  "source": "usda_sr_legacy",
+  "fdcId": 169127,
+  "usdaDescription": "Pineapple, canned, light syrup pack, solids and liquids",
+  "matchQuality": "close",
+  "matchNote": "Záznam USDA je pre americkú konzervu v ľahkom sirupe (light syrup) vrátane nálevu; sladkosť nálevu sa líši podľa výrobcu a na Slovensku sa predáva aj ananás vo vlastnej šťave.",
+  "portions": [
+   {
+    "labelSk": "1 plátok (koliesko, priemer cca 7,5 cm) s nálevom",
+    "grams": 48,
+    "usdaPortion": "1 slice or ring (3\" dia) with liquid"
+   },
+   {
+    "labelSk": "1 šálka (US cup, 240 ml), kúsky alebo plátky",
+    "grams": 252,
+    "usdaPortion": "1 cup, crushed, sliced, or chunks"
+   }
+  ],
+  "offSearch": null,
+  "aliasesSk": [
+   "ananás v konzerve",
+   "ananásový kompót",
+   "ananás plátky",
+   "ananás kúsky"
+  ],
+  "note": ""
+ },
+ {
+  "id": "mandarinkovy-kompot",
+  "nameSk": "Mandarínkový kompót v mierne sladkom náleve (s nálevom)",
+  "nameEn": "Mandarin oranges, canned, light syrup",
+  "group": "ovocie-orechy",
+  "subcategory": "kompóty a konzervované ovocie",
+  "state": "as_sold",
+  "source": "usda_sr_legacy",
+  "fdcId": 169924,
+  "usdaDescription": "Tangerines, (mandarin oranges), canned, light syrup pack",
+  "matchQuality": "close",
+  "matchNote": "Záznam USDA je pre americkú konzervu v ľahkom sirupe (light syrup) vrátane nálevu; sladkosť nálevu slovenských kompótov sa líši podľa výrobcu.",
+  "portions": [
+   {
+    "labelSk": "1 šálka (US cup, 240 ml)",
+    "grams": 252,
+    "usdaPortion": "1 cup"
+   }
+  ],
+  "offSearch": null,
+  "aliasesSk": [
+   "mandarínky kompót",
+   "mandarínky v konzerve",
+   "kompótované mandarínky"
+  ],
+  "note": ""
+ },
+ {
+  "id": "visnovy-kompot",
+  "nameSk": "Višňový kompót v mierne sladkom náleve (s nálevom)",
+  "nameEn": "Sour cherries, canned, light syrup, solids and liquids",
+  "group": "ovocie-orechy",
+  "subcategory": "kompóty a konzervované ovocie",
+  "state": "as_sold",
+  "source": "usda_sr_legacy",
+  "fdcId": 173956,
+  "usdaDescription": "Cherries, sour, red, canned, light syrup pack, solids and liquids",
+  "matchQuality": "close",
+  "matchNote": "Záznam USDA je pre americkú konzervu v ľahkom sirupe (light syrup) vrátane nálevu; sladkosť nálevu slovenských kompótov sa líši podľa výrobcu.",
+  "portions": [
+   {
+    "labelSk": "1 šálka (US cup, 240 ml)",
+    "grams": 252,
+    "usdaPortion": "1 cup"
+   }
+  ],
+  "offSearch": null,
+  "aliasesSk": [
+   "višne kompót",
+   "višne v konzerve",
+   "kompótované višne"
+  ],
+  "note": ""
+ },
+ {
+  "id": "vlasske-orechy",
+  "nameSk": "Vlašské orechy, lúpané",
+  "nameEn": "Walnuts, English",
+  "group": "ovocie-orechy",
+  "subcategory": "orechy",
+  "state": "raw",
+  "source": "usda_sr_legacy",
+  "fdcId": 170187,
+  "usdaDescription": "Nuts, walnuts, english",
+  "matchQuality": "exact",
+  "matchNote": "",
+  "portions": [
+   {
+    "labelSk": "cca 14 polovíc jadier",
+    "grams": 28.35,
+    "usdaPortion": "1 oz (14 halves)"
+   },
+   {
+    "labelSk": "7 orechov v škrupine (jedlý podiel jadier)",
+    "grams": 28,
+    "usdaPortion": "1 cup, in shell, edible yield (7 nuts)"
+   },
+   {
+    "labelSk": "1 šálka (US cup, 240 ml), polovice jadier (50 ks)",
+    "grams": 100,
+    "usdaPortion": "1 cup shelled (50 halves)"
+   },
+   {
+    "labelSk": "1 šálka (US cup, 240 ml), nasekané",
+    "grams": 117,
+    "usdaPortion": "1 cup, chopped"
+   },
+   {
+    "labelSk": "1 šálka (US cup, 240 ml), mleté",
+    "grams": 80,
+    "usdaPortion": "1 cup, ground"
+   }
+  ],
+  "offSearch": null,
+  "aliasesSk": [
+   "orechy",
+   "vlašský orech",
+   "mleté orechy"
+  ],
+  "note": ""
+ },
+ {
+  "id": "lieskove-orechy",
+  "nameSk": "Lieskové orechy, lúpané, nepražené",
+  "nameEn": "Hazelnuts (filberts)",
+  "group": "ovocie-orechy",
+  "subcategory": "orechy",
+  "state": "raw",
+  "source": "usda_sr_legacy",
+  "fdcId": 170581,
+  "usdaDescription": "Nuts, hazelnuts or filberts",
+  "matchQuality": "exact",
+  "matchNote": "",
+  "portions": [
+   {
+    "labelSk": "10 ks",
+    "grams": 14,
+    "usdaPortion": "10 nuts"
+   },
+   {
+    "labelSk": "cca 21 ks",
+    "grams": 28.35,
+    "usdaPortion": "1 oz (21 whole kernels)"
+   },
+   {
+    "labelSk": "1 šálka (US cup, 240 ml), celé",
+    "grams": 135,
+    "usdaPortion": "1 cup, whole"
+   },
+   {
+    "labelSk": "1 šálka (US cup, 240 ml), mleté",
+    "grams": 75,
+    "usdaPortion": "1 cup, ground"
+   }
+  ],
+  "offSearch": null,
+  "aliasesSk": [
+   "lieskovce",
+   "lieskový orech",
+   "lieskové oriešky"
+  ],
+  "note": ""
+ },
+ {
+  "id": "mandle-natural",
+  "nameSk": "Mandle, natural (nepražené, so šupkou)",
+  "nameEn": "Almonds",
+  "group": "ovocie-orechy",
+  "subcategory": "orechy",
+  "state": "raw",
+  "source": "usda_sr_legacy",
+  "fdcId": 170567,
+  "usdaDescription": "Nuts, almonds",
+  "matchQuality": "exact",
+  "matchNote": "",
+  "portions": [
+   {
+    "labelSk": "1 ks",
+    "grams": 1.2,
+    "usdaPortion": "1 almond"
+   },
+   {
+    "labelSk": "cca 23 ks",
+    "grams": 28.35,
+    "usdaPortion": "1 oz (23 whole kernels)"
+   },
+   {
+    "labelSk": "1 šálka (US cup, 240 ml), celé",
+    "grams": 143,
+    "usdaPortion": "1 cup, whole"
+   },
+   {
+    "labelSk": "1 šálka (US cup, 240 ml), lupienky",
+    "grams": 92,
+    "usdaPortion": "1 cup, sliced"
+   },
+   {
+    "labelSk": "1 šálka (US cup, 240 ml), mleté",
+    "grams": 95,
+    "usdaPortion": "1 cup, ground"
+   }
+  ],
+  "offSearch": null,
+  "aliasesSk": [
+   "mandľa",
+   "mandle natural",
+   "mandľové lupienky"
+  ],
+  "note": ""
+ },
+ {
+  "id": "kesu-natural",
+  "nameSk": "Kešu orechy, natural (nepražené)",
+  "nameEn": "Cashew nuts, raw",
+  "group": "ovocie-orechy",
+  "subcategory": "orechy",
+  "state": "raw",
+  "source": "usda_sr_legacy",
+  "fdcId": 170162,
+  "usdaDescription": "Nuts, cashew nuts, raw",
+  "matchQuality": "exact",
+  "matchNote": "",
+  "portions": [],
+  "offSearch": null,
+  "aliasesSk": [
+   "kešu",
+   "kešu orechy",
+   "kešu oriešky",
+   "cashew"
+  ],
+  "note": ""
+ },
+ {
+  "id": "kesu-prazene-solene",
+  "nameSk": "Kešu orechy pražené, solené",
+  "nameEn": "Cashew nuts, oil roasted, salted",
+  "group": "ovocie-orechy",
+  "subcategory": "orechy",
+  "state": "as_sold",
+  "source": "usda_sr_legacy",
+  "fdcId": 169422,
+  "usdaDescription": "Nuts, cashew nuts, oil roasted, with salt added",
+  "matchQuality": "close",
+  "matchNote": "Záznam USDA je pre kešu pražené na oleji so soľou; kešu pražené nasucho majú veľmi podobné hodnoty.",
+  "portions": [
+   {
+    "labelSk": "cca 18 ks",
+    "grams": 28.35,
+    "usdaPortion": "1 oz (18 kernels)"
+   },
+   {
+    "labelSk": "1 šálka (US cup, 240 ml), celé",
+    "grams": 129,
+    "usdaPortion": "1 cup, whole"
+   }
+  ],
+  "offSearch": null,
+  "aliasesSk": [
+   "kešu solené",
+   "pražené kešu",
+   "solené kešu"
+  ],
+  "note": ""
+ },
+ {
+  "id": "arasidy-neprazene",
+  "nameSk": "Arašidy lúpané, nepražené",
+  "nameEn": "Peanuts, raw",
+  "group": "ovocie-orechy",
+  "subcategory": "orechy",
+  "state": "raw",
+  "source": "usda_sr_legacy",
+  "fdcId": 172430,
+  "usdaDescription": "Peanuts, all types, raw",
+  "matchQuality": "exact",
+  "matchNote": "",
+  "portions": [
+   {
+    "labelSk": "1 šálka (US cup, 240 ml)",
+    "grams": 146,
+    "usdaPortion": "1 cup"
+   }
+  ],
+  "offSearch": null,
+  "aliasesSk": [
+   "arašidy",
+   "búrske oriešky",
+   "arašidy natural",
+   "arašidy nesolené"
+  ],
+  "note": ""
+ },
+ {
+  "id": "arasidy-prazene-solene",
+  "nameSk": "Arašidy pražené, solené",
+  "nameEn": "Peanuts, oil-roasted, salted",
+  "group": "ovocie-orechy",
+  "subcategory": "orechy",
+  "state": "as_sold",
+  "source": "usda_sr_legacy",
+  "fdcId": 174261,
+  "usdaDescription": "Peanuts, all types, oil-roasted, with salt",
+  "matchQuality": "close",
+  "matchNote": "Záznam USDA je pre arašidy pražené na oleji so soľou; arašidy pražené nasucho majú o niečo menej tuku.",
+  "portions": [
+   {
+    "labelSk": "cca 32 ks",
+    "grams": 28.35,
+    "usdaPortion": "1 oz shelled (32 nuts)"
+   }
+  ],
+  "offSearch": null,
+  "aliasesSk": [
+   "solené arašidy",
+   "arašidy solené",
+   "búrske oriešky solené"
+  ],
+  "note": ""
+ },
+ {
+  "id": "pistacie-prazene-solene",
+  "nameSk": "Pistácie pražené, solené (jadrá bez škrupiny)",
+  "nameEn": "Pistachio nuts, dry roasted, salted",
+  "group": "ovocie-orechy",
+  "subcategory": "orechy",
+  "state": "as_sold",
+  "source": "usda_sr_legacy",
+  "fdcId": 169426,
+  "usdaDescription": "Nuts, pistachio nuts, dry roasted, with salt added",
+  "matchQuality": "exact",
+  "matchNote": "",
+  "portions": [
+   {
+    "labelSk": "1 jadro",
+    "grams": 0.7,
+    "usdaPortion": "1 kernel"
+   },
+   {
+    "labelSk": "cca 49 jadier",
+    "grams": 28.35,
+    "usdaPortion": "1 oz (49 kernels)"
+   },
+   {
+    "labelSk": "1 šálka (US cup, 240 ml), jadrá",
+    "grams": 123,
+    "usdaPortion": "1 cup"
+   }
+  ],
+  "offSearch": null,
+  "aliasesSk": [
+   "pistácie",
+   "pistáciové oriešky",
+   "solené pistácie"
+  ],
+  "note": ""
+ },
+ {
+  "id": "para-orechy",
+  "nameSk": "Para orechy, lúpané",
+  "nameEn": "Brazil nuts",
+  "group": "ovocie-orechy",
+  "subcategory": "orechy",
+  "state": "raw",
+  "source": "usda_sr_legacy",
+  "fdcId": 170569,
+  "usdaDescription": "Nuts, brazilnuts, dried, unblanched",
+  "matchQuality": "exact",
+  "matchNote": "",
+  "portions": [
+   {
+    "labelSk": "1 ks",
+    "grams": 5,
+    "usdaPortion": "1 kernel"
+   },
+   {
+    "labelSk": "cca 6 ks",
+    "grams": 28.35,
+    "usdaPortion": "1 oz (6 kernels)"
+   },
+   {
+    "labelSk": "1 šálka (US cup, 240 ml), celé",
+    "grams": 133,
+    "usdaPortion": "1 cup, whole"
+   }
+  ],
+  "offSearch": null,
+  "aliasesSk": [
+   "para orech",
+   "brazílske orechy"
+  ],
+  "note": ""
+ },
+ {
+  "id": "pekanove-orechy",
+  "nameSk": "Pekanové orechy, lúpané",
+  "nameEn": "Pecans",
+  "group": "ovocie-orechy",
+  "subcategory": "orechy",
+  "state": "raw",
+  "source": "usda_sr_legacy",
+  "fdcId": 170182,
+  "usdaDescription": "Nuts, pecans",
+  "matchQuality": "exact",
+  "matchNote": "",
+  "portions": [
+   {
+    "labelSk": "cca 19 polovíc jadier",
+    "grams": 28.35,
+    "usdaPortion": "1 oz (19 halves)"
+   },
+   {
+    "labelSk": "1 šálka (US cup, 240 ml), polovice jadier",
+    "grams": 99,
+    "usdaPortion": "1 cup, halves"
+   },
+   {
+    "labelSk": "1 šálka (US cup, 240 ml), nasekané",
+    "grams": 109,
+    "usdaPortion": "1 cup, chopped"
+   }
+  ],
+  "offSearch": null,
+  "aliasesSk": [
+   "pekany",
+   "pekanový orech",
+   "pekan"
+  ],
+  "note": ""
+ },
+ {
+  "id": "kokos-struhany-nesladeny",
+  "nameSk": "Kokos strúhaný, sušený, nesladený",
+  "nameEn": "Coconut, desiccated, unsweetened",
+  "group": "ovocie-orechy",
+  "subcategory": "kokosové výrobky",
+  "state": "dry",
+  "source": "usda_sr_legacy",
+  "fdcId": 170170,
+  "usdaDescription": "Nuts, coconut meat, dried (desiccated), not sweetened",
+  "matchQuality": "exact",
+  "matchNote": "",
+  "portions": [],
+  "offSearch": null,
+  "aliasesSk": [
+   "strúhaný kokos",
+   "kokosová múčka",
+   "sušený kokos"
+  ],
+  "note": ""
+ },
+ {
+  "id": "kokosove-mlieko-konzervovane",
+  "nameSk": "Kokosové mlieko na varenie (konzerva)",
+  "nameEn": "Coconut milk, canned",
+  "group": "ovocie-orechy",
+  "subcategory": "kokosové výrobky",
+  "state": "as_sold",
+  "source": "usda_sr_legacy",
+  "fdcId": 170173,
+  "usdaDescription": "Nuts, coconut milk, canned (liquid expressed from grated meat and water)",
+  "matchQuality": "close",
+  "matchNote": "Záznam USDA má približne 21 % tuku; kokosové mlieka na slovenskom trhu majú podľa značky rôzny obsah tuku (light verzie výrazne menej), preto porovnaj s etiketou. USDA pri tomto zázname neuvádza vlákninu ani cukry.",
+  "portions": [
+   {
+    "labelSk": "1 lyžica",
+    "grams": 15,
+    "usdaPortion": "1 tbsp"
+   },
+   {
+    "labelSk": "1 šálka (US cup, 240 ml)",
+    "grams": 226,
+    "usdaPortion": "1 cup"
+   }
+  ],
+  "offSearch": null,
+  "aliasesSk": [
+   "kokosové mlieko",
+   "kokosové mlieko v plechovke",
+   "coconut milk"
+  ],
+  "note": ""
+ },
+ {
+  "id": "gastany-jedle-pecene",
+  "nameSk": "Jedlé gaštany, pečené (olúpané)",
+  "nameEn": "Chestnuts, European, roasted",
+  "group": "ovocie-orechy",
+  "subcategory": "orechy",
+  "state": "cooked",
+  "source": "usda_sr_legacy",
+  "fdcId": 170190,
+  "usdaDescription": "Nuts, chestnuts, european, roasted",
+  "matchQuality": "exact",
+  "matchNote": "",
+  "portions": [
+   {
+    "labelSk": "10 ks",
+    "grams": 84,
+    "usdaPortion": "10 kernels"
+   },
+   {
+    "labelSk": "1 šálka (US cup, 240 ml)",
+    "grams": 143,
+    "usdaPortion": "1 cup"
+   }
+  ],
+  "offSearch": null,
+  "aliasesSk": [
+   "gaštany",
+   "pečené gaštany",
+   "jedlý gaštan",
+   "maróny"
+  ],
+  "note": ""
+ },
+ {
+  "id": "slnecnicove-semienka-lupane",
+  "nameSk": "Slnečnicové semienka, lúpané, nepražené",
+  "nameEn": "Sunflower seed kernels, dried",
+  "group": "ovocie-orechy",
+  "subcategory": "semená",
+  "state": "dry",
+  "source": "usda_sr_legacy",
+  "fdcId": 170562,
+  "usdaDescription": "Seeds, sunflower seed kernels, dried",
+  "matchQuality": "exact",
+  "matchNote": "",
+  "portions": [
+   {
+    "labelSk": "1 šálka (US cup, 240 ml), lúpané jadrá",
+    "grams": 140,
+    "usdaPortion": "1 cup"
+   },
+   {
+    "labelSk": "1 šálka (US cup, 240 ml) nelúpaných semien (jedlý podiel)",
+    "grams": 46,
+    "usdaPortion": "1 cup, with hulls, edible yield"
+   }
+  ],
+  "offSearch": null,
+  "aliasesSk": [
+   "slnečnica",
+   "slnečnicové jadrá",
+   "slnečnicové semiačka"
+  ],
+  "note": ""
+ },
+ {
+  "id": "tekvicove-semienka-lupane",
+  "nameSk": "Tekvicové semienka, lúpané, nepražené",
+  "nameEn": "Pumpkin seed kernels, dried",
+  "group": "ovocie-orechy",
+  "subcategory": "semená",
+  "state": "dry",
+  "source": "usda_sr_legacy",
+  "fdcId": 170556,
+  "usdaDescription": "Seeds, pumpkin and squash seed kernels, dried",
+  "matchQuality": "exact",
+  "matchNote": "",
+  "portions": [
+   {
+    "labelSk": "1 šálka (US cup, 240 ml)",
+    "grams": 129,
+    "usdaPortion": "1 cup"
+   }
+  ],
+  "offSearch": null,
+  "aliasesSk": [
+   "tekvicové jadrá",
+   "tekvicové semiačka",
+   "dyňové semienka"
+  ],
+  "note": ""
+ },
+ {
+  "id": "sezam-lupany",
+  "nameSk": "Sezam lúpaný (biely)",
+  "nameEn": "Sesame seed kernels, hulled, dried",
+  "group": "ovocie-orechy",
+  "subcategory": "semená",
+  "state": "dry",
+  "source": "usda_sr_legacy",
+  "fdcId": 169412,
+  "usdaDescription": "Seeds, sesame seed kernels, dried (decorticated)",
+  "matchQuality": "exact",
+  "matchNote": "",
+  "portions": [
+   {
+    "labelSk": "1 lyžička",
+    "grams": 2.7,
+    "usdaPortion": "1 tsp"
+   },
+   {
+    "labelSk": "1 lyžica",
+    "grams": 8,
+    "usdaPortion": "1 tbsp"
+   },
+   {
+    "labelSk": "1 šálka (US cup, 240 ml)",
+    "grams": 150,
+    "usdaPortion": "1 cup"
+   }
+  ],
+  "offSearch": null,
+  "aliasesSk": [
+   "sezam",
+   "sezamové semienka",
+   "biely sezam"
+  ],
+  "note": ""
+ },
+ {
+  "id": "sezam-nelupany",
+  "nameSk": "Sezam nelúpaný (natural)",
+  "nameEn": "Sesame seeds, whole, dried",
+  "group": "ovocie-orechy",
+  "subcategory": "semená",
+  "state": "dry",
+  "source": "usda_sr_legacy",
+  "fdcId": 170150,
+  "usdaDescription": "Seeds, sesame seeds, whole, dried",
+  "matchQuality": "exact",
+  "matchNote": "",
+  "portions": [
+   {
+    "labelSk": "1 lyžica",
+    "grams": 9,
+    "usdaPortion": "1 tbsp"
+   },
+   {
+    "labelSk": "1 šálka (US cup, 240 ml)",
+    "grams": 144,
+    "usdaPortion": "1 cup"
+   }
+  ],
+  "offSearch": null,
+  "aliasesSk": [
+   "sezam natural",
+   "sezamové semienka nelúpané",
+   "celý sezam"
+  ],
+  "note": ""
+ },
+ {
+  "id": "lanove-semienka",
+  "nameSk": "Ľanové semienka",
+  "nameEn": "Flaxseed",
+  "group": "ovocie-orechy",
+  "subcategory": "semená",
+  "state": "dry",
+  "source": "usda_sr_legacy",
+  "fdcId": 169414,
+  "usdaDescription": "Seeds, flaxseed",
+  "matchQuality": "exact",
+  "matchNote": "",
+  "portions": [
+   {
+    "labelSk": "1 lyžička, celé",
+    "grams": 3.4,
+    "usdaPortion": "1 tsp, whole"
+   },
+   {
+    "labelSk": "1 lyžica, celé",
+    "grams": 10.3,
+    "usdaPortion": "1 tbsp, whole"
+   },
+   {
+    "labelSk": "1 lyžička, mleté",
+    "grams": 2.5,
+    "usdaPortion": "1 tsp, ground"
+   },
+   {
+    "labelSk": "1 lyžica, mleté",
+    "grams": 7,
+    "usdaPortion": "1 tbsp, ground"
+   },
+   {
+    "labelSk": "1 šálka (US cup, 240 ml), celé",
+    "grams": 168,
+    "usdaPortion": "1 cup, whole"
+   }
+  ],
+  "offSearch": null,
+  "aliasesSk": [
+   "ľan",
+   "ľanové semiačka",
+   "mleté ľanové semienka",
+   "lanove semienka"
+  ],
+  "note": ""
+ },
+ {
+  "id": "chia-semienka",
+  "nameSk": "Chia semienka",
+  "nameEn": "Chia seeds, dried",
+  "group": "ovocie-orechy",
+  "subcategory": "semená",
+  "state": "dry",
+  "source": "usda_sr_legacy",
+  "fdcId": 170554,
+  "usdaDescription": "Seeds, chia seeds, dried",
+  "matchQuality": "exact",
+  "matchNote": "",
+  "portions": [],
+  "offSearch": null,
+  "aliasesSk": [
+   "chia",
+   "čia semienka",
+   "šalvia hispánska"
+  ],
+  "note": ""
+ },
+ {
+  "id": "mak-modry",
+  "nameSk": "Mak modrý",
+  "nameEn": "Poppy seed",
+  "group": "ovocie-orechy",
+  "subcategory": "semená",
+  "state": "dry",
+  "source": "usda_sr_legacy",
+  "fdcId": 171330,
+  "usdaDescription": "Spices, poppy seed",
+  "matchQuality": "exact",
+  "matchNote": "",
+  "portions": [
+   {
+    "labelSk": "1 lyžička",
+    "grams": 2.8,
+    "usdaPortion": "1 tsp"
+   },
+   {
+    "labelSk": "1 lyžica",
+    "grams": 8.8,
+    "usdaPortion": "1 tbsp"
+   }
+  ],
+  "offSearch": null,
+  "aliasesSk": [
+   "mak",
+   "mletý mak",
+   "makové semienka"
+  ],
+  "note": ""
+ },
+ {
+  "id": "arasidove-maslo-jemne-sladene-solene",
+  "nameSk": "Arašidové maslo jemné (s pridaným cukrom a soľou)",
+  "nameEn": "Peanut butter, smooth, with salt",
+  "group": "ovocie-orechy",
+  "subcategory": "orechové maslá a pasty",
+  "state": "as_sold",
+  "source": "usda_sr_legacy",
+  "fdcId": 174266,
+  "usdaDescription": "Peanut butter, smooth style, with salt (Includes foods for USDA's Food Distribution Program)",
+  "matchQuality": "close",
+  "matchNote": "Záznam USDA je pre americké arašidové maslo s malým prídavkom cukru, soli a stuženého tuku; zodpovedá klasickým sladeným a soleným arašidovým maslám. Pre 100 % arašidové maslo použi samostatnú položku.",
+  "portions": [
+   {
+    "labelSk": "2 lyžice",
+    "grams": 32,
+    "usdaPortion": "2 tbsp"
+   }
+  ],
+  "offSearch": null,
+  "aliasesSk": [
+   "arašidové maslo",
+   "arašidový krém",
+   "arašidová nátierka",
+   "peanut butter"
+  ],
+  "note": ""
+ },
+ {
+  "id": "arasidove-maslo-100-percent",
+  "nameSk": "Arašidové maslo 100 % (bez pridaného cukru a soli)",
+  "nameEn": "Peanut butter, 100% peanuts",
+  "group": "ovocie-orechy",
+  "subcategory": "orechové maslá a pasty",
+  "state": "as_sold",
+  "source": "needs_off",
+  "fdcId": null,
+  "usdaDescription": null,
+  "matchQuality": null,
+  "matchNote": "USDA SR Legacy obsahuje len americké arašidové maslo s pridaným cukrom, soľou a stuženým tukom, ktoré má iný pomer bielkovín a cukrov ako 100 % arašidové maslo.",
+  "portions": [],
+  "offSearch": {
+   "terms": [
+    "arašidové maslo 100 %",
+    "arašidový krém 100 %",
+    "arašidové maslo jemné",
+    "arašidové maslo chrumkavé",
+    "peanut butter 100%"
+   ],
+   "brands": [
+    "GymBeam",
+    "Grizly",
+    "Big Boy",
+    "Bombus",
+    "LifeLike",
+    "dmBio"
+   ]
+  },
+  "aliasesSk": [
+   "arašidové maslo",
+   "arašidový krém",
+   "100 % arašidy",
+   "peanut butter"
+  ],
+  "note": ""
+ },
+ {
+  "id": "mandlove-maslo",
+  "nameSk": "Mandľové maslo (100 % mandle, nesolené)",
+  "nameEn": "Almond butter, plain, unsalted",
+  "group": "ovocie-orechy",
+  "subcategory": "orechové maslá a pasty",
+  "state": "as_sold",
+  "source": "usda_sr_legacy",
+  "fdcId": 168588,
+  "usdaDescription": "Nuts, almond butter, plain, without salt added",
+  "matchQuality": "exact",
+  "matchNote": "",
+  "portions": [
+   {
+    "labelSk": "1 lyžica",
+    "grams": 16,
+    "usdaPortion": "1 tbsp"
+   }
+  ],
+  "offSearch": null,
+  "aliasesSk": [
+   "mandľový krém",
+   "mandľová pasta",
+   "almond butter"
+  ],
+  "note": ""
+ },
+ {
+  "id": "tahini-sezamova-pasta",
+  "nameSk": "Tahini (sezamová pasta)",
+  "nameEn": "Tahini, from roasted and toasted sesame kernels",
+  "group": "ovocie-orechy",
+  "subcategory": "orechové maslá a pasty",
+  "state": "as_sold",
+  "source": "usda_sr_legacy",
+  "fdcId": 170189,
+  "usdaDescription": "Seeds, sesame butter, tahini, from roasted and toasted kernels (most common type)",
+  "matchQuality": "exact",
+  "matchNote": "",
+  "portions": [
+   {
+    "labelSk": "1 lyžica",
+    "grams": 15,
+    "usdaPortion": "1 tbsp"
+   }
+  ],
+  "offSearch": null,
+  "aliasesSk": [
+   "tahini",
+   "tahina",
+   "sezamová pasta",
+   "sezamové maslo"
+  ],
+  "note": ""
+ },
+ {
+  "id": "studentska-zmes",
+  "nameSk": "Študentská zmes (orechy a hrozienka)",
+  "nameEn": "Trail mix of nuts and raisins (Czech-Slovak style)",
+  "group": "ovocie-orechy",
+  "subcategory": "zmesi orechov a sušeného ovocia",
+  "state": "as_sold",
+  "source": "needs_off",
+  "fdcId": null,
+  "usdaDescription": null,
+  "matchQuality": null,
+  "matchNote": "USDA má len americký trail mix (fdcId 167561) bez údajov o vláknine a cukroch; zloženie študentskej zmesi sa líši podľa výrobcu, preto treba hodnoty z etikety.",
+  "portions": [],
+  "offSearch": {
+   "terms": [
+    "študentská zmes",
+    "zmes orechov a hrozienok",
+    "orechová zmes s hrozienkami",
+    "studentska zmes"
+   ],
+   "brands": [
+    "Alesto",
+    "K-Classic",
+    "Tesco",
+    "Ensa",
+    "Clever"
+   ]
+  },
+  "aliasesSk": [
+   "študentská zmes",
+   "zmes orechov s hrozienkami",
+   "trail mix"
+  ],
+  "note": ""
+ }
+]

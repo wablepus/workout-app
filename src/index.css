@@ -1,0 +1,8 @@
+@import 'tailwindcss';
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root { color-scheme: light dark; }
+html { -webkit-tap-highlight-color: transparent; }
+body { @apply bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 antialiased; overscroll-behavior-y: contain; }
+input, select, textarea { @apply rounded-xl border border-slate-300 bg-white px-3 py-2 text-base dark:border-slate-600 dark:bg-slate-800; }
+input[type='checkbox'] { @apply h-5 w-5 rounded; }

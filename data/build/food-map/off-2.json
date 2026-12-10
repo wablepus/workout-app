@@ -1,0 +1,386 @@
+[
+ {
+  "id": "pizza-mrazena-so-sunkou",
+  "nameSk": "Pizza mrazená so šunkou (balená)",
+  "nameEn": "Frozen pizza with ham, packaged",
+  "group": "hotove-jedla",
+  "subcategory": "pizza",
+  "state": "as_sold",
+  "source": "open_food_facts",
+  "barcode": "4001724819202",
+  "offProductName": "Ristorante Pizza Prosciutto",
+  "offBrand": "Dr. Oetker",
+  "offCountries": [
+   "en:austria",
+   "en:belgium",
+   "en:france",
+   "en:germany",
+   "en:spain",
+   "en:sweden",
+   "en:switzerland"
+  ],
+  "alternates": [],
+  "matchNote": "Hodnoty z výrobku Dr. Oetker Ristorante Pizza Prosciutto (mrazená pizza so šunkou). OFF neuvádza Slovensko medzi krajinami predaja, ide o medzinárodný výrobok. Hodnoty sú za pizzu tak, ako sa predáva (pred pečením).",
+  "portions": [
+   {
+    "labelSk": "1 pizza (330 g)",
+    "grams": 330,
+    "offField": "quantity"
+   }
+  ],
+  "aliasesSk": [
+   "mrazená pizza",
+   "pizza ristorante",
+   "guseppe pizza",
+   "pizza z mrazničky"
+  ],
+  "note": ""
+ },
+ {
+  "id": "sushi",
+  "nameSk": "Sushi, balené (maki a nigiri, mix)",
+  "nameEn": "Sushi, packaged assortment",
+  "group": "hotove-jedla",
+  "subcategory": "ázijské jedlá",
+  "state": "as_sold",
+  "source": "open_food_facts",
+  "barcode": "8588005548113",
+  "offProductName": "California Sushi Set",
+  "offBrand": "Sushi Time",
+  "offCountries": [
+   "en:slovakia"
+  ],
+  "alternates": [
+   "5905386403610"
+  ],
+  "matchNote": "Hodnoty z výrobku Sushi Time California Sushi Set (predávaný na Slovensku). Zloženie sa líši podľa druhu sushi; alternatíva Sushi&FoodFactor Umai Sushi má viac tuku.",
+  "portions": [
+   {
+    "labelSk": "1 balenie (260 g)",
+    "grams": 260,
+    "offField": "quantity"
+   }
+  ],
+  "aliasesSk": [
+   "suši",
+   "maki",
+   "nigiri",
+   "sushi box",
+   "california roll"
+  ],
+  "note": ""
+ },
+ {
+  "id": "kapustnica",
+  "nameSk": "Kapustnica",
+  "nameEn": "Slovak sauerkraut soup (kapustnica)",
+  "group": "hotove-jedla",
+  "subcategory": "polievky",
+  "state": "as_sold",
+  "source": "not_found",
+  "barcode": null,
+  "offProductName": null,
+  "offBrand": null,
+  "offCountries": [],
+  "alternates": [],
+  "matchNote": "",
+  "portions": [],
+  "aliasesSk": [
+   "vianočná kapustnica",
+   "kapustová polievka",
+   "zelňačka",
+   "kyslá kapustnica"
+  ],
+  "note": "Nenájdené: Open Food Facts nemá hotovú kapustnicu s nutričnými údajmi (hľadané kapustnica, kapustová polievka, zelňačka; jediný nájdený výrobok Rohlík bistro zelňačka nemá hodnoty). Domácu kapustnicu zostav v aplikácii ako recept zo surovín."
+ },
+ {
+  "id": "ovsena-kasa-instantna",
+  "nameSk": "Ovsená kaša instantná (suchá zmes vo vrecúšku)",
+  "nameEn": "Instant oat porridge, dry mix",
+  "group": "hotove-jedla",
+  "subcategory": "raňajkové jedlá",
+  "state": "as_sold",
+  "source": "open_food_facts",
+  "barcode": "8595229923640",
+  "offProductName": "Ovesná kaše",
+  "offBrand": "Emco",
+  "offCountries": [
+   "en:czech-republic"
+  ],
+  "alternates": [
+   "8595564520658",
+   "4056489195870"
+  ],
+  "matchNote": "Hodnoty z výrobku Emco Ovesná kaše (vrecúško 55 g), za suchú zmes. Mlieko alebo vodu na prípravu zapíš zvlášť. Ovocné varianty iných značiek (Bonavita, Crownfield) majú viac cukru a tuku.",
+  "portions": [
+   {
+    "labelSk": "1 vrecúško (55 g)",
+    "grams": 55,
+    "offField": "quantity"
+   }
+  ],
+  "aliasesSk": [
+   "instantná kaša",
+   "kaša vo vrecúšku",
+   "emco kaša",
+   "ovesná kaše"
+  ],
+  "note": ""
+ },
+ {
+  "id": "vyprazany-syr",
+  "nameSk": "Vyprážaný syr (obaľovaný, mrazený)",
+  "nameEn": "Breaded cheese (Czech/Slovak fried cheese), frozen",
+  "group": "hotove-jedla",
+  "subcategory": "vyprážané jedlá",
+  "state": "as_sold",
+  "source": "open_food_facts",
+  "barcode": "8595692202136",
+  "offProductName": "Obalovaný sýr",
+  "offBrand": "Nowaco",
+  "offCountries": [
+   "en:czech-republic"
+  ],
+  "alternates": [
+   "0797677706709"
+  ],
+  "matchNote": "Hodnoty z výrobku Nowaco Obalovaný sýr Gouda Premium (mrazený, predávaný v Česku), za obaľovaný syr pred vyprážaním. Olej nasiaknutý pri vyprážaní treba pripočítať.",
+  "portions": [
+   {
+    "labelSk": "1 porcia podľa obalu (100 g)",
+    "grams": 100,
+    "offField": "serving_size"
+   }
+  ],
+  "aliasesSk": [
+   "vyprážaný syr",
+   "smažák",
+   "syr v trojobale",
+   "vyprážaný eidam",
+   "smažený sýr"
+  ],
+  "note": ""
+ },
+ {
+  "id": "zemiakovy-salat-baleny",
+  "nameSk": "Zemiakový šalát s majonézou, balený",
+  "nameEn": "Potato salad with mayonnaise, packaged",
+  "group": "hotove-jedla",
+  "subcategory": "šaláty",
+  "state": "as_sold",
+  "source": "not_found",
+  "barcode": null,
+  "offProductName": null,
+  "offBrand": null,
+  "offCountries": [],
+  "alternates": [],
+  "matchNote": "",
+  "portions": [],
+  "aliasesSk": [
+   "zemiakový šalát z obchodu",
+   "bramborový salát",
+   "majonézový šalát"
+  ],
+  "note": "Nenájdené: Open Food Facts nemá balený zemiakový šalát s nutričnými údajmi (hľadané zemiakový šalát a bramborový salát; jediný nájdený výrobok nemá hodnoty). Použi Zemiakový šalát zo skupiny Prílohy alebo zostav šalát ako recept."
+ },
+ {
+  "id": "bryndzove-halusky",
+  "nameSk": "Bryndzové halušky",
+  "nameEn": "Potato dumplings with bryndza sheep cheese",
+  "group": "hotove-jedla",
+  "subcategory": "slovenské a české jedlá",
+  "state": "as_sold",
+  "source": "not_found",
+  "barcode": null,
+  "offProductName": null,
+  "offBrand": null,
+  "offCountries": [],
+  "alternates": [],
+  "matchNote": "",
+  "portions": [],
+  "aliasesSk": [
+   "halušky s bryndzou",
+   "bryndzáky",
+   "strapačky"
+  ],
+  "note": "Nenájdené: Open Food Facts nemá hotové bryndzové halušky (hľadané slovensky aj bez diakritiky, na Slovensku aj celosvetovo; nájdené len samotné zemiakové halušky a iné hotové jedlá s haluškami). Zostav v aplikácii ako recept: halušky + bryndza + slanina."
+ },
+ {
+  "id": "bryndzove-pirohy",
+  "nameSk": "Bryndzové pirohy",
+  "nameEn": "Pierogi with potato and bryndza filling",
+  "group": "hotove-jedla",
+  "subcategory": "slovenské a české jedlá",
+  "state": "as_sold",
+  "source": "open_food_facts",
+  "barcode": "8588001079468",
+  "offProductName": "Pirohy so zemiakovou-bryndzovou náplňou",
+  "offBrand": "Stará mamq",
+  "offCountries": [
+   "en:slovakia"
+  ],
+  "alternates": [
+   "8588009039563",
+   "8588008470534",
+   "4056489855743"
+  ],
+  "matchNote": "Hodnoty z výrobku Stará mama Pirohy so zemiakovo bryndzovou náplňou (predávaný na Slovensku). Značka je v OFF zapísaná s preklepom (Stará mamq). Hodnoty sú za pirohy pred varením.",
+  "portions": [
+   {
+    "labelSk": "1 porcia podľa obalu (100 g)",
+    "grams": 100,
+    "offField": "serving_size"
+   }
+  ],
+  "aliasesSk": [
+   "pirohy",
+   "pirohy s bryndzou",
+   "zemiakové pirohy"
+  ],
+  "note": ""
+ },
+ {
+  "id": "hovadzi-gulas",
+  "nameSk": "Hovädzí guláš, samotný (hotové jedlo, chudší výrobok)",
+  "nameEn": "Beef goulash",
+  "group": "hotove-jedla",
+  "subcategory": "slovenské a české jedlá",
+  "state": "as_sold",
+  "source": "open_food_facts",
+  "barcode": "8595692201962",
+  "offProductName": "Hovězí guláš",
+  "offBrand": null,
+  "offCountries": [
+   "en:czech-republic"
+  ],
+  "alternates": [
+   "8595139794606"
+  ],
+  "matchNote": "Hodnoty z výrobku Hovězí guláš (predávaný v Česku, značka v OFF neuvedená), samotný guláš bez prílohy. Alternatíva Hamé Hovězí guláš s houskovým knedlíkem obsahuje aj knedľu.",
+  "portions": [
+   {
+    "labelSk": "1 porcia podľa obalu (250 g)",
+    "grams": 250,
+    "offField": "serving_size"
+   }
+  ],
+  "aliasesSk": [
+   "guláš",
+   "hovězí guláš",
+   "gulášik",
+   "perkelt hovädzí"
+  ],
+  "note": ""
+ },
+ {
+  "id": "segedinsky-gulas",
+  "nameSk": "Segedínsky guláš s knedľou (hotové jedlo)",
+  "nameEn": "Szeged goulash (pork with sauerkraut and cream)",
+  "group": "hotove-jedla",
+  "subcategory": "slovenské a české jedlá",
+  "state": "as_sold",
+  "source": "open_food_facts",
+  "barcode": "8595139794651",
+  "offProductName": "Segedínský guláš s houskovým knedlíkem",
+  "offBrand": null,
+  "offCountries": [
+   "en:czech-republic"
+  ],
+  "alternates": [],
+  "matchNote": "Hodnoty z hotového jedla Segedínský guláš s houskovým knedlíkem (predávané v Česku, značka v OFF neuvedená). Hodnoty sú za guláš spolu s knedľou, nie za samotný guláš.",
+  "portions": [
+   {
+    "labelSk": "1 porcia podľa OFF (100 g)",
+    "grams": 100,
+    "offField": "serving_size"
+   }
+  ],
+  "aliasesSk": [
+   "segedín",
+   "segedínský guláš",
+   "segedínsky"
+  ],
+  "note": ""
+ },
+ {
+  "id": "svieckova-na-smotane",
+  "nameSk": "Sviečková na smotane s knedľou (hotové jedlo)",
+  "nameEn": "Beef sirloin in cream vegetable sauce (svíčková)",
+  "group": "hotove-jedla",
+  "subcategory": "slovenské a české jedlá",
+  "state": "as_sold",
+  "source": "open_food_facts",
+  "barcode": "4335619061538",
+  "offProductName": "Svíčková na smetaně",
+  "offBrand": "Lidl",
+  "offCountries": [
+   "en:czech-republic"
+  ],
+  "alternates": [],
+  "matchNote": "Hodnoty z hotového jedla Lidl Svíčková na smetaně (predávané v Česku). Obsah sacharidov (18 g na 100 g) naznačuje, že hodnoty sú vrátane knedle; hmotnosť balenia v OFF chýba.",
+  "portions": [],
+  "aliasesSk": [
+   "sviečková",
+   "svíčková",
+   "svíčková na smetaně",
+   "sviečková s knedľou"
+  ],
+  "note": ""
+ },
+ {
+  "id": "parene-buchty",
+  "nameSk": "Parené buchty s lekvárom alebo ovocím",
+  "nameEn": "Steamed yeast dumplings with jam or fruit filling",
+  "group": "hotove-jedla",
+  "subcategory": "slovenské a české jedlá",
+  "state": "as_sold",
+  "source": "open_food_facts",
+  "barcode": "8586013740574",
+  "offProductName": "Parené buchty lekvár",
+  "offBrand": "Eri exclusive",
+  "offCountries": [
+   "en:slovakia"
+  ],
+  "alternates": [
+   "8585053400271"
+  ],
+  "matchNote": "Hodnoty z výrobku Eri exclusive Parené buchty lekvár (predávaný na Slovensku). Alternatíva Adano Parené buchty s jahodovou náplňou (500 g) má menej kalórií. Posýpku a maslo zapíš zvlášť.",
+  "portions": [
+   {
+    "labelSk": "1 porcia podľa obalu (83 g)",
+    "grams": 83,
+    "offField": "serving_size"
+   }
+  ],
+  "aliasesSk": [
+   "parená buchta",
+   "kynuté knedlíky",
+   "buchty na pare",
+   "germknödel"
+  ],
+  "note": ""
+ },
+ {
+  "id": "plnena-paprika",
+  "nameSk": "Plnená paprika v paradajkovej omáčke",
+  "nameEn": "Stuffed peppers in tomato sauce",
+  "group": "hotove-jedla",
+  "subcategory": "slovenské a české jedlá",
+  "state": "as_sold",
+  "source": "not_found",
+  "barcode": null,
+  "offProductName": null,
+  "offBrand": null,
+  "offCountries": [],
+  "alternates": [],
+  "matchNote": "",
+  "portions": [],
+  "aliasesSk": [
+   "plnené papriky",
+   "paprika plnená mäsom",
+   "plněná paprika",
+   "rajská s plnenou paprikou"
+  ],
+  "note": "Nenájdené: Open Food Facts nemá hotovú plnenú papriku (hľadané plnená paprika, plněná paprika, plněné papriky). Zostav v aplikácii ako recept: paprika + mleté mäso + ryža + paradajková omáčka."
+ }
+]

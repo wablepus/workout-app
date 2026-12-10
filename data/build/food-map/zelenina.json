@@ -1,0 +1,2111 @@
+[
+ {
+  "id": "paradajky-surove",
+  "nameSk": "Paradajky, surové",
+  "nameEn": "Tomatoes, raw",
+  "group": "zelenina",
+  "subcategory": "plodová zelenina",
+  "state": "raw",
+  "source": "usda_sr_legacy",
+  "fdcId": 170457,
+  "usdaDescription": "Tomatoes, red, ripe, raw, year round average",
+  "matchQuality": "exact",
+  "matchNote": "",
+  "portions": [
+   {
+    "labelSk": "1 ks (malá)",
+    "grams": 91,
+    "usdaPortion": "1 small whole (2-2/5\" dia)"
+   },
+   {
+    "labelSk": "1 ks (stredná)",
+    "grams": 123,
+    "usdaPortion": "1 medium whole (2-3/5\" dia)"
+   },
+   {
+    "labelSk": "1 ks (veľká)",
+    "grams": 182,
+    "usdaPortion": "1 large whole (3\" dia)"
+   },
+   {
+    "labelSk": "1 ks cherry",
+    "grams": 17,
+    "usdaPortion": "1 cherry"
+   },
+   {
+    "labelSk": "1 ks (slivková, oválna)",
+    "grams": 62,
+    "usdaPortion": "1 plum tomato"
+   },
+   {
+    "labelSk": "1 plátok (stredný)",
+    "grams": 20,
+    "usdaPortion": "1 slice, medium (1/4\" thick)"
+   },
+   {
+    "labelSk": "1 šálka, nakrájané (US cup, 240 ml)",
+    "grams": 180,
+    "usdaPortion": "1 cup, chopped or sliced"
+   }
+  ],
+  "offSearch": null,
+  "aliasesSk": [
+   "paradajka",
+   "rajčiny",
+   "rajčina",
+   "rajčiak",
+   "cherry paradajky"
+  ],
+  "note": ""
+ },
+ {
+  "id": "uhorka-salatova-surova",
+  "nameSk": "Uhorka šalátová so šupkou, surová",
+  "nameEn": "Cucumber with peel, raw",
+  "group": "zelenina",
+  "subcategory": "plodová zelenina",
+  "state": "raw",
+  "source": "usda_sr_legacy",
+  "fdcId": 168409,
+  "usdaDescription": "Cucumber, with peel, raw",
+  "matchQuality": "exact",
+  "matchNote": "",
+  "portions": [
+   {
+    "labelSk": "1 ks (cca 21 cm)",
+    "grams": 301,
+    "usdaPortion": "1 cucumber (8-1/4\")"
+   },
+   {
+    "labelSk": "0,5 šálky plátkov (US cup, 240 ml)",
+    "grams": 52,
+    "usdaPortion": "0.5 cup slices"
+   }
+  ],
+  "offSearch": null,
+  "aliasesSk": [
+   "šalátová uhorka",
+   "uhorka hadovka",
+   "hadovka",
+   "uhorka"
+  ],
+  "note": ""
+ },
+ {
+  "id": "paprika-cervena-surova",
+  "nameSk": "Paprika červená, surová",
+  "nameEn": "Sweet red pepper, raw",
+  "group": "zelenina",
+  "subcategory": "plodová zelenina",
+  "state": "raw",
+  "source": "usda_sr_legacy",
+  "fdcId": 170108,
+  "usdaDescription": "Peppers, sweet, red, raw",
+  "matchQuality": "exact",
+  "matchNote": "USDA záznam je pre zvonovitú červenú papriku; kápia je podlhovastá odroda toho istého druhu.",
+  "portions": [
+   {
+    "labelSk": "1 ks (malá)",
+    "grams": 74,
+    "usdaPortion": "1 small"
+   },
+   {
+    "labelSk": "1 ks (stredná)",
+    "grams": 119,
+    "usdaPortion": "1 medium (approx 2-3/4\" long, 2-1/2 dia.)"
+   },
+   {
+    "labelSk": "1 ks (veľká)",
+    "grams": 164,
+    "usdaPortion": "1 large (2-1/4 per pound, approx 3-3/4\" long, 3\" dia.)"
+   },
+   {
+    "labelSk": "1 krúžok",
+    "grams": 10,
+    "usdaPortion": "1 ring (3\" dia., 1/4\" thick)"
+   },
+   {
+    "labelSk": "1 šálka, nakrájaná (US cup, 240 ml)",
+    "grams": 149,
+    "usdaPortion": "1 cup, chopped"
+   }
+  ],
+  "offSearch": null,
+  "aliasesSk": [
+   "červená paprika",
+   "paprika kápia",
+   "kápia"
+  ],
+  "note": ""
+ },
+ {
+  "id": "paprika-zelena-surova",
+  "nameSk": "Paprika zelená, surová",
+  "nameEn": "Sweet green pepper, raw",
+  "group": "zelenina",
+  "subcategory": "plodová zelenina",
+  "state": "raw",
+  "source": "usda_sr_legacy",
+  "fdcId": 170427,
+  "usdaDescription": "Peppers, sweet, green, raw",
+  "matchQuality": "exact",
+  "matchNote": "",
+  "portions": [
+   {
+    "labelSk": "1 ks (malá)",
+    "grams": 74,
+    "usdaPortion": "1 small"
+   },
+   {
+    "labelSk": "1 ks (stredná)",
+    "grams": 119,
+    "usdaPortion": "1 medium (approx 2-3/4\" long, 2-1/2\" dia)"
+   },
+   {
+    "labelSk": "1 ks (veľká)",
+    "grams": 164,
+    "usdaPortion": "1 large (2-1/4 per lb, approx 3-3/4\" long, 3\" dia)"
+   },
+   {
+    "labelSk": "1 krúžok",
+    "grams": 10,
+    "usdaPortion": "1 ring (3\" dia, 1/4\" thick)"
+   },
+   {
+    "labelSk": "1 šálka, nakrájaná (US cup, 240 ml)",
+    "grams": 149,
+    "usdaPortion": "1 cup, chopped"
+   }
+  ],
+  "offSearch": null,
+  "aliasesSk": [
+   "zelená paprika"
+  ],
+  "note": ""
+ },
+ {
+  "id": "paprika-zlta-surova",
+  "nameSk": "Paprika žltá, surová",
+  "nameEn": "Sweet yellow pepper, raw",
+  "group": "zelenina",
+  "subcategory": "plodová zelenina",
+  "state": "raw",
+  "source": "usda_sr_legacy",
+  "fdcId": 169383,
+  "usdaDescription": "Peppers, sweet, yellow, raw",
+  "matchQuality": "exact",
+  "matchNote": "",
+  "portions": [
+   {
+    "labelSk": "1 ks (veľká)",
+    "grams": 186,
+    "usdaPortion": "1 pepper, large (3-3/4\" long, 3\" dia)"
+   },
+   {
+    "labelSk": "10 prúžkov",
+    "grams": 52,
+    "usdaPortion": "10 strips"
+   }
+  ],
+  "offSearch": null,
+  "aliasesSk": [
+   "žltá paprika"
+  ],
+  "note": ""
+ },
+ {
+  "id": "paprika-biela-surova",
+  "nameSk": "Paprika biela, surová",
+  "nameEn": "Hungarian wax pepper, raw",
+  "group": "zelenina",
+  "subcategory": "plodová zelenina",
+  "state": "raw",
+  "source": "usda_sr_legacy",
+  "fdcId": 168578,
+  "usdaDescription": "Peppers, hungarian, raw",
+  "matchQuality": "close",
+  "matchNote": "USDA záznam je maďarská vosková paprika (Hungarian wax), ten istý typ ako slovenská biela paprika, v USA však často štipľavá odroda. USDA porcia 1 ks = 27 g nezodpovedá veľkosti slovenskej bielej papriky, preto nie je uvedená.",
+  "portions": [],
+  "offSearch": null,
+  "aliasesSk": [
+   "biela paprika",
+   "paprika svetlá",
+   "paprika na plnenie"
+  ],
+  "note": ""
+ },
+ {
+  "id": "cuketa-surova",
+  "nameSk": "Cuketa so šupkou, surová",
+  "nameEn": "Zucchini with skin, raw",
+  "group": "zelenina",
+  "subcategory": "plodová zelenina",
+  "state": "raw",
+  "source": "usda_sr_legacy",
+  "fdcId": 169291,
+  "usdaDescription": "Squash, summer, zucchini, includes skin, raw",
+  "matchQuality": "exact",
+  "matchNote": "",
+  "portions": [
+   {
+    "labelSk": "1 ks (malá)",
+    "grams": 118,
+    "usdaPortion": "1 small"
+   },
+   {
+    "labelSk": "1 ks (stredná)",
+    "grams": 196,
+    "usdaPortion": "1 medium"
+   },
+   {
+    "labelSk": "1 ks (veľká)",
+    "grams": 323,
+    "usdaPortion": "1 large"
+   },
+   {
+    "labelSk": "1 plátok",
+    "grams": 9.9,
+    "usdaPortion": "1 slice"
+   },
+   {
+    "labelSk": "1 šálka plátkov (US cup, 240 ml)",
+    "grams": 113,
+    "usdaPortion": "1 cup, sliced"
+   },
+   {
+    "labelSk": "1 šálka, nakrájaná (US cup, 240 ml)",
+    "grams": 124,
+    "usdaPortion": "1 cup, chopped"
+   }
+  ],
+  "offSearch": null,
+  "aliasesSk": [
+   "cukina",
+   "cuketa zelená"
+  ],
+  "note": ""
+ },
+ {
+  "id": "baklazan-surovy",
+  "nameSk": "Baklažán, surový",
+  "nameEn": "Eggplant, raw",
+  "group": "zelenina",
+  "subcategory": "plodová zelenina",
+  "state": "raw",
+  "source": "usda_sr_legacy",
+  "fdcId": 169228,
+  "usdaDescription": "Eggplant, raw",
+  "matchQuality": "exact",
+  "matchNote": "",
+  "portions": [
+   {
+    "labelSk": "1 ks (celý, neošúpaný)",
+    "grams": 548,
+    "usdaPortion": "1 eggplant, unpeeled (approx 1-1/4 lb)"
+   },
+   {
+    "labelSk": "1 šálka kociek (US cup, 240 ml)",
+    "grams": 82,
+    "usdaPortion": "1 cup, cubes"
+   }
+  ],
+  "offSearch": null,
+  "aliasesSk": [
+   "ľuľok baklažánový",
+   "baklažán fialový"
+  ],
+  "note": ""
+ },
+ {
+  "id": "tekvica-maslova-surova",
+  "nameSk": "Tekvica maslová, surová",
+  "nameEn": "Butternut squash, raw",
+  "group": "zelenina",
+  "subcategory": "plodová zelenina",
+  "state": "raw",
+  "source": "usda_sr_legacy",
+  "fdcId": 169295,
+  "usdaDescription": "Squash, winter, butternut, raw",
+  "matchQuality": "exact",
+  "matchNote": "",
+  "portions": [
+   {
+    "labelSk": "1 šálka kociek (US cup, 240 ml)",
+    "grams": 140,
+    "usdaPortion": "1 cup, cubes"
+   }
+  ],
+  "offSearch": null,
+  "aliasesSk": [
+   "maslová tekvica",
+   "tekvica butternut",
+   "butternut"
+  ],
+  "note": ""
+ },
+ {
+  "id": "tekvica-hokkaido-surova",
+  "nameSk": "Tekvica hokkaido, surová",
+  "nameEn": "Hokkaido (red kuri) squash, raw",
+  "group": "zelenina",
+  "subcategory": "plodová zelenina",
+  "state": "raw",
+  "source": "needs_off",
+  "fdcId": null,
+  "usdaDescription": null,
+  "matchQuality": null,
+  "matchNote": "USDA SR Legacy nemá záznam pre tekvicu hokkaido (red kuri).",
+  "portions": [],
+  "offSearch": {
+   "terms": [
+    "tekvica hokkaido",
+    "hokkaido",
+    "tekvica hokaido"
+   ],
+   "brands": [
+    "Tesco",
+    "Lidl",
+    "Kaufland",
+    "Billa"
+   ]
+  },
+  "aliasesSk": [
+   "hokkaido",
+   "hokaido",
+   "tekvica hokaido",
+   "oranžová tekvica"
+  ],
+  "note": ""
+ },
+ {
+  "id": "mrkva-surova",
+  "nameSk": "Mrkva, surová",
+  "nameEn": "Carrots, raw",
+  "group": "zelenina",
+  "subcategory": "koreňová zelenina",
+  "state": "raw",
+  "source": "usda_sr_legacy",
+  "fdcId": 170393,
+  "usdaDescription": "Carrots, raw",
+  "matchQuality": "exact",
+  "matchNote": "",
+  "portions": [
+   {
+    "labelSk": "1 ks (malá)",
+    "grams": 50,
+    "usdaPortion": "1 small (5-1/2\" long)"
+   },
+   {
+    "labelSk": "1 ks (stredná)",
+    "grams": 61,
+    "usdaPortion": "1 medium"
+   },
+   {
+    "labelSk": "1 ks (veľká)",
+    "grams": 72,
+    "usdaPortion": "1 large (7-1/4\" to 8-/1/2\" long)"
+   },
+   {
+    "labelSk": "1 šálka, strúhaná (US cup, 240 ml)",
+    "grams": 110,
+    "usdaPortion": "1 cup grated"
+   },
+   {
+    "labelSk": "1 šálka, nakrájaná (US cup, 240 ml)",
+    "grams": 128,
+    "usdaPortion": "1 cup chopped"
+   }
+  ],
+  "offSearch": null,
+  "aliasesSk": [
+   "mrkva obyčajná",
+   "karotka"
+  ],
+  "note": ""
+ },
+ {
+  "id": "petrzlen-koren-surovy",
+  "nameSk": "Petržlen koreň, surový",
+  "nameEn": "Parsley root, raw",
+  "group": "zelenina",
+  "subcategory": "koreňová zelenina",
+  "state": "raw",
+  "source": "needs_off",
+  "fdcId": null,
+  "usdaDescription": null,
+  "matchQuality": null,
+  "matchNote": "USDA SR Legacy obsahuje len petržlenovú vňať (Parsley, fresh), koreňový petržlen nie; paštrnák je iná zelenina.",
+  "portions": [],
+  "offSearch": {
+   "terms": [
+    "petržlen koreň",
+    "petržlen koreňový",
+    "koreňový petržlen"
+   ],
+   "brands": [
+    "Tesco",
+    "Lidl",
+    "Kaufland",
+    "Billa"
+   ]
+  },
+  "aliasesSk": [
+   "petržlen",
+   "koreňový petržlen",
+   "petržlenový koreň"
+  ],
+  "note": ""
+ },
+ {
+  "id": "pastrnak-surovy",
+  "nameSk": "Paštrnák, surový",
+  "nameEn": "Parsnips, raw",
+  "group": "zelenina",
+  "subcategory": "koreňová zelenina",
+  "state": "raw",
+  "source": "usda_sr_legacy",
+  "fdcId": 170417,
+  "usdaDescription": "Parsnips, raw",
+  "matchQuality": "exact",
+  "matchNote": "",
+  "portions": [
+   {
+    "labelSk": "1 šálka plátkov (US cup, 240 ml)",
+    "grams": 133,
+    "usdaPortion": "1 cup slices"
+   }
+  ],
+  "offSearch": null,
+  "aliasesSk": [
+   "paštrnák siaty",
+   "pastinák"
+  ],
+  "note": ""
+ },
+ {
+  "id": "zeler-bulvovy-surovy",
+  "nameSk": "Zeler buľvový, surový",
+  "nameEn": "Celeriac, raw",
+  "group": "zelenina",
+  "subcategory": "koreňová zelenina",
+  "state": "raw",
+  "source": "usda_sr_legacy",
+  "fdcId": 170400,
+  "usdaDescription": "Celeriac, raw",
+  "matchQuality": "exact",
+  "matchNote": "",
+  "portions": [
+   {
+    "labelSk": "1 šálka (US cup, 240 ml)",
+    "grams": 156,
+    "usdaPortion": "1 cup"
+   }
+  ],
+  "offSearch": null,
+  "aliasesSk": [
+   "zeler",
+   "zeler koreň",
+   "zelerová buľva",
+   "buľvový zeler"
+  ],
+  "note": ""
+ },
+ {
+  "id": "zeler-stopkovy-surovy",
+  "nameSk": "Zeler stopkový, surový",
+  "nameEn": "Celery stalks, raw",
+  "group": "zelenina",
+  "subcategory": "stonková zelenina",
+  "state": "raw",
+  "source": "usda_sr_legacy",
+  "fdcId": 169988,
+  "usdaDescription": "Celery, raw",
+  "matchQuality": "exact",
+  "matchNote": "",
+  "portions": [
+   {
+    "labelSk": "1 stonka (malá)",
+    "grams": 17,
+    "usdaPortion": "1 stalk, small (5\" long)"
+   },
+   {
+    "labelSk": "1 stonka (stredná)",
+    "grams": 40,
+    "usdaPortion": "1 stalk, medium (7-1/2\" - 8\" long)"
+   },
+   {
+    "labelSk": "1 stonka (veľká)",
+    "grams": 64,
+    "usdaPortion": "1 stalk, large (11\"-12\" long)"
+   },
+   {
+    "labelSk": "1 šálka, nakrájaný (US cup, 240 ml)",
+    "grams": 101,
+    "usdaPortion": "1 cup chopped"
+   }
+  ],
+  "offSearch": null,
+  "aliasesSk": [
+   "stopkový zeler",
+   "zeler stonkový",
+   "zelerové stonky",
+   "zeler voňavý"
+  ],
+  "note": ""
+ },
+ {
+  "id": "cvikla-surova",
+  "nameSk": "Cvikla, surová",
+  "nameEn": "Beets, raw",
+  "group": "zelenina",
+  "subcategory": "koreňová zelenina",
+  "state": "raw",
+  "source": "usda_sr_legacy",
+  "fdcId": 169145,
+  "usdaDescription": "Beets, raw",
+  "matchQuality": "exact",
+  "matchNote": "",
+  "portions": [
+   {
+    "labelSk": "1 ks (priemer cca 5 cm)",
+    "grams": 82,
+    "usdaPortion": "1 beet (2\" dia)"
+   },
+   {
+    "labelSk": "1 šálka (US cup, 240 ml)",
+    "grams": 136,
+    "usdaPortion": "1 cup"
+   }
+  ],
+  "offSearch": null,
+  "aliasesSk": [
+   "červená repa",
+   "cvikla červená",
+   "repa červená"
+  ],
+  "note": ""
+ },
+ {
+  "id": "cvikla-varena",
+  "nameSk": "Cvikla, varená",
+  "nameEn": "Beets, cooked, boiled, drained",
+  "group": "zelenina",
+  "subcategory": "koreňová zelenina",
+  "state": "cooked",
+  "source": "usda_sr_legacy",
+  "fdcId": 169146,
+  "usdaDescription": "Beets, cooked, boiled, drained",
+  "matchQuality": "exact",
+  "matchNote": "",
+  "portions": [
+   {
+    "labelSk": "2 ks (priemer cca 5 cm)",
+    "grams": 100,
+    "usdaPortion": "2 beets (2\" dia, sphere)"
+   },
+   {
+    "labelSk": "0,5 šálky plátkov (US cup, 240 ml)",
+    "grams": 85,
+    "usdaPortion": "0.5 cup slices"
+   }
+  ],
+  "offSearch": null,
+  "aliasesSk": [
+   "červená repa varená",
+   "cvikla predvarená",
+   "cvikla vákuovo balená"
+  ],
+  "note": ""
+ },
+ {
+  "id": "cvikla-sterilizovana",
+  "nameSk": "Cvikla sterilizovaná v sladkokyslom náleve",
+  "nameEn": "Pickled beets, canned, with liquid",
+  "group": "zelenina",
+  "subcategory": "konzervovaná a kvasená zelenina",
+  "state": "as_sold",
+  "source": "usda_sr_legacy",
+  "fdcId": 170480,
+  "usdaDescription": "Beets, pickled, canned, solids and liquids",
+  "matchQuality": "close",
+  "matchNote": "USDA: nakladaná cvikla z konzervy vrátane nálevu podľa amerického receptu; obsah cukru v slovenských výrobkoch sa líši podľa výrobcu, porovnaj s etiketou.",
+  "portions": [
+   {
+    "labelSk": "1 šálka plátkov (US cup, 240 ml)",
+    "grams": 227,
+    "usdaPortion": "1 cup slices"
+   }
+  ],
+  "offSearch": null,
+  "aliasesSk": [
+   "sterilizovaná cvikla",
+   "cvikla v náleve",
+   "cvikla strúhaná sterilizovaná",
+   "červená repa sterilizovaná"
+  ],
+  "note": ""
+ },
+ {
+  "id": "redkovka-surova",
+  "nameSk": "Reďkovka, surová",
+  "nameEn": "Radishes, raw",
+  "group": "zelenina",
+  "subcategory": "koreňová zelenina",
+  "state": "raw",
+  "source": "usda_sr_legacy",
+  "fdcId": 169276,
+  "usdaDescription": "Radishes, raw",
+  "matchQuality": "exact",
+  "matchNote": "",
+  "portions": [
+   {
+    "labelSk": "1 ks (malá)",
+    "grams": 2,
+    "usdaPortion": "1 small"
+   },
+   {
+    "labelSk": "1 ks (stredná, priemer 2-2,5 cm)",
+    "grams": 4.5,
+    "usdaPortion": "1 medium (3/4\" to 1\" dia)"
+   },
+   {
+    "labelSk": "1 ks (veľká, priemer 2,5-3 cm)",
+    "grams": 9,
+    "usdaPortion": "1 large (1\" to 1-1/4\" dia)"
+   },
+   {
+    "labelSk": "1 šálka plátkov (US cup, 240 ml)",
+    "grams": 116,
+    "usdaPortion": "1 cup slices"
+   }
+  ],
+  "offSearch": null,
+  "aliasesSk": [
+   "reďkovky",
+   "reďkev",
+   "reďkvička"
+  ],
+  "note": ""
+ },
+ {
+  "id": "kalerab-surovy",
+  "nameSk": "Kaleráb, surový",
+  "nameEn": "Kohlrabi, raw",
+  "group": "zelenina",
+  "subcategory": "hlúbová zelenina",
+  "state": "raw",
+  "source": "usda_sr_legacy",
+  "fdcId": 168424,
+  "usdaDescription": "Kohlrabi, raw",
+  "matchQuality": "exact",
+  "matchNote": "",
+  "portions": [
+   {
+    "labelSk": "1 plátok",
+    "grams": 16,
+    "usdaPortion": "1 slice"
+   },
+   {
+    "labelSk": "1 šálka (US cup, 240 ml)",
+    "grams": 135,
+    "usdaPortion": "1 cup"
+   }
+  ],
+  "offSearch": null,
+  "aliasesSk": [
+   "kaleráb biely",
+   "kaleráb modrý"
+  ],
+  "note": ""
+ },
+ {
+  "id": "zazvor-cerstvy",
+  "nameSk": "Zázvor, čerstvý koreň",
+  "nameEn": "Ginger root, raw",
+  "group": "zelenina",
+  "subcategory": "korenistá zelenina",
+  "state": "raw",
+  "source": "usda_sr_legacy",
+  "fdcId": 169231,
+  "usdaDescription": "Ginger root, raw",
+  "matchQuality": "exact",
+  "matchNote": "",
+  "portions": [
+   {
+    "labelSk": "1 lyžička",
+    "grams": 2,
+    "usdaPortion": "1 tsp"
+   },
+   {
+    "labelSk": "5 plátkov (priemer 2,5 cm)",
+    "grams": 11,
+    "usdaPortion": "5 slices (1\" dia)"
+   }
+  ],
+  "offSearch": null,
+  "aliasesSk": [
+   "zázvor",
+   "ďumbier",
+   "zázvorový koreň"
+  ],
+  "note": ""
+ },
+ {
+  "id": "cibula-surova",
+  "nameSk": "Cibuľa, surová",
+  "nameEn": "Onions, raw",
+  "group": "zelenina",
+  "subcategory": "cibuľová zelenina",
+  "state": "raw",
+  "source": "usda_sr_legacy",
+  "fdcId": 170000,
+  "usdaDescription": "Onions, raw",
+  "matchQuality": "exact",
+  "matchNote": "USDA nemá samostatný záznam pre červenú cibuľu; záznam je všeobecný pre cibuľu kuchynskú.",
+  "portions": [
+   {
+    "labelSk": "1 ks (malá)",
+    "grams": 70,
+    "usdaPortion": "1 small"
+   },
+   {
+    "labelSk": "1 ks (stredná)",
+    "grams": 110,
+    "usdaPortion": "1 medium (2-1/2\" dia)"
+   },
+   {
+    "labelSk": "1 ks (veľká)",
+    "grams": 150,
+    "usdaPortion": "1 large"
+   },
+   {
+    "labelSk": "1 plátok (stredný)",
+    "grams": 14,
+    "usdaPortion": "1 slice, medium (1/8\" thick)"
+   },
+   {
+    "labelSk": "1 lyžica, nasekaná",
+    "grams": 10,
+    "usdaPortion": "1 tbsp chopped"
+   },
+   {
+    "labelSk": "1 šálka, nasekaná (US cup, 240 ml)",
+    "grams": 160,
+    "usdaPortion": "1 cup, chopped"
+   }
+  ],
+  "offSearch": null,
+  "aliasesSk": [
+   "cibuľa žltá",
+   "cibuľa kuchynská",
+   "cibuľa červená",
+   "cibuľa biela"
+  ],
+  "note": ""
+ },
+ {
+  "id": "cibulka-jarna-surova",
+  "nameSk": "Cibuľka jarná s vňaťou, surová",
+  "nameEn": "Spring onions (scallions), raw",
+  "group": "zelenina",
+  "subcategory": "cibuľová zelenina",
+  "state": "raw",
+  "source": "usda_sr_legacy",
+  "fdcId": 170005,
+  "usdaDescription": "Onions, spring or scallions (includes tops and bulb), raw",
+  "matchQuality": "exact",
+  "matchNote": "",
+  "portions": [
+   {
+    "labelSk": "1 ks (malá)",
+    "grams": 5,
+    "usdaPortion": "1 small (3\" long)"
+   },
+   {
+    "labelSk": "1 ks (stredná)",
+    "grams": 15,
+    "usdaPortion": "1 medium (4-1/8\" long)"
+   },
+   {
+    "labelSk": "1 ks (veľká)",
+    "grams": 25,
+    "usdaPortion": "1 large"
+   },
+   {
+    "labelSk": "1 lyžica, nasekaná",
+    "grams": 6,
+    "usdaPortion": "1 tbsp chopped"
+   },
+   {
+    "labelSk": "1 šálka, nasekaná (US cup, 240 ml)",
+    "grams": 100,
+    "usdaPortion": "1 cup, chopped"
+   }
+  ],
+  "offSearch": null,
+  "aliasesSk": [
+   "jarná cibuľka",
+   "cibuľka lahôdková",
+   "lahôdková cibuľka",
+   "zelená cibuľka"
+  ],
+  "note": ""
+ },
+ {
+  "id": "cesnak-surovy",
+  "nameSk": "Cesnak, surový",
+  "nameEn": "Garlic, raw",
+  "group": "zelenina",
+  "subcategory": "cibuľová zelenina",
+  "state": "raw",
+  "source": "usda_sr_legacy",
+  "fdcId": 169230,
+  "usdaDescription": "Garlic, raw",
+  "matchQuality": "exact",
+  "matchNote": "",
+  "portions": [
+   {
+    "labelSk": "1 strúčik",
+    "grams": 3,
+    "usdaPortion": "1 clove"
+   },
+   {
+    "labelSk": "3 strúčiky",
+    "grams": 9,
+    "usdaPortion": "3 cloves"
+   },
+   {
+    "labelSk": "1 lyžička",
+    "grams": 2.8,
+    "usdaPortion": "1 tsp"
+   }
+  ],
+  "offSearch": null,
+  "aliasesSk": [
+   "cesnak kuchynský",
+   "strúčik cesnaku"
+  ],
+  "note": ""
+ },
+ {
+  "id": "por-surovy",
+  "nameSk": "Pór, surový",
+  "nameEn": "Leeks, raw",
+  "group": "zelenina",
+  "subcategory": "cibuľová zelenina",
+  "state": "raw",
+  "source": "usda_sr_legacy",
+  "fdcId": 169246,
+  "usdaDescription": "Leeks, (bulb and lower leaf-portion), raw",
+  "matchQuality": "exact",
+  "matchNote": "USDA udáva pre pór vyššiu energiu a sacharidy (61 kcal a 14,15 g na 100 g), než býva zvykom v európskych tabuľkách.",
+  "portions": [
+   {
+    "labelSk": "1 ks",
+    "grams": 89,
+    "usdaPortion": "1 leek"
+   },
+   {
+    "labelSk": "1 plátok",
+    "grams": 6,
+    "usdaPortion": "1 slice"
+   },
+   {
+    "labelSk": "1 šálka (US cup, 240 ml)",
+    "grams": 89,
+    "usdaPortion": "1 cup"
+   }
+  ],
+  "offSearch": null,
+  "aliasesSk": [
+   "pór letný",
+   "pór zimný",
+   "porej"
+  ],
+  "note": ""
+ },
+ {
+  "id": "kapusta-biela-surova",
+  "nameSk": "Kapusta biela, surová",
+  "nameEn": "White cabbage, raw",
+  "group": "zelenina",
+  "subcategory": "hlúbová zelenina",
+  "state": "raw",
+  "source": "usda_sr_legacy",
+  "fdcId": 169975,
+  "usdaDescription": "Cabbage, raw",
+  "matchQuality": "exact",
+  "matchNote": "",
+  "portions": [
+   {
+    "labelSk": "1 šálka, strúhaná (US cup, 240 ml)",
+    "grams": 70,
+    "usdaPortion": "1 cup, shredded"
+   },
+   {
+    "labelSk": "1 šálka, nakrájaná (US cup, 240 ml)",
+    "grams": 89,
+    "usdaPortion": "1 cup, chopped"
+   },
+   {
+    "labelSk": "1 list (stredný)",
+    "grams": 23,
+    "usdaPortion": "1 leaf, medium"
+   },
+   {
+    "labelSk": "1 list (veľký)",
+    "grams": 33,
+    "usdaPortion": "1 leaf, large"
+   },
+   {
+    "labelSk": "1 hlávka (malá)",
+    "grams": 714,
+    "usdaPortion": "1 head, small (about 4-1/2\" dia)"
+   },
+   {
+    "labelSk": "1 hlávka (stredná)",
+    "grams": 908,
+    "usdaPortion": "1 head, medium (about 5-3/4\" dia)"
+   },
+   {
+    "labelSk": "1 hlávka (veľká)",
+    "grams": 1248,
+    "usdaPortion": "1 head, large (about 7\" dia)"
+   }
+  ],
+  "offSearch": null,
+  "aliasesSk": [
+   "biela kapusta",
+   "kapusta hlávková",
+   "kapusta"
+  ],
+  "note": ""
+ },
+ {
+  "id": "kapusta-cervena-surova",
+  "nameSk": "Kapusta červená, surová",
+  "nameEn": "Red cabbage, raw",
+  "group": "zelenina",
+  "subcategory": "hlúbová zelenina",
+  "state": "raw",
+  "source": "usda_sr_legacy",
+  "fdcId": 169977,
+  "usdaDescription": "Cabbage, red, raw",
+  "matchQuality": "exact",
+  "matchNote": "",
+  "portions": [
+   {
+    "labelSk": "1 šálka, strúhaná (US cup, 240 ml)",
+    "grams": 70,
+    "usdaPortion": "1 cup, shredded"
+   },
+   {
+    "labelSk": "1 šálka, nakrájaná (US cup, 240 ml)",
+    "grams": 89,
+    "usdaPortion": "1 cup, chopped"
+   },
+   {
+    "labelSk": "1 list",
+    "grams": 23,
+    "usdaPortion": "1 leaf"
+   },
+   {
+    "labelSk": "1 hlávka (malá)",
+    "grams": 567,
+    "usdaPortion": "1 head, small (4\" dia)"
+   },
+   {
+    "labelSk": "1 hlávka (stredná)",
+    "grams": 839,
+    "usdaPortion": "1 head, medium (about 5\" dia)"
+   },
+   {
+    "labelSk": "1 hlávka (veľká)",
+    "grams": 1134,
+    "usdaPortion": "1 head, large (about 5-1/2\" dia)"
+   }
+  ],
+  "offSearch": null,
+  "aliasesSk": [
+   "červená kapusta",
+   "kapusta hlávková červená"
+  ],
+  "note": ""
+ },
+ {
+  "id": "kapusta-kysla",
+  "nameSk": "Kapusta kyslá (kvasená), s nálevom",
+  "nameEn": "Sauerkraut, with liquid",
+  "group": "zelenina",
+  "subcategory": "konzervovaná a kvasená zelenina",
+  "state": "as_sold",
+  "source": "usda_sr_legacy",
+  "fdcId": 169279,
+  "usdaDescription": "Sauerkraut, canned, solids and liquids",
+  "matchQuality": "close",
+  "matchNote": "USDA: sterilizovaná kyslá kapusta z konzervy vrátane nálevu; slovenská sa predáva aj čerstvá kvasená (sudová, vo vrecku).",
+  "portions": [
+   {
+    "labelSk": "1 šálka (US cup, 240 ml)",
+    "grams": 142,
+    "usdaPortion": "1 cup"
+   },
+   {
+    "labelSk": "1 šálka s nálevom (US cup, 240 ml)",
+    "grams": 236,
+    "usdaPortion": "1 cup, undrained"
+   }
+  ],
+  "offSearch": null,
+  "aliasesSk": [
+   "kyslá kapusta",
+   "kvasená kapusta",
+   "sudová kapusta"
+  ],
+  "note": ""
+ },
+ {
+  "id": "kel-hlavkovy-surovy",
+  "nameSk": "Kel hlávkový, surový",
+  "nameEn": "Savoy cabbage, raw",
+  "group": "zelenina",
+  "subcategory": "hlúbová zelenina",
+  "state": "raw",
+  "source": "usda_sr_legacy",
+  "fdcId": 170388,
+  "usdaDescription": "Cabbage, savoy, raw",
+  "matchQuality": "exact",
+  "matchNote": "",
+  "portions": [
+   {
+    "labelSk": "1 šálka, strúhaný (US cup, 240 ml)",
+    "grams": 70,
+    "usdaPortion": "1 cup, shredded"
+   }
+  ],
+  "offSearch": null,
+  "aliasesSk": [
+   "kel",
+   "hlávkový kel",
+   "kel zimný"
+  ],
+  "note": ""
+ },
+ {
+  "id": "kapusta-cinska-surova",
+  "nameSk": "Kapusta čínska (pekinská), surová",
+  "nameEn": "Chinese cabbage (pe-tsai), raw",
+  "group": "zelenina",
+  "subcategory": "hlúbová zelenina",
+  "state": "raw",
+  "source": "usda_sr_legacy",
+  "fdcId": 169979,
+  "usdaDescription": "Cabbage, chinese (pe-tsai), raw",
+  "matchQuality": "exact",
+  "matchNote": "",
+  "portions": [
+   {
+    "labelSk": "1 šálka, strúhaná (US cup, 240 ml)",
+    "grams": 76,
+    "usdaPortion": "1 cup, shredded"
+   }
+  ],
+  "offSearch": null,
+  "aliasesSk": [
+   "čínska kapusta",
+   "pekinská kapusta",
+   "kapusta pekinská"
+  ],
+  "note": ""
+ },
+ {
+  "id": "karfiol-surovy",
+  "nameSk": "Karfiol, surový",
+  "nameEn": "Cauliflower, raw",
+  "group": "zelenina",
+  "subcategory": "hlúbová zelenina",
+  "state": "raw",
+  "source": "usda_sr_legacy",
+  "fdcId": 169986,
+  "usdaDescription": "Cauliflower, raw",
+  "matchQuality": "exact",
+  "matchNote": "",
+  "portions": [
+   {
+    "labelSk": "1 ružička",
+    "grams": 13,
+    "usdaPortion": "1 floweret"
+   },
+   {
+    "labelSk": "1 šálka, nakrájaný (US cup, 240 ml)",
+    "grams": 107,
+    "usdaPortion": "1 cup chopped (1/2\" pieces)"
+   },
+   {
+    "labelSk": "1 hlávka (malá)",
+    "grams": 265,
+    "usdaPortion": "1 head small (4\" dia.)"
+   },
+   {
+    "labelSk": "1 hlávka (stredná)",
+    "grams": 588,
+    "usdaPortion": "1 head medium (5-6\" dia.)"
+   },
+   {
+    "labelSk": "1 hlávka (veľká)",
+    "grams": 840,
+    "usdaPortion": "1 head large (6-7\" dia.)"
+   }
+  ],
+  "offSearch": null,
+  "aliasesSk": [
+   "karfiol biely"
+  ],
+  "note": ""
+ },
+ {
+  "id": "brokolica-surova",
+  "nameSk": "Brokolica, surová",
+  "nameEn": "Broccoli, raw",
+  "group": "zelenina",
+  "subcategory": "hlúbová zelenina",
+  "state": "raw",
+  "source": "usda_sr_legacy",
+  "fdcId": 170379,
+  "usdaDescription": "Broccoli, raw",
+  "matchQuality": "exact",
+  "matchNote": "",
+  "portions": [
+   {
+    "labelSk": "1 ružička so stonkou (cca 13 cm)",
+    "grams": 31,
+    "usdaPortion": "1 spear (about 5\" long)"
+   },
+   {
+    "labelSk": "1 stonka s ružicou",
+    "grams": 151,
+    "usdaPortion": "1 stalk"
+   },
+   {
+    "labelSk": "1 zväzok",
+    "grams": 608,
+    "usdaPortion": "1 bunch"
+   },
+   {
+    "labelSk": "1 šálka, nakrájaná (US cup, 240 ml)",
+    "grams": 91,
+    "usdaPortion": "1 cup chopped"
+   }
+  ],
+  "offSearch": null,
+  "aliasesSk": [
+   "brokolica čerstvá"
+  ],
+  "note": ""
+ },
+ {
+  "id": "kel-ruzickovy-surovy",
+  "nameSk": "Kel ružičkový, surový",
+  "nameEn": "Brussels sprouts, raw",
+  "group": "zelenina",
+  "subcategory": "hlúbová zelenina",
+  "state": "raw",
+  "source": "usda_sr_legacy",
+  "fdcId": 170383,
+  "usdaDescription": "Brussels sprouts, raw",
+  "matchQuality": "exact",
+  "matchNote": "",
+  "portions": [
+   {
+    "labelSk": "1 ks (ružička)",
+    "grams": 19,
+    "usdaPortion": "1 sprout"
+   },
+   {
+    "labelSk": "1 šálka (US cup, 240 ml)",
+    "grams": 88,
+    "usdaPortion": "1 cup"
+   }
+  ],
+  "offSearch": null,
+  "aliasesSk": [
+   "ružičkový kel",
+   "ružičková kapusta"
+  ],
+  "note": ""
+ },
+ {
+  "id": "spenat-cerstvy-surovy",
+  "nameSk": "Špenát čerstvý, surový",
+  "nameEn": "Spinach, raw",
+  "group": "zelenina",
+  "subcategory": "listová zelenina",
+  "state": "raw",
+  "source": "usda_sr_legacy",
+  "fdcId": 168462,
+  "usdaDescription": "Spinach, raw",
+  "matchQuality": "exact",
+  "matchNote": "",
+  "portions": [
+   {
+    "labelSk": "1 šálka (US cup, 240 ml)",
+    "grams": 30,
+    "usdaPortion": "1 cup"
+   },
+   {
+    "labelSk": "1 list",
+    "grams": 10,
+    "usdaPortion": "1 leaf"
+   },
+   {
+    "labelSk": "1 zväzok",
+    "grams": 340,
+    "usdaPortion": "1 bunch"
+   }
+  ],
+  "offSearch": null,
+  "aliasesSk": [
+   "špenát",
+   "špenát listový",
+   "baby špenát",
+   "čerstvý špenát"
+  ],
+  "note": ""
+ },
+ {
+  "id": "spenat-mrazeny",
+  "nameSk": "Špenát mrazený (listový alebo sekaný), nepripravený",
+  "nameEn": "Spinach, frozen, unprepared",
+  "group": "zelenina",
+  "subcategory": "mrazená zelenina",
+  "state": "as_sold",
+  "source": "usda_sr_legacy",
+  "fdcId": 169287,
+  "usdaDescription": "Spinach, frozen, chopped or leaf, unprepared (Includes foods for USDA's Food Distribution Program)",
+  "matchQuality": "exact",
+  "matchNote": "Platí pre čistý mrazený špenát bez smotany a ďalších prísad, nie pre hotový špenát so smotanou.",
+  "portions": [
+   {
+    "labelSk": "1 šálka (US cup, 240 ml)",
+    "grams": 156,
+    "usdaPortion": "1 cup"
+   }
+  ],
+  "offSearch": null,
+  "aliasesSk": [
+   "mrazený špenát",
+   "špenát sekaný mrazený",
+   "špenát listový mrazený",
+   "špenátový pretlak mrazený"
+  ],
+  "note": ""
+ },
+ {
+  "id": "salat-hlavkovy",
+  "nameSk": "Šalát hlávkový, surový",
+  "nameEn": "Butterhead lettuce, raw",
+  "group": "zelenina",
+  "subcategory": "listová zelenina",
+  "state": "raw",
+  "source": "usda_sr_legacy",
+  "fdcId": 168429,
+  "usdaDescription": "Lettuce, butterhead (includes boston and bibb types), raw",
+  "matchQuality": "exact",
+  "matchNote": "",
+  "portions": [
+   {
+    "labelSk": "1 hlávka (priemer cca 13 cm)",
+    "grams": 163,
+    "usdaPortion": "1 head (5\" dia)"
+   },
+   {
+    "labelSk": "1 list (stredný)",
+    "grams": 7.5,
+    "usdaPortion": "1 leaf, medium"
+   },
+   {
+    "labelSk": "1 list (veľký)",
+    "grams": 15,
+    "usdaPortion": "1 leaf, large"
+   },
+   {
+    "labelSk": "1 šálka, natrhaný (US cup, 240 ml)",
+    "grams": 55,
+    "usdaPortion": "1 cup, shredded or chopped"
+   }
+  ],
+  "offSearch": null,
+  "aliasesSk": [
+   "hlávkový šalát",
+   "maslový šalát",
+   "zelený šalát"
+  ],
+  "note": ""
+ },
+ {
+  "id": "salat-ladovy",
+  "nameSk": "Šalát ľadový, surový",
+  "nameEn": "Iceberg lettuce, raw",
+  "group": "zelenina",
+  "subcategory": "listová zelenina",
+  "state": "raw",
+  "source": "usda_sr_legacy",
+  "fdcId": 169248,
+  "usdaDescription": "Lettuce, iceberg (includes crisphead types), raw",
+  "matchQuality": "exact",
+  "matchNote": "",
+  "portions": [
+   {
+    "labelSk": "1 hlávka (malá)",
+    "grams": 324,
+    "usdaPortion": "1 head, small"
+   },
+   {
+    "labelSk": "1 hlávka (stredná)",
+    "grams": 539,
+    "usdaPortion": "1 head, medium (6\" dia)"
+   },
+   {
+    "labelSk": "1 hlávka (veľká)",
+    "grams": 755,
+    "usdaPortion": "1 head, large"
+   },
+   {
+    "labelSk": "1 list (stredný)",
+    "grams": 8,
+    "usdaPortion": "1 leaf, medium"
+   },
+   {
+    "labelSk": "1 list (veľký)",
+    "grams": 15,
+    "usdaPortion": "1 leaf, large"
+   },
+   {
+    "labelSk": "1 šálka, strúhaný (US cup, 240 ml)",
+    "grams": 72,
+    "usdaPortion": "1 cup shredded"
+   }
+  ],
+  "offSearch": null,
+  "aliasesSk": [
+   "ľadový šalát",
+   "iceberg"
+  ],
+  "note": ""
+ },
+ {
+  "id": "salat-rimsky",
+  "nameSk": "Šalát rímsky, surový",
+  "nameEn": "Romaine (cos) lettuce, raw",
+  "group": "zelenina",
+  "subcategory": "listová zelenina",
+  "state": "raw",
+  "source": "usda_sr_legacy",
+  "fdcId": 169247,
+  "usdaDescription": "Lettuce, cos or romaine, raw",
+  "matchQuality": "exact",
+  "matchNote": "",
+  "portions": [
+   {
+    "labelSk": "1 hlávka",
+    "grams": 626,
+    "usdaPortion": "1 head"
+   },
+   {
+    "labelSk": "1 list (vnútorný)",
+    "grams": 6,
+    "usdaPortion": "1 leaf inner"
+   },
+   {
+    "labelSk": "1 list (vonkajší)",
+    "grams": 28,
+    "usdaPortion": "1 leaf outer"
+   },
+   {
+    "labelSk": "1 šálka, strúhaný (US cup, 240 ml)",
+    "grams": 47,
+    "usdaPortion": "1 cup shredded"
+   }
+  ],
+  "offSearch": null,
+  "aliasesSk": [
+   "rímsky šalát",
+   "šalát romaine",
+   "rímsky šalát srdcia"
+  ],
+  "note": ""
+ },
+ {
+  "id": "rukola",
+  "nameSk": "Rukola, surová",
+  "nameEn": "Arugula, raw",
+  "group": "zelenina",
+  "subcategory": "listová zelenina",
+  "state": "raw",
+  "source": "usda_sr_legacy",
+  "fdcId": 169387,
+  "usdaDescription": "Arugula, raw",
+  "matchQuality": "exact",
+  "matchNote": "",
+  "portions": [
+   {
+    "labelSk": "0,5 šálky (US cup, 240 ml)",
+    "grams": 10,
+    "usdaPortion": "0.5 cup"
+   },
+   {
+    "labelSk": "1 list",
+    "grams": 2,
+    "usdaPortion": "1 leaf"
+   }
+  ],
+  "offSearch": null,
+  "aliasesSk": [
+   "rucola",
+   "eruka siata"
+  ],
+  "note": ""
+ },
+ {
+  "id": "hrasok-zeleny-mrazeny",
+  "nameSk": "Hrášok zelený, mrazený, nepripravený",
+  "nameEn": "Green peas, frozen, unprepared",
+  "group": "zelenina",
+  "subcategory": "mrazená zelenina",
+  "state": "as_sold",
+  "source": "usda_sr_legacy",
+  "fdcId": 170016,
+  "usdaDescription": "Peas, green, frozen, unprepared (Includes foods for USDA's Food Distribution Program)",
+  "matchQuality": "exact",
+  "matchNote": "",
+  "portions": [
+   {
+    "labelSk": "1 šálka (US cup, 240 ml)",
+    "grams": 134,
+    "usdaPortion": "1 cup"
+   }
+  ],
+  "offSearch": null,
+  "aliasesSk": [
+   "zelený hrášok",
+   "hrášok",
+   "mrazený hrášok",
+   "hrach zelený"
+  ],
+  "note": ""
+ },
+ {
+  "id": "hrasok-zeleny-sterilizovany-scedeny",
+  "nameSk": "Hrášok zelený sterilizovaný (konzerva), scedený",
+  "nameEn": "Green peas, canned, drained",
+  "group": "zelenina",
+  "subcategory": "konzervovaná a kvasená zelenina",
+  "state": "as_sold",
+  "source": "usda_sr_legacy",
+  "fdcId": 170013,
+  "usdaDescription": "Peas, green (includes baby and lesuer types), canned, drained solids, unprepared",
+  "matchQuality": "exact",
+  "matchNote": "",
+  "portions": [
+   {
+    "labelSk": "1 šálka (US cup, 240 ml)",
+    "grams": 175,
+    "usdaPortion": "1 cup"
+   }
+  ],
+  "offSearch": null,
+  "aliasesSk": [
+   "sterilizovaný hrášok",
+   "hrášok v konzerve",
+   "hrášok v náleve"
+  ],
+  "note": ""
+ },
+ {
+  "id": "fazulka-zelena-surova",
+  "nameSk": "Fazuľka zelená (struky), surová",
+  "nameEn": "Green snap beans, raw",
+  "group": "zelenina",
+  "subcategory": "struková zelenina",
+  "state": "raw",
+  "source": "usda_sr_legacy",
+  "fdcId": 169961,
+  "usdaDescription": "Beans, snap, green, raw",
+  "matchQuality": "exact",
+  "matchNote": "",
+  "portions": [
+   {
+    "labelSk": "10 strukov (cca 10 cm)",
+    "grams": 55,
+    "usdaPortion": "10 beans (4\" long)"
+   },
+   {
+    "labelSk": "1 šálka, nakrájaná (US cup, 240 ml)",
+    "grams": 100,
+    "usdaPortion": "1 cup 1/2\" pieces"
+   }
+  ],
+  "offSearch": null,
+  "aliasesSk": [
+   "zelená fazuľka",
+   "fazuľové struky",
+   "fazuľka struková"
+  ],
+  "note": ""
+ },
+ {
+  "id": "fazulka-zelena-mrazena",
+  "nameSk": "Fazuľka zelená (struky), mrazená, nepripravená",
+  "nameEn": "Green snap beans, frozen, unprepared",
+  "group": "zelenina",
+  "subcategory": "mrazená zelenina",
+  "state": "as_sold",
+  "source": "usda_sr_legacy",
+  "fdcId": 169962,
+  "usdaDescription": "Beans, snap, green, frozen, all styles, unprepared (Includes foods for USDA's Food Distribution Program)",
+  "matchQuality": "exact",
+  "matchNote": "",
+  "portions": [
+   {
+    "labelSk": "1 šálka (US cup, 240 ml)",
+    "grams": 121,
+    "usdaPortion": "1 cup"
+   }
+  ],
+  "offSearch": null,
+  "aliasesSk": [
+   "mrazené fazuľové struky",
+   "mrazená zelená fazuľka",
+   "fazuľové struky mrazené"
+  ],
+  "note": ""
+ },
+ {
+  "id": "fazulka-zelena-sterilizovana-scedena",
+  "nameSk": "Fazuľka zelená (struky) sterilizovaná, scedená",
+  "nameEn": "Green snap beans, canned, drained",
+  "group": "zelenina",
+  "subcategory": "konzervovaná a kvasená zelenina",
+  "state": "as_sold",
+  "source": "usda_sr_legacy",
+  "fdcId": 169143,
+  "usdaDescription": "Beans, snap, green, canned, regular pack, drained solids",
+  "matchQuality": "exact",
+  "matchNote": "",
+  "portions": [
+   {
+    "labelSk": "10 strukov",
+    "grams": 62,
+    "usdaPortion": "10 beans"
+   },
+   {
+    "labelSk": "1 šálka (US cup, 240 ml)",
+    "grams": 135,
+    "usdaPortion": "1 cup"
+   }
+  ],
+  "offSearch": null,
+  "aliasesSk": [
+   "sterilizované fazuľové struky",
+   "fazuľové struky v náleve",
+   "zelená fazuľka v konzerve"
+  ],
+  "note": ""
+ },
+ {
+  "id": "kukurica-sladka-konzervovana-scedena",
+  "nameSk": "Kukurica sladká konzervovaná, scedená",
+  "nameEn": "Sweet corn, canned, drained",
+  "group": "zelenina",
+  "subcategory": "konzervovaná a kvasená zelenina",
+  "state": "as_sold",
+  "source": "usda_sr_legacy",
+  "fdcId": 169214,
+  "usdaDescription": "Corn, sweet, yellow, canned, whole kernel, drained solids",
+  "matchQuality": "exact",
+  "matchNote": "Platí pre kukuricu v náleve po scedení; vákuovo balená kukurica bez nálevu má v USDA o niečo vyššie hodnoty (záznam 169216).",
+  "portions": [
+   {
+    "labelSk": "1 šálka (US cup, 240 ml)",
+    "grams": 164,
+    "usdaPortion": "1 cup"
+   }
+  ],
+  "offSearch": null,
+  "aliasesSk": [
+   "kukurica lahôdková",
+   "sladká kukurica",
+   "kukurica v konzerve",
+   "kukurica sterilizovaná"
+  ],
+  "note": ""
+ },
+ {
+  "id": "kukurica-sladka-mrazena",
+  "nameSk": "Kukurica sladká mrazená (zrno), nepripravená",
+  "nameEn": "Sweet corn kernels, frozen, unprepared",
+  "group": "zelenina",
+  "subcategory": "mrazená zelenina",
+  "state": "as_sold",
+  "source": "usda_sr_legacy",
+  "fdcId": 168398,
+  "usdaDescription": "Corn, sweet, yellow, frozen, kernels cut off cob, unprepared (Includes foods for USDA's Food Distribution Program)",
+  "matchQuality": "exact",
+  "matchNote": "",
+  "portions": [
+   {
+    "labelSk": "1 šálka (US cup, 240 ml)",
+    "grams": 136,
+    "usdaPortion": "1 cup"
+   }
+  ],
+  "offSearch": null,
+  "aliasesSk": [
+   "mrazená kukurica",
+   "kukurica zrno mrazené"
+  ],
+  "note": ""
+ },
+ {
+  "id": "spargla-surova",
+  "nameSk": "Špargľa, surová",
+  "nameEn": "Asparagus, raw",
+  "group": "zelenina",
+  "subcategory": "stonková zelenina",
+  "state": "raw",
+  "source": "usda_sr_legacy",
+  "fdcId": 168389,
+  "usdaDescription": "Asparagus, raw",
+  "matchQuality": "exact",
+  "matchNote": "USDA záznam je pre zelenú špargľu; biela špargľa nemá samostatný záznam.",
+  "portions": [
+   {
+    "labelSk": "1 výhonok (malý)",
+    "grams": 12,
+    "usdaPortion": "1 spear, small (5\" long or less)"
+   },
+   {
+    "labelSk": "1 výhonok (stredný)",
+    "grams": 16,
+    "usdaPortion": "1 spear, medium (5-1/4\" to 7\" long)"
+   },
+   {
+    "labelSk": "1 výhonok (veľký)",
+    "grams": 20,
+    "usdaPortion": "1 spear, large (7-1/4\" to 8-1/2\")"
+   },
+   {
+    "labelSk": "1 výhonok (extra veľký)",
+    "grams": 24,
+    "usdaPortion": "1 spear, extra large (8-3/4\" to 10\" long)"
+   },
+   {
+    "labelSk": "1 šálka (US cup, 240 ml)",
+    "grams": 134,
+    "usdaPortion": "1 cup"
+   }
+  ],
+  "offSearch": null,
+  "aliasesSk": [
+   "špargľa zelená",
+   "asparágus"
+  ],
+  "note": ""
+ },
+ {
+  "id": "sampinony-surove",
+  "nameSk": "Šampiňóny biele, surové",
+  "nameEn": "White mushrooms, raw",
+  "group": "zelenina",
+  "subcategory": "huby",
+  "state": "raw",
+  "source": "usda_sr_legacy",
+  "fdcId": 169251,
+  "usdaDescription": "Mushrooms, white, raw",
+  "matchQuality": "exact",
+  "matchNote": "",
+  "portions": [
+   {
+    "labelSk": "1 ks (malý)",
+    "grams": 10,
+    "usdaPortion": "1 small"
+   },
+   {
+    "labelSk": "1 ks (stredný)",
+    "grams": 18,
+    "usdaPortion": "1 medium"
+   },
+   {
+    "labelSk": "1 ks (veľký)",
+    "grams": 23,
+    "usdaPortion": "1 large"
+   },
+   {
+    "labelSk": "1 plátok",
+    "grams": 6,
+    "usdaPortion": "1 slice"
+   },
+   {
+    "labelSk": "1 šálka plátkov (US cup, 240 ml)",
+    "grams": 70,
+    "usdaPortion": "1 cup, pieces or slices"
+   },
+   {
+    "labelSk": "1 šálka celých (US cup, 240 ml)",
+    "grams": 96,
+    "usdaPortion": "1 cup, whole"
+   }
+  ],
+  "offSearch": null,
+  "aliasesSk": [
+   "šampiňóny",
+   "pečiarky",
+   "pečiarka dvojvýtrusná",
+   "žampióny"
+  ],
+  "note": ""
+ },
+ {
+  "id": "hliva-ustricovita-surova",
+  "nameSk": "Hliva ustricovitá, surová",
+  "nameEn": "Oyster mushrooms, raw",
+  "group": "zelenina",
+  "subcategory": "huby",
+  "state": "raw",
+  "source": "usda_sr_legacy",
+  "fdcId": 168580,
+  "usdaDescription": "Mushrooms, oyster, raw",
+  "matchQuality": "exact",
+  "matchNote": "",
+  "portions": [
+   {
+    "labelSk": "1 ks (malý)",
+    "grams": 15,
+    "usdaPortion": "1 small"
+   },
+   {
+    "labelSk": "1 ks (veľký)",
+    "grams": 148,
+    "usdaPortion": "1 large"
+   },
+   {
+    "labelSk": "1 šálka plátkov (US cup, 240 ml)",
+    "grams": 86,
+    "usdaPortion": "1 cup sliced"
+   }
+  ],
+  "offSearch": null,
+  "aliasesSk": [
+   "hliva",
+   "hliva ustricová"
+  ],
+  "note": ""
+ },
+ {
+  "id": "uhorky-sterilizovane",
+  "nameSk": "Uhorky sterilizované v sladkokyslom náleve",
+  "nameEn": "Pickled gherkins, sweet-sour brine (Central European style)",
+  "group": "zelenina",
+  "subcategory": "konzervovaná a kvasená zelenina",
+  "state": "as_sold",
+  "source": "needs_off",
+  "fdcId": null,
+  "usdaDescription": null,
+  "matchQuality": null,
+  "matchNote": "USDA má len kyslé a kôprové uhorky bez cukru (11-12 kcal/100 g) a sladké uhorky (91 kcal/100 g); slovenské sladkokyslé sterilizované uhorky nezodpovedajú ani jednému záznamu.",
+  "portions": [],
+  "offSearch": {
+   "terms": [
+    "sterilizované uhorky",
+    "uhorky sterilizované",
+    "uhorky v sladkokyslom náleve",
+    "kyslé uhorky",
+    "uhorky 7-9 cm"
+   ],
+   "brands": [
+    "Znojmia",
+    "Efko",
+    "Novofruct",
+    "Hamé",
+    "Ady",
+    "Alibona",
+    "Freshona",
+    "K-Classic",
+    "Tesco"
+   ]
+  },
+  "aliasesSk": [
+   "sterilizované uhorky",
+   "kyslé uhorky",
+   "nakladané uhorky",
+   "zavárané uhorky",
+   "uhorky v náleve"
+  ],
+  "note": ""
+ },
+ {
+  "id": "uhorky-kvasene",
+  "nameSk": "Uhorky kvasené",
+  "nameEn": "Sour pickled cucumbers",
+  "group": "zelenina",
+  "subcategory": "konzervovaná a kvasená zelenina",
+  "state": "as_sold",
+  "source": "usda_sr_legacy",
+  "fdcId": 169379,
+  "usdaDescription": "Pickles, cucumber, sour",
+  "matchQuality": "close",
+  "matchNote": "USDA: kyslé uhorky v slanom náleve bez cukru (sour pickles); spôsob výroby (kvasenie alebo ocot) záznam neuvádza.",
+  "portions": [
+   {
+    "labelSk": "1 ks (malá)",
+    "grams": 37,
+    "usdaPortion": "1 small"
+   },
+   {
+    "labelSk": "1 ks (stredná, cca 9,5 cm)",
+    "grams": 65,
+    "usdaPortion": "1 medium (3-3/4\" long)"
+   },
+   {
+    "labelSk": "1 ks (veľká, cca 10 cm)",
+    "grams": 135,
+    "usdaPortion": "1 large (4\" long)"
+   },
+   {
+    "labelSk": "1 plátok",
+    "grams": 7,
+    "usdaPortion": "1 slice"
+   }
+  ],
+  "offSearch": null,
+  "aliasesSk": [
+   "kvašáky",
+   "kvasáky",
+   "kvasené uhorky",
+   "kvašené uhorky"
+  ],
+  "note": ""
+ },
+ {
+  "id": "paradajky-krajane-konzervovane",
+  "nameSk": "Paradajky krájané v konzerve (v paradajkovej šťave)",
+  "nameEn": "Tomatoes, canned, packed in tomato juice",
+  "group": "zelenina",
+  "subcategory": "paradajkové výrobky",
+  "state": "as_sold",
+  "source": "usda_sr_legacy",
+  "fdcId": 170051,
+  "usdaDescription": "Tomatoes, red, ripe, canned, packed in tomato juice",
+  "matchQuality": "exact",
+  "matchNote": "",
+  "portions": [
+   {
+    "labelSk": "1 lyžica",
+    "grams": 15,
+    "usdaPortion": "1 tbsp"
+   },
+   {
+    "labelSk": "1 šálka (US cup, 240 ml)",
+    "grams": 240,
+    "usdaPortion": "1 cup"
+   }
+  ],
+  "offSearch": null,
+  "aliasesSk": [
+   "krájané paradajky",
+   "sekané paradajky",
+   "lúpané paradajky v konzerve",
+   "paradajky v konzerve",
+   "pelati"
+  ],
+  "note": ""
+ },
+ {
+  "id": "zeleninova-zmes-mrazena",
+  "nameSk": "Zeleninová zmes mrazená, nepripravená",
+  "nameEn": "Mixed vegetables, frozen, unprepared",
+  "group": "zelenina",
+  "subcategory": "mrazená zelenina",
+  "state": "as_sold",
+  "source": "usda_sr_legacy",
+  "fdcId": 170471,
+  "usdaDescription": "Vegetables, mixed, frozen, unprepared",
+  "matchQuality": "close",
+  "matchNote": "USDA neuvádza presné zloženie zmesi (v USA typicky kukurica, fazuľa lima, hrášok, zelená fazuľka, mrkva); slovenské zmesi majú iné zloženie, hodnoty sa líšia podľa pomeru zeleniny.",
+  "portions": [],
+  "offSearch": null,
+  "aliasesSk": [
+   "mrazená zeleninová zmes",
+   "mrazená zelenina",
+   "zmes zeleniny"
+  ],
+  "note": ""
+ },
+ {
+  "id": "olivy-zelene",
+  "nameSk": "Olivy zelené v slanom náleve",
+  "nameEn": "Green olives, pickled",
+  "group": "zelenina",
+  "subcategory": "konzervovaná a kvasená zelenina",
+  "state": "as_sold",
+  "source": "usda_sr_legacy",
+  "fdcId": 169096,
+  "usdaDescription": "Olives, pickled, canned or bottled, green",
+  "matchQuality": "exact",
+  "matchNote": "Neplatí pre plnené olivy ani olivy v oleji.",
+  "portions": [
+   {
+    "labelSk": "1 ks",
+    "grams": 2.7,
+    "usdaPortion": "1 olive"
+   }
+  ],
+  "offSearch": null,
+  "aliasesSk": [
+   "zelené olivy",
+   "olivy",
+   "olivy bez kôstky"
+  ],
+  "note": ""
+ },
+ {
+  "id": "olivy-cierne",
+  "nameSk": "Olivy čierne v slanom náleve",
+  "nameEn": "Black ripe olives, canned",
+  "group": "zelenina",
+  "subcategory": "konzervovaná a kvasená zelenina",
+  "state": "as_sold",
+  "source": "usda_sr_legacy",
+  "fdcId": 169094,
+  "usdaDescription": "Olives, ripe, canned (small-extra large)",
+  "matchQuality": "exact",
+  "matchNote": "Platí pre bežné čierne olivy v náleve; neplatí pre olivy kalamata ani olivy v oleji.",
+  "portions": [
+   {
+    "labelSk": "1 ks (malá)",
+    "grams": 3.2,
+    "usdaPortion": "1 small"
+   },
+   {
+    "labelSk": "1 ks (veľká)",
+    "grams": 4.4,
+    "usdaPortion": "1 large"
+   },
+   {
+    "labelSk": "1 lyžica",
+    "grams": 8.4,
+    "usdaPortion": "1 tbsp"
+   }
+  ],
+  "offSearch": null,
+  "aliasesSk": [
+   "čierne olivy",
+   "olivy bez kôstky čierne"
+  ],
+  "note": ""
+ },
+ {
+  "id": "leco-sterilizovane",
+  "nameSk": "Lečo sterilizované (zeleninové, v pohári)",
+  "nameEn": "Lecso (stewed peppers and tomatoes), jarred",
+  "group": "zelenina",
+  "subcategory": "konzervovaná a kvasená zelenina",
+  "state": "as_sold",
+  "source": "needs_off",
+  "fdcId": null,
+  "usdaDescription": null,
+  "matchQuality": null,
+  "matchNote": "USDA SR Legacy nemá záznam pre lečo (slovenská a maďarská špecialita).",
+  "portions": [],
+  "offSearch": {
+   "terms": [
+    "lečo",
+    "lečo sterilizované",
+    "zeleninové lečo",
+    "lečo v pohári"
+   ],
+   "brands": [
+    "Hamé",
+    "Znojmia",
+    "Efko",
+    "Novofruct",
+    "Ady"
+   ]
+  },
+  "aliasesSk": [
+   "lečo",
+   "zeleninové lečo",
+   "lečo v pohári"
+  ],
+  "note": ""
+ },
+ {
+  "id": "petrzlenova-vnat",
+  "nameSk": "Petržlenová vňať, čerstvá",
+  "nameEn": "Parsley, fresh",
+  "group": "zelenina",
+  "subcategory": "čerstvé bylinky",
+  "state": "raw",
+  "source": "usda_sr_legacy",
+  "fdcId": 170416,
+  "usdaDescription": "Parsley, fresh",
+  "matchQuality": "exact",
+  "matchNote": "",
+  "portions": [
+   {
+    "labelSk": "1 lyžica",
+    "grams": 3.8,
+    "usdaPortion": "1 tbsp"
+   },
+   {
+    "labelSk": "10 vetvičiek",
+    "grams": 10,
+    "usdaPortion": "10 sprigs"
+   },
+   {
+    "labelSk": "1 šálka, nasekaná (US cup, 240 ml)",
+    "grams": 60,
+    "usdaPortion": "1 cup chopped"
+   }
+  ],
+  "offSearch": null,
+  "aliasesSk": [
+   "petržlen vňať",
+   "petržlen listový",
+   "petržlen kučeravý",
+   "vňať petržlenová"
+  ],
+  "note": ""
+ },
+ {
+  "id": "pazitka",
+  "nameSk": "Pažítka, čerstvá",
+  "nameEn": "Chives, raw",
+  "group": "zelenina",
+  "subcategory": "čerstvé bylinky",
+  "state": "raw",
+  "source": "usda_sr_legacy",
+  "fdcId": 169994,
+  "usdaDescription": "Chives, raw",
+  "matchQuality": "exact",
+  "matchNote": "",
+  "portions": [
+   {
+    "labelSk": "1 lyžička, nasekaná",
+    "grams": 1,
+    "usdaPortion": "1 tsp chopped"
+   },
+   {
+    "labelSk": "1 lyžica, nasekaná",
+    "grams": 3,
+    "usdaPortion": "1 tbsp chopped"
+   }
+  ],
+  "offSearch": null,
+  "aliasesSk": [
+   "pažítka",
+   "cesnak pažítkový"
+  ],
+  "note": ""
+ }
+]

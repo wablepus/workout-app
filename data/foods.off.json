@@ -1,0 +1,3534 @@
+{
+ "meta": {
+  "generated": "2026-12-10",
+  "unit": "values per 100 g as declared for the product",
+  "source": "Open Food Facts, openfoodfacts.org",
+  "licence": "Open Database License (ODbL) 1.0 for the database, Database Contents License (DbCL) 1.0 for contents",
+  "note": "Each entry is one real product chosen as a representative of the food. Values copied from the product record by barcode, not edited. Crowd-sourced data: may contain errors."
+ },
+ "foods": [
+  {
+   "id": "pizza-mrazena-so-sunkou",
+   "nameSk": "Pizza mrazená so šunkou (balená)",
+   "nameEn": "Frozen pizza with ham, packaged",
+   "category": "hotove-jedla",
+   "subcategory": "pizza",
+   "state": "as_sold",
+   "aliasesSk": [
+    "mrazená pizza",
+    "pizza ristorante",
+    "guseppe pizza",
+    "pizza z mrazničky"
+   ],
+   "per100g": {
+    "kcal": 228,
+    "protein": 9.9,
+    "carbs": 24,
+    "sugars": 2.8,
+    "fat": 9.9,
+    "fiber": null
+   },
+   "portions": [
+    {
+     "labelSk": "1 pizza (330 g)",
+     "grams": 330,
+     "source": "Open Food Facts: quantity"
+    }
+   ],
+   "matchQuality": "product",
+   "matchNote": "Hodnoty z výrobku Dr. Oetker Ristorante Pizza Prosciutto (mrazená pizza so šunkou). OFF neuvádza Slovensko medzi krajinami predaja, ide o medzinárodný výrobok. Hodnoty sú za pizzu tak, ako sa predáva (pred pečením).",
+   "source": {
+    "type": "open_food_facts",
+    "barcode": "4001724819202",
+    "productName": "Ristorante Pizza Prosciutto",
+    "brand": "Dr. Oetker",
+    "countries": [
+     "en:austria",
+     "en:belgium",
+     "en:france",
+     "en:germany",
+     "en:spain",
+     "en:sweden",
+     "en:switzerland"
+    ],
+    "alternates": [],
+    "url": "https://world.openfoodfacts.org/product/4001724819202"
+   }
+  },
+  {
+   "id": "sushi",
+   "nameSk": "Sushi, balené (maki a nigiri, mix)",
+   "nameEn": "Sushi, packaged assortment",
+   "category": "hotove-jedla",
+   "subcategory": "ázijské jedlá",
+   "state": "as_sold",
+   "aliasesSk": [
+    "suši",
+    "maki",
+    "nigiri",
+    "sushi box",
+    "california roll"
+   ],
+   "per100g": {
+    "kcal": 147,
+    "protein": 7.1,
+    "carbs": 23,
+    "sugars": 3.5,
+    "fat": 2.8,
+    "fiber": null
+   },
+   "portions": [
+    {
+     "labelSk": "1 balenie (260 g)",
+     "grams": 260,
+     "source": "Open Food Facts: quantity"
+    }
+   ],
+   "matchQuality": "product",
+   "matchNote": "Hodnoty z výrobku Sushi Time California Sushi Set (predávaný na Slovensku). Zloženie sa líši podľa druhu sushi; alternatíva Sushi&FoodFactor Umai Sushi má viac tuku.",
+   "source": {
+    "type": "open_food_facts",
+    "barcode": "8588005548113",
+    "productName": "California Sushi Set",
+    "brand": "Sushi Time",
+    "countries": [
+     "en:slovakia"
+    ],
+    "alternates": [
+     "5905386403610"
+    ],
+    "url": "https://world.openfoodfacts.org/product/8588005548113"
+   }
+  },
+  {
+   "id": "ovsena-kasa-instantna",
+   "nameSk": "Ovsená kaša instantná (suchá zmes vo vrecúšku)",
+   "nameEn": "Instant oat porridge, dry mix",
+   "category": "hotove-jedla",
+   "subcategory": "raňajkové jedlá",
+   "state": "as_sold",
+   "aliasesSk": [
+    "instantná kaša",
+    "kaša vo vrecúšku",
+    "emco kaša",
+    "ovesná kaše"
+   ],
+   "per100g": {
+    "kcal": 331,
+    "protein": 12.73,
+    "carbs": 56.36,
+    "sugars": 9.09,
+    "fat": 3.64,
+    "fiber": 7.27
+   },
+   "portions": [
+    {
+     "labelSk": "1 vrecúško (55 g)",
+     "grams": 55,
+     "source": "Open Food Facts: quantity"
+    }
+   ],
+   "matchQuality": "product",
+   "matchNote": "Hodnoty z výrobku Emco Ovesná kaše (vrecúško 55 g), za suchú zmes. Mlieko alebo vodu na prípravu zapíš zvlášť. Ovocné varianty iných značiek (Bonavita, Crownfield) majú viac cukru a tuku.",
+   "source": {
+    "type": "open_food_facts",
+    "barcode": "8595229923640",
+    "productName": "Ovesná kaše",
+    "brand": "Emco",
+    "countries": [
+     "en:czech-republic"
+    ],
+    "alternates": [
+     "8595564520658",
+     "4056489195870"
+    ],
+    "url": "https://world.openfoodfacts.org/product/8595229923640"
+   }
+  },
+  {
+   "id": "vyprazany-syr",
+   "nameSk": "Vyprážaný syr (obaľovaný, mrazený)",
+   "nameEn": "Breaded cheese (Czech/Slovak fried cheese), frozen",
+   "category": "hotove-jedla",
+   "subcategory": "vyprážané jedlá",
+   "state": "as_sold",
+   "aliasesSk": [
+    "vyprážaný syr",
+    "smažák",
+    "syr v trojobale",
+    "vyprážaný eidam",
+    "smažený sýr"
+   ],
+   "per100g": {
+    "kcal": 316,
+    "protein": 14,
+    "carbs": 21,
+    "sugars": 2.6,
+    "fat": 19,
+    "fiber": null
+   },
+   "portions": [
+    {
+     "labelSk": "1 porcia podľa obalu (100 g)",
+     "grams": 100,
+     "source": "Open Food Facts: serving_size"
+    }
+   ],
+   "matchQuality": "product",
+   "matchNote": "Hodnoty z výrobku Nowaco Obalovaný sýr Gouda Premium (mrazený, predávaný v Česku), za obaľovaný syr pred vyprážaním. Olej nasiaknutý pri vyprážaní treba pripočítať.",
+   "source": {
+    "type": "open_food_facts",
+    "barcode": "8595692202136",
+    "productName": "Obalovaný sýr",
+    "brand": "Nowaco",
+    "countries": [
+     "en:czech-republic"
+    ],
+    "alternates": [
+     "0797677706709"
+    ],
+    "url": "https://world.openfoodfacts.org/product/8595692202136"
+   }
+  },
+  {
+   "id": "bryndzove-pirohy",
+   "nameSk": "Bryndzové pirohy",
+   "nameEn": "Pierogi with potato and bryndza filling",
+   "category": "hotove-jedla",
+   "subcategory": "slovenské a české jedlá",
+   "state": "as_sold",
+   "aliasesSk": [
+    "pirohy",
+    "pirohy s bryndzou",
+    "zemiakové pirohy"
+   ],
+   "per100g": {
+    "kcal": 184,
+    "protein": 6.4,
+    "carbs": 33.3,
+    "sugars": 5.6,
+    "fat": 2.4,
+    "fiber": null
+   },
+   "portions": [
+    {
+     "labelSk": "1 porcia podľa obalu (100 g)",
+     "grams": 100,
+     "source": "Open Food Facts: serving_size"
+    }
+   ],
+   "matchQuality": "product",
+   "matchNote": "Hodnoty z výrobku Stará mama Pirohy so zemiakovo bryndzovou náplňou (predávaný na Slovensku). Značka je v OFF zapísaná s preklepom (Stará mamq). Hodnoty sú za pirohy pred varením.",
+   "source": {
+    "type": "open_food_facts",
+    "barcode": "8588001079468",
+    "productName": "Pirohy so zemiakovou-bryndzovou náplňou",
+    "brand": "Stará mamq",
+    "countries": [
+     "en:slovakia"
+    ],
+    "alternates": [
+     "8588009039563",
+     "8588008470534",
+     "4056489855743"
+    ],
+    "url": "https://world.openfoodfacts.org/product/8588001079468"
+   }
+  },
+  {
+   "id": "hovadzi-gulas",
+   "nameSk": "Hovädzí guláš, samotný (hotové jedlo, chudší výrobok)",
+   "nameEn": "Beef goulash",
+   "category": "hotove-jedla",
+   "subcategory": "slovenské a české jedlá",
+   "state": "as_sold",
+   "aliasesSk": [
+    "guláš",
+    "hovězí guláš",
+    "gulášik",
+    "perkelt hovädzí"
+   ],
+   "per100g": {
+    "kcal": 73,
+    "protein": 8.7,
+    "carbs": 2.6,
+    "sugars": 0.4,
+    "fat": 3.1,
+    "fiber": null
+   },
+   "portions": [
+    {
+     "labelSk": "1 porcia podľa obalu (250 g)",
+     "grams": 250,
+     "source": "Open Food Facts: serving_size"
+    }
+   ],
+   "matchQuality": "product",
+   "matchNote": "Hodnoty z výrobku Hovězí guláš (predávaný v Česku, značka v OFF neuvedená), samotný guláš bez prílohy. Alternatíva Hamé Hovězí guláš s houskovým knedlíkem obsahuje aj knedľu.",
+   "source": {
+    "type": "open_food_facts",
+    "barcode": "8595692201962",
+    "productName": "Hovězí guláš",
+    "brand": null,
+    "countries": [
+     "en:czech-republic"
+    ],
+    "alternates": [
+     "8595139794606"
+    ],
+    "url": "https://world.openfoodfacts.org/product/8595692201962"
+   }
+  },
+  {
+   "id": "segedinsky-gulas",
+   "nameSk": "Segedínsky guláš s knedľou (hotové jedlo)",
+   "nameEn": "Szeged goulash (pork with sauerkraut and cream)",
+   "category": "hotove-jedla",
+   "subcategory": "slovenské a české jedlá",
+   "state": "as_sold",
+   "aliasesSk": [
+    "segedín",
+    "segedínský guláš",
+    "segedínsky"
+   ],
+   "per100g": {
+    "kcal": 133,
+    "protein": 4.6,
+    "carbs": 16.7,
+    "sugars": 3.5,
+    "fat": 4.9,
+    "fiber": null
+   },
+   "portions": [
+    {
+     "labelSk": "1 porcia podľa OFF (100 g)",
+     "grams": 100,
+     "source": "Open Food Facts: serving_size"
+    }
+   ],
+   "matchQuality": "product",
+   "matchNote": "Hodnoty z hotového jedla Segedínský guláš s houskovým knedlíkem (predávané v Česku, značka v OFF neuvedená). Hodnoty sú za guláš spolu s knedľou, nie za samotný guláš.",
+   "source": {
+    "type": "open_food_facts",
+    "barcode": "8595139794651",
+    "productName": "Segedínský guláš s houskovým knedlíkem",
+    "brand": null,
+    "countries": [
+     "en:czech-republic"
+    ],
+    "alternates": [],
+    "url": "https://world.openfoodfacts.org/product/8595139794651"
+   }
+  },
+  {
+   "id": "svieckova-na-smotane",
+   "nameSk": "Sviečková na smotane s knedľou (hotové jedlo)",
+   "nameEn": "Beef sirloin in cream vegetable sauce (svíčková)",
+   "category": "hotove-jedla",
+   "subcategory": "slovenské a české jedlá",
+   "state": "as_sold",
+   "aliasesSk": [
+    "sviečková",
+    "svíčková",
+    "svíčková na smetaně",
+    "sviečková s knedľou"
+   ],
+   "per100g": {
+    "kcal": 170,
+    "protein": 7.8,
+    "carbs": 18,
+    "sugars": 5.1,
+    "fat": 7.1,
+    "fiber": null
+   },
+   "portions": [],
+   "matchQuality": "product",
+   "matchNote": "Hodnoty z hotového jedla Lidl Svíčková na smetaně (predávané v Česku). Obsah sacharidov (18 g na 100 g) naznačuje, že hodnoty sú vrátane knedle; hmotnosť balenia v OFF chýba.",
+   "source": {
+    "type": "open_food_facts",
+    "barcode": "4335619061538",
+    "productName": "Svíčková na smetaně",
+    "brand": "Lidl",
+    "countries": [
+     "en:czech-republic"
+    ],
+    "alternates": [],
+    "url": "https://world.openfoodfacts.org/product/4335619061538"
+   }
+  },
+  {
+   "id": "parene-buchty",
+   "nameSk": "Parené buchty s lekvárom alebo ovocím",
+   "nameEn": "Steamed yeast dumplings with jam or fruit filling",
+   "category": "hotove-jedla",
+   "subcategory": "slovenské a české jedlá",
+   "state": "as_sold",
+   "aliasesSk": [
+    "parená buchta",
+    "kynuté knedlíky",
+    "buchty na pare",
+    "germknödel"
+   ],
+   "per100g": {
+    "kcal": 294,
+    "protein": 8.2,
+    "carbs": 57,
+    "sugars": null,
+    "fat": 3.2,
+    "fiber": null
+   },
+   "portions": [
+    {
+     "labelSk": "1 porcia podľa obalu (83 g)",
+     "grams": 83,
+     "source": "Open Food Facts: serving_size"
+    }
+   ],
+   "matchQuality": "product",
+   "matchNote": "Hodnoty z výrobku Eri exclusive Parené buchty lekvár (predávaný na Slovensku). Alternatíva Adano Parené buchty s jahodovou náplňou (500 g) má menej kalórií. Posýpku a maslo zapíš zvlášť.",
+   "source": {
+    "type": "open_food_facts",
+    "barcode": "8586013740574",
+    "productName": "Parené buchty lekvár",
+    "brand": "Eri exclusive",
+    "countries": [
+     "en:slovakia"
+    ],
+    "alternates": [
+     "8585053400271"
+    ],
+    "url": "https://world.openfoodfacts.org/product/8586013740574"
+   }
+  },
+  {
+   "id": "kuracia-sunka",
+   "nameSk": "Kuracia šunka, plátky",
+   "nameEn": "Chicken ham, sliced",
+   "category": "hydina-vajcia-udeniny",
+   "subcategory": "šunky",
+   "state": "as_sold",
+   "aliasesSk": [
+    "kuracia prsná šunka",
+    "hydinová šunka",
+    "kurací nárez",
+    "šunka kuracia"
+   ],
+   "per100g": {
+    "kcal": 87,
+    "protein": 14.8,
+    "carbs": 3.1,
+    "sugars": 0.5,
+    "fat": 1.7,
+    "fiber": null
+   },
+   "portions": [],
+   "matchQuality": "product",
+   "matchNote": "Hodnoty z výrobku Hyza Moja Kuracia Šunka (predávaný na Slovensku).",
+   "source": {
+    "type": "open_food_facts",
+    "barcode": "8586000856899",
+    "productName": "Moja Kuracia Šunka",
+    "brand": "Hyza",
+    "countries": [
+     "en:slovakia"
+    ],
+    "alternates": [
+     "4056489855255",
+     "8592890006795"
+    ],
+    "url": "https://world.openfoodfacts.org/product/8586000856899"
+   }
+  },
+  {
+   "id": "malokarpatska-salama",
+   "nameSk": "Malokarpatská saláma",
+   "nameEn": "Malokarpatská dry salami",
+   "category": "hydina-vajcia-udeniny",
+   "subcategory": "salámy",
+   "state": "as_sold",
+   "aliasesSk": [
+    "malokarpatská",
+    "malokarpatský salám",
+    "malokarpatka"
+   ],
+   "per100g": {
+    "kcal": 453,
+    "protein": 23,
+    "carbs": 2.4,
+    "sugars": 1.2,
+    "fat": 39,
+    "fiber": 0
+   },
+   "portions": [
+    {
+     "labelSk": "1 plátok (5 g)",
+     "grams": 5,
+     "source": "Open Food Facts: serving_size"
+    }
+   ],
+   "matchQuality": "product",
+   "matchNote": "Hodnoty z výrobku Pikok Malokarpatská saláma (Lidl).",
+   "source": {
+    "type": "open_food_facts",
+    "barcode": "4056489909293",
+    "productName": "Malokarpatská saláma",
+    "brand": "pikok",
+    "countries": [
+     "en:czech-republic"
+    ],
+    "alternates": [
+     "8594007482447"
+    ],
+    "url": "https://world.openfoodfacts.org/product/4056489909293"
+   }
+  },
+  {
+   "id": "salama-vysocina",
+   "nameSk": "Saláma Vysočina",
+   "nameEn": "Vysočina salami",
+   "category": "hydina-vajcia-udeniny",
+   "subcategory": "salámy",
+   "state": "as_sold",
+   "aliasesSk": [
+    "vysočina",
+    "salám vysočina",
+    "vysočina krájaná"
+   ],
+   "per100g": {
+    "kcal": 455,
+    "protein": 19,
+    "carbs": 0.5,
+    "sugars": 0.5,
+    "fat": 42,
+    "fiber": null
+   },
+   "portions": [],
+   "matchQuality": "product",
+   "matchNote": "Hodnoty z výrobku Krahulík Vysočina (český výrobca, predáva sa aj na Slovensku).",
+   "source": {
+    "type": "open_food_facts",
+    "barcode": "8594001782260",
+    "productName": "Vysočina",
+    "brand": "Krahulík",
+    "countries": [
+     "en:czech-republic"
+    ],
+    "alternates": [
+     "56480221",
+     "8592337350269"
+    ],
+    "url": "https://world.openfoodfacts.org/product/8594001782260"
+   }
+  },
+  {
+   "id": "sunkova-salama",
+   "nameSk": "Šunková saláma",
+   "nameEn": "Ham salami (šunková saláma)",
+   "category": "hydina-vajcia-udeniny",
+   "subcategory": "salámy",
+   "state": "as_sold",
+   "aliasesSk": [
+    "šunkový salám",
+    "šunková",
+    "šunkový nárez"
+   ],
+   "per100g": {
+    "kcal": 135,
+    "protein": 16.4,
+    "carbs": 0.1,
+    "sugars": null,
+    "fat": 7.7,
+    "fiber": null
+   },
+   "portions": [
+    {
+     "labelSk": "1 balenie (100 g)",
+     "grams": 100,
+     "source": "Open Food Facts: quantity"
+    }
+   ],
+   "matchQuality": "product",
+   "matchNote": "Hodnoty z výrobku LE & CO Šunkový salám 90 % mäsa (český trh).",
+   "source": {
+    "type": "open_food_facts",
+    "barcode": "8594026121402",
+    "productName": "Šunkový salám 90% masa",
+    "brand": "LE & CO",
+    "countries": [
+     "en:czech-republic"
+    ],
+    "alternates": [
+     "8594008886411",
+     "8592890008270"
+    ],
+    "url": "https://world.openfoodfacts.org/product/8594026121402"
+   }
+  },
+  {
+   "id": "spisske-parky",
+   "nameSk": "Spišské párky",
+   "nameEn": "Spiš sausages (spišské párky)",
+   "category": "hydina-vajcia-udeniny",
+   "subcategory": "párky a klobásy",
+   "state": "as_sold",
+   "aliasesSk": [
+    "spišské",
+    "spišský párok",
+    "spišáky"
+   ],
+   "per100g": {
+    "kcal": 247,
+    "protein": 14.3,
+    "carbs": 1,
+    "sugars": 0.5,
+    "fat": 20.6,
+    "fiber": 0
+   },
+   "portions": [
+    {
+     "labelSk": "1 balenie (700 g)",
+     "grams": 700,
+     "source": "Open Food Facts: quantity"
+    }
+   ],
+   "matchQuality": "product",
+   "matchNote": "Hodnoty z výrobku Pikok Spišské párky (Lidl), jediný nájdený záznam.",
+   "source": {
+    "type": "open_food_facts",
+    "barcode": "4056489331605",
+    "productName": "Spišské párky",
+    "brand": "PIKOK",
+    "countries": [
+     "en:united-kingdom"
+    ],
+    "alternates": [],
+    "url": "https://world.openfoodfacts.org/product/4056489331605"
+   }
+  },
+  {
+   "id": "oskvarky",
+   "nameSk": "Oškvarky bravčové",
+   "nameEn": "Pork cracklings (oškvarky)",
+   "category": "hydina-vajcia-udeniny",
+   "subcategory": "slanina a oškvarky",
+   "state": "as_sold",
+   "aliasesSk": [
+    "škvarky",
+    "oškvarok",
+    "škvarené oškvarky",
+    "domáce oškvarky"
+   ],
+   "per100g": {
+    "kcal": 817,
+    "protein": 13,
+    "carbs": 0.1,
+    "sugars": 0,
+    "fat": 85,
+    "fiber": null
+   },
+   "portions": [
+    {
+     "labelSk": "1 balenie (100 g)",
+     "grams": 100,
+     "source": "Open Food Facts: quantity"
+    }
+   ],
+   "matchQuality": "product",
+   "matchNote": "Hodnoty z výrobku Billa Vepřové škvarky, jediný nájdený záznam so živinami.",
+   "source": {
+    "type": "open_food_facts",
+    "barcode": "111008590003839070",
+    "productName": "VEPŘOVÉ ŠKVARKY",
+    "brand": "billa",
+    "countries": [
+     "en:slovakia"
+    ],
+    "alternates": [],
+    "url": "https://world.openfoodfacts.org/product/111008590003839070"
+   }
+  },
+  {
+   "id": "mlete-maso-zmes-bravcove-hovadzie-surove",
+   "nameSk": "Mleté mäso zmes bravčové a hovädzie, 7 % tuku, surové",
+   "nameEn": "Minced meat, pork and beef mix, raw",
+   "category": "maso",
+   "subcategory": "mleté mäso",
+   "state": "as_sold",
+   "aliasesSk": [
+    "mleté mäso",
+    "mleté mäso mix",
+    "mletá zmes",
+    "miešané mleté mäso",
+    "mleté mäso bravčové a hovädzie"
+   ],
+   "per100g": {
+    "kcal": 143,
+    "protein": 20,
+    "carbs": 0,
+    "sugars": null,
+    "fat": 7,
+    "fiber": null
+   },
+   "portions": [
+    {
+     "labelSk": "1 porcia (400 g)",
+     "grams": 400,
+     "source": "Open Food Facts: serving_size"
+    }
+   ],
+   "matchQuality": "product",
+   "matchNote": "Hodnoty z výrobku Lidl Mleté maso mix 7 % tuku (český trh).",
+   "source": {
+    "type": "open_food_facts",
+    "barcode": "4335619277960",
+    "productName": "Mleté maso mix 7 % tuku",
+    "brand": "Lidl",
+    "countries": [
+     "en:czech-republic"
+    ],
+    "alternates": [
+     "8590421473009"
+    ],
+    "url": "https://world.openfoodfacts.org/product/4335619277960"
+   }
+  },
+  {
+   "id": "jogurt-biely-smotanovy",
+   "nameSk": "Jogurt biely smotanový (okolo 10 % tuku)",
+   "nameEn": "Plain cream yogurt (about 10 % fat)",
+   "category": "mliecne",
+   "subcategory": "jogurty",
+   "state": "as_sold",
+   "aliasesSk": [
+    "smotanový jogurt",
+    "biely jogurt smotanový",
+    "jogurt 10 %",
+    "gazdovský jogurt",
+    "krémový jogurt"
+   ],
+   "per100g": {
+    "kcal": 120,
+    "protein": 3.2,
+    "carbs": 4.2,
+    "sugars": 2.7,
+    "fat": 10,
+    "fiber": null
+   },
+   "portions": [
+    {
+     "labelSk": "1 kelímok (150 g)",
+     "grams": 150,
+     "source": "Open Food Facts: serving_size"
+    }
+   ],
+   "matchQuality": "product",
+   "matchNote": "Hodnoty z výrobku Tami Smotanový jogurt biely.",
+   "source": {
+    "type": "open_food_facts",
+    "barcode": "8588000282210",
+    "productName": "Smotanový jogurt biely",
+    "brand": "AGRO TAMI",
+    "countries": [
+     "en:slovakia"
+    ],
+    "alternates": [
+     "8585002519573"
+    ],
+    "url": "https://world.openfoodfacts.org/product/8588000282210"
+   }
+  },
+  {
+   "id": "skyr-biely",
+   "nameSk": "Skyr biely",
+   "nameEn": "Skyr, plain",
+   "category": "mliecne",
+   "subcategory": "jogurty",
+   "state": "as_sold",
+   "aliasesSk": [
+    "skyr",
+    "islandský skyr",
+    "skyr natur",
+    "skyr 0 %"
+   ],
+   "per100g": {
+    "kcal": 67,
+    "protein": 12,
+    "carbs": 4,
+    "sugars": 4,
+    "fat": 0.3,
+    "fiber": null
+   },
+   "portions": [
+    {
+     "labelSk": "1 kelímok (130 g)",
+     "grams": 130,
+     "source": "Open Food Facts: quantity"
+    }
+   ],
+   "matchQuality": "product",
+   "matchNote": "Hodnoty z výrobku Milko Můj Skyr bílý.",
+   "source": {
+    "type": "open_food_facts",
+    "barcode": "85959804",
+    "productName": "Můj Skyr bílý",
+    "brand": "Milko",
+    "countries": [
+     "en:czech-republic"
+    ],
+    "alternates": [
+     "8594001246915",
+     "8594001247837"
+    ],
+    "url": "https://world.openfoodfacts.org/product/85959804"
+   }
+  },
+  {
+   "id": "proteinovy-jogurt",
+   "nameSk": "Proteínový jogurt",
+   "nameEn": "High-protein yogurt, plain",
+   "category": "mliecne",
+   "subcategory": "jogurty",
+   "state": "as_sold",
+   "aliasesSk": [
+    "high protein jogurt",
+    "protein jogurt",
+    "jogurt s vysokým obsahom bielkovín",
+    "yopro",
+    "proteínový jogurtový nápoj"
+   ],
+   "per100g": {
+    "kcal": 67,
+    "protein": 11,
+    "carbs": 3.6,
+    "sugars": 3.6,
+    "fat": 0.4,
+    "fiber": 0
+   },
+   "portions": [
+    {
+     "labelSk": "1 balenie (330 g)",
+     "grams": 330,
+     "source": "Open Food Facts: quantity"
+    },
+    {
+     "labelSk": "1 porcia (125 g)",
+     "grams": 125,
+     "source": "Open Food Facts: serving_size"
+    }
+   ],
+   "matchQuality": "product",
+   "matchNote": "Hodnoty z výrobku Lidl jogurt natur s vysokým obsahom bielkovín (predávaný aj na Slovensku).",
+   "source": {
+    "type": "open_food_facts",
+    "barcode": "4056489745518",
+    "productName": "Jogurt naturalny",
+    "brand": "LIDL",
+    "countries": [
+     "en:bulgaria",
+     "en:croatia",
+     "en:czech-republic",
+     "en:france",
+     "en:hungary",
+     "en:lithuania",
+     "en:poland",
+     "en:slovakia",
+     "en:slovenia"
+    ],
+    "alternates": [
+     "4002334117016"
+    ],
+    "url": "https://world.openfoodfacts.org/product/4056489745518"
+   }
+  },
+  {
+   "id": "tvaroh-makky-nizkotucny",
+   "nameSk": "Tvaroh mäkký nízkotučný (odtučnený)",
+   "nameEn": "Quark, soft, low-fat",
+   "category": "mliecne",
+   "subcategory": "tvaroh",
+   "state": "as_sold",
+   "aliasesSk": [
+    "mäkký tvaroh",
+    "jemný tvaroh",
+    "odtučnený tvaroh",
+    "tvaroh vo vaničke",
+    "tvaroh 0 %",
+    "nízkotučný tvaroh"
+   ],
+   "per100g": {
+    "kcal": 66,
+    "protein": 12,
+    "carbs": 4.1,
+    "sugars": 4.1,
+    "fat": 0.2,
+    "fiber": null
+   },
+   "portions": [
+    {
+     "labelSk": "1 balenie (250 g)",
+     "grams": 250,
+     "source": "Open Food Facts: quantity"
+    }
+   ],
+   "matchQuality": "product",
+   "matchNote": "Hodnoty z výrobku K-Classic Tvaroh odtučnený (Kaufland Slovensko).",
+   "source": {
+    "type": "open_food_facts",
+    "barcode": "4049727009268",
+    "productName": "Tvaroh Odtučnený",
+    "brand": "K-Classic",
+    "countries": [
+     "en:slovakia"
+    ],
+    "alternates": [
+     "20074043",
+     "8594003963391"
+    ],
+    "url": "https://world.openfoodfacts.org/product/4049727009268"
+   }
+  },
+  {
+   "id": "tvaroh-makky-polotucny",
+   "nameSk": "Tvaroh mäkký polotučný",
+   "nameEn": "Quark, soft, medium-fat",
+   "category": "mliecne",
+   "subcategory": "tvaroh",
+   "state": "as_sold",
+   "aliasesSk": [
+    "polotučný tvaroh",
+    "jemný tvaroh polotučný",
+    "mäkký tvaroh polotučný"
+   ],
+   "per100g": {
+    "kcal": 90,
+    "protein": 10,
+    "carbs": 4,
+    "sugars": 4,
+    "fat": 3.8,
+    "fiber": 0
+   },
+   "portions": [
+    {
+     "labelSk": "1 balenie (250 g)",
+     "grams": 250,
+     "source": "Open Food Facts: quantity"
+    }
+   ],
+   "matchQuality": "product",
+   "matchNote": "Hodnoty z výrobku Milko Tvaroh z Poděbrad polotučný.",
+   "source": {
+    "type": "open_food_facts",
+    "barcode": "85936126",
+    "productName": "Tvaroh z Poděbrad polotučný",
+    "brand": "Milko",
+    "countries": [
+     "en:czech-republic"
+    ],
+    "alternates": [
+     "8593807276874"
+    ],
+    "url": "https://world.openfoodfacts.org/product/85936126"
+   }
+  },
+  {
+   "id": "tvaroh-makky-tucny",
+   "nameSk": "Tvaroh mäkký tučný (plnotučný)",
+   "nameEn": "Quark, soft, full-fat",
+   "category": "mliecne",
+   "subcategory": "tvaroh",
+   "state": "as_sold",
+   "aliasesSk": [
+    "tučný tvaroh",
+    "plnotučný tvaroh",
+    "smotanový tvaroh",
+    "mäkký tvaroh tučný"
+   ],
+   "per100g": {
+    "kcal": 160,
+    "protein": 15,
+    "carbs": 2.5,
+    "sugars": 2.5,
+    "fat": 10,
+    "fiber": null
+   },
+   "portions": [
+    {
+     "labelSk": "1 balenie (200 g)",
+     "grams": 200,
+     "source": "Open Food Facts: quantity"
+    }
+   ],
+   "matchQuality": "product",
+   "matchNote": "Hodnoty z výrobku Rajo Tvaroh tučný.",
+   "source": {
+    "type": "open_food_facts",
+    "barcode": "8585002517821",
+    "productName": "Tvaroh tučný",
+    "brand": "RAJO",
+    "countries": [
+     "en:slovakia"
+    ],
+    "alternates": [
+     "4056489413905"
+    ],
+    "url": "https://world.openfoodfacts.org/product/8585002517821"
+   }
+  },
+  {
+   "id": "tvaroh-hrudkovity-nizkotucny",
+   "nameSk": "Tvaroh hrudkovitý nízkotučný (odtučnený)",
+   "nameEn": "Quark, crumbly, low-fat",
+   "category": "mliecne",
+   "subcategory": "tvaroh",
+   "state": "as_sold",
+   "aliasesSk": [
+    "hrudkovitý tvaroh",
+    "tvaroh v kocke",
+    "tvrdý tvaroh",
+    "odtučnený tvaroh hrudkovitý",
+    "tvaroh na strúhanie"
+   ],
+   "per100g": {
+    "kcal": 102,
+    "protein": 17.5,
+    "carbs": 4.2,
+    "sugars": 2.8,
+    "fat": 1.7,
+    "fiber": null
+   },
+   "portions": [],
+   "matchQuality": "product",
+   "matchNote": "Hodnoty z výrobku Kaufland tvaroh nízkotučný hrudkovitý.",
+   "source": {
+    "type": "open_food_facts",
+    "barcode": "4049729004261",
+    "productName": "tvaroh nízkotučný hrudkovitý",
+    "brand": "Kaufland",
+    "countries": [
+     "en:slovakia"
+    ],
+    "alternates": [
+     "8588002964794",
+     "4056489529156"
+    ],
+    "url": "https://world.openfoodfacts.org/product/4049729004261"
+   }
+  },
+  {
+   "id": "tvaroh-hrudkovity-tucny",
+   "nameSk": "Tvaroh hrudkovitý tučný (plnotučný)",
+   "nameEn": "Quark, crumbly, full-fat",
+   "category": "mliecne",
+   "subcategory": "tvaroh",
+   "state": "as_sold",
+   "aliasesSk": [
+    "tučný tvaroh hrudkovitý",
+    "plnotučný tvaroh hrudkovitý",
+    "hrudkovitý tvaroh tučný"
+   ],
+   "per100g": {
+    "kcal": 187,
+    "protein": 14.3,
+    "carbs": 3.3,
+    "sugars": 2.1,
+    "fat": 13,
+    "fiber": 0
+   },
+   "portions": [
+    {
+     "labelSk": "1 balenie (500 g)",
+     "grams": 500,
+     "source": "Open Food Facts: serving_size"
+    }
+   ],
+   "matchQuality": "product",
+   "matchNote": "Hodnoty z výrobku Pilos Tvaroh tučný hrudkovitý (Lidl Slovensko).",
+   "source": {
+    "type": "open_food_facts",
+    "barcode": "4335619087354",
+    "productName": "Tvaroh Tučný Hrudkovitý",
+    "brand": "Pilos",
+    "countries": [
+     "en:slovakia"
+    ],
+    "alternates": [],
+    "url": "https://world.openfoodfacts.org/product/4335619087354"
+   }
+  },
+  {
+   "id": "mozzarella-cerstva",
+   "nameSk": "Mozzarella čerstvá (v náleve)",
+   "nameEn": "Fresh mozzarella (in brine)",
+   "category": "mliecne",
+   "subcategory": "čerstvé syry",
+   "state": "as_sold",
+   "aliasesSk": [
+    "mozzarella",
+    "mozarela",
+    "mocarela",
+    "mozzarella guľa",
+    "mozzarella mini"
+   ],
+   "per100g": {
+    "kcal": 238,
+    "protein": 17,
+    "carbs": 2,
+    "sugars": 1,
+    "fat": 17,
+    "fiber": null
+   },
+   "portions": [],
+   "matchQuality": "product",
+   "matchNote": "Hodnoty z výrobku Koliba Mozzarella Classic.",
+   "source": {
+    "type": "open_food_facts",
+    "barcode": "8588006938975",
+    "productName": "Mozzarella Classic",
+    "brand": "Koliba",
+    "countries": [
+     "en:slovakia"
+    ],
+    "alternates": [
+     "8595021608400",
+     "8595021607892"
+    ],
+    "url": "https://world.openfoodfacts.org/product/8588006938975"
+   }
+  },
+  {
+   "id": "smotanovy-syr",
+   "nameSk": "Smotanový syr (typ žervé, cream cheese)",
+   "nameEn": "Cream cheese",
+   "category": "mliecne",
+   "subcategory": "čerstvé syry",
+   "state": "as_sold",
+   "aliasesSk": [
+    "žervé",
+    "cream cheese",
+    "lučina",
+    "philadelphia",
+    "krémový syr",
+    "čerstvý syr",
+    "nátierkový syr",
+    "syr na cheesecake"
+   ],
+   "per100g": {
+    "kcal": 243,
+    "protein": 5.9,
+    "carbs": 3.2,
+    "sugars": 2.2,
+    "fat": 23,
+    "fiber": null
+   },
+   "portions": [
+    {
+     "labelSk": "1 balenie (120 g)",
+     "grams": 120,
+     "source": "Open Food Facts: quantity"
+    }
+   ],
+   "matchQuality": "product",
+   "matchNote": "Hodnoty z výrobku Lučina čerstvý tvarohový syr (klasická Lučina).",
+   "source": {
+    "type": "open_food_facts",
+    "barcode": "8594008271095",
+    "productName": "Čerstvý tvarohový sýr, termizovaný",
+    "brand": "LUČINA, Lučina, Savencia",
+    "countries": [
+     "en:czech-republic",
+     "en:slovakia"
+    ],
+    "alternates": [
+     "8594008278742",
+     "8594008276809"
+    ],
+    "url": "https://world.openfoodfacts.org/product/8594008271095"
+   }
+  },
+  {
+   "id": "mascarpone",
+   "nameSk": "Mascarpone",
+   "nameEn": "Mascarpone",
+   "category": "mliecne",
+   "subcategory": "čerstvé syry",
+   "state": "as_sold",
+   "aliasesSk": [
+    "maskarpone",
+    "syr mascarpone",
+    "mascarpone na tiramisu"
+   ],
+   "per100g": {
+    "kcal": 396,
+    "protein": 4.5,
+    "carbs": 4.5,
+    "sugars": 4.5,
+    "fat": 40,
+    "fiber": 0
+   },
+   "portions": [],
+   "matchQuality": "product",
+   "matchNote": "Hodnoty z výrobku Pilos Mascarpone (Lidl).",
+   "source": {
+    "type": "open_food_facts",
+    "barcode": "5900820024154",
+    "productName": "Mascarpone",
+    "brand": "Pilos (Lidl)",
+    "countries": [
+     "en:slovakia"
+    ],
+    "alternates": [
+     "4056489098591",
+     "5907627471624"
+    ],
+    "url": "https://world.openfoodfacts.org/product/5900820024154"
+   }
+  },
+  {
+   "id": "halloumi",
+   "nameSk": "Halloumi (syr na grilovanie)",
+   "nameEn": "Halloumi (grilling cheese)",
+   "category": "mliecne",
+   "subcategory": "čerstvé syry",
+   "state": "as_sold",
+   "aliasesSk": [
+    "haloumi",
+    "halumi",
+    "grilovací syr",
+    "syr na gril",
+    "cyperský syr"
+   ],
+   "per100g": {
+    "kcal": 300,
+    "protein": 20.7,
+    "carbs": 3.6,
+    "sugars": 2.5,
+    "fat": 22.5,
+    "fiber": 0.1
+   },
+   "portions": [
+    {
+     "labelSk": "1 balenie (225 g)",
+     "grams": 225,
+     "source": "Open Food Facts: quantity"
+    }
+   ],
+   "matchQuality": "product",
+   "matchNote": "Hodnoty z výrobku Tesco Halloumi.",
+   "source": {
+    "type": "open_food_facts",
+    "barcode": "5051007180887",
+    "productName": "Halloumi",
+    "brand": "Tesco",
+    "countries": [
+     "en:slovakia"
+    ],
+    "alternates": [],
+    "url": "https://world.openfoodfacts.org/product/5051007180887"
+   }
+  },
+  {
+   "id": "eidam-30",
+   "nameSk": "Eidam 30 % (tuku v sušine)",
+   "nameEn": "Edam cheese 30 % fat in dry matter",
+   "category": "mliecne",
+   "subcategory": "polotvrdé a tvrdé syry",
+   "state": "as_sold",
+   "aliasesSk": [
+    "eidam",
+    "eidamská tehla",
+    "eidam light",
+    "eidam plátky",
+    "tehla 30 %",
+    "syr eidam"
+   ],
+   "per100g": {
+    "kcal": 263,
+    "protein": 27,
+    "carbs": 0.4,
+    "sugars": 0.4,
+    "fat": 17,
+    "fiber": null
+   },
+   "portions": [
+    {
+     "labelSk": "1 balenie (250 g)",
+     "grams": 250,
+     "source": "Open Food Facts: serving_size"
+    }
+   ],
+   "matchQuality": "product",
+   "matchNote": "Hodnoty z výrobku K-Classic Eidam 30 (Kaufland).",
+   "source": {
+    "type": "open_food_facts",
+    "barcode": "4049727006205",
+    "productName": "Eidam 30",
+    "brand": "K-Classic",
+    "countries": [
+     "en:slovakia"
+    ],
+    "alternates": [
+     "8594007643787",
+     "8586000411968"
+    ],
+    "url": "https://world.openfoodfacts.org/product/4049727006205"
+   }
+  },
+  {
+   "id": "udeny-syr",
+   "nameSk": "Údený syr (údený eidam, tehla)",
+   "nameEn": "Smoked cheese (smoked Edam)",
+   "category": "mliecne",
+   "subcategory": "polotvrdé a tvrdé syry",
+   "state": "as_sold",
+   "aliasesSk": [
+    "údený eidam",
+    "údená tehla",
+    "syr údený",
+    "údený syr plátky",
+    "eidam údený 45 %",
+    "údený syr na vyprážanie"
+   ],
+   "per100g": {
+    "kcal": 310,
+    "protein": 23,
+    "carbs": 0.5,
+    "sugars": 0.5,
+    "fat": 24,
+    "fiber": null
+   },
+   "portions": [
+    {
+     "labelSk": "1 balenie (90 g)",
+     "grams": 90,
+     "source": "Open Food Facts: quantity"
+    },
+    {
+     "labelSk": "1 plátok (15 g)",
+     "grams": 15,
+     "source": "Open Food Facts: serving_size"
+    }
+   ],
+   "matchQuality": "product",
+   "matchNote": "Hodnoty z výrobku Liptov Eidam porciované plátky údené.",
+   "source": {
+    "type": "open_food_facts",
+    "barcode": "8586024660281",
+    "productName": "Eidam Porcovane Plátky Udene",
+    "brand": "LIPTOV, Liptov",
+    "countries": [
+     "en:croatia",
+     "en:slovakia"
+    ],
+    "alternates": [
+     "5900857010519"
+    ],
+    "url": "https://world.openfoodfacts.org/product/8586024660281"
+   }
+  },
+  {
+   "id": "olomoucke-tvarozky",
+   "nameSk": "Olomoucké tvarôžky",
+   "nameEn": "Olomouc ripened curd cheese (tvarůžky)",
+   "category": "mliecne",
+   "subcategory": "zrejúce syry",
+   "state": "as_sold",
+   "aliasesSk": [
+    "tvarôžky",
+    "syrečky",
+    "olomoucké syrečky",
+    "tvarůžky",
+    "kvargle"
+   ],
+   "per100g": {
+    "kcal": 127,
+    "protein": 28,
+    "carbs": 2.6,
+    "sugars": 0.4,
+    "fat": 0.5,
+    "fiber": null
+   },
+   "portions": [
+    {
+     "labelSk": "1 balenie (100 g)",
+     "grams": 100,
+     "source": "Open Food Facts: quantity"
+    },
+    {
+     "labelSk": "1 porcia (20 g)",
+     "grams": 20,
+     "source": "Open Food Facts: serving_size"
+    }
+   ],
+   "matchQuality": "product",
+   "matchNote": "Hodnoty z výrobku A.W. Olomoucké tvarůžky malé.",
+   "source": {
+    "type": "open_food_facts",
+    "barcode": "85905689",
+    "productName": "Olomoucké tvarůžky malé",
+    "brand": "AW",
+    "countries": [
+     "en:czech-republic",
+     "en:slovakia"
+    ],
+    "alternates": [],
+    "url": "https://world.openfoodfacts.org/product/85905689"
+   }
+  },
+  {
+   "id": "taveny-syr-roztieratelny",
+   "nameSk": "Tavený syr roztierateľný (trojuholníky, vanička)",
+   "nameEn": "Processed cheese, spreadable",
+   "category": "mliecne",
+   "subcategory": "tavené syry",
+   "state": "as_sold",
+   "aliasesSk": [
+    "tavený syr",
+    "syrokrém",
+    "karička",
+    "trojuholníkový syr",
+    "roztierateľný syr",
+    "tavený syr smotanový",
+    "syr v trojuholníkoch"
+   ],
+   "per100g": {
+    "kcal": 191,
+    "protein": 10,
+    "carbs": 5,
+    "sugars": 5,
+    "fat": 14.5,
+    "fiber": null
+   },
+   "portions": [
+    {
+     "labelSk": "1 balenie (100 g)",
+     "grams": 100,
+     "source": "Open Food Facts: quantity"
+    }
+   ],
+   "matchQuality": "product",
+   "matchNote": "Hodnoty z výrobku Karička tavený syr (Syráreň Bel Slovensko).",
+   "source": {
+    "type": "open_food_facts",
+    "barcode": "8586000410046",
+    "productName": "Karička",
+    "brand": "Syráreň Bel Slovensko",
+    "countries": [
+     "en:slovakia"
+    ],
+    "alternates": [
+     "20493868",
+     "8595121827787"
+    ],
+    "url": "https://world.openfoodfacts.org/product/8586000410046"
+   }
+  },
+  {
+   "id": "taveny-syr-platky",
+   "nameSk": "Tavený syr plátkový (toastový)",
+   "nameEn": "Processed cheese slices (toast cheese)",
+   "category": "mliecne",
+   "subcategory": "tavené syry",
+   "state": "as_sold",
+   "aliasesSk": [
+    "toastový syr",
+    "plátkový syr",
+    "syr do toastov",
+    "sendvičový syr",
+    "tavené plátky",
+    "syr na hamburger"
+   ],
+   "per100g": {
+    "kcal": 246,
+    "protein": 13.4,
+    "carbs": 7.5,
+    "sugars": 6.4,
+    "fat": 18,
+    "fiber": null
+   },
+   "portions": [
+    {
+     "labelSk": "1 balenie (100 g)",
+     "grams": 100,
+     "source": "Open Food Facts: quantity"
+    }
+   ],
+   "matchQuality": "product",
+   "matchNote": "Hodnoty z výrobku Kapucín Toast tavený syr plátkový.",
+   "source": {
+    "type": "open_food_facts",
+    "barcode": "8594047130070",
+    "productName": "Toast tavený sýr plátkový",
+    "brand": "Kapucín",
+    "countries": [
+     "en:czech-republic"
+    ],
+    "alternates": [],
+    "url": "https://world.openfoodfacts.org/product/8594047130070"
+   }
+  },
+  {
+   "id": "bryndza",
+   "nameSk": "Bryndza",
+   "nameEn": "Bryndza (Slovak sheep cheese spread)",
+   "category": "mliecne",
+   "subcategory": "slovenské syry",
+   "state": "as_sold",
+   "aliasesSk": [
+    "ovčia bryndza",
+    "slovenská bryndza",
+    "májová bryndza",
+    "bryndza letná",
+    "bryndza zimná",
+    "brynza"
+   ],
+   "per100g": {
+    "kcal": 280,
+    "protein": 16,
+    "carbs": 2.2,
+    "sugars": 0.5,
+    "fat": 23,
+    "fiber": null
+   },
+   "portions": [
+    {
+     "labelSk": "1 balenie (125 g)",
+     "grams": 125,
+     "source": "Open Food Facts: quantity"
+    },
+    {
+     "labelSk": "1 porcia (25 g)",
+     "grams": 25,
+     "source": "Open Food Facts: serving_size"
+    }
+   ],
+   "matchQuality": "product",
+   "matchNote": "Hodnoty z výrobku Liptov Bryndza.",
+   "source": {
+    "type": "open_food_facts",
+    "barcode": "8588000003020",
+    "productName": "Bryndza",
+    "brand": "Liptov, Savencia",
+    "countries": [
+     "en:czech-republic",
+     "en:slovakia"
+    ],
+    "alternates": [
+     "8586001301534",
+     "4335619086470"
+    ],
+    "url": "https://world.openfoodfacts.org/product/8588000003020"
+   }
+  },
+  {
+   "id": "ostiepok",
+   "nameSk": "Oštiepok údený",
+   "nameEn": "Oštiepok, smoked sheep cheese",
+   "category": "mliecne",
+   "subcategory": "slovenské syry",
+   "state": "as_sold",
+   "aliasesSk": [
+    "oštiepok",
+    "ostiepok",
+    "údený oštiepok",
+    "oštiepok neúdený",
+    "oštiepok plátky",
+    "oštiepok na grilovanie"
+   ],
+   "per100g": {
+    "kcal": 290,
+    "protein": 24.2,
+    "carbs": 1.9,
+    "sugars": null,
+    "fat": 20,
+    "fiber": null
+   },
+   "portions": [],
+   "matchQuality": "product",
+   "matchNote": "Hodnoty z výrobku Pilos Oštiepok (Lidl), jediný nájdený záznam so živinami.",
+   "source": {
+    "type": "open_food_facts",
+    "barcode": "20592165",
+    "productName": "Ostiepok",
+    "brand": "Pilos",
+    "countries": [],
+    "alternates": [],
+    "url": "https://world.openfoodfacts.org/product/20592165"
+   }
+  },
+  {
+   "id": "parenica",
+   "nameSk": "Parenica",
+   "nameEn": "Parenica (steamed rolled cheese)",
+   "category": "mliecne",
+   "subcategory": "slovenské syry",
+   "state": "as_sold",
+   "aliasesSk": [
+    "parenica údená",
+    "parenica neúdená",
+    "parený syr",
+    "syrová roláda",
+    "parenička"
+   ],
+   "per100g": {
+    "kcal": 277,
+    "protein": 24,
+    "carbs": 2,
+    "sugars": 0.5,
+    "fat": 19,
+    "fiber": 0
+   },
+   "portions": [
+    {
+     "labelSk": "1 kus (110 g)",
+     "grams": 110,
+     "source": "Open Food Facts: serving_size"
+    }
+   ],
+   "matchQuality": "product",
+   "matchNote": "Hodnoty z výrobku Billa Parenica údená.",
+   "source": {
+    "type": "open_food_facts",
+    "barcode": "8584444007549",
+    "productName": "Parenica Údená",
+    "brand": "Billa",
+    "countries": [
+     "en:slovakia"
+    ],
+    "alternates": [
+     "8586001309745",
+     "8586001544818"
+    ],
+    "url": "https://world.openfoodfacts.org/product/8584444007549"
+   }
+  },
+  {
+   "id": "korbaciky",
+   "nameSk": "Korbáčiky (syrové nite)",
+   "nameEn": "Korbáčiky (string cheese)",
+   "category": "mliecne",
+   "subcategory": "slovenské syry",
+   "state": "as_sold",
+   "aliasesSk": [
+    "korbáčik",
+    "syrové nite",
+    "syrové korbáčiky",
+    "vojky",
+    "nite",
+    "zázrivské korbáčiky",
+    "oravské korbáčiky",
+    "korbáčiky údené"
+   ],
+   "per100g": {
+    "kcal": 241,
+    "protein": 30.7,
+    "carbs": 1.7,
+    "sugars": 0.99,
+    "fat": 12.4,
+    "fiber": null
+   },
+   "portions": [],
+   "matchQuality": "product",
+   "matchNote": "Hodnoty z výrobku Marfor Korbáčiky, jediný nájdený záznam.",
+   "source": {
+    "type": "open_food_facts",
+    "barcode": "5906150357252",
+    "productName": "Korbáčiky",
+    "brand": "Marfor",
+    "countries": [
+     "en:poland"
+    ],
+    "alternates": [],
+    "url": "https://world.openfoodfacts.org/product/5906150357252"
+   }
+  },
+  {
+   "id": "tvarohovy-dezert-termix",
+   "nameSk": "Tvarohový dezert (typ Termix)",
+   "nameEn": "Quark dessert (Termix type)",
+   "category": "mliecne",
+   "subcategory": "mliečne dezerty",
+   "state": "as_sold",
+   "aliasesSk": [
+    "termix",
+    "termix kakaový",
+    "termix vanilkový",
+    "pribináčik",
+    "tvarohový krém",
+    "tvarohový dezert",
+    "lipánek"
+   ],
+   "per100g": {
+    "kcal": 130,
+    "protein": 7.9,
+    "carbs": 13.1,
+    "sugars": 12.1,
+    "fat": 5.1,
+    "fiber": 0
+   },
+   "portions": [
+    {
+     "labelSk": "1 kelímok (80 g)",
+     "grams": 80,
+     "source": "Open Food Facts: quantity"
+    }
+   ],
+   "matchQuality": "product",
+   "matchNote": "Hodnoty z výrobku Nika Termix vanilkový.",
+   "source": {
+    "type": "open_food_facts",
+    "barcode": "8588006476262",
+    "productName": "Termix vanilkový",
+    "brand": "Nika",
+    "countries": [
+     "en:slovakia"
+    ],
+    "alternates": [
+     "8588006476668"
+    ],
+    "url": "https://world.openfoodfacts.org/product/8588006476262"
+   }
+  },
+  {
+   "id": "proteinovy-puding",
+   "nameSk": "Proteínový puding",
+   "nameEn": "High-protein pudding",
+   "category": "mliecne",
+   "subcategory": "mliečne dezerty",
+   "state": "as_sold",
+   "aliasesSk": [
+    "high protein puding",
+    "protein puding",
+    "puding s vysokým obsahom bielkovín",
+    "ehrmann puding",
+    "proteínový dezert"
+   ],
+   "per100g": {
+    "kcal": 81,
+    "protein": 10,
+    "carbs": 6.4,
+    "sugars": 4.4,
+    "fat": 1.5,
+    "fiber": 0.7
+   },
+   "portions": [
+    {
+     "labelSk": "1 kelímok (200 g)",
+     "grams": 200,
+     "source": "Open Food Facts: quantity"
+    }
+   ],
+   "matchQuality": "product",
+   "matchNote": "Hodnoty z výrobku Milbona High Protein puding s čokoládovou príchuťou (Lidl).",
+   "source": {
+    "type": "open_food_facts",
+    "barcode": "4056489542926",
+    "productName": "High Protein Chocolate Flavour",
+    "brand": "Milbona",
+    "countries": [
+     "en:ireland",
+     "en:slovakia",
+     "en:united-kingdom"
+    ],
+    "alternates": [
+     "4335619126398",
+     "8590421080597"
+    ],
+    "url": "https://world.openfoodfacts.org/product/4056489542926"
+   }
+  },
+  {
+   "id": "ladovy-caj-sladeny",
+   "nameSk": "Ľadový čaj sladený",
+   "nameEn": "Iced tea, sweetened",
+   "category": "napoje-doplnky",
+   "subcategory": "sladené nápoje",
+   "state": "as_sold",
+   "aliasesSk": [
+    "ice tea",
+    "ľadový čaj citrón",
+    "ľadový čaj broskyňa",
+    "studený čaj"
+   ],
+   "per100g": {
+    "kcal": 30,
+    "protein": 0,
+    "carbs": 7.6,
+    "sugars": 7.4,
+    "fat": 0,
+    "fiber": null
+   },
+   "portions": [],
+   "matchQuality": "product",
+   "matchNote": "Hodnoty z výrobku Coop Jednota Ľadový čaj broskyňa 1,5 l.",
+   "source": {
+    "type": "open_food_facts",
+    "barcode": "8588008965481",
+    "productName": "Ľadový čaj 1,5L - broskyňa",
+    "brand": "Coop Jednota",
+    "countries": [
+     "en:slovakia"
+    ],
+    "alternates": [
+     "5902403942251"
+    ],
+    "url": "https://world.openfoodfacts.org/product/8588008965481"
+   }
+  },
+  {
+   "id": "kofola-original",
+   "nameSk": "Kofola originál",
+   "nameEn": "Kofola original (cola-type soft drink)",
+   "category": "napoje-doplnky",
+   "subcategory": "sladené nápoje",
+   "state": "as_sold",
+   "aliasesSk": [
+    "kofola",
+    "čapovaná kofola",
+    "Kofola original"
+   ],
+   "per100g": {
+    "kcal": 33,
+    "protein": 0,
+    "carbs": 8,
+    "sugars": 8,
+    "fat": 0,
+    "fiber": null
+   },
+   "portions": [
+    {
+     "labelSk": "1 fľaša (500 ml)",
+     "grams": 500,
+     "source": "Open Food Facts: serving_size"
+    }
+   ],
+   "matchQuality": "product",
+   "matchNote": "Hodnoty z výrobku Kofola original 0,5 l.",
+   "source": {
+    "type": "open_food_facts",
+    "barcode": "8595231219236",
+    "productName": "Kofola original",
+    "brand": "Kofola",
+    "countries": [
+     "en:czech-republic",
+     "en:slovakia"
+    ],
+    "alternates": [
+     "8595231217164",
+     "8586019830415"
+    ],
+    "url": "https://world.openfoodfacts.org/product/8595231219236"
+   }
+  },
+  {
+   "id": "vinea-biela",
+   "nameSk": "Vinea biela",
+   "nameEn": "Vinea white (grape soft drink)",
+   "category": "napoje-doplnky",
+   "subcategory": "sladené nápoje",
+   "state": "as_sold",
+   "aliasesSk": [
+    "vinea",
+    "Vinea červená",
+    "hroznová limonáda"
+   ],
+   "per100g": {
+    "kcal": 38,
+    "protein": 0.5,
+    "carbs": 9.5,
+    "sugars": 9.5,
+    "fat": 0.5,
+    "fiber": null
+   },
+   "portions": [
+    {
+     "labelSk": "1 fľaša (500 ml)",
+     "grams": 500,
+     "source": "Open Food Facts: quantity"
+    }
+   ],
+   "matchQuality": "product",
+   "matchNote": "Hodnoty z výrobku Kofola Vinea 0,5 l (klasická biela Vinea).",
+   "source": {
+    "type": "open_food_facts",
+    "barcode": "8586011332511",
+    "productName": "Vinea",
+    "brand": "Kofola",
+    "countries": [
+     "en:czech-republic",
+     "en:slovakia"
+    ],
+    "alternates": [],
+    "url": "https://world.openfoodfacts.org/product/8586011332511"
+   }
+  },
+  {
+   "id": "ovseny-napoj",
+   "nameSk": "Ovsený nápoj",
+   "nameEn": "Oat drink",
+   "category": "napoje-doplnky",
+   "subcategory": "rastlinné nápoje",
+   "state": "as_sold",
+   "aliasesSk": [
+    "ovsené mlieko",
+    "ovsený drink",
+    "oat milk",
+    "ovsený nápoj barista"
+   ],
+   "per100g": {
+    "kcal": 45,
+    "protein": 0.3,
+    "carbs": 8,
+    "sugars": 6,
+    "fat": 1.2,
+    "fiber": 0.3
+   },
+   "portions": [
+    {
+     "labelSk": "1 balenie (1000 ml)",
+     "grams": 1000,
+     "source": "Open Food Facts: quantity"
+    },
+    {
+     "labelSk": "1 pohár (200 ml)",
+     "grams": 200,
+     "source": "Open Food Facts: serving_size"
+    }
+   ],
+   "matchQuality": "product",
+   "matchNote": "Hodnoty z výrobku K-take it veggie Organic Oats Drink 1 l (Kaufland).",
+   "source": {
+    "type": "open_food_facts",
+    "barcode": "4337185832864",
+    "productName": "K-take it veggie Organic Oats Drink 1l",
+    "brand": "Kaufland, k-take-it-veggie, tale-it-veggie",
+    "countries": [
+     "en:bulgaria",
+     "en:croatia",
+     "en:czech-republic",
+     "en:germany",
+     "en:hungary",
+     "en:poland",
+     "en:romania",
+     "en:slovakia"
+    ],
+    "alternates": [
+     "4337185667978"
+    ],
+    "url": "https://world.openfoodfacts.org/product/4337185832864"
+   }
+  },
+  {
+   "id": "ovocny-sirup-neriedeny",
+   "nameSk": "Ovocný sirup, neriedený",
+   "nameEn": "Fruit syrup, undiluted",
+   "category": "napoje-doplnky",
+   "subcategory": "džúsy a sirupy",
+   "state": "as_sold",
+   "aliasesSk": [
+    "sirup",
+    "malinový sirup",
+    "sirup do vody",
+    "malinovka zo sirupu",
+    "šťava zo sirupu"
+   ],
+   "per100g": {
+    "kcal": 330,
+    "protein": 0.5,
+    "carbs": 81,
+    "sugars": 80,
+    "fat": 0.5,
+    "fiber": null
+   },
+   "portions": [],
+   "matchQuality": "product",
+   "matchNote": "Hodnoty z výrobku Jupí sirup lesná zmes 0,7 l.",
+   "source": {
+    "type": "open_food_facts",
+    "barcode": "8594003840210",
+    "productName": "Sirup lesní směs",
+    "brand": "Jupí",
+    "countries": [
+     "en:czech-republic"
+    ],
+    "alternates": [],
+    "url": "https://world.openfoodfacts.org/product/8594003840210"
+   }
+  },
+  {
+   "id": "pivo-nealkoholicke",
+   "nameSk": "Pivo nealkoholické",
+   "nameEn": "Non-alcoholic beer",
+   "category": "napoje-doplnky",
+   "subcategory": "alkoholické nápoje",
+   "state": "as_sold",
+   "aliasesSk": [
+    "nealko pivo",
+    "nealko",
+    "pivo 0,0",
+    "Birell",
+    "pivo bez alkoholu"
+   ],
+   "per100g": {
+    "kcal": 21,
+    "protein": 0.5,
+    "carbs": 5,
+    "sugars": 2.4,
+    "fat": 0,
+    "fiber": null
+   },
+   "portions": [
+    {
+     "labelSk": "1 fľaša (500 ml)",
+     "grams": 500,
+     "source": "Open Food Facts: serving_size"
+    }
+   ],
+   "matchQuality": "product",
+   "matchNote": "Hodnoty z výrobku Birell Světlý nealkoholické pivo.",
+   "source": {
+    "type": "open_food_facts",
+    "barcode": "8594404001302",
+    "productName": "Světlý - nealkoholické pivo",
+    "brand": "BIRELL, Birell, Plzeňský  prazdroj",
+    "countries": [
+     "en:czech-republic",
+     "en:slovakia"
+    ],
+    "alternates": [
+     "8586001763707"
+    ],
+    "url": "https://world.openfoodfacts.org/product/8594404001302"
+   }
+  },
+  {
+   "id": "srvatkovy-protein-izolat-prasok",
+   "nameSk": "Srvátkový proteín - izolát (WPI), prášok",
+   "nameEn": "Whey protein isolate (WPI), powder",
+   "category": "napoje-doplnky",
+   "subcategory": "doplnky výživy",
+   "state": "as_sold",
+   "aliasesSk": [
+    "WPI",
+    "whey izolát",
+    "izolát",
+    "proteín izolát",
+    "srvátkový izolát"
+   ],
+   "per100g": {
+    "kcal": 371,
+    "protein": 84.3,
+    "carbs": 2.8,
+    "sugars": 2.1,
+    "fat": 1.9,
+    "fiber": 3
+   },
+   "portions": [
+    {
+     "labelSk": "1 porcia (30 g)",
+     "grams": 30,
+     "source": "Open Food Facts: serving_size"
+    }
+   ],
+   "matchQuality": "product",
+   "matchNote": "Hodnoty z výrobku Whey Protein Isolate (kód výrobcu Vilgain, český trh).",
+   "source": {
+    "type": "open_food_facts",
+    "barcode": "8595717703013",
+    "productName": "Whey protein isolate",
+    "brand": null,
+    "countries": [
+     "en:czech-republic"
+    ],
+    "alternates": [
+     "8595717722281",
+     "8595717709831"
+    ],
+    "url": "https://world.openfoodfacts.org/product/8595717703013"
+   }
+  },
+  {
+   "id": "kazein-micelarny-prasok",
+   "nameSk": "Kazeín micelárny, prášok",
+   "nameEn": "Micellar casein, powder",
+   "category": "napoje-doplnky",
+   "subcategory": "doplnky výživy",
+   "state": "as_sold",
+   "aliasesSk": [
+    "kazeín",
+    "kazeínový proteín",
+    "nočný proteín",
+    "casein"
+   ],
+   "per100g": {
+    "kcal": 372,
+    "protein": 79.2,
+    "carbs": 5.6,
+    "sugars": 4.8,
+    "fat": 1.6,
+    "fiber": null
+   },
+   "portions": [
+    {
+     "labelSk": "1 balenie (1000 g)",
+     "grams": 1000,
+     "source": "Open Food Facts: quantity"
+    },
+    {
+     "labelSk": "1 odmerka (25 g)",
+     "grams": 25,
+     "source": "Open Food Facts: serving_size"
+    }
+   ],
+   "matchQuality": "product",
+   "matchNote": "Hodnoty z výrobku GymBeam Micellar Casein.",
+   "source": {
+    "type": "open_food_facts",
+    "barcode": "8586026895148",
+    "productName": "Micellar Casein",
+    "brand": "GymBeam",
+    "countries": [
+     "en:slovakia"
+    ],
+    "alternates": [
+     "8594188776014",
+     "5999076232802"
+    ],
+    "url": "https://world.openfoodfacts.org/product/8586026895148"
+   }
+  },
+  {
+   "id": "gainer-prasok",
+   "nameSk": "Gainer (sacharidovo-proteínový nápoj), prášok",
+   "nameEn": "Mass gainer, powder",
+   "category": "napoje-doplnky",
+   "subcategory": "doplnky výživy",
+   "state": "as_sold",
+   "aliasesSk": [
+    "gainer",
+    "mass gainer",
+    "sacharidovo-bielkovinový nápoj",
+    "nápoj na naberanie hmoty"
+   ],
+   "per100g": {
+    "kcal": 365,
+    "protein": 17,
+    "carbs": 73,
+    "sugars": 13,
+    "fat": 1.5,
+    "fiber": null
+   },
+   "portions": [
+    {
+     "labelSk": "1 porcia (120 g)",
+     "grams": 120,
+     "source": "Open Food Facts: serving_size"
+    }
+   ],
+   "matchQuality": "product",
+   "matchNote": "Hodnoty z výrobku Protein & Co. 100% Gainer vanilka (český trh).",
+   "source": {
+    "type": "open_food_facts",
+    "barcode": "0764460210422",
+    "productName": "100% Gainer - Vanilla Dream",
+    "brand": ":Protein a Co",
+    "countries": [
+     "en:czech-republic"
+    ],
+    "alternates": [
+     "5056307391025"
+    ],
+    "url": "https://world.openfoodfacts.org/product/0764460210422"
+   }
+  },
+  {
+   "id": "kreatin-monohydrat-prasok",
+   "nameSk": "Kreatín monohydrát, prášok",
+   "nameEn": "Creatine monohydrate, powder",
+   "category": "napoje-doplnky",
+   "subcategory": "doplnky výživy",
+   "state": "as_sold",
+   "aliasesSk": [
+    "kreatín",
+    "creatine",
+    "kreatín prášok",
+    "monohydrát"
+   ],
+   "per100g": {
+    "kcal": 0,
+    "protein": 0,
+    "carbs": 0,
+    "sugars": 0,
+    "fat": 0,
+    "fiber": 0
+   },
+   "portions": [
+    {
+     "labelSk": "1 balenie (200 g)",
+     "grams": 200,
+     "source": "Open Food Facts: quantity"
+    }
+   ],
+   "matchQuality": "product",
+   "matchNote": "Hodnoty z výrobku Artfit Creatina Monohidratada; kreatín sa na etikete uvádza s nulovou energiou a makroživinami.",
+   "source": {
+    "type": "open_food_facts",
+    "barcode": "0759649846028",
+    "productName": "Creatina Monohidratada",
+    "brand": "ArtFit Nutrition",
+    "countries": [
+     "en:angola",
+     "en:brazil",
+     "en:south-africa"
+    ],
+    "alternates": [
+     "0634240031601"
+    ],
+    "url": "https://world.openfoodfacts.org/product/0759649846028"
+   }
+  },
+  {
+   "id": "proteinova-tycinka",
+   "nameSk": "Proteínová tyčinka",
+   "nameEn": "Protein bar",
+   "category": "napoje-doplnky",
+   "subcategory": "doplnky výživy",
+   "state": "as_sold",
+   "aliasesSk": [
+    "protein bar",
+    "proteínka",
+    "proteínová tyčinka čokoládová",
+    "tyčinka s bielkovinami"
+   ],
+   "per100g": {
+    "kcal": 427,
+    "protein": 25,
+    "carbs": 44,
+    "sugars": null,
+    "fat": 17,
+    "fiber": null
+   },
+   "portions": [
+    {
+     "labelSk": "1 tyčinka (85 g)",
+     "grams": 85,
+     "source": "Open Food Facts: serving_size"
+    }
+   ],
+   "matchQuality": "product",
+   "matchNote": "Hodnoty z výrobku Nutrend Excelent Protein Bar.",
+   "source": {
+    "type": "open_food_facts",
+    "barcode": "8594014863963",
+    "productName": "Excelent Protein Bar",
+    "brand": "Nutrend",
+    "countries": [
+     "en:czech-republic",
+     "en:slovakia"
+    ],
+    "alternates": [
+     "8588007570037",
+     "8588009163688"
+    ],
+    "url": "https://world.openfoodfacts.org/product/8594014863963"
+   }
+  },
+  {
+   "id": "arasidove-maslo-100-percent",
+   "nameSk": "Arašidové maslo 100 % (bez pridaného cukru a soli)",
+   "nameEn": "Peanut butter 100 % (no added sugar or salt)",
+   "category": "ovocie-orechy",
+   "subcategory": "orechové maslá a pasty",
+   "state": "as_sold",
+   "aliasesSk": [
+    "arašidové maslo",
+    "arašidový krém",
+    "100 % arašidy",
+    "peanut butter"
+   ],
+   "per100g": {
+    "kcal": 603,
+    "protein": 27,
+    "carbs": 12,
+    "sugars": 6.7,
+    "fat": 48,
+    "fiber": 7.6
+   },
+   "portions": [
+    {
+     "labelSk": "1 balenie (900 g)",
+     "grams": 900,
+     "source": "Open Food Facts: quantity"
+    }
+   ],
+   "matchQuality": "product",
+   "matchNote": "Hodnoty z výrobku GymBeam Peanut butter (100 % arašidy).",
+   "source": {
+    "type": "open_food_facts",
+    "barcode": "8588006485127",
+    "productName": "Peanut butter",
+    "brand": "GymBeam",
+    "countries": [
+     "en:czech-republic",
+     "en:romania",
+     "en:slovakia"
+    ],
+    "alternates": [
+     "8594193030507",
+     "4056489430810"
+    ],
+    "url": "https://world.openfoodfacts.org/product/8588006485127"
+   }
+  },
+  {
+   "id": "chlieb-psenicno-razny-konzumny",
+   "nameSk": "Chlieb pšenično-ražný (konzumný)",
+   "nameEn": "Wheat-rye bread (standard)",
+   "category": "pecivo-obilniny",
+   "subcategory": "chlieb",
+   "state": "as_sold",
+   "aliasesSk": [
+    "konzumný chlieb",
+    "rascový chlieb",
+    "tmavý chlieb",
+    "pšenično-ražný chlieb",
+    "krájaný chlieb",
+    "chlieb"
+   ],
+   "per100g": {
+    "kcal": 241,
+    "protein": 7.2,
+    "carbs": 49,
+    "sugars": 1.6,
+    "fat": 1.1,
+    "fiber": 3.3
+   },
+   "portions": [],
+   "matchQuality": "product",
+   "matchNote": "Hodnoty z výrobku Prvá Bratislavská Pekárenská Chlieb gazdovský (pšenično-ražný).",
+   "source": {
+    "type": "open_food_facts",
+    "barcode": "8586000933002",
+    "productName": "Chlieb gazdovský",
+    "brand": "Prvá Bratislavská Pekárenská",
+    "countries": [
+     "en:slovakia"
+    ],
+    "alternates": [
+     "1566367339393",
+     "8588002537035"
+    ],
+    "url": "https://world.openfoodfacts.org/product/8586000933002"
+   }
+  },
+  {
+   "id": "chlieb-razny",
+   "nameSk": "Chlieb ražný",
+   "nameEn": "Rye bread",
+   "category": "pecivo-obilniny",
+   "subcategory": "chlieb",
+   "state": "as_sold",
+   "aliasesSk": [
+    "ražný chlieb",
+    "kváskový ražný chlieb",
+    "celozrnný ražný chlieb",
+    "žitný chlieb"
+   ],
+   "per100g": {
+    "kcal": 201,
+    "protein": 6.6,
+    "carbs": 34,
+    "sugars": null,
+    "fat": 2.5,
+    "fiber": 4.1
+   },
+   "portions": [
+    {
+     "labelSk": "1 porcia (20 g)",
+     "grams": 20,
+     "source": "Open Food Facts: serving_size"
+    }
+   ],
+   "matchQuality": "product",
+   "matchNote": "Hodnoty z výrobku Tastino Ražný kváskový chlieb (Lidl).",
+   "source": {
+    "type": "open_food_facts",
+    "barcode": "4056489724612",
+    "productName": "Ražný kvásjový chlieb",
+    "brand": "Tastino",
+    "countries": [
+     "en:germany",
+     "en:slovakia"
+    ],
+    "alternates": [
+     "8591519120515",
+     "8590421068731"
+    ],
+    "url": "https://world.openfoodfacts.org/product/4056489724612"
+   }
+  },
+  {
+   "id": "chlieb-proteinovy",
+   "nameSk": "Chlieb proteínový",
+   "nameEn": "Protein bread",
+   "category": "pecivo-obilniny",
+   "subcategory": "chlieb",
+   "state": "as_sold",
+   "aliasesSk": [
+    "proteínový chlieb",
+    "protein chlieb",
+    "bielkovinový chlieb",
+    "low carb chlieb"
+   ],
+   "per100g": {
+    "kcal": 307,
+    "protein": 16,
+    "carbs": 40,
+    "sugars": 2.3,
+    "fat": 10.5,
+    "fiber": 6.2
+   },
+   "portions": [],
+   "matchQuality": "product",
+   "matchNote": "Hodnoty z výrobku Tostino Proteínový chlieb (Lidl).",
+   "source": {
+    "type": "open_food_facts",
+    "barcode": "4335619085480",
+    "productName": "Proteinovy chlieb",
+    "brand": "Tostino",
+    "countries": [
+     "en:slovakia"
+    ],
+    "alternates": [],
+    "url": "https://world.openfoodfacts.org/product/4335619085480"
+   }
+  },
+  {
+   "id": "rozok-biely",
+   "nameSk": "Rožok biely",
+   "nameEn": "White bread roll (rožok)",
+   "category": "pecivo-obilniny",
+   "subcategory": "pečivo",
+   "state": "as_sold",
+   "aliasesSk": [
+    "rožok",
+    "rohlík",
+    "biely rožok",
+    "tukový rožok",
+    "rožky"
+   ],
+   "per100g": {
+    "kcal": 308,
+    "protein": 12,
+    "carbs": 56,
+    "sugars": null,
+    "fat": 3.4,
+    "fiber": 2.8
+   },
+   "portions": [
+    {
+     "labelSk": "1 balenie (500 g)",
+     "grams": 500,
+     "source": "Open Food Facts: quantity"
+    }
+   ],
+   "matchQuality": "product",
+   "matchNote": "Hodnoty z výrobku Penam Rožok štandard balený.",
+   "source": {
+    "type": "open_food_facts",
+    "barcode": "8584126830786",
+    "productName": "Rožok štandard balený",
+    "brand": "PENAM",
+    "countries": [
+     "en:germany",
+     "en:slovakia"
+    ],
+    "alternates": [],
+    "url": "https://world.openfoodfacts.org/product/8584126830786"
+   }
+  },
+  {
+   "id": "vianocka",
+   "nameSk": "Vianočka (brioška)",
+   "nameEn": "Vianočka (braided sweet bread, brioche)",
+   "category": "pecivo-obilniny",
+   "subcategory": "sladké pečivo",
+   "state": "as_sold",
+   "aliasesSk": [
+    "vianočka",
+    "brioška",
+    "briošky",
+    "mazanec",
+    "sladká pletenka"
+   ],
+   "per100g": {
+    "kcal": 318,
+    "protein": 8,
+    "carbs": 52.1,
+    "sugars": 11.9,
+    "fat": 8.6,
+    "fiber": 2.1
+   },
+   "portions": [
+    {
+     "labelSk": "1 kus (500 g)",
+     "grams": 500,
+     "source": "Open Food Facts: quantity"
+    }
+   ],
+   "matchQuality": "product",
+   "matchNote": "Hodnoty z výrobku Dobrota Vianočka.",
+   "source": {
+    "type": "open_food_facts",
+    "barcode": "8586023030719",
+    "productName": "Vianočka",
+    "brand": "DOBROTA",
+    "countries": [
+     "en:germany",
+     "en:slovakia"
+    ],
+    "alternates": [
+     "9005300005916"
+    ],
+    "url": "https://world.openfoodfacts.org/product/8586023030719"
+   }
+  },
+  {
+   "id": "zemiakove-krokety-mrazene",
+   "nameSk": "Zemiakové krokety, mrazené",
+   "nameEn": "Potato croquettes, frozen",
+   "category": "prilohy-strukoviny",
+   "subcategory": "zemiakové prílohy",
+   "state": "as_sold",
+   "aliasesSk": [
+    "krokety"
+   ],
+   "per100g": {
+    "kcal": 195,
+    "protein": 4.5,
+    "carbs": 33,
+    "sugars": 8.7,
+    "fat": 4.3,
+    "fiber": null
+   },
+   "portions": [
+    {
+     "labelSk": "1 vrecko (300 g)",
+     "grams": 300,
+     "source": "Open Food Facts: serving_size"
+    }
+   ],
+   "matchQuality": "product",
+   "matchNote": "Hodnoty z výrobku Nowaco Krokety (mrazené, pred prípravou).",
+   "source": {
+    "type": "open_food_facts",
+    "barcode": "8594007919714",
+    "productName": "Krokety",
+    "brand": "Nowaco",
+    "countries": [
+     "en:czech-republic",
+     "en:germany"
+    ],
+    "alternates": [
+     "8710449475803"
+    ],
+    "url": "https://world.openfoodfacts.org/product/8594007919714"
+   }
+  },
+  {
+   "id": "knedla-kysnuta",
+   "nameSk": "Knedľa kysnutá (parená)",
+   "nameEn": "Steamed yeast dumpling (knedľa)",
+   "category": "prilohy-strukoviny",
+   "subcategory": "knedle, halušky a gnocchi",
+   "state": "as_sold",
+   "aliasesSk": [
+    "parená knedľa",
+    "knedľa",
+    "knedle",
+    "houskový knedlík"
+   ],
+   "per100g": {
+    "kcal": 219,
+    "protein": 7.1,
+    "carbs": 44,
+    "sugars": 1.3,
+    "fat": 0.7,
+    "fiber": null
+   },
+   "portions": [
+    {
+     "labelSk": "1 balenie (600 g)",
+     "grams": 600,
+     "source": "Open Food Facts: quantity"
+    }
+   ],
+   "matchQuality": "product",
+   "matchNote": "Hodnoty z výrobku LEF Kysnutá knedľa.",
+   "source": {
+    "type": "open_food_facts",
+    "barcode": "8594038131031",
+    "productName": "Kysnuta Knedľa",
+    "brand": "LEF, Lef",
+    "countries": [
+     "en:slovakia"
+    ],
+    "alternates": [
+     "8594038135084",
+     "8594038131291"
+    ],
+    "url": "https://world.openfoodfacts.org/product/8594038131031"
+   }
+  },
+  {
+   "id": "halusky-zemiakove",
+   "nameSk": "Halušky zemiakové (hotové, bez bryndze)",
+   "nameEn": "Potato halušky (plain, cooked)",
+   "category": "prilohy-strukoviny",
+   "subcategory": "knedle, halušky a gnocchi",
+   "state": "as_sold",
+   "aliasesSk": [
+    "halušky",
+    "zemiakové halušky",
+    "domáce halušky"
+   ],
+   "per100g": {
+    "kcal": 137,
+    "protein": 4.1,
+    "carbs": 29,
+    "sugars": 1.1,
+    "fat": 0.6,
+    "fiber": null
+   },
+   "portions": [
+    {
+     "labelSk": "1 balenie (500 g)",
+     "grams": 500,
+     "source": "Open Food Facts: quantity"
+    }
+   ],
+   "matchQuality": "product",
+   "matchNote": "Hodnoty z výrobku LEF Halušky bramborové.",
+   "source": {
+    "type": "open_food_facts",
+    "barcode": "8594038132205",
+    "productName": "Halušky bramborové",
+    "brand": "Lef",
+    "countries": [
+     "en:czech-republic"
+    ],
+    "alternates": [
+     "4056489529415"
+    ],
+    "url": "https://world.openfoodfacts.org/product/8594038132205"
+   }
+  },
+  {
+   "id": "gnocchi-zemiakove",
+   "nameSk": "Gnocchi zemiakové (balené, pred varením)",
+   "nameEn": "Potato gnocchi (packaged, uncooked)",
+   "category": "prilohy-strukoviny",
+   "subcategory": "knedle, halušky a gnocchi",
+   "state": "as_sold",
+   "aliasesSk": [
+    "noky",
+    "ňoky",
+    "gnocchi"
+   ],
+   "per100g": {
+    "kcal": 154,
+    "protein": 4,
+    "carbs": 33.3,
+    "sugars": 0.3,
+    "fat": 0.3,
+    "fiber": 1.3
+   },
+   "portions": [
+    {
+     "labelSk": "1 balenie (500 g)",
+     "grams": 500,
+     "source": "Open Food Facts: quantity"
+    },
+    {
+     "labelSk": "1 porcia (200 g)",
+     "grams": 200,
+     "source": "Open Food Facts: serving_size"
+    }
+   ],
+   "matchQuality": "product",
+   "matchNote": "Hodnoty z výrobku Tesco Gnocchi di patate.",
+   "source": {
+    "type": "open_food_facts",
+    "barcode": "8595199900863",
+    "productName": "Gnocchi di patate",
+    "brand": "Tesco",
+    "countries": [
+     "en:czech-republic"
+    ],
+    "alternates": [
+     "9008684019623",
+     "8033087770797"
+    ],
+    "url": "https://world.openfoodfacts.org/product/8595199900863"
+   }
+  },
+  {
+   "id": "fazula-v-paradajkovej-omacke",
+   "nameSk": "Fazuľa v paradajkovej omáčke, konzervovaná",
+   "nameEn": "Baked beans in tomato sauce, canned",
+   "category": "prilohy-strukoviny",
+   "subcategory": "fazuľa",
+   "state": "as_sold",
+   "aliasesSk": [
+    "baked beans",
+    "fazuľa v tomatovej omáčke",
+    "pečená fazuľa"
+   ],
+   "per100g": {
+    "kcal": 84,
+    "protein": 5.3,
+    "carbs": 13,
+    "sugars": 3.2,
+    "fat": 0.5,
+    "fiber": 4.6
+   },
+   "portions": [
+    {
+     "labelSk": "1 konzerva (410 g)",
+     "grams": 410,
+     "source": "Open Food Facts: quantity"
+    }
+   ],
+   "matchQuality": "product",
+   "matchNote": "Hodnoty z výrobku K-Classic Pečené fazule v paradajkovej omáčke (Kaufland).",
+   "source": {
+    "type": "open_food_facts",
+    "barcode": "8050444757116",
+    "productName": "Pečené fazule v paradajkovej omáčke",
+    "brand": "K-Classic",
+    "countries": [
+     "en:slovakia"
+    ],
+    "alternates": [
+     "4779039730351"
+    ],
+    "url": "https://world.openfoodfacts.org/product/8050444757116"
+   }
+  },
+  {
+   "id": "tofu-udene",
+   "nameSk": "Tofu údené",
+   "nameEn": "Smoked tofu",
+   "category": "prilohy-strukoviny",
+   "subcategory": "sója a sójové výrobky",
+   "state": "as_sold",
+   "aliasesSk": [
+    "údené tofu",
+    "tofu"
+   ],
+   "per100g": {
+    "kcal": 138,
+    "protein": 14,
+    "carbs": 1.9,
+    "sugars": 0.5,
+    "fat": 8,
+    "fiber": 1
+   },
+   "portions": [
+    {
+     "labelSk": "1 balenie (180 g)",
+     "grams": 180,
+     "source": "Open Food Facts: quantity"
+    }
+   ],
+   "matchQuality": "product",
+   "matchNote": "Hodnoty z výrobku Lunter Údené tofu.",
+   "source": {
+    "type": "open_food_facts",
+    "barcode": "8586017254671",
+    "productName": "Uzené tofu Linter",
+    "brand": "Lunter",
+    "countries": [
+     "en:czech-republic",
+     "en:slovakia"
+    ],
+    "alternates": [
+     "4056489332312"
+    ],
+    "url": "https://world.openfoodfacts.org/product/8586017254671"
+   }
+  },
+  {
+   "id": "makrela-udena",
+   "nameSk": "Makrela údená",
+   "nameEn": "Smoked mackerel",
+   "category": "ryby",
+   "subcategory": "údené a marinované ryby",
+   "state": "as_sold",
+   "aliasesSk": [
+    "údená makrela",
+    "makrela údená filety",
+    "údená makrela s korením"
+   ],
+   "per100g": {
+    "kcal": 262,
+    "protein": 19,
+    "carbs": 0.9,
+    "sugars": 0.4,
+    "fat": 21,
+    "fiber": 0
+   },
+   "portions": [
+    {
+     "labelSk": "1 balenie (284 g)",
+     "grams": 284,
+     "source": "Open Food Facts: quantity"
+    }
+   ],
+   "matchQuality": "product",
+   "matchNote": "Hodnoty z výrobku Gran Mare Uzená makrela vákuovo balená (český trh).",
+   "source": {
+    "type": "open_food_facts",
+    "barcode": "2900772002845",
+    "productName": "Uzená makrela vakuově balená",
+    "brand": "Gran Mare",
+    "countries": [
+     "en:czech-republic"
+    ],
+    "alternates": [],
+    "url": "https://world.openfoodfacts.org/product/2900772002845"
+   }
+  },
+  {
+   "id": "zavinace",
+   "nameSk": "Zavináče (marinovaný sleď)",
+   "nameEn": "Rollmops (marinated herring)",
+   "category": "ryby",
+   "subcategory": "údené a marinované ryby",
+   "state": "as_sold",
+   "aliasesSk": [
+    "zavináč",
+    "zavináče",
+    "sleď",
+    "marinovaný sleď",
+    "sleď v náleve",
+    "rollmops",
+    "haringy"
+   ],
+   "per100g": {
+    "kcal": 82,
+    "protein": 6.7,
+    "carbs": 2.3,
+    "sugars": 1.9,
+    "fat": 5.1,
+    "fiber": null
+   },
+   "portions": [
+    {
+     "labelSk": "1 porcia (220 g)",
+     "grams": 220,
+     "source": "Open Food Facts: serving_size"
+    }
+   ],
+   "matchQuality": "product",
+   "matchNote": "Hodnoty z výrobku Nautica Zavináče v kyslom náleve (Lidl).",
+   "source": {
+    "type": "open_food_facts",
+    "barcode": "20051983",
+    "productName": "Zavináče v kyselém nálevu",
+    "brand": "Nautica",
+    "countries": [
+     "en:czech-republic"
+    ],
+    "alternates": [],
+    "url": "https://world.openfoodfacts.org/product/20051983"
+   }
+  },
+  {
+   "id": "sproty-v-oleji",
+   "nameSk": "Šproty údené v oleji (konzerva)",
+   "nameEn": "Smoked sprats in oil (canned)",
+   "category": "ryby",
+   "subcategory": "rybie konzervy",
+   "state": "as_sold",
+   "aliasesSk": [
+    "šproty",
+    "šproty v oleji",
+    "údené šproty",
+    "šprotky",
+    "rižské šproty"
+   ],
+   "per100g": {
+    "kcal": 305,
+    "protein": 15,
+    "carbs": 0,
+    "sugars": 0,
+    "fat": 27,
+    "fiber": null
+   },
+   "portions": [
+    {
+     "labelSk": "1 konzerva (160 g)",
+     "grams": 160,
+     "source": "Open Food Facts: quantity"
+    }
+   ],
+   "matchQuality": "product",
+   "matchNote": "Hodnoty z výrobku Nekton Riga Smoked Sprats in Oil.",
+   "source": {
+    "type": "open_food_facts",
+    "barcode": "8594009061299",
+    "productName": "Riga Smoked Sprats In Oil",
+    "brand": "Nekton",
+    "countries": [
+     "en:czech-republic"
+    ],
+    "alternates": [],
+    "url": "https://world.openfoodfacts.org/product/8594009061299"
+   }
+  },
+  {
+   "id": "pangasius-file",
+   "nameSk": "Pangasius (filé), surový",
+   "nameEn": "Pangasius fillet, raw",
+   "category": "ryby",
+   "subcategory": "sladkovodné ryby",
+   "state": "as_sold",
+   "aliasesSk": [
+    "pangasius",
+    "pangasius filé",
+    "pangas",
+    "sumček žraločí",
+    "mrazený pangasius"
+   ],
+   "per100g": {
+    "kcal": 79,
+    "protein": 16,
+    "carbs": 0,
+    "sugars": 0,
+    "fat": 1.7,
+    "fiber": 0
+   },
+   "portions": [
+    {
+     "labelSk": "1 balenie (900 g)",
+     "grams": 900,
+     "source": "Open Food Facts: quantity"
+    }
+   ],
+   "matchQuality": "product",
+   "matchNote": "Hodnoty z výrobku Metro Chef Pangasius filety (mrazené).",
+   "source": {
+    "type": "open_food_facts",
+    "barcode": "4337182071228",
+    "productName": "Pangasius filety 155",
+    "brand": "METRO CHEF",
+    "countries": [
+     "en:germany",
+     "en:slovakia"
+    ],
+    "alternates": [],
+    "url": "https://world.openfoodfacts.org/product/4337182071228"
+   }
+  },
+  {
+   "id": "rybie-prsty",
+   "nameSk": "Rybie prsty obaľované (mrazené)",
+   "nameEn": "Breaded fish fingers (frozen)",
+   "category": "ryby",
+   "subcategory": "rybie výrobky",
+   "state": "as_sold",
+   "aliasesSk": [
+    "rybie prsty",
+    "rybie tyčinky",
+    "rybie prstíky",
+    "fish fingers",
+    "obaľované rybie prsty"
+   ],
+   "per100g": {
+    "kcal": 230,
+    "protein": 13,
+    "carbs": 19,
+    "sugars": 1,
+    "fat": 11,
+    "fiber": null
+   },
+   "portions": [
+    {
+     "labelSk": "1 balenie (250 g)",
+     "grams": 250,
+     "source": "Open Food Facts: quantity"
+    }
+   ],
+   "matchQuality": "product",
+   "matchNote": "Hodnoty z výrobku Nowaco Rybie prsty predsmažené.",
+   "source": {
+    "type": "open_food_facts",
+    "barcode": "8595624799918",
+    "productName": "Rybí prsty předsmažené",
+    "brand": "Nowaco",
+    "countries": [
+     "en:czech-republic"
+    ],
+    "alternates": [
+     "8595624783566"
+    ],
+    "url": "https://world.openfoodfacts.org/product/8595624799918"
+   }
+  },
+  {
+   "id": "treska-v-majoneze",
+   "nameSk": "Treska v majonéze",
+   "nameEn": "Cod in mayonnaise (salad)",
+   "category": "ryby",
+   "subcategory": "rybie šaláty",
+   "state": "as_sold",
+   "aliasesSk": [
+    "treska",
+    "treska v majonéze",
+    "treska exclusive",
+    "košická treska",
+    "žilinská treska",
+    "treska šalát",
+    "rybí šalát"
+   ],
+   "per100g": {
+    "kcal": 191,
+    "protein": 4.7,
+    "carbs": 8.8,
+    "sugars": 4.6,
+    "fat": 15,
+    "fiber": null
+   },
+   "portions": [
+    {
+     "labelSk": "1 kelímok (140 g)",
+     "grams": 140,
+     "source": "Open Food Facts: serving_size"
+    }
+   ],
+   "matchQuality": "product",
+   "matchNote": "Hodnoty z výrobku Ryba Žilina Treska v majonéze.",
+   "source": {
+    "type": "open_food_facts",
+    "barcode": "8588000250615",
+    "productName": "Treska V Majonéze",
+    "brand": "Ryba Žilina",
+    "countries": [
+     "en:slovakia"
+    ],
+    "alternates": [
+     "8588000107926",
+     "85915466"
+    ],
+    "url": "https://world.openfoodfacts.org/product/8588000250615"
+   }
+  },
+  {
+   "id": "makrela-v-oleji-konzerva",
+   "nameSk": "Makrela filety v oleji (konzerva)",
+   "nameEn": "Mackerel fillets in oil (canned)",
+   "category": "ryby",
+   "subcategory": "rybie konzervy",
+   "state": "as_sold",
+   "aliasesSk": [
+    "makrela konzerva",
+    "makrela v oleji",
+    "makrela filety",
+    "makrela v paradajkovej omáčke",
+    "makrela vo vlastnej šťave",
+    "makrela v tomate"
+   ],
+   "per100g": {
+    "kcal": 232,
+    "protein": 22,
+    "carbs": 0,
+    "sugars": 0,
+    "fat": 16,
+    "fiber": 0
+   },
+   "portions": [
+    {
+     "labelSk": "1 konzerva (125 g)",
+     "grams": 125,
+     "source": "Open Food Facts: quantity"
+    },
+    {
+     "labelSk": "1 konzerva bez nálevu (85 g)",
+     "grams": 85,
+     "source": "Open Food Facts: serving_size"
+    }
+   ],
+   "matchQuality": "product",
+   "matchNote": "Hodnoty z výrobku Nixe Makrela filety v slnečnicovom oleji (Lidl).",
+   "source": {
+    "type": "open_food_facts",
+    "barcode": "20046439",
+    "productName": "Mackerel fillets in sunflower oil",
+    "brand": "Nixe",
+    "countries": [
+     "en:united-kingdom"
+    ],
+    "alternates": [
+     "5000171030689"
+    ],
+    "url": "https://world.openfoodfacts.org/product/20046439"
+   }
+  },
+  {
+   "id": "tatarska-omacka",
+   "nameSk": "Tatárska omáčka",
+   "nameEn": "Tartar sauce",
+   "category": "tuky-ochucovadla-sladkosti",
+   "subcategory": "omáčky a dresingy",
+   "state": "as_sold",
+   "aliasesSk": [
+    "tatárka",
+    "tatarka",
+    "tatarská omáčka"
+   ],
+   "per100g": {
+    "kcal": 375,
+    "protein": 0.5,
+    "carbs": 4.5,
+    "sugars": 2.5,
+    "fat": 40,
+    "fiber": null
+   },
+   "portions": [
+    {
+     "labelSk": "1 balenie (250 g)",
+     "grams": 250,
+     "source": "Open Food Facts: quantity"
+    }
+   ],
+   "matchQuality": "product",
+   "matchNote": "Hodnoty z výrobku ARO Tatárska omáčka.",
+   "source": {
+    "type": "open_food_facts",
+    "barcode": "8594002115838",
+    "productName": "Tatárska omáčka",
+    "brand": "ARO",
+    "countries": [
+     "en:germany",
+     "en:slovakia"
+    ],
+    "alternates": [
+     "8594002114572"
+    ],
+    "url": "https://world.openfoodfacts.org/product/8594002115838"
+   }
+  },
+  {
+   "id": "sladka-chilli-omacka",
+   "nameSk": "Sladká chilli omáčka",
+   "nameEn": "Sweet chilli sauce",
+   "category": "tuky-ochucovadla-sladkosti",
+   "subcategory": "omáčky a dresingy",
+   "state": "as_sold",
+   "aliasesSk": [
+    "sweet chilli",
+    "chilli omáčka",
+    "thajská chilli omáčka"
+   ],
+   "per100g": {
+    "kcal": 178,
+    "protein": 0.5,
+    "carbs": 42,
+    "sugars": 39,
+    "fat": 0.3,
+    "fiber": 1.3
+   },
+   "portions": [],
+   "matchQuality": "product",
+   "matchNote": "Hodnoty z výrobku Lidl Sweet Chilli Sauce.",
+   "source": {
+    "type": "open_food_facts",
+    "barcode": "8710518735326",
+    "productName": "Sweet Chilli Sauce",
+    "brand": "Lidl",
+    "countries": [
+     "en:slovakia"
+    ],
+    "alternates": [],
+    "url": "https://world.openfoodfacts.org/product/8710518735326"
+   }
+  },
+  {
+   "id": "zele-cukriky",
+   "nameSk": "Želé cukríky (gumové medvedíky)",
+   "nameEn": "Gummy candies (gummy bears)",
+   "category": "tuky-ochucovadla-sladkosti",
+   "subcategory": "cukrovinky",
+   "state": "as_sold",
+   "aliasesSk": [
+    "gumové cukríky",
+    "medvedíky",
+    "želé",
+    "gumídci",
+    "Haribo"
+   ],
+   "per100g": {
+    "kcal": 343,
+    "protein": 6.9,
+    "carbs": 77,
+    "sugars": 46,
+    "fat": 0.5,
+    "fiber": null
+   },
+   "portions": [
+    {
+     "labelSk": "1 balenie (75 g)",
+     "grams": 75,
+     "source": "Open Food Facts: quantity"
+    }
+   ],
+   "matchQuality": "product",
+   "matchNote": "Hodnoty z výrobku Haribo Goldbären (zlaté medvedíky).",
+   "source": {
+    "type": "open_food_facts",
+    "barcode": "4001686304211",
+    "productName": "Goldbären",
+    "brand": "Haribo",
+    "countries": [
+     "en:austria",
+     "en:france",
+     "en:germany",
+     "en:switzerland"
+    ],
+    "alternates": [
+     "4001686322840",
+     "9002975392365"
+    ],
+    "url": "https://world.openfoodfacts.org/product/4001686304211"
+   }
+  },
+  {
+   "id": "horalky",
+   "nameSk": "Horalky (oblátka s arašidovou náplňou)",
+   "nameEn": "Horalky (wafer with peanut filling)",
+   "category": "tuky-ochucovadla-sladkosti",
+   "subcategory": "sušienky a oblátky",
+   "state": "as_sold",
+   "aliasesSk": [
+    "horalka",
+    "oblátka",
+    "oblátky",
+    "oplátka",
+    "Sedita Horalky"
+   ],
+   "per100g": {
+    "kcal": 541,
+    "protein": 8,
+    "carbs": 51,
+    "sugars": 33,
+    "fat": 33,
+    "fiber": 4
+   },
+   "portions": [
+    {
+     "labelSk": "1 tyčinka (50 g)",
+     "grams": 50,
+     "source": "Open Food Facts: quantity"
+    }
+   ],
+   "matchQuality": "product",
+   "matchNote": "Hodnoty z výrobku Sedita Horalky 50 g.",
+   "source": {
+    "type": "open_food_facts",
+    "barcode": "8584004040108",
+    "productName": "Horalky",
+    "brand": "Sedita",
+    "countries": [
+     "en:czech-republic",
+     "en:france",
+     "en:slovakia"
+    ],
+    "alternates": [
+     "8584004040702"
+    ],
+    "url": "https://world.openfoodfacts.org/product/8584004040108"
+   }
+  },
+  {
+   "id": "tatranky",
+   "nameSk": "Tatranky (oblátka s lieskovoorieškovou náplňou)",
+   "nameEn": "Tatranky (wafer with hazelnut filling)",
+   "category": "tuky-ochucovadla-sladkosti",
+   "subcategory": "sušienky a oblátky",
+   "state": "as_sold",
+   "aliasesSk": [
+    "tatranka",
+    "oblátka",
+    "oblátky",
+    "Opavia Tatranky"
+   ],
+   "per100g": {
+    "kcal": 543,
+    "protein": 8,
+    "carbs": 52,
+    "sugars": 37,
+    "fat": 33,
+    "fiber": 4
+   },
+   "portions": [
+    {
+     "labelSk": "1 tyčinka (30 g)",
+     "grams": 30,
+     "source": "Open Food Facts: quantity"
+    }
+   ],
+   "matchQuality": "product",
+   "matchNote": "Hodnoty z výrobku Sedita Tatranky 30 g (lieskovoorieškové).",
+   "source": {
+    "type": "open_food_facts",
+    "barcode": "8584004024603",
+    "productName": "Tatranky",
+    "brand": "Sedita",
+    "countries": [
+     "en:czech-republic",
+     "en:slovakia"
+    ],
+    "alternates": [],
+    "url": "https://world.openfoodfacts.org/product/8584004024603"
+   }
+  },
+  {
+   "id": "palacinky",
+   "nameSk": "Palacinky (tenké, bez plnky)",
+   "nameEn": "Pancakes (thin crêpes, unfilled)",
+   "category": "tuky-ochucovadla-sladkosti",
+   "subcategory": "koláče a dezerty",
+   "state": "prepared",
+   "aliasesSk": [
+    "palacinka",
+    "crepes",
+    "tenké palacinky",
+    "francúzske palacinky"
+   ],
+   "per100g": {
+    "kcal": 215,
+    "protein": 12,
+    "carbs": 32,
+    "sugars": 1.2,
+    "fat": 4.1,
+    "fiber": null
+   },
+   "portions": [],
+   "matchQuality": "product",
+   "matchNote": "Hodnoty z výrobku Gastronoma Palačinky (hotové, bez plnky).",
+   "source": {
+    "type": "open_food_facts",
+    "barcode": "8590001001028",
+    "productName": "Palačinky",
+    "brand": "Gastronoma",
+    "countries": [
+     "en:czech-republic"
+    ],
+    "alternates": [],
+    "url": "https://world.openfoodfacts.org/product/8590001001028"
+   }
+  },
+  {
+   "id": "arasidove-chrumky",
+   "nameSk": "Arašidové chrumky",
+   "nameEn": "Peanut puffs (corn snack)",
+   "category": "tuky-ochucovadla-sladkosti",
+   "subcategory": "slané snacky",
+   "state": "as_sold",
+   "aliasesSk": [
+    "chrumky",
+    "křupky",
+    "kukuričné chrumky",
+    "Curly"
+   ],
+   "per100g": {
+    "kcal": 499,
+    "protein": 10,
+    "carbs": 53,
+    "sugars": 1,
+    "fat": 27,
+    "fiber": null
+   },
+   "portions": [
+    {
+     "labelSk": "1 porcia (10 g)",
+     "grams": 10,
+     "source": "Open Food Facts: serving_size"
+    }
+   ],
+   "matchQuality": "product",
+   "matchNote": "Hodnoty z výrobku Finecrispy Arašidové chrumky (Albert).",
+   "source": {
+    "type": "open_food_facts",
+    "barcode": "8590421626634",
+    "productName": "Arašídové křupky",
+    "brand": "Finecrispy",
+    "countries": [
+     "en:czech-republic"
+    ],
+    "alternates": [
+     "8588000013760"
+    ],
+    "url": "https://world.openfoodfacts.org/product/8590421626634"
+   }
+  },
+  {
+   "id": "tekvica-hokkaido-surova",
+   "nameSk": "Tekvica hokkaido, surová",
+   "nameEn": "Hokkaido squash, raw",
+   "category": "zelenina",
+   "subcategory": "plodová zelenina",
+   "state": "as_sold",
+   "aliasesSk": [
+    "hokkaido",
+    "hokaido",
+    "tekvica hokaido",
+    "oranžová tekvica"
+   ],
+   "per100g": {
+    "kcal": 37,
+    "protein": 1.1,
+    "carbs": 5.7,
+    "sugars": 5.2,
+    "fat": 0.6,
+    "fiber": null
+   },
+   "portions": [],
+   "matchQuality": "product",
+   "matchNote": "Hodnoty z výrobku Tekvica Hokkaido lúpaná, kocky (surová, bez značky).",
+   "source": {
+    "type": "open_food_facts",
+    "barcode": "8595160138110",
+    "productName": "Tekvica Hokkaido lúpaná kocky",
+    "brand": "no brand",
+    "countries": [
+     "en:germany",
+     "en:slovakia"
+    ],
+    "alternates": [],
+    "url": "https://world.openfoodfacts.org/product/8595160138110"
+   }
+  },
+  {
+   "id": "petrzlen-koren-surovy",
+   "nameSk": "Petržlen koreň, surový",
+   "nameEn": "Parsley root, raw",
+   "category": "zelenina",
+   "subcategory": "koreňová zelenina",
+   "state": "as_sold",
+   "aliasesSk": [
+    "petržlen",
+    "koreňový petržlen",
+    "petržlenový koreň"
+   ],
+   "per100g": {
+    "kcal": 61,
+    "protein": 2.6,
+    "carbs": 9.7,
+    "sugars": 4.9,
+    "fat": 0.5,
+    "fiber": null
+   },
+   "portions": [],
+   "matchQuality": "product",
+   "matchNote": "Hodnoty z výrobku Petržlen lúpaný celý, plátky (surový, bez značky).",
+   "source": {
+    "type": "open_food_facts",
+    "barcode": "8595160138219",
+    "productName": "Petržlen lúpaný celý plátky",
+    "brand": "no brand",
+    "countries": [
+     "en:germany",
+     "en:slovakia"
+    ],
+    "alternates": [
+     "8595160142278"
+    ],
+    "url": "https://world.openfoodfacts.org/product/8595160138219"
+   }
+  },
+  {
+   "id": "uhorky-sterilizovane",
+   "nameSk": "Uhorky sterilizované v sladkokyslom náleve",
+   "nameEn": "Pickled cucumbers in sweet-sour brine",
+   "category": "zelenina",
+   "subcategory": "konzervovaná a kvasená zelenina",
+   "state": "as_sold",
+   "aliasesSk": [
+    "sterilizované uhorky",
+    "kyslé uhorky",
+    "nakladané uhorky",
+    "zavárané uhorky",
+    "uhorky v náleve"
+   ],
+   "per100g": {
+    "kcal": 22,
+    "protein": 0.3,
+    "carbs": 4.3,
+    "sugars": 3.3,
+    "fat": 0.1,
+    "fiber": 0.3
+   },
+   "portions": [],
+   "matchQuality": "product",
+   "matchNote": "Hodnoty z výrobku Ady uhorky 6-9 cm.",
+   "source": {
+    "type": "open_food_facts",
+    "barcode": "8588000016143",
+    "productName": "uhorky 6-9cm",
+    "brand": "ady",
+    "countries": [
+     "en:slovakia"
+    ],
+    "alternates": [
+     "8594012797314"
+    ],
+    "url": "https://world.openfoodfacts.org/product/8588000016143"
+   }
+  },
+  {
+   "id": "leco-sterilizovane",
+   "nameSk": "Lečo sterilizované (zeleninové, v pohári)",
+   "nameEn": "Lecsó (vegetable stew, jarred)",
+   "category": "zelenina",
+   "subcategory": "konzervovaná a kvasená zelenina",
+   "state": "as_sold",
+   "aliasesSk": [
+    "lečo",
+    "zeleninové lečo",
+    "lečo v pohári"
+   ],
+   "per100g": {
+    "kcal": 43,
+    "protein": 0.9,
+    "carbs": 8.3,
+    "sugars": 5,
+    "fat": 0.5,
+    "fiber": 1.5
+   },
+   "portions": [
+    {
+     "labelSk": "1 pohár (720 g)",
+     "grams": 720,
+     "source": "Open Food Facts: quantity"
+    }
+   ],
+   "matchQuality": "product",
+   "matchNote": "Hodnoty z výrobku Ady Lečo.",
+   "source": {
+    "type": "open_food_facts",
+    "barcode": "8588000016334",
+    "productName": "Letscho",
+    "brand": "ADY, Ady",
+    "countries": [
+     "en:germany",
+     "en:slovakia"
+    ],
+    "alternates": [
+     "8588000116805"
+    ],
+    "url": "https://world.openfoodfacts.org/product/8588000016334"
+   }
+  }
+ ]
+}
