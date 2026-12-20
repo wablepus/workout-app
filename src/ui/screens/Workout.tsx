@@ -42,6 +42,7 @@ export function Workout({ id }: { id: string }) {
   const [hold, setHold] = useState(30)
   const [rir, setRir] = useState<number | null>(null)
   const [sheet, setSheet] = useState<SheetKind>(null)
+  const [discardAsk, setDiscardAsk] = useState(false) // "Zahodiť tréning?" is shown: the other finish actions are hidden
   const [detailId, setDetailId] = useState<string | null>(null)
   const [walkAt, setWalkAt] = useState<string | null>(null)
   const [walked, setWalked] = useState(() => !!localStorage.getItem(walkedKey(id)))
@@ -276,7 +277,7 @@ export function Workout({ id }: { id: string }) {
     nav(`/summary/${s.id}`, true)
   })
   const discard = () => guard(async () => { await abandonSession(id); forget(); nav('/', true) })
-  const closeSheet = () => setSheet(null)
+  const closeSheet = () => { setSheet(null); setDiscardAsk(false) }
   const markWalked = () => { if (walked) return; setWalked(true); localStorage.setItem(walkedKey(id), '1') }
   const openWalk = (itemId: string | undefined) => { setSheet(null); markWalked(); setWalkAt(itemId ?? live[0]?.id ?? null) }
   const stepLoad = (d: -1 | 1) => setLoad((l) => { const i = options.indexOf(l); return i >= 0 && options[i + d] !== undefined ? options[i + d] : l })
@@ -561,11 +562,13 @@ export function Workout({ id }: { id: string }) {
 
       <Sheet open={sheet === 'finish'} onClose={closeSheet} title="Ukončiť tréning">
         <p className="mb-3">Hotových sérií: <b>{prog.doneSets}</b> z {prog.totalSets}.</p>
-        <div className="space-y-2">
-          {prog.doneSets > 0 ? <Btn size="lg" className="w-full" disabled={busy} onClick={finish}>Ukončiť a uložiť</Btn> : <Muted>Zatiaľ nie je zapísaná žiadna séria.</Muted>}
-          <Btn size="lg" variant="secondary" className="w-full" onClick={closeSheet}>Pokračovať v tréningu</Btn>
-        </div>
-        <DangerAction label="Zahodiť tréning" direct={prog.doneSets === 0} disabled={busy} confirm="Zahodiť"
+        {!discardAsk && (
+          <div className="space-y-2">
+            {prog.doneSets > 0 ? <Btn size="lg" className="w-full" disabled={busy} onClick={finish}>Ukončiť a uložiť</Btn> : <Muted>Zatiaľ nie je zapísaná žiadna séria.</Muted>}
+            <Btn size="lg" variant="secondary" className="w-full" onClick={closeSheet}>Pokračovať v tréningu</Btn>
+          </div>
+        )}
+        <DangerAction label="Zahodiť tréning" direct={prog.doneSets === 0} disabled={busy} confirm="Zahodiť" armed={discardAsk} onArmedChange={setDiscardAsk}
           question={`Naozaj zahodiť tréning? ${prog.doneSets} ${plural(prog.doneSets, 'séria sa nezapočíta', 'série sa nezapočítajú', 'sérií sa nezapočíta')}.`} onConfirm={() => void discard()} />
       </Sheet>
 

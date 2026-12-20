@@ -156,8 +156,17 @@ export function ProgressSegments({ list, activeId }: { list: ExerciseProgress[];
 export interface NoteItem { key: string; label: string; text: string; tone: 'warn' | 'info'; /** may be written out on the first set; the first such note in the list wins */ important?: boolean }
 
 /** Notes as chips (a tap shows the text). On the first set of an exercise the most important note (the first marked important) is written out, never more than one. */
+/** Chip colours: an open chip is filled, so it is clear which note is shown. */
+function chipTone(tone: NoteItem['tone'], open: boolean): string {
+  if (tone === 'warn') return open ? 'bg-amber-600 text-white ring-amber-600 dark:bg-amber-400 dark:text-amber-950 dark:ring-amber-400' : 'bg-amber-50 text-amber-900 ring-amber-300 dark:bg-amber-950 dark:text-amber-100 dark:ring-amber-800'
+  return open ? 'bg-slate-700 text-white ring-slate-700 dark:bg-slate-200 dark:text-slate-900 dark:ring-slate-200' : 'bg-slate-50 text-slate-700 ring-slate-300 dark:bg-slate-800 dark:text-slate-200 dark:ring-slate-700'
+}
+
 export function NoteChips({ notes, expanded }: { notes: NoteItem[]; expanded: boolean }) {
   const [open, setOpen] = useState<string | null>(null)
+  const text = useRef<HTMLParagraphElement>(null)
+  // an opened note scrolls into view above the fixed bottom panel (scroll-margin keeps it clear of the panel)
+  useEffect(() => { if (open) text.current?.scrollIntoView({ block: 'nearest' }) }, [open])
   if (!notes.length) return null
   const full = expanded ? notes.find((n) => n.important) ?? null : null
   const chips = notes.filter((n) => n !== full)
@@ -169,13 +178,14 @@ export function NoteChips({ notes, expanded }: { notes: NoteItem[]; expanded: bo
         <div className={cx('flex flex-wrap gap-1', full && 'mt-2')}>
           {chips.map((n) => (
             <button key={n.key} type="button" aria-expanded={open === n.key} onClick={() => setOpen(open === n.key ? null : n.key)}
-              className={cx('min-h-9 rounded-full px-3 text-sm font-medium ring-1', n.tone === 'warn' ? 'bg-amber-50 text-amber-900 ring-amber-300 dark:bg-amber-950 dark:text-amber-100 dark:ring-amber-800' : 'bg-slate-50 text-slate-700 ring-slate-300 dark:bg-slate-800 dark:text-slate-200 dark:ring-slate-700', open === n.key && 'ring-2')}>
+              className={cx('inline-flex min-h-9 items-center gap-1 rounded-full px-3 text-sm font-medium ring-1', chipTone(n.tone, open === n.key))}>
               {n.tone === 'warn' ? '! ' : ''}{n.label}
+              <span aria-hidden="true" className="text-xs">{open === n.key ? '▴' : '▾'}</span>
             </button>
           ))}
         </div>
       )}
-      {shown && <p className="mt-1 text-sm text-slate-700 dark:text-slate-200">{shown.text}</p>}
+      {shown && <p ref={text} className={cx('mt-2 scroll-mb-60 rounded-xl p-3 text-sm ring-1', shown.tone === 'warn' ? 'bg-amber-50 text-amber-900 ring-amber-300 dark:bg-amber-950 dark:text-amber-100 dark:ring-amber-800' : 'bg-slate-100 text-slate-800 ring-slate-300 dark:bg-slate-800 dark:text-slate-100 dark:ring-slate-600')}>{shown.text}</p>}
     </div>
   )
 }

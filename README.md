@@ -19,7 +19,8 @@ Nutrition, a rotating plan and charts will come in later stages.
 npm install
 npm run dev        # development server
 npm test           # core and backup tests (Vitest)
-npm run build      # type check and production build into dist/
+npm run lint       # Oxlint: React hook rules (a hook after an early return fails) and common mistakes
+npm run build      # lint, type check and production build into dist/
 npm run preview    # try the build locally at /workout-app/
 ```
 Note: the service worker (offline) is enabled only in the production build.

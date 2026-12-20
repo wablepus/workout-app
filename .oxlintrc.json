@@ -1,0 +1,15 @@
+{
+  "$schema": "./node_modules/oxlint/configuration_schema.json",
+  "plugins": ["react", "typescript", "unicorn", "oxc"],
+  "categories": { "correctness": "warn" },
+  "rules": {
+    // the reason this linter is here: a hook called after an early return crashed the workout screen
+    "react/rules-of-hooks": "error",
+    "react/exhaustive-deps": "warn",
+    // React Compiler rules: the app does not use the compiler, and its timers read Date.now during render on purpose
+    "react/purity": "off",
+    "react/set-state-in-effect": "off",
+    "react/refs": "off"
+  },
+  "ignorePatterns": ["dist/**", "node_modules/**", "sources/**", "docs/**", "data/**", "public/**"]
+}

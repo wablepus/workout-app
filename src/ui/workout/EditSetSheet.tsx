@@ -38,11 +38,12 @@ export function EditSetSheet({ set, onClose, ...rest }: Props) {
 function EditSetForm({ set, options, weightLabel, busy, hint, onSave, onDelete }: Omit<Props, 'onClose' | 'set'> & { set: SetLog }) {
   const [v, setV] = useState<SetPatch>({ loadKg: set.loadKg, reps: set.reps, holdSec: set.holdSec, rir: set.rir })
   const [all, setAll] = useState(false)
+  const [deleteAsk, setDeleteAsk] = useState(false) // while asking about the delete, only the question is shown
   // a logged weight the location no longer has stays selectable
   const opts = set.loadKg != null && options.length > 0 && !options.includes(set.loadKg) ? [...options, set.loadKg].sort((a, b) => (a ?? -1) - (b ?? -1)) : options
   return (
     <>
-      <div className="space-y-4">
+      {!deleteAsk && <div className="space-y-4">
         {v.reps != null && <div><Label>Opakovania</Label><Stepper label="Opakovania" value={v.reps} onChange={(reps) => setV({ ...v, reps })} min={0} max={REPS_MAX} /></div>}
         {v.holdSec != null && <div><Label>Výdrž</Label><Stepper label="Výdrž" value={v.holdSec} onChange={(holdSec) => setV({ ...v, holdSec })} step={5} min={1} max={600} format={(x) => `${x} s`} /></div>}
         {v.reps != null && (
@@ -60,8 +61,8 @@ function EditSetForm({ set, options, weightLabel, busy, hint, onSave, onDelete }
         )}
         {hint && <Muted>{hint}</Muted>}
         <Btn size="lg" className="w-full" disabled={busy} onClick={() => onSave(v)}>Uložiť</Btn>
-      </div>
-      <DangerAction label="Zmazať sériu" question={`Naozaj zmazať sériu ${set.setIndex}?`} confirm="Zmazať" disabled={busy} onConfirm={onDelete} />
+      </div>}
+      <DangerAction label="Zmazať sériu" question={`Naozaj zmazať sériu ${set.setIndex}?`} confirm="Zmazať" disabled={busy} onConfirm={onDelete} armed={deleteAsk} onArmedChange={setDeleteAsk} />
     </>
   )
 }

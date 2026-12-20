@@ -97,7 +97,7 @@ export function updateState(a: UpdateArgs): { state: ExerciseState; prs: ('load'
   st.repMin = st.nextSuggestion.repMin
   st.repMax = st.nextSuggestion.repMax
   st.sets = st.nextSuggestion.sets ?? st.sets
-  st.byLocation = { ...(prev?.byLocation ?? {}), [a.location.id]: st.nextSuggestion }
+  st.byLocation = { ...prev?.byLocation, [a.location.id]: st.nextSuggestion }
   return { state: st, prs }
 }
 

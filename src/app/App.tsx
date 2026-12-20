@@ -1,7 +1,7 @@
 import { Component, type ErrorInfo, type ReactNode } from 'react'
 import { useRegisterSW } from 'virtual:pwa-register/react'
 import { useApp } from './context'
-import { match, nav, usePath } from './router'
+import { match, nav, usePath, useScrollMemory } from './router'
 import { Btn, cx } from '../ui/kit'
 import { Onboarding } from '../ui/screens/Onboarding'
 import { Today } from '../ui/screens/Today'
@@ -52,6 +52,7 @@ export function App() {
 function Shell() {
   const { settings, activeSession } = useApp()
   const path = usePath()
+  useScrollMemory(path)
   const { needRefresh: [needRefresh], updateServiceWorker } = useRegisterSW()
 
   if (!settings.onboardingDone) return <Onboarding />

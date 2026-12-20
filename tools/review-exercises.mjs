@@ -27,7 +27,7 @@ for (const e of ex) {
 }
 // home coverage of training patterns
 const cov = {}; for (const e of ex) if (sets(e).some((s) => s.every((t) => HOME.has(t)))) { cov[e.pattern] = (cov[e.pattern] || 0) + 1; }
-const groups = {}; for (const [k, , m] of issues) groups[k] = (groups[k] || 0) + 1;
+const groups = {}; for (const [k] of issues) groups[k] = (groups[k] || 0) + 1;
 console.log('issues by type', groups);
 for (const i of issues) console.log(i.join(' | '));
 console.log('\nhome-doable per pattern:', Object.entries(cov).sort().map(([p, n]) => `${p}=${n}`).join(', '));

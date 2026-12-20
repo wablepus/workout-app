@@ -257,8 +257,11 @@ export function Snackbar({ text, action, onAction, onDone, ms = UNDO_MS, inline 
  * Destructive action in two steps, set apart from the other actions by a line: a quiet red text button first,
  * then the question with "Nechať" and the full red confirm button. `direct` skips the question (nothing would be lost).
  */
-export function DangerAction({ label, question, confirm, onConfirm, disabled, direct }: { label: string; question: string; confirm: string; onConfirm: () => void; disabled?: boolean; direct?: boolean }) {
-  const [armed, setArmed] = useState(false)
+/** `armed` / `onArmedChange`: optional control from the parent, which hides its other actions while the question is shown. */
+export function DangerAction({ label, question, confirm, onConfirm, disabled, direct, armed: armedProp, onArmedChange }: { label: string; question: string; confirm: string; onConfirm: () => void; disabled?: boolean; direct?: boolean; armed?: boolean; onArmedChange?: (armed: boolean) => void }) {
+  const [armedOwn, setArmedOwn] = useState(false)
+  const armed = armedProp ?? armedOwn
+  const setArmed = (v: boolean) => { setArmedOwn(v); onArmedChange?.(v) }
   return (
     <div className="mt-4 border-t border-slate-200 pt-4 dark:border-slate-800">
       {armed ? (

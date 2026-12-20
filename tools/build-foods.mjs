@@ -33,7 +33,7 @@ for (const f of offFiles) for (const e of load(f)) {
   if (!e.id) continue;
   const prev = entries.get(e.id);
   if (!prev) { problems.push({ id: e.id, problem: 'OFF entry has no matching group entry (kept)', file: f }); order.push(e.id); }
-  entries.set(e.id, { ...(prev || {}), ...e, _file: f });
+  entries.set(e.id, { ...prev, ...e, _file: f });
 }
 
 // ---------- USDA values
