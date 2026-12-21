@@ -2,26 +2,17 @@
 // Personal data is not prefilled (the repository is public); entered values stay only on this phone.
 // A 4-segment progress under the title; the step buttons follow the content (a sticky bottom bar on the long equipment step).
 // The storage result is shown once on Today.
-import { type ReactNode, useEffect, useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { useApp } from '../../app/context'
 import { db, setSetting } from '../../db/db'
 import { defaultGym, defaultHome, defaultLimitations, defaultProfile } from '../../db/defaults'
 import { todayStr, uid } from '../../core/text'
 import type { Limitation, Location, Profile } from '../../core/types'
+import { WEIGHT_INPUT_KG } from '../../core/nutrition/types'
 import { ActivityPicker } from '../ActivityPicker'
-import { Btn, Card, CardTitle, ChoiceChips, Field, Muted, Notice, NumInput, Page, Toggle, cx } from '../kit'
+import { Btn, Card, CardTitle, ChoiceChips, Field, Muted, Notice, NumInput, Page, Toggle } from '../kit'
 import { LocationEditor } from '../LocationEditor'
-
-/**
- * Step buttons. The long equipment step keeps them in a bar at the bottom of the screen. The short steps put them right after
- * their content: a sticky bar there covered the lower edge of the pelvis chips at a larger text size or on a shorter phone,
- * and a tap on that edge landed on the bar (the "Neviem" tap that missed).
- */
-function StepBar({ children, sticky }: { children: ReactNode; sticky?: boolean }) {
-  // -mb-24 takes up the bottom padding of the page (there is no bottom navigation during the setup)
-  if (!sticky) return <div className="flex gap-2 pt-2">{children}</div>
-  return <div className="sticky bottom-0 z-10 -mx-4 -mb-24 flex gap-2 border-t border-slate-200 bg-slate-50/95 px-4 pb-[calc(0.75rem+env(safe-area-inset-bottom))] pt-3 backdrop-blur dark:border-slate-800 dark:bg-slate-950/95">{children}</div>
-}
+import { StepBar, StepProgress } from '../Wizard'
 
 export function Onboarding() {
   const { rules } = useApp()
@@ -37,7 +28,7 @@ export function Onboarding() {
   const wrist = lims.find((l) => l.code === 'wrist_extension_load')!
   const pelvis = lims.find((l) => l.code === 'pelvic_tilt')!
   const setLim = (id: string, patch: Partial<Limitation>) => setLims((l) => l.map((x) => (x.id === id ? { ...x, ...patch } : x)))
-  const profileOk = !!profile.sex && profile.ageYears >= 10 && profile.heightCm >= 100 && weight != null && weight >= 20
+  const profileOk = !!profile.sex && profile.ageYears >= 10 && profile.heightCm >= 100 && weight != null && weight >= WEIGHT_INPUT_KG.min
 
   async function finish() {
     if (savingRef.current) return
@@ -64,10 +55,7 @@ export function Onboarding() {
   const steps = ['Vitaj', 'Profil', 'Obmedzenia', 'Vybavenie doma']
   return (
     <Page title={`Nastavenie: ${steps[step]}`}>
-      <div className="-mt-1 flex gap-1" role="progressbar" aria-label="Postup nastavenia" aria-valuemin={1} aria-valuemax={steps.length} aria-valuenow={step + 1} aria-valuetext={`Krok ${step + 1} zo ${steps.length}`}>
-        {steps.map((name, k) => <div key={name} className={cx('h-2 flex-1 rounded-full', k <= step ? 'bg-sky-700 dark:bg-sky-500' : 'bg-slate-200 dark:bg-slate-800')} />)}
-      </div>
-      <p className="text-sm text-slate-600 dark:text-slate-300">Krok {step + 1} zo {steps.length}</p>
+      <StepProgress step={step} total={steps.length} label="Postup nastavenia" />
       {step === 0 && (
         <>
           <Card>
@@ -86,7 +74,7 @@ export function Onboarding() {
             <div className="grid grid-cols-3 gap-2">
               <Field label="Vek"><NumInput className="w-full" min={10} max={100} value={profile.ageYears || null} onChange={(v) => setProfile({ ...profile, ageYears: v ?? 0 })} ariaLabel="Vek" /></Field>
               <Field label="Výška (cm)"><NumInput className="w-full" min={100} max={250} value={profile.heightCm || null} onChange={(v) => setProfile({ ...profile, heightCm: v ?? 0 })} ariaLabel="Výška v cm" /></Field>
-              <Field label="Hmotnosť (kg)"><NumInput className="w-full" step={0.1} min={20} max={400} value={weight} onChange={setWeight} ariaLabel="Hmotnosť v kg" /></Field>
+              <Field label="Hmotnosť (kg)"><NumInput className="w-full" step={0.1} min={WEIGHT_INPUT_KG.min} max={WEIGHT_INPUT_KG.max} value={weight} onChange={setWeight} ariaLabel="Hmotnosť v kg" /></Field>
             </div>
             <ChoiceChips label="Koľkokrát týždenne chceš trénovať" options={[[2, '2'], [3, '3'], [4, '4']] as const} value={profile.plannedSessionsPerWeek} onChange={(n) => setProfile({ ...profile, plannedSessionsPerWeek: n })} hint="Môže sa to meniť z týždňa na týždeň. Dnes ukazuje, koľko tréningov máš tento týždeň za sebou." />
             <ActivityPicker value={profile.activityLevel} onChange={(v) => setProfile({ ...profile, activityLevel: v })} />

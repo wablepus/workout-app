@@ -3,7 +3,8 @@ import { useId } from 'react'
 import type { Profile } from '../core/types'
 import { cx } from './kit'
 
-const ACTIVITY: { id: Profile['activityLevel']; label: string }[] = [
+/** Labels of the activity levels (also used in the sentence of the nutrition setup). */
+export const ACTIVITY: { id: Profile['activityLevel']; label: string }[] = [
   { id: 'sedentary', label: 'Sedavý deň, málo pohybu' },
   { id: 'default', label: 'Sedavá práca, bežný pohyb a 2 až 4 tréningy' },
   { id: 'active', label: 'Aktívny deň (asi hodina pohybu) alebo fyzická práca' },

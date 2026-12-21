@@ -80,14 +80,14 @@ export function Toggle({ checked, onChange, label, hint, disabled }: { checked: 
   )
 }
 
-/** Row of a settings list: icon, label, current value on the right and a chevron. */
-export function ListRow({ icon, label, value, onClick }: { icon?: string; label: string; value?: string; onClick: () => void }) {
+/** Row of a settings list: icon, label, current value under it and a chevron. `wrap`: the value wraps instead of being cut. */
+export function ListRow({ icon, label, value, onClick, wrap }: { icon?: string; label: string; value?: string; onClick: () => void; wrap?: boolean }) {
   return (
     <button type="button" onClick={onClick} className="flex min-h-14 w-full items-center gap-3 px-4 py-2 text-left active:bg-slate-100 dark:active:bg-slate-800">
       {icon && <svg viewBox="0 0 24 24" className="h-6 w-6 shrink-0 text-slate-500 dark:text-slate-400" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d={icon} /></svg>}
       <span className="min-w-0 flex-1">
-        <span className="block text-base font-medium">{label}</span>
-        {value && <span className="block truncate text-sm text-slate-500 dark:text-slate-400">{value}</span>}
+        <span className="block break-words text-base font-medium">{label}</span>
+        {value && <span className={cx('block text-sm text-slate-500 dark:text-slate-400', wrap ? 'break-words' : 'truncate')}>{value}</span>}
       </span>
       <span aria-hidden="true" className="shrink-0 text-xl text-slate-400 dark:text-slate-500">›</span>
     </button>
@@ -115,12 +115,37 @@ export function Notice({ tone = 'info', children }: { tone?: 'info' | 'warn' | '
   return <div className={cx('rounded-xl p-3 text-sm ring-1', t)}>{children}</div>
 }
 
+// Escape closes only the topmost overlay: open overlays stack up in the order they opened and one document listener calls the top
+// one (with a listener per overlay, a sheet over a sheet would close both).
+const escapeStack: { current: () => void }[] = []
+let escapeListening = false
+function onEscapeKey(e: KeyboardEvent): void {
+  if (e.key === 'Escape') escapeStack.at(-1)?.current()
+}
+/** While `active`, Escape calls `onEscape`, but only for the overlay that opened last. */
+export function useEscape(active: boolean, onEscape: () => void): void {
+  const handler = useRef(onEscape)
+  useEffect(() => { handler.current = onEscape })
+  useEffect(() => {
+    if (!active) return
+    const entry = handler
+    escapeStack.push(entry)
+    if (!escapeListening) { document.addEventListener('keydown', onEscapeKey); escapeListening = true }
+    return () => { const i = escapeStack.lastIndexOf(entry); if (i >= 0) escapeStack.splice(i, 1) }
+  }, [active])
+}
+
 // Overlays (sheets, image viewer, walkthrough) add a history entry, so the Android back gesture closes the overlay instead of leaving the screen.
 let pendingBack: ReturnType<typeof setTimeout> | null = null
 let overlaySeq = 0
-export function useBackClose(open: boolean, onClose: () => void): void {
+/**
+ * `onBack`: set while an inner step of the overlay is open; the back gesture then calls it (back to the list of the overlay)
+ * and puts the history entry of the overlay back, so the next back gesture closes the overlay.
+ */
+export function useBackClose(open: boolean, onClose: () => void, onBack?: () => void): void {
   const close = useRef(onClose)
-  useEffect(() => { close.current = onClose })
+  const step = useRef(onBack)
+  useEffect(() => { close.current = onClose; step.current = onBack })
   const token = useRef(0)
   if (!token.current) token.current = ++overlaySeq
   useEffect(() => {
@@ -129,7 +154,11 @@ export function useBackClose(open: boolean, onClose: () => void): void {
     // an overlay that just closed in the same commit (switching sheets, StrictMode) hands its entry over instead of going back
     if (pendingBack) { clearTimeout(pendingBack); pendingBack = null; history.replaceState({ overlay: me }, '') }
     else history.pushState({ overlay: me }, '')
-    const onPop = (e: PopStateEvent) => { if ((e.state as { overlay?: number } | null)?.overlay !== me) close.current() }
+    const onPop = (e: PopStateEvent) => {
+      if ((e.state as { overlay?: number } | null)?.overlay === me) return
+      const back = step.current
+      if (back) { history.pushState({ overlay: me }, ''); back() } else close.current()
+    }
     window.addEventListener('popstate', onPop)
     return () => {
       window.removeEventListener('popstate', onPop)
@@ -139,12 +168,15 @@ export function useBackClose(open: boolean, onClose: () => void): void {
   }, [open])
 }
 
-export function Sheet({ open, onClose, title, children }: { open: boolean; onClose: () => void; title?: string; children: ReactNode }) {
+/**
+ * Bottom sheet. Escape closes only the topmost sheet. `onBack`: set while an inner step of the sheet is open (an amount, a form);
+ * the back gesture and Escape then return to the list of the sheet instead of closing it (the header "Zavrieť" still closes).
+ */
+export function Sheet({ open, onClose, onBack, title, children }: { open: boolean; onClose: () => void; onBack?: () => void; title?: ReactNode; children: ReactNode }) {
   const titleId = useId()
   const ref = useRef<HTMLDivElement>(null)
-  const close = useRef(onClose)
-  useEffect(() => { close.current = onClose })
-  useBackClose(open, onClose)
+  useBackClose(open, onClose, onBack)
+  useEscape(open, onBack ?? onClose)
   // depends only on open: a new onClose on every render must not steal focus from a text field inside the sheet
   useEffect(() => {
     if (!open) return
@@ -152,9 +184,7 @@ export function Sheet({ open, onClose, title, children }: { open: boolean; onClo
     const overflow = document.body.style.overflow
     document.body.style.overflow = 'hidden' // the background does not scroll
     ref.current?.focus()
-    const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') close.current() }
-    document.addEventListener('keydown', onKey)
-    return () => { document.removeEventListener('keydown', onKey); document.body.style.overflow = overflow; prevFocus?.focus?.() }
+    return () => { document.body.style.overflow = overflow; prevFocus?.focus?.() }
   }, [open])
   if (!open) return null
   return (
@@ -215,19 +245,26 @@ export function Redirect({ to }: { to: string }) {
   return null
 }
 
-/** Number field that can be cleared while typing (the value is committed once the number is valid). Supports a decimal comma. */
-export function NumInput({ value, onChange, className, step, min, max, placeholder, ariaLabel }: { value: number | null; onChange: (v: number | null) => void; className?: string; step?: number; min?: number; max?: number; placeholder?: string; ariaLabel?: string }) {
+/**
+ * Number field that can be cleared while typing (the value is committed once the number is valid). Supports a decimal comma.
+ * `onOutOfRange`: told on every change whether the typed text is a number outside min..max (or not a number at all); such a text
+ * then stays on blur instead of being silently replaced by the last valid value, so the parent can say so and block its confirm.
+ */
+export function NumInput({ value, onChange, className, step, min, max, placeholder, ariaLabel, onOutOfRange, describedBy }: { value: number | null; onChange: (v: number | null) => void; className?: string; step?: number; min?: number; max?: number; placeholder?: string; ariaLabel?: string; onOutOfRange?: (out: boolean) => void; describedBy?: string }) {
   const [text, setText] = useState(value == null || value === 0 ? '' : String(value).replace('.', ','))
   useEffect(() => { const n = Number(text.replace(',', '.')); if (value !== (text === '' ? null : n)) setText(value == null || value === 0 ? '' : String(value).replace('.', ',')) }, [value]) // eslint-disable-line react-hooks/exhaustive-deps
+  const inRange = (t: string): boolean => { const n = Number(t.replace(',', '.')); return Number.isFinite(n) && (min == null || n >= min) && (max == null || n <= max) }
   return (
-    <input inputMode={step && step < 1 ? 'decimal' : 'numeric'} className={className} placeholder={placeholder} aria-label={ariaLabel} value={text}
-      onBlur={() => setText(value == null || value === 0 ? '' : String(value).replace('.', ','))}
+    <input inputMode={step && step < 1 ? 'decimal' : 'numeric'} className={className} placeholder={placeholder} aria-label={ariaLabel} aria-describedby={describedBy} value={text}
+      aria-invalid={onOutOfRange && text !== '' && !inRange(text) ? true : undefined}
+      onBlur={() => { if (onOutOfRange && text !== '' && !inRange(text)) return; setText(value == null || value === 0 ? '' : String(value).replace('.', ',')) }}
       onChange={(e) => {
         const t = e.target.value.replace(/[^0-9.,]/g, '')
         setText(t)
-        if (t === '') return onChange(null)
-        const n = Number(t.replace(',', '.'))
-        if (Number.isFinite(n) && (min == null || n >= min) && (max == null || n <= max)) onChange(n)
+        if (t === '') { onOutOfRange?.(false); return onChange(null) }
+        const ok = inRange(t)
+        onOutOfRange?.(!ok)
+        if (ok) onChange(Number(t.replace(',', '.')))
       }} />
   )
 }
@@ -246,7 +283,8 @@ export function Snackbar({ text, action, onAction, onDone, ms = UNDO_MS, inline 
   return (
     <div className={inline ? '' : 'fixed inset-x-0 bottom-[calc(7rem+env(safe-area-inset-bottom))] z-30 px-4'} role="status" aria-live="polite">
       <div className="pointer-events-auto mx-auto flex max-w-xl items-center gap-3 rounded-xl bg-slate-900 py-1 pl-4 pr-1 text-white shadow-lg dark:bg-slate-100 dark:text-slate-900">
-        <span className="min-w-0 flex-1 truncate text-sm">{text}</span>
+        {/* two lines at most: a long meal name stays readable instead of being cut to nothing */}
+        <span className="line-clamp-2 min-w-0 flex-1 break-words text-sm">{text}</span>
         {action && <button type="button" className="min-h-12 rounded-lg px-4 font-semibold text-sky-300 active:bg-white/10 dark:text-sky-700 dark:active:bg-black/10" onClick={onAction}>{action}</button>}
       </div>
     </div>

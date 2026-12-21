@@ -12,7 +12,9 @@ A personal strength training app (PWA) for a single user. It runs offline in Chr
 - History, a workout summary with records and a suggestion for next time (double progression).
 - Backup export and import as JSON.
 
-Nutrition, a rotating plan and charts will come in later stages.
+Nutrition module (stages N1 to N3): the app calculates a daily energy and protein target for the goal you choose (gain muscle, maintain, lose fat), with safety gates, and shows your weight trend (7-day average and a trend line). You log food at three levels of precision (saved meals, the built-in food database, a quick estimate), and every entry can be undone. The module is linked to training (meal labels before and after a workout, a post-workout card). A weekly check-in compares weight, intake and training and proposes small target changes, which are applied only with your confirmation. A short walkthrough guides a new user through the first use. All nutrition data stays on the device and is part of the backup. See `docs/13-navrh-modulu-stravovania.md` for the design.
+
+A rotating plan and charts will come in later stages.
 
 ## Development
 ```sh

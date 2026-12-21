@@ -13,6 +13,7 @@ import { loadExerciseLogData } from '../../db/repo'
 import { TrendMark } from '../ExerciseHistory'
 import { MuscleSetsHelp } from '../Help'
 import { Btn, Card, CardTitle, Muted, Page } from '../kit'
+import { PostWorkoutCard } from '../nutrition/PostWorkoutCard'
 
 const names = (list: ExerciseChange[]) => list.map((c) => c.name).join(', ')
 
@@ -56,6 +57,9 @@ export function Summary({ id }: { id: string }) {
         <div className="text-2xl font-bold leading-tight">{corrective ? count(nExercises, 'cvik', 'cviky', 'cvikov') : `${count(work.length, 'séria', 'série', 'sérií')}, ${count(nExercises, 'cvik', 'cviky', 'cvikov')}`}</div>
         <Muted className="mt-1">{count(s.durationMin, 'minúta', 'minúty', 'minút')}{!corrective && s.totalVolumeKg > 0 ? ` · objem ${fmtNum(s.totalVolumeKg)} kg` : ''}</Muted>
       </Card>
+
+      {/* the meal after the workout (stage N3), one compact card; never after a standalone corrective block */}
+      {!corrective && <PostWorkoutCard session={session} />}
 
       {/* only when something can be compared (the very first time every exercise is new) */}
       {first.length < changes.length && (

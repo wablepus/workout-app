@@ -1,19 +1,29 @@
-// Settings: profile, limitations, locations and equipment, appearance, training, backup and about.
-import { useRef, useState } from 'react'
+// Settings: exercises and nutrition rows, profile, limitations, locations and equipment, appearance, training, backup and about.
+import { lazy, Suspense, useRef, useState } from 'react'
 import { useLiveQuery } from 'dexie-react-hooks'
 import { useApp } from '../../app/context'
 import { back, nav } from '../../app/router'
 import { db, setSetting } from '../../db/db'
 import { downloadFile, exportData, importBackup, markBackupDone, parseBackup, type Backup } from '../../db/backup'
-import { count, fmtDate, fmtDec, todayStr, uid } from '../../core/text'
+import { count, fmtDate, fmtDec, uid } from '../../core/text'
 import { patternLabel } from '../../core/generator'
 import { rebuildDerived, unhideExercise } from '../../db/repo'
+import { saveWeight } from '../../db/weightRepo'
 import type { BanReason, Limitation, Location, Profile } from '../../core/types'
 import { ActivityPicker } from '../ActivityPicker'
 import { Btn, Card, CardTitle, ChoiceChips, DangerAction, Field, ListRow, Muted, Notice, NumInput, Page, Sheet, Snackbar, Toggle, useBackClose } from '../kit'
 import { LocationEditor } from '../LocationEditor'
+import { goalSummary } from '../nutrition/texts'
+import { WEIGHT_INPUT_KG } from '../../core/nutrition/types'
+import { useNutrition } from '../nutrition/useNutrition'
 
+// the nutrition settings and their lists are loaded on their first opening
+const NutritionSection = lazy(() => import('./NutritionSettings').then((m) => ({ default: m.NutritionSection })))
+const NutritionListPage = lazy(() => import('./NutritionLists').then((m) => ({ default: m.NutritionListPage })))
+
+const EXERCISES_ICON = 'M3 9v6M6 7v10M6 12h12M18 7v10M21 9v6'
 const SECTIONS = [
+  { id: 'strava', label: 'Strava a cieľ', icon: 'M5 3v6a2 2 0 0 0 4 0V3M7 3v18M17 21V3c-2 1-3 4-3 8h3' },
   { id: 'profil', label: 'Profil a ciele', icon: 'M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21a8 8 0 0 1 16 0' },
   { id: 'obmedzenia', label: 'Obmedzenia (zápästie, panva)', icon: 'M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z' },
   { id: 'miesta', label: 'Miesta a vybavenie', icon: 'M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11zM12 12.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z' },
@@ -28,9 +38,17 @@ const FONT_SCALES = [[1, 'Bežná'], [1.15, 'Väčšia'], [1.3, 'Najväčšia']]
 /** Settings hub: one row per section with its current state. */
 function Hub() {
   const { settings, locations, limitations, profile, prefs } = useApp()
+  const nutrition = useNutrition()
+  const target = nutrition.target
   const active = limitations.filter((l) => l.status === 'active').map((l) => l.bodyPart)
   const hidden = Object.values(prefs).filter((p) => p.banned).length
   const value: Record<string, string> = {
+    // numbers only through visibleTarget (never under 18, in pregnancy or for a blocked lose goal)
+    strava: nutrition.loading ? ''
+      : nutrition.gates.module === 'under18' || nutrition.gates.module === 'pregnancy' ? 'Nedostupné'
+      : nutrition.visibleTarget ? goalSummary(nutrition.visibleTarget, settings.hideCalories)
+      : nutrition.targetBlocked ? 'Vyber nový cieľ'
+      : target ? 'Najprv doplň profil' : 'Nenastavené',
     profil: profile ? `${count(profile.plannedSessionsPerWeek, 'tréning', 'tréningy', 'tréningov')} týždenne` : '',
     obmedzenia: `${active.length ? `Aktívne: ${active.join(', ')}` : 'Žiadne aktívne'}${hidden ? ` · ${count(hidden, 'neponúkaný cvik', 'neponúkané cviky', 'neponúkaných cvikov')}` : ''}`,
     miesta: locations.map((l) => l.name).join(', '),
@@ -42,17 +60,21 @@ function Hub() {
   return (
     <Page title="Viac">
       <Card className="divide-y divide-slate-200 overflow-hidden p-0 dark:divide-slate-800">
+        <ListRow icon={EXERCISES_ICON} label="Cviky" value="Knižnica cvikov, obľúbené a zakázané" onClick={() => nav('/exercises')} />
         {SECTIONS.map((s) => <ListRow key={s.id} icon={s.icon} label={s.label} value={value[s.id]} onClick={() => nav(`/settings/${s.id}`)} />)}
       </Card>
     </Page>
   )
 }
 
-export function Settings({ section }: { section?: string }) {
+/** `sub`: a page under a section (Strava a cieľ > Moje jedlá, Vlastné potraviny). */
+export function Settings({ section, sub }: { section?: string; sub?: string }) {
   if (!section) return <Hub />
+  if (section === 'strava' && sub) return <NutritionListPage sub={sub} />
   const title = SECTIONS.find((s) => s.id === section)?.label ?? 'Nastavenia'
   return (
     <Page title={title} onBack={() => back('/settings')}>
+      {section === 'strava' && <Suspense fallback={<Muted>Načítavam…</Muted>}><NutritionSection /></Suspense>}
       {section === 'profil' && <ProfileSection />}
       {section === 'obmedzenia' && <LimitationsSection />}
       {section === 'miesta' && <LocationsSection />}
@@ -65,10 +87,9 @@ export function Settings({ section }: { section?: string }) {
 }
 
 function ProfileSection() {
-  const { profile } = useApp()
+  const { profile, settings } = useApp()
   const [p, setP] = useState<Profile | null>(profile)
   const weight = useLiveQuery(async () => (await db.weightEntries.orderBy('date').last())?.kg, [], undefined)
-  const saveWeight = async (kg: number) => { const date = todayStr(); const ex = await db.weightEntries.where('date').equals(date).first(); await db.weightEntries.put({ id: ex?.id ?? uid(), date, kg, updatedAt: new Date().toISOString() }) }
   if (!p) return null
   const save = (next: Profile) => { setP(next); void db.profile.put({ ...next, updatedAt: new Date().toISOString() }) }
   return (
@@ -77,7 +98,7 @@ function ProfileSection() {
       <div className="grid grid-cols-3 gap-2">
         <Field label="Vek"><NumInput className="w-full" min={10} max={100} value={p.ageYears} onChange={(v) => v != null && save({ ...p, ageYears: v })} /></Field>
         <Field label="Výška (cm)"><NumInput className="w-full" min={100} max={250} value={p.heightCm} onChange={(v) => v != null && save({ ...p, heightCm: v })} /></Field>
-        <Field label="Hmotnosť (kg)" hint="Uloží sa ako dnešný záznam."><NumInput className="w-full" step={0.1} min={20} max={400} value={weight ?? null} onChange={(v) => { if (v != null) void saveWeight(v) }} /></Field>
+        <Field label="Hmotnosť (kg)" hint={settings.hideWeight ? "Hmotnosť je skrytá. Nová hodnota sa uloží ako dnešný záznam." : "Uloží sa ako dnešný záznam."}><NumInput className="w-full" step={0.1} min={WEIGHT_INPUT_KG.min} max={WEIGHT_INPUT_KG.max} value={settings.hideWeight ? null : weight ?? null} onChange={(v) => { if (v != null) void saveWeight(v) }} /></Field>
       </div>
       <ChoiceChips label="Koľkokrát týždenne chceš trénovať" options={[[2, '2'], [3, '3'], [4, '4']] as const} value={p.plannedSessionsPerWeek} onChange={(n) => save({ ...p, plannedSessionsPerWeek: n })} hint="Podľa toho Dnes ukazuje, koľko tréningov máš tento týždeň za sebou." />
       <ActivityPicker value={p.activityLevel} onChange={(v) => save({ ...p, activityLevel: v })} />

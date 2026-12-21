@@ -51,5 +51,6 @@ export default defineConfig(({ command, isPreview }) => ({
       },
     }),
   ],
-  test: { environment: 'node', include: ['src/**/*.test.ts'] },
+  // the local-day and daylight saving tests need a zone with a DST change (a CI machine runs in UTC)
+  test: { environment: 'node', include: ['src/**/*.test.ts'], env: { TZ: 'Europe/Bratislava' } },
 }))

@@ -1,0 +1,149 @@
+// Strava: the daily target, the first steps and the weight trend (design doc 13, sections 6.2 to 6.4, 6.10 and 7).
+// The first valid state wins; each state has at most one main button. The intro opens by itself once, after the first target.
+// With a target and food logging on (modes 'full' and 'light') the screen is the day (`DayScreen`): intake against the target,
+// the meals, the week and the pinned "+ Jedlo"; the mode 'weight_only' keeps the layout of N1 (with the weekly check-in, stage N3),
+// whose main button is the weigh-in field while today has no weigh-in.
+import { type ReactNode, lazy, Suspense, useState } from 'react'
+import { useApp } from '../../app/context'
+import { nav } from '../../app/router'
+import { setSetting } from '../../db/db'
+import { markIntroSeen } from '../../db/targetRepo'
+import { introCards, unseenIntro, type IntroCardId } from '../../core/nutrition/intro'
+import type { NutritionTarget } from '../../core/nutrition/types'
+import { Btn, Card, CardTitle, Muted, Page } from '../kit'
+import { useCheckin } from '../nutrition/CheckinCard'
+import { DayScreen } from '../nutrition/DayScreen'
+import { FirstStepsCard } from '../nutrition/FirstSteps'
+import { Breakdown, GOAL_LABEL, GoalNumbers, TargetFloorNotice } from '../nutrition/TargetView'
+import { useNutrition, type NutritionState } from '../nutrition/useNutrition'
+import { UndoBar, useUndo } from '../nutrition/useUndo'
+import { WeightTrendCard } from '../nutrition/WeightTrendCard'
+import { PREGNANCY_TEXT, ProfileIncompleteCard, UNDER18_TEXT } from '../nutrition/GateCards'
+import { blockedTargetText, macroLine } from '../nutrition/texts'
+
+// the walkthrough is loaded when it opens (once after the first target, or from the news row)
+const NutritionIntro = lazy(() => import('../nutrition/Intro').then((m) => ({ default: m.NutritionIntro })))
+
+/** The mode 'weight_only' keeps the layout of N1: the target, the weekly check-in, the first steps and the weight trend. */
+function WeightOnlyBody({ n, target: t, news, intro }: { n: NutritionState; target: NutritionTarget; news: ReactNode; intro: ReactNode }) {
+  const { settings, rules } = useApp()
+  const undo = useUndo()
+  const checkin = useCheckin(n, undo.show)
+  const hide = settings.hideCalories
+  // the weigh-in field is the main button while today has no weigh-in; it sits in the weight card, the first steps point to it.
+  // After the eating disorder answer it stays a quiet secondary field (no push to weigh, design doc 6.3).
+  const weighedToday = n.weighIns.some((w) => w.date === n.today)
+  const weighField = weighedToday ? null : settings.nutritionSafety?.edHistory ? 'secondary' : 'primary'
+  return (
+    <>
+      {news}
+      {checkin.card}
+      <Card className="space-y-3">
+        <div>
+          <div className="text-sm text-slate-500 dark:text-slate-400">Cieľ na deň</div>
+          <CardTitle>{GOAL_LABEL[t.goal]}</CardTitle>
+        </div>
+        <GoalNumbers target={t} hideCalories={hide} />
+        {!hide && <p className="text-sm text-slate-600 dark:text-slate-300">{macroLine(t)}</p>}
+        {!hide && <Breakdown numbers={t} basis={t.basis} proteinGPerKg={t.proteinGPerKg} goal={t.goal} rules={rules.nutrition} hideWeight={settings.hideWeight} />}
+        <TargetFloorNotice target={t} body={n.body} />
+        <Btn variant="ghost" className="-ml-4" onClick={() => nav('/settings/strava')}>Upraviť cieľ</Btn>
+      </Card>
+      <FirstStepsCard n={n} checkin={checkin} weighField={null} />
+      <WeightTrendCard n={n} quickAdd={weighField} />
+      {checkin.sheet}
+      {intro}
+      <UndoBar offer={undo.offer} onDone={undo.clear} />
+    </>
+  )
+}
+
+const BULLETS = [
+  'Zistíš, koľko kalórií a bielkovín denne potrebuješ pre svoj cieľ.',
+  'Jedlo zapíšeš rýchlo, stačí aj hrubý odhad.',
+  'Uvidíš, či sa hmotnosť hýbe želaným tempom.',
+]
+
+export function Nutrition() {
+  const { settings, rules } = useApp()
+  const n = useNutrition()
+  const [introOpen, setIntroOpen] = useState<IntroCardId[] | null>(null)
+  const [autoDone, setAutoDone] = useState(false) // the automatic intro was closed (the stored list may not be updated yet)
+
+  if (n.loading) return <Page title="Strava"><Muted>Načítavam…</Muted></Page>
+
+  const g = n.gates
+  let body
+  if (g.module === 'profile_incomplete') body = <ProfileIncompleteCard />
+  else if (g.module === 'under18') {
+    body = (
+      <Card className="space-y-2">
+        <p>{UNDER18_TEXT}</p>
+        {/* a way out when the age in the profile is a typo */}
+        <Btn variant="ghost" onClick={() => nav('/settings/profil')}>Upraviť profil</Btn>
+      </Card>
+    )
+  }
+  else if (g.module === 'pregnancy') {
+    body = (
+      <Card className="space-y-2">
+        <p>{PREGNANCY_TEXT}</p>
+        <Btn variant="ghost" onClick={() => nav('/settings/strava')}>Zmeniť odpoveď</Btn>
+      </Card>
+    )
+  } else if (!settings.nutritionEnabled) {
+    body = (
+      <Card className="space-y-2">
+        <p>Strava je vypnutá. Po zapnutí uvidíš cieľ, zápis jedla a trend hmotnosti.</p>
+        <Btn size="lg" className="w-full" onClick={() => void setSetting('nutritionEnabled', true)}>Zapnúť</Btn>
+      </Card>
+    )
+  } else if (!n.target) {
+    body = (
+      <Card className="space-y-3">
+        <ul className="space-y-3">
+          {BULLETS.map((b) => (
+            <li key={b} className="flex gap-3">
+              {/* a neutral bullet: these are promises of the module, not done steps */}
+              <span aria-hidden="true" className="mt-2.5 h-2 w-2 shrink-0 rounded-full bg-sky-700 dark:bg-sky-400" />
+              <span className="text-base">{b}</span>
+            </li>
+          ))}
+        </ul>
+        <Muted>Všetko ostáva len v tomto telefóne.</Muted>
+        <Btn size="lg" className="w-full" onClick={() => nav('/strava/nastavenie')}>Nastaviť cieľ (asi minúta)</Btn>
+      </Card>
+    )
+  } else if (n.targetBlocked) {
+    body = (
+      <>
+        <Card className="space-y-2">
+          <CardTitle>Cieľ</CardTitle>
+          <p>{blockedTargetText(g.loseBlockedBy, rules.nutrition.safety.minBmi)}</p>
+          <Btn size="lg" className="w-full" onClick={() => nav('/strava/nastavenie')}>Vybrať cieľ</Btn>
+        </Card>
+        <WeightTrendCard n={n} quickAdd={settings.hideWeight ? 'secondary' : null} />
+      </>
+    )
+  } else if (n.visibleTarget) {
+    const t = n.visibleTarget
+    const seen = settings.nutritionIntroSeen
+    // the cards about logging food are neither shown nor offered in the mode 'weight_only'
+    const logging = settings.nutritionMode !== 'weight_only'
+    const fresh = unseenIntro(seen, logging)
+    const auto = seen.length === 0 && !autoDone
+    const intro = introOpen ?? (auto ? introCards(logging) : null)
+    const news = seen.length > 0 && fresh.length > 0 && (
+      <div className="flex items-center gap-2 rounded-2xl bg-sky-50 py-1 pl-4 pr-1 ring-1 ring-sky-200 dark:bg-sky-950 dark:ring-sky-900">
+        <span className="min-w-0 flex-1 text-sm font-medium text-sky-900 dark:text-sky-100">Pribudli nové funkcie.</span>
+        <Btn variant="ghost" size="sm" onClick={() => setIntroOpen(fresh)}>Pozrieť</Btn>
+        <button type="button" aria-label="Zavrieť, novinky už nezobrazovať" className="grid h-12 w-12 shrink-0 place-items-center rounded-lg text-2xl leading-none text-sky-900 active:bg-sky-100 dark:text-sky-100 dark:active:bg-sky-900" onClick={() => void markIntroSeen(fresh)}>×</button>
+      </div>
+    )
+    const introEl = intro && <Suspense fallback={null}><NutritionIntro cards={intro} target={t} onClose={() => { setIntroOpen(null); setAutoDone(true) }} /></Suspense>
+    if (settings.nutritionMode !== 'weight_only') return <DayScreen n={n} target={t} news={news} overlay={introEl} />
+    body = <WeightOnlyBody n={n} target={t} news={news} intro={introEl} />
+  }
+
+  return <Page title="Strava">{body}</Page>
+}

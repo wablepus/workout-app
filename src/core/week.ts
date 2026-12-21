@@ -1,7 +1,7 @@
 // This week on Today (F-8): Monday to Sunday with the days of a workout, and the streak of weeks that met the planned count
 // (pure, tested). A standalone corrective block is shown on its day but does not count as a workout (as in B1).
 import { CORRECTIVE_FOCUS } from './generator'
-import { todayStr, weekStart } from './text'
+import { parseDay, todayStr, weekStart } from './text'
 import type { WorkoutSession } from './types'
 
 type SessionLike = Pick<WorkoutSession, 'date' | 'status' | 'focus'>
@@ -11,9 +11,8 @@ export const WEEKDAY_NAME = ['pondelok', 'utorok', 'streda', 'štvrtok', 'piatok
 
 export interface WeekDay { date: string; workout: boolean; corrective: boolean; today: boolean; future: boolean }
 
-/** "YYYY-MM-DD" as a local date (the session date is the local day the workout started). */
-const parseDay = (d: string): Date => { const [y, m, day] = d.split('-').map(Number); return new Date(y, m - 1, day) }
-const isWorkout = (s: SessionLike) => s.status === 'done' && s.focus !== CORRECTIVE_FOCUS
+/** A done workout; a standalone corrective block is not a workout. */
+export const isWorkout = (s: SessionLike): boolean => s.status === 'done' && s.focus !== CORRECTIVE_FOCUS
 const weekKey = (d: Date) => todayStr(weekStart(d))
 
 /** The seven days of the current week, Monday first. */

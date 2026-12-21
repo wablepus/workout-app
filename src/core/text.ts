@@ -150,6 +150,19 @@ export function bestSetText(v: { loadKg: number | null; reps: number | null; hol
   return v.holdSec != null ? `výdrž ${v.holdSec} s` : '-'
 }
 
+/**
+ * Slovak preposition before a number in the genitive: 'zo' when the spoken number starts with s, z, š or ž (štyroch, šiestich,
+ * siedmich, štrnástich, šestnástich, sedemnástich, štyridsiatich, šesťdesiatich, sedemdesiatich, sto, štyristo, štyritisíc),
+ * otherwise 'z' ("Krok 1 z 3", "Krok 1 zo 4", "3 420 z 3 500 kcal"). Hundreds and thousands follow their first spoken word.
+ */
+export function fromCount(n: number): 'z' | 'zo' {
+  const x = Math.abs(Math.round(n))
+  if (x >= 1000) { const k = Math.floor(x / 1000); return k === 1 ? 'z' : fromCount(k) } // tisíc, dvetisíc, štyritisíc
+  if (x >= 100) { const h = Math.floor(x / 100); return h === 1 ? 'zo' : fromCount(h) } // sto, dvesto, štyristo
+  const tens = Math.floor(x / 10)
+  return x === 4 || x === 6 || x === 7 || x === 14 || x === 16 || x === 17 || tens === 4 || tens === 6 || tens === 7 ? 'zo' : 'z'
+}
+
 /** Slovak plural forms (one / 2-4 / many), e.g. 1 minúta, 2 minúty, 5 minút */
 export function plural(n: number, one: string, few: string, many: string): string { return n === 1 ? one : n >= 2 && n <= 4 ? few : many }
 
@@ -175,4 +188,36 @@ export function setSummary(v: { loadKg: number | null; reps: number | null; hold
 export function distinctAliases(names: string[], aliases: string[]): string[] {
   const seen = new Set(names.map(norm))
   return aliases.filter((a) => { const k = norm(a); if (!k || seen.has(k)) return false; seen.add(k); return true })
+}
+
+// ---------- numbers and dates for the nutrition module
+
+/** Rounded integer with thousands separated by a non-breaking space, e.g. "3 500". */
+export const fmtInt = (n: number): string => {
+  const r = Math.round(n)
+  return (r < 0 ? '-' : '') + String(Math.abs(r)).replace(/\B(?=(\d{3})+(?!\d))/g, '\u00a0')
+}
+
+/** Signed number with a decimal comma and a plain hyphen as the minus, e.g. "+0,3", "-0,5", "0,0". */
+export const fmtSigned = (n: number, digits = 1): string => {
+  const f = 10 ** digits
+  const scaled = Math.round(Number((Math.abs(n) * f).toPrecision(12))) // toPrecision: 0.285 * 100 is 28.499999999999996
+  const text = (scaled / f).toFixed(digits).replace('.', ',')
+  if (scaled === 0) return text
+  return (n < 0 ? '-' : '+') + text
+}
+
+/** Days of a calendar week (weekly averages and the weekly check-in). */
+export const WEEK_DAYS = 7
+
+/** "YYYY-MM-DD" as a local date (the day is the local day, never a UTC day). */
+export const parseDay = (d: string): Date => { const [y, m, day] = d.split('-').map(Number); return new Date(y, m - 1, day) }
+
+/** A local day moved by n days; the calendar is used, so a daylight saving change does not shift it. */
+export const addDays = (d: string, n: number): string => { const x = parseDay(d); return todayStr(new Date(x.getFullYear(), x.getMonth(), x.getDate() + n)) }
+
+/** Whole days from one day to another (to - from), counted in UTC calendar days so a daylight saving change does not matter. */
+export const daysBetween = (from: string, to: string): number => {
+  const utc = (d: string) => { const [y, m, day] = d.split('-').map(Number); return Date.UTC(y, m - 1, day) }
+  return Math.round((utc(to) - utc(from)) / 864e5)
 }

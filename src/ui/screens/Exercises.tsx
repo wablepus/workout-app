@@ -2,7 +2,7 @@
 // location, muscle and movement opens in a sheet (UX-17, U-20). The detail has the own note and "Moje tréningy" (F-1).
 import { useMemo, useState } from 'react'
 import { useApp } from '../../app/context'
-import { nav } from '../../app/router'
+import { back, nav } from '../../app/router'
 import { buildPool, wristActive } from '../../core/generator'
 import { MUSCLE_SK, PATTERN_SK, count, matchesWords } from '../../core/text'
 import { hideExercise, savePref, unhideExercise } from '../../db/repo'
@@ -51,7 +51,7 @@ export function Exercises() {
   const chip = 'shrink-0'
 
   return (
-    <Page title="Cviky">
+    <Page title="Cviky" onBack={() => back('/settings')}>
       <div className="sticky top-0 z-10 -mx-4 space-y-2 bg-slate-50/95 px-4 pb-2 pt-2 backdrop-blur dark:bg-slate-950/95">
         <div className="relative">
           <input type="search" enterKeyHint="search" className="w-full pr-12" placeholder="Hľadať (aj bez diakritiky, aj po anglicky)" value={q} onChange={(e) => { setQ(e.target.value); setLimit(60) }} aria-label="Hľadať cvik" />

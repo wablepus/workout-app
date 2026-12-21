@@ -1,4 +1,5 @@
-// Today: the workout in progress or a new one, this week, the last workout, body weight.
+// Today: the workout in progress or a new one, this week, the weekly check-in when due, the nutrition card (with "+ Jedlo" and its
+// add sheet), the last workout, body weight.
 // After the setup a one-time card says the storage result; after the first workout one calm card asks to protect the data (install, backup).
 import { type ReactNode, useState } from 'react'
 import { useLiveQuery } from 'dexie-react-hooks'
@@ -8,11 +9,20 @@ import { db, setSetting } from '../../db/db'
 import { closeStaleSession, lastActivity, loadExerciseStates, loadHistory } from '../../db/repo'
 import { CORRECTIVE_FOCUS, FOCUS_LABEL, correctiveOnly, generate } from '../../core/generator'
 import { suggestWorkout } from '../../core/suggest'
-import { count, fmtDate, fmtKg, fmtNum, todayStr, uid, weekStart } from '../../core/text'
+import { count, fmtDate, fmtNum, weekStart } from '../../core/text'
+import { avg7 } from '../../core/nutrition/trend'
 import { WEEKDAY_NAME, WEEKDAY_SHORT, weekStreak, weekStrip } from '../../core/week'
 import { DEFAULT_TIME_MIN, openDraft, readLast, saveLast, sensitiveToday } from '../generateStore'
 import { Btn, Card, CardTitle, Muted, Notice, Page, cx } from '../kit'
 import { repeatWorkout } from '../repeatWorkout'
+import { useNutrition } from '../nutrition/useNutrition'
+import { WeightQuickAdd } from '../nutrition/WeightQuickAdd'
+import { CardLink } from '../nutrition/WeightTrendCard'
+import { NutritionTodayCard } from '../nutrition/TodayCard'
+import { useCheckin } from '../nutrition/CheckinCard'
+import { AddMealSheet } from '../nutrition/AddMealSheet'
+import { UndoBar, useUndo } from '../nutrition/useUndo'
+import { fmtAvgWeight, fmtDayMonth, fmtWeight, hiddenWeightText } from '../nutrition/texts'
 
 const STALE_HOURS = 3
 const SNOOZE_DAYS = 3
@@ -23,15 +33,15 @@ export function Today() {
   const [suggestBusy, setSuggestBusy] = useState(false)
   const [suggestError, setSuggestError] = useState('')
   const history = useLiveQuery(() => loadHistory(), [], null)
-  const [kg, setKg] = useState('')
-  const [kgError, setKgError] = useState('')
   const [closeError, setCloseError] = useState('')
   const [closeArmed, setCloseArmed] = useState(false)
   const [persistMsg, setPersistMsg] = useState('')
-  const [kgSaved, setKgSaved] = useState(false)
   const [repeatBusy, setRepeatBusy] = useState(false)
   const [repeatError, setRepeatError] = useState('')
-  const weights = useLiveQuery(() => db.weightEntries.orderBy('date').reverse().limit(7).toArray(), [], [])
+  const nutrition = useNutrition()
+  const [addMeal, setAddMeal] = useState(false)
+  const mealUndo = useUndo()
+  const checkin = useCheckin(nutrition, mealUndo.show)
   const done = useLiveQuery(() => db.workoutSessions.where('status').equals('done').toArray(), [], [])
   const corr = useLiveQuery(() => db.correctiveLogs.toArray(), [], [])
   const nStates = useLiveQuery(() => db.exerciseState.count(), [], 0)
@@ -46,7 +56,8 @@ export function Today() {
   const week = weekStreak(done, planned, now)
   const pelvisActive = limitations.some((l) => l.code === 'pelvic_tilt' && l.status === 'active')
   const corrWeek = corr.filter((c) => new Date(c.date).getTime() >= ws).length
-  const avg7 = weights.length ? weights.reduce((s, w) => s + w.kg, 0) / weights.length : null
+  const lastWeight = nutrition.weighIns.at(-1)
+  const weekAvg = avg7(nutrition.weighIns, nutrition.today, rules.nutrition.trend) // the 7-day average of the trend, not of the last 7 entries
   const daysSinceBackup = settings.lastBackupAt ? (Date.now() - new Date(settings.lastBackupAt).getTime()) / 864e5 : null
   const snoozed = settings.backupSnoozedUntil && new Date(settings.backupSnoozedUntil).getTime() > Date.now()
   const backupDue = settings.backupReminderDays > 0 && (daysSinceBackup == null || daysSinceBackup >= settings.backupReminderDays)
@@ -81,16 +92,6 @@ export function Today() {
     nav('/generate')
   }
 
-  async function saveWeight() {
-    const v = Number(kg.replace(',', '.'))
-    if (!Number.isFinite(v) || v < 20 || v > 400) { setKgError('Zadaj hmotnosť v kg, napríklad 82,5.'); return }
-    const date = todayStr()
-    const existing = await db.weightEntries.where('date').equals(date).first() // one entry per day, the average is computed over days
-    await db.weightEntries.put({ id: existing?.id ?? uid(), date, kg: v, updatedAt: new Date().toISOString() })
-    setKg(''); setKgError('')
-    setKgSaved(true)
-    setTimeout(() => setKgSaved(false), 2500)
-  }
   /** "Zopakovať tréning": the same plan as the last workout with today's prescriptions, in the preview. */
   async function repeatLast() {
     if (!last || repeatBusy) return
@@ -190,6 +191,8 @@ export function Today() {
         )}
         {pelvisActive && <Muted className="mt-1">Korekčný blok tento týždeň: {corrWeek}×</Muted>}
       </Card>
+      {checkin.card}
+      <NutritionTodayCard n={nutrition} onAddMeal={() => setAddMeal(true)} onLogged={mealUndo.show} />
       {last && (
         // the whole card is the link to the detail (no padding of its own: the button and the row below carry it)
         <div className="rounded-2xl bg-white shadow-sm ring-1 ring-slate-200 dark:bg-slate-900 dark:ring-slate-800">
@@ -211,13 +214,12 @@ export function Today() {
       )}
       <Card>
         <CardTitle className="mb-2">Hmotnosť</CardTitle>
-        <div className="flex gap-2">
-          <input inputMode="decimal" placeholder="kg" className="min-w-0 flex-1" value={kg} onChange={(e) => setKg(e.target.value)} aria-label="Hmotnosť v kg" aria-invalid={!!kgError} />
-          <Btn onClick={saveWeight}>Zapísať</Btn>
-        </div>
-        {kgSaved && <p className="mt-1 text-sm font-medium text-emerald-800 dark:text-emerald-300" role="status">✓ Uložené</p>}
-        {kgError && <p className="mt-1 text-sm text-red-700 dark:text-red-300">{kgError}</p>}
-        <Muted className="mt-2">{weights[0] ? `Posledný zápis: ${fmtKg(weights[0].kg)} (${fmtDate(weights[0].date)})` : 'Zatiaľ bez záznamu.'}{avg7 && weights.length > 1 ? ` · priemer posledných ${weights.length} dní: ${fmtNum(avg7)} kg` : ''}</Muted>
+        <WeightQuickAdd />
+        {nutrition.loading ? null : settings.hideWeight
+          ? <Muted className="mt-2">{hiddenWeightText(settings.nutritionSafety?.edHistory ?? false)}</Muted>
+          : <Muted className="mt-2">{lastWeight ? `Posledný zápis: ${fmtWeight(lastWeight.kg)} (${fmtDayMonth(lastWeight.date)})${weekAvg ? ` · priemer za ${rules.nutrition.trend.averageDays} dní: ${fmtAvgWeight(weekAvg.kg)}` : ''}` : 'Zatiaľ bez záznamu.'}</Muted>}
+        {/* the trend belongs to the nutrition module, which is not offered under 18 or in pregnancy (design doc 13, section 6.3) */}
+        {nutrition.gates.module !== 'under18' && nutrition.gates.module !== 'pregnancy' && <CardLink label="Trend a história" onClick={() => nav('/hmotnost')} />}
       </Card>
       {protect && steps.length > 0 && (
         <Card className="ring-2 ring-amber-300 dark:ring-amber-800">
@@ -237,6 +239,9 @@ export function Today() {
         </Card>
       )}
       {nStates === 0 && byId.size > 0 && <Muted>Pri prvom použití každého cviku si vyberieš váhu sám. Od ďalšieho tréningu ju aplikácia navrhne.</Muted>}
+      <AddMealSheet open={addMeal} date={nutrition.today} onClose={() => setAddMeal(false)} onLogged={mealUndo.show} />
+      {checkin.sheet}
+      <UndoBar offer={mealUndo.offer} onDone={mealUndo.clear} />
     </Page>
   )
 }

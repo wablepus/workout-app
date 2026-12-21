@@ -4,15 +4,21 @@
 // The preview leads with the exercises: the generator's adjustments are one collapsed summary, each row opens the walkthrough
 // and its ⋯ holds swap and remove.
 import { useEffect, useState } from 'react'
+import { useLiveQuery } from 'dexie-react-hooks'
 import { useApp } from '../../app/context'
 import { nav } from '../../app/router'
 import { CORRECTIVE_FOCUS, FOCUS_LABEL, alternativesFor, correctiveOnly, estimateSec, focusLabel, generate, inheritTimeCut, patternLabel, prescribe, wristNote, type Focus } from '../../core/generator'
 import { roundRestSec, supersetLetters } from '../../core/session'
-import { MUSCLE_SK, cap, count, doseText, fmtDuration, rxText, todayStr, warmupText } from '../../core/text'
+import { MUSCLE_SK, addDays, cap, count, doseText, fmtDuration, rxText, todayStr, warmupText } from '../../core/text'
 import { loadOptions, warmupLoads } from '../../core/weights'
+import { preWorkoutHint } from '../../core/nutrition/mealContext'
 import type { PlanItem, Workout } from '../../core/types'
-import { getSetting } from '../../db/db'
+import { db, getSetting } from '../../db/db'
 import { closeStaleSession, loadExerciseStates, loadHistory, startSession } from '../../db/repo'
+import { useToday } from '../../hooks/today'
+import { PRE_WORKOUT_TEXT } from '../nutrition/texts'
+import { lastMealAt } from '../nutrition/training'
+import { useNutrition } from '../nutrition/useNutrition'
 import { ExerciseThumb, prefetchImages } from '../ExerciseImage'
 import { ExercisePicker } from '../ExercisePicker'
 import { RirHelp } from '../Help'
@@ -63,6 +69,10 @@ export function Generate() {
   const [closeArmed, setCloseArmed] = useState(false)
   const [menu, setMenu] = useState<{ bi: number; ii: number } | null>(null) // ⋯ of a preview row
   const [images, setImages] = useState<{ key: string; loaded: number; total: number } | null>(null)
+  // the hint before a workout (stage N3): the meals of yesterday and today give the last logged meal of the last 24 hours
+  const nutrition = useNutrition()
+  const today = useToday()
+  const recentMeals = useLiveQuery(() => db.meals.where('date').between(addDays(today, -1), today, true, true).toArray(), [today], [])
   const setW = (next: Workout | null) => { setWState(next); saveDraft(next) }
   /** A change of the draft that can be undone from the snackbar. */
   const change = (next: Workout, text: string, action = 'Vrátiť') => { const prev = w; setW(next); if (prev) setToast({ text, action, prev }) }
@@ -230,6 +240,12 @@ export function Generate() {
   const adjustTitle = byTime && byEquipment ? 'Úpravy kvôli času a vybaveniu' : byTime ? 'Úpravy kvôli času' : 'Úpravy kvôli vybaveniu'
   const menuItem = menu && w ? w.blocks[menu.bi]?.items[menu.ii] : null
   const onlyCorrective = w?.focus === CORRECTIVE_FOCUS
+  // only with the module on and a target whose numbers may be shown; never for a standalone corrective block
+  const now = new Date()
+  const preHint = !!w && !onlyCorrective && settings.nutritionEnabled && !!nutrition.visibleTarget && preWorkoutHint({
+    estimateMin: Math.round(w.estimateSec / 60), lastMealAt: lastMealAt(recentMeals, now, rules.nutrition.trainingMeals.preHintLastMealHours[1]), now,
+    mode: settings.nutritionMode, r: rules.nutrition.trainingMeals,
+  })
   /** Warm-up line of the first exercise of a block: computed weights when the work weight is known (R04), else the share. */
   const warmupLine = (it: PlanItem, n: number): string => {
     const ex = byId.get(it.exerciseId)
@@ -288,6 +304,7 @@ export function Generate() {
               {w.sensitiveWrist && <span className="rounded-full bg-amber-100 px-2 py-0.5 text-amber-900 dark:bg-amber-950 dark:text-amber-100">citlivé zápästie</span>}
             </div>
             <Muted className="mt-1">{onlyCorrective ? 'Mobilita a posilnenie trupu bez hlavnej časti tréningu.' : `${w.budgetMin ? `Zadaný čas: ${w.budgetMin} min.` : 'Bez časového limitu.'} Čas je odhad: asi ${rules.time.workSecDefault} s na sériu a k tomu prestávky.`}</Muted>
+            {preHint && <Muted className="mt-1">{PRE_WORKOUT_TEXT}</Muted>}
             {hasRir && <div className="flex items-center gap-1 text-sm text-slate-600 dark:text-slate-300"><span className="min-w-0">Rezerva = koľko opakovaní by na konci série ešte išlo.</span><RirHelp /></div>}
             {imagesReady && <Muted>Obrázky sú pripravené aj bez internetu.</Muted>}
             {entries.length > 0 && <Btn size="lg" variant="secondary" className="mt-3 w-full" onClick={() => setWalkAt(0)}>Prejsť cviky jeden po druhom ({entries.length})</Btn>}

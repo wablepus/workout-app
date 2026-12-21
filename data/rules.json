@@ -430,55 +430,250 @@
    "active": 1.75,
    "veryActive": 2
   },
-  "surplusPct": 10,
-  "surplusRangePct": [
-   5,
-   20
-  ],
   "roundKcal": 50,
-  "gainRatePctPerWeek": {
-   "default": 0.3,
-   "range": [
-    0.25,
-    0.5
-   ]
-  },
-  "proteinGPerKg": {
-   "min": 1.6,
-   "default": 2,
-   "max": 2.2
-  },
-  "fatPctEnergy": {
-   "default": 25,
-   "range": [
-    20,
-    35
-   ]
-  },
-  "fatGPerKg": [
-   0.5,
-   1.5
-  ],
-  "carbsMinGPerKg": 3,
-  "fiberG": 25,
-  "proteinPerMealGPerKg": 0.4,
-  "adjust": {
-   "averageDays": 7,
-   "firstAfterWeeks": 2,
-   "everyWeeks": 2,
-   "kcalPerKg": 7700,
-   "stepKcal": [
-    100,
-    250
-   ],
-   "requireConfirmation": true
-  },
   "kcalPerG": {
    "protein": 4,
    "carbs": 4,
    "fat": 9
   },
-  "source": "R07"
+  "goals": {
+   "note": "Povolené rozsahy energie (energyRange) sú voľba návrhu a sú širšie než v rešerši; dôvod je v docs/13 časti 6.2.",
+   "gain": {
+    "energyFactor": 1.1,
+    "energyRange": [
+     1,
+     1.2
+    ],
+    "ratePctPerWeek": 0.3,
+    "rateBandPct": [
+     0.25,
+     0.5
+    ],
+    "proteinGPerKg": {
+     "default": 2,
+     "range": [
+      1.6,
+      2.2
+     ]
+    },
+    "fatPctRange": [
+     20,
+     35
+    ],
+    "evidence": "M",
+    "source": "R07; docs/research/07"
+   },
+   "maintain": {
+    "energyFactor": 1,
+    "energyRange": [
+     0.9,
+     1.1
+    ],
+    "ratePctPerWeek": 0,
+    "rateBandPct": [
+     -0.25,
+     0.25
+    ],
+    "proteinGPerKg": {
+     "default": 2,
+     "range": [
+      1.6,
+      2.2
+     ]
+    },
+    "fatPctRange": [
+     20,
+     35
+    ],
+    "evidence": "M; pásmo tempa je prax",
+    "source": "docs/research/12 časť 1b"
+   },
+   "lose": {
+    "energyFactor": 0.85,
+    "energyRange": [
+     0.75,
+     1
+    ],
+    "ratePctPerWeek": -0.5,
+    "rateBandPct": [
+     -0.75,
+     -0.25
+    ],
+    "warnRatePct": -1,
+    "proteinGPerKg": {
+     "default": 2.2,
+     "range": [
+      1.8,
+      2.7
+     ]
+    },
+    "fatPctRange": [
+     20,
+     30
+    ],
+    "evidence": "M",
+    "source": "docs/research/12 časť 1a"
+   }
+  },
+  "fatPctEnergy": 25,
+  "fatMinGPerKg": 0.5,
+  "fiberG": 25,
+  "proteinPerMealGPerKg": 0.4,
+  "carbsMinGPerKg": 3,
+  "carbsNote": "Kontrola sacharidov je len informatívna a v deficite sa nepoužíva (docs/13 časť 11).",
+  "safety": {
+   "minAgeYears": 18,
+   "minBmi": 18.5,
+   "minKcal": {
+    "male": 1500,
+    "female": 1200
+   },
+   "maxDeficitPct": 25,
+   "warnDeficitPct": 20,
+   "evidence": "M; hranice kcal sú z odporúčaní pre liečbu obezity, slúžia ako poistka",
+   "source": "docs/research/12 časť 8"
+  },
+  "trend": {
+   "averageDays": 7,
+   "minWeighIns": 4,
+   "minWeighInsLowPrecision": 3,
+   "ewmaAlpha": 0.1,
+   "rateMinSpanDays": 21,
+   "rateMaxLookbackDays": 35,
+   "excludeDaysAfterEnergyChange": 14,
+   "weighInsPerWeek": 3,
+   "staleWeighInDays": 14,
+   "evidence": "M; rateMaxLookbackDays, minWeighIns a staleWeighInDays sú prax",
+   "note": "ewmaAlpha a rateMinSpanDays sú hodnoty z praxe.",
+   "source": "docs/research/12 časť 5"
+  },
+  "manual": {
+   "kcalStep": 50,
+   "proteinStepGPerKg": 0.1
+  },
+  "proteinRecalcKg": 2,
+  "proteinRecalcNote": "Ponuka nových bielkovín pri zmene priemeru hmotnosti o 2 kg je prax.",
+  "tdeeErrorPct": 10,
+  "source": "R07; docs/13-navrh-modulu-stravovania.md",
+  "mealNames": {
+   "bounds": [
+    {
+     "from": "04:00",
+     "name": "Raňajky"
+    },
+    {
+     "from": "10:00",
+     "name": "Desiata"
+    },
+    {
+     "from": "11:30",
+     "name": "Obed"
+    },
+    {
+     "from": "14:30",
+     "name": "Olovrant"
+    },
+    {
+     "from": "17:30",
+     "name": "Večera"
+    },
+    {
+     "from": "21:30",
+     "name": "Pred spaním"
+    }
+   ],
+   "evidence": "P",
+   "note": "Hranice sú prax; názov jedla sa dá prepísať."
+  },
+  "logging": {
+   "loggedDaysGoalPerWeek": 4,
+   "lighterModeAfterDays": 14,
+   "lastAmountDays": 365,
+   "evidence": "P",
+   "note": "Prax: research/11 (časti 5 a 6) je názor expertov. lastAmountDays je, ako ďaleko dozadu sa hľadá posledné množstvo potraviny.",
+   "source": "docs/13 časti 6.7 a 6.9"
+  },
+  "suggest": {
+   "recentDays": 60,
+   "limit": 8,
+   "hourWindow": 2,
+   "hourWeight": 2,
+   "recency": [
+    {
+     "days": 7,
+     "bonus": 1
+    },
+    {
+     "days": 30,
+     "bonus": 0.5
+    }
+   ],
+   "evidence": "P",
+   "note": "Váhy zoradenia navrhovaných položiek sú prax."
+  },
+  "trainingMeals": {
+   "preWorkoutHours": 3,
+   "postWorkoutHours": 2,
+   "proteinMealMinGPerKg": 0.25,
+   "postAdviceHours": [
+    1,
+    2
+   ],
+   "preHintMinWorkoutMin": 45,
+   "preHintLastMealHours": [
+    8,
+    24
+   ],
+   "evidence": "P; okná sú prax odvodená z odporúčania 3 až 4 hodín medzi jedlami okolo tréningu",
+   "source": "docs/13 časť 6.6; docs/research/12 časť 2"
+  },
+  "checkin": {
+   "weekdayDefault": 1,
+   "minDaysWithTarget": 7,
+   "minDaysBetweenCheckins": 6,
+   "intakeWindowDays": 14,
+   "minLoggedDaysPerWeek": 4,
+   "adherencePct": [
+    90,
+    110
+   ],
+   "kcalPerKg": 7700,
+   "stepKcal": [
+    100,
+    250
+   ],
+   "safetyStepKcal": 250,
+   "minDaysBetweenEnergyChanges": 14,
+   "fastLoss": {
+    "pctPerWeek": -1,
+    "weeks": 2,
+    "ignoreDaysAfterEnergyChange": 7
+   },
+   "maintenanceOffer": {
+    "loseWeeks": 12,
+    "stallCount": 3,
+    "stalledShare": 0.5,
+    "lookbackWeeks": 3
+   },
+   "evidence": "M; kcalPerKg je orientačné; maintenanceOffer je prax",
+   "note": "Prax: minDaysWithTarget, minDaysBetweenCheckins, adherencePct, safetyStepKcal a fastLoss.ignoreDaysAfterEnergyChange.",
+   "source": "docs/13 časť 6.8; docs/research/12 časti 1 a 5"
+  },
+  "proteinDistribution": {
+   "meals": 3,
+   "minGPerKgPerMeal": 0.25,
+   "remainingMealsWorth": 2,
+   "evidence": "M; remainingMealsWorth je prax",
+   "source": "docs/13 časť 6.7; docs/research/12 časť 2"
+  },
+  "fits": {
+   "max": 5,
+   "overshootPct": 10,
+   "frequentBonus": 0.1,
+   "frequentUses": 5,
+   "evidence": "P",
+   "source": "R07; docs/02 časť 8"
+  }
  },
  "microBreak": {
   "optional": true,

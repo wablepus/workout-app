@@ -1,4 +1,5 @@
 // Types shared by the core, the database and the screens. Shape of the static data: docs/07-datovy-model.md, data/exercises.json.
+import type { NutritionRules } from './nutrition/types'
 
 export type RepProfile = 'compound_main' | 'compound_accessory' | 'isolation' | 'bodyweight_reps' | 'isometric_hold' | 'mobility' | 'motor_control'
 export type Tier = 'home' | 'future' | 'gym'
@@ -51,7 +52,7 @@ export interface Rules {
   wrist: { quadrupedExercises: string[] }
   meta: { version: string }
   corrective: { blocks: Record<string, unknown> }
-  nutrition: Record<string, unknown>
+  nutrition: NutritionRules
   defaultHomeEquipment: Record<string, unknown>[]
   defaults: { plannedSessionsPerWeek: number }
 }
