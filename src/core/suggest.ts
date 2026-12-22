@@ -31,12 +31,18 @@ function hoursSince(history: HistorySession[], muscles: string[], now: Date): nu
   return Math.max(0, h)
 }
 
-/** "si netrénoval 4 dni" (recovered), "si trénoval pred 20 hodinami" (not yet), "si ešte netrénoval"; after the name of the part. */
-function since(h: number, recoveredAfter: number): string {
-  if (h === Infinity) return 'si ešte netrénoval'
-  if (h >= recoveredAfter) return `si netrénoval ${count(Math.floor(h / 24), 'deň', 'dni', 'dní')}`
-  const n = Math.max(1, Math.round(h))
-  return `si trénoval pred ${n === 1 ? 'hodinou' : `${n} hodinami`}`
+/**
+ * "je bez tréningu 4 dni" (recovered), "mala tréning pred 20 hodinami" (not yet), "mala tréning pred chvíľou" (less than an hour
+ * ago), "ešte nemala tréning"; after the name of the part, which is the subject of the sentence, so the wording does not depend
+ * on who is reading it. `form`: the grammatical form of the part ('f' horná časť, 'pl' nohy, 'n' celé telo).
+ */
+function since(h: number, recoveredAfter: number, form: 'f' | 'pl' | 'n'): string {
+  const had = { f: 'mala', pl: 'mali', n: 'malo' }[form]
+  if (h === Infinity) return `ešte ne${had} tréning`
+  if (h >= recoveredAfter) return `${form === 'pl' ? 'sú' : 'je'} bez tréningu ${count(Math.floor(h / 24), 'deň', 'dni', 'dní')}`
+  if (h < 1) return `${had} tréning pred chvíľou` // minutes after a workout "pred hodinou" would be wrong
+  const n = Math.round(h)
+  return `${had} tréning pred ${n === 1 ? 'hodinou' : `${n} hodinami`}`
 }
 
 export function suggestWorkout(inp: SuggestInput): WorkoutSuggestion {
@@ -50,13 +56,13 @@ export function suggestWorkout(inp: SuggestInput): WorkoutSuggestion {
   const hU = hoursSince(inp.history, UPPER, inp.now)
   const hL = hoursSince(inp.history, LOWER, inp.now)
   const min = inp.rules.recovery.minHoursSameMuscle
-  const upper = `hornú časť ${since(hU, min)}`, lower = `nohy ${since(hL, min)}`
+  const upper = `horná časť ${since(hU, min, 'f')}`, lower = `nohy ${since(hL, min, 'pl')}`
   let focus: SuggestFocus
   let reason: string
   if (hU === Infinity && hL === Infinity) {
     focus = 'full'
     // workouts with fewer than 2 sets on every muscle (or only corrective blocks) do not count as training a part
-    reason = inp.history.length ? 'Hornú časť ani nohy si zatiaľ netrénoval, začni celým telom.' : 'Zatiaľ nemáš odcvičený žiadny tréning, začni celým telom.'
+    reason = inp.history.length ? 'Horná časť ani nohy zatiaľ nemali tréning, začni celým telom.' : 'Zatiaľ nemáš odcvičený žiadny tréning, začni celým telom.'
   } else if (hU >= min && hL >= min) {
     focus = 'full'
     reason = `${cap(upper)} a ${lower}. Obe partie sú oddýchnuté, preto celé telo.`
@@ -70,7 +76,7 @@ export function suggestWorkout(inp: SuggestInput): WorkoutSuggestion {
     // neither part is recovered: the one trained longer ago (a tie, e.g. after a full-body workout: the whole body again)
     focus = Math.abs(hU - hL) < 1 ? 'full' : hU > hL ? 'upper' : 'lower'
     reason = focus === 'full'
-      ? `Celé telo ${since(Math.min(hU, hL), min)}. Dnes s väčšou rezervou, bez zlyhania.`
+      ? `Celé telo ${since(Math.min(hU, hL), min, 'n')}. Dnes s väčšou rezervou, bez zlyhania.`
       : `${cap(focus === 'upper' ? upper : lower)}, ${focus === 'upper' ? lower : upper}. Dnes ${focus === 'upper' ? 'horná' : 'dolná'} časť s väčšou rezervou, bez zlyhania.`
   }
   return { locationId, budgetMin, focus, reason }

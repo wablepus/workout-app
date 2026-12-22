@@ -3,23 +3,28 @@
 // proposal saves nothing when it is closed another way (Zavrieť, the backdrop, the back gesture, Escape) and the card stays; a sheet
 // whose only button is "Rozumiem" saves on every way of closing (there is nothing to decide). The protein for the new weight is
 // applied only while its switch is on (off by default) and only with a pressed button. The data are read once when the sheet
-// opens: a save changes them and must not change the sheet under the finger.
+// opens: a save changes them and must not change the sheet under the finger. A failed save of a button is said in the sheet; a
+// failed save on closing is given to the host (`onFailed`), which shows it as a notice at the card of the check-in.
 import { type ReactNode, useEffect, useState } from 'react'
 import { useApp } from '../../app/context'
 import { nav } from '../../app/router'
-import { loadCheckinInput, saveCheckin } from '../../db/checkinRepo'
+import { loadCheckinInput, saveCheckinWithUndo, undoCheckin } from '../../db/checkinRepo'
 import { checkinText, evaluateCheckin, type CheckinInput, type CheckinResult } from '../../core/nutrition/checkin'
 import { Btn, Muted, Notice, Sheet, Toggle } from '../kit'
 import { checkinActions, checkinApplied, checkinRows, checkinSavedText, maintenanceChoice, PROTEIN_RECALC_DEFAULT, proposalNote, proteinRecalcText, type CheckinButton, type CheckinRow } from './checkinView'
-import { errorText } from './texts'
+import { errorText, undoneText } from './texts'
 import { useBusy } from './useBusy'
+import type { OfferUndo } from './useUndo'
 
 /** The setup wizard with maintenance chosen in advance (the wizard reads the goal from the address). */
 export const MAINTENANCE_SETUP = '/strava/nastavenie?cil=maintain'
 
-export interface CheckinSheetProps { open: boolean; today: string; onClose: () => void; onSaved: (text: string) => void }
+export interface CheckinSheetProps { open: boolean; today: string; onClose: () => void; onSaved: OfferUndo; onFailed: (text: string) => void }
 
-/** Mounted only while open, so every opening evaluates the check-in afresh. `onSaved`: the message after a change of the target. */
+/**
+ * Mounted only while open, so every opening evaluates the check-in afresh. `onSaved`: the message after a change of the target, with
+ * its undo. `onFailed`: the sheet was closed and its save failed (the check-in stays due).
+ */
 export function CheckinSheet(p: CheckinSheetProps) {
   if (!p.open) return null
   return <CheckinBody {...p} />
@@ -27,23 +32,26 @@ export function CheckinSheet(p: CheckinSheetProps) {
 
 type Loaded = { input: CheckinInput; result: CheckinResult } | 'failed' | null
 
-/** The rows of the check-in: the label on the left, the value on the right (also the sample in the walkthrough). */
+/** The rows of the check-in: the label with its quiet note on the left, the value on one line on the right (also the sample in the walkthrough). */
 export function CheckinRowList({ rows }: { rows: CheckinRow[] }) {
   return (
-    <dl className="divide-y divide-slate-200 border-y border-slate-200 dark:divide-slate-800 dark:border-slate-800">
+    <dl className="divide-y divide-line border-y border-line">
       {rows.map((row) => (
-        <div key={row.label} className="flex flex-wrap items-baseline justify-between gap-x-3 py-2">
-          <dt className="text-slate-600 dark:text-slate-300">{row.label}</dt>
-          <dd className="ml-auto text-right font-medium tabular-nums">{row.value}</dd>
+        <div key={row.label} className="flex items-baseline justify-between gap-x-3 py-2">
+          <dt className="min-w-0 text-muted">
+            {row.label}
+            {row.note && <span className="block text-sm text-muted">{row.note}</span>}
+          </dt>
+          <dd className="shrink-0 whitespace-nowrap text-right font-medium tabular-nums">{row.value}</dd>
         </div>
       ))}
     </dl>
   )
 }
 
-const Block = ({ children }: { children: ReactNode }) => <div className="space-y-1 rounded-xl bg-slate-100 p-3 dark:bg-slate-800">{children}</div>
+const Block = ({ children }: { children: ReactNode }) => <div className="space-y-1 rounded-xl bg-well p-3">{children}</div>
 
-function CheckinBody({ today, onClose, onSaved }: CheckinSheetProps) {
+function CheckinBody({ today, onClose, onSaved, onFailed }: CheckinSheetProps) {
   const { settings, rules, profile } = useApp()
   const [data, setData] = useState<Loaded>(null)
   const [protein, setProtein] = useState(PROTEIN_RECALC_DEFAULT) // the protein for the new weight: off until the person switches it on
@@ -63,7 +71,7 @@ function CheckinBody({ today, onClose, onSaved }: CheckinSheetProps) {
   let content
   // closing in another way than a button: saves only a sheet without a decision (its only button is "Rozumiem")
   let dismiss = onClose
-  if (data === null) content = <Muted>Načítavam…</Muted>
+  if (data === null) content = <Muted>Načítava sa…</Muted>
   else if (data === 'failed') {
     content = (
       <div className="space-y-3">
@@ -79,21 +87,22 @@ function CheckinBody({ today, onClose, onSaved }: CheckinSheetProps) {
     const maintenance = maintenanceChoice(result, t.goal)
     const proteinText = proteinRecalcText(result, t, r, settings.hideWeight)
     const store = (decision: CheckinButton['decision'], acceptProtein: boolean) =>
-      saveCheckin(result, { today: input.today, decision, acceptProtein, target: t, rules: r, body: input.body })
+      saveCheckinWithUndo(result, { today: input.today, decision, acceptProtein, target: t, rules: r, body: input.body })
     /** A button of the sheet: saves the check-in with its decision (and the protein when switched on), then closes. */
     const confirm = (b: CheckinButton) => void run(async () => {
       const applied = checkinApplied(b, protein, result)
-      await store(applied.decision, applied.acceptProtein)
+      const { undo } = await store(applied.decision, applied.acceptProtein)
       const text = checkinSavedText({ result, target: t, ...applied, hideCalories: hide })
       onClose()
-      if (text) onSaved(text)
+      // the target changed: the usual "Vrátiť" puts the target back and the check-in is due again
+      if (text) onSaved(text, () => undoCheckin(undo), undoneText('zmena cieľa'))
     }, (e) => setError(errorText(e)))
     if (!actions.proposal) {
       // nothing to decide: closing counts as "Rozumiem" (without the protein, which only a pressed button applies)
       dismiss = () => void run(async () => {
         await store(undefined, false)
         onClose()
-      }, (e) => { onClose(); onSaved(errorText(e)) })
+      }, (e) => { onClose(); onFailed(errorText(e)) })
     }
     /**
      * Saves the check-in (a proposal counts as not accepted, the wizard recalculates protein too) and opens the setup with

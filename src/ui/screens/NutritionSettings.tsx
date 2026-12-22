@@ -14,6 +14,7 @@ import type { BodyInput, NutritionRules, NutritionTarget } from '../../core/nutr
 import { count, fmtDec, fmtInt } from '../../core/text'
 import { WEEKDAY_SHORT } from '../../core/week'
 import { Btn, Card, CardTitle, ChoiceChips, ListRow, Muted, Notice, Sheet, Stepper, Toggle, cx } from '../kit'
+import { Icon } from '../icons'
 import { checkinHistoryLine } from '../nutrition/checkinView'
 import { HIDE_WEIGHT_HINT, SafetyQuestions } from '../nutrition/SafetyQuestions'
 import { GOAL_LABEL, GoalNumbers, TargetFloorNotice } from '../nutrition/TargetView'
@@ -49,17 +50,17 @@ function ModeCard({ value, onChange }: { value: Mode; onChange: (v: Mode) => voi
           const on = value === m.id
           return (
             <button key={m.id} type="button" role="radio" aria-checked={on} onClick={() => onChange(m.id)}
-              className={cx('flex min-h-12 w-full items-center gap-3 rounded-xl px-3 py-2 text-left ring-1', on ? 'bg-sky-50 ring-2 ring-sky-700 dark:bg-sky-950 dark:ring-sky-400' : 'ring-slate-300 active:bg-slate-100 dark:ring-slate-700 dark:active:bg-slate-800')}>
-              <span aria-hidden="true" className={cx('grid h-5 w-5 shrink-0 place-items-center rounded-full ring-2', on ? 'ring-sky-700 dark:ring-sky-400' : 'ring-slate-400')}>{on && <span className="h-2.5 w-2.5 rounded-full bg-sky-700 dark:bg-sky-400" />}</span>
+              className={cx('flex min-h-12 w-full items-center gap-3 rounded-xl px-3 py-2 text-left ring-1', on ? 'bg-well ring-2 ring-coal' : 'ring-edge active:bg-well')}>
+              <span aria-hidden="true" className={cx('grid h-5 w-5 shrink-0 place-items-center rounded-full ring-2', on ? 'ring-coal' : 'ring-edge')}>{on && <span className="h-2.5 w-2.5 rounded-full bg-coal" />}</span>
               <span className="min-w-0">
                 <span className="block font-medium">{m.label}</span>
-                <span className="block text-sm text-slate-500 dark:text-slate-400">{m.hint}</span>
+                <span className="block text-sm text-muted">{m.hint}</span>
               </span>
             </button>
           )
         })}
       </div>
-      <p id={`${id}-h`} className="mt-2 text-sm text-slate-500 dark:text-slate-400">Režim zmeníš kedykoľvek. Zapísané jedlá ostanú.</p>
+      <p id={`${id}-h`} className="mt-2 text-sm text-muted">Režim zmeníš kedykoľvek. Zapísané jedlá ostanú.</p>
     </Card>
   )
 }
@@ -95,24 +96,25 @@ function ManualEdit({ target, body, rules, hide, onSaved }: { target: NutritionT
     } finally { setSaving(false) }
   }
   return (
-    <details className="group border-t border-slate-200 pt-1 dark:border-slate-800">
-      <summary className="flex min-h-12 cursor-pointer list-none items-center gap-2 font-medium text-sky-700 dark:text-sky-300">
-        <span aria-hidden="true" className="inline-block transition-transform group-open:rotate-90">›</span>
+    <details className="group border-t border-line pt-1">
+      <summary className="flex min-h-12 cursor-pointer list-none items-center gap-2 font-medium text-ink">
+        {/* opens in place: the chevron points down and turns up when open (as Disclosure in src/ui/Section.tsx) */}
+        <Icon name="chevron-down" className="h-4 w-4 align-[-0.15em] transition-transform group-open:rotate-180" />
         Upraviť čísla ručne
       </summary>
       <div className="space-y-3 pb-1">
         {!hide && (
           <div>
-            <div className="mb-1 text-sm font-medium text-slate-600 dark:text-slate-300">Kalórie</div>
+            <div className="mb-1 text-sm font-medium text-muted">Kalórie</div>
             <Stepper label="Kalórie" value={kcal} step={rules.manual.kcalStep} min={range.min} max={range.max} onChange={setKcal} format={(v) => `${fmtInt(v)} kcal`} />
           </div>
         )}
         <div>
-          <div className="mb-1 text-sm font-medium text-slate-600 dark:text-slate-300">Bielkoviny</div>
+          <div className="mb-1 text-sm font-medium text-muted">Bielkoviny</div>
           <Stepper label="Bielkoviny" value={protein} step={rules.manual.proteinStepGPerKg} min={pLo} max={pHi} onChange={setProtein}
             format={(v) => `${fmtDec(v, 1)} g/kg · ${fmtInt(v * body.weightKg)} g`} />
         </div>
-        {!hide && <p className="text-sm text-slate-600 dark:text-slate-300">{macroLine(res.numbers)}</p>}
+        {!hide && <p className="text-sm text-muted">{macroLine(res.numbers)}</p>}
         {!hide && res.deficitWarning && <Notice tone="warn">{deficitWarningText(rules.safety.warnDeficitPct)}</Notice>}
         <Muted>{manualRangeText(range, [pLo, pHi], hide)}</Muted>
         {error && <Notice tone="danger">{error}</Notice>}
@@ -130,7 +132,7 @@ export function NutritionSection() {
   const saved = useUndo()
   const library = useLiveQuery(async () => ({ saved: await db.savedMeals.count(), foods: await db.customFoods.count() }), [], null)
   const checkins = useLiveQuery(() => listCheckins(), [], null)
-  if (n.loading) return <Muted>Načítavam…</Muted>
+  if (n.loading) return <Muted>Načítava sa…</Muted>
 
   const r = rules.nutrition
   const hide = settings.hideCalories
@@ -186,7 +188,7 @@ export function NutritionSection() {
       )}
       <ModeCard value={settings.nutritionMode} onChange={(v) => void setSetting('nutritionMode', v)} />
       {logging && (
-        <Card className="divide-y divide-slate-200 overflow-hidden p-0 dark:divide-slate-800">
+        <Card className="divide-y divide-line overflow-hidden p-0">
           <ListRow icon={SAVED_ICON} label="Moje jedlá" value={library ? (library.saved ? count(library.saved, 'jedlo', 'jedlá', 'jedál') : 'Zatiaľ žiadne') : ''} onClick={() => nav('/settings/strava/moje-jedla')} />
           <ListRow icon={FOODS_ICON} label="Vlastné potraviny" value={library ? (library.foods ? count(library.foods, 'potravina', 'potraviny', 'potravín') : 'Zatiaľ žiadne') : ''} onClick={() => nav('/settings/strava/potraviny')} />
         </Card>
@@ -209,8 +211,8 @@ export function NutritionSection() {
           </Card>
           <Card>
             <CardTitle className="mb-1">História hodnotení</CardTitle>
-            {checkins == null ? <Muted>Načítavam…</Muted> : checkins.length === 0 ? <Muted>Prvé hodnotenie príde týždeň po nastavení cieľa.</Muted> : (
-              <ul className="divide-y divide-slate-200 text-sm dark:divide-slate-800">
+            {checkins == null ? <Muted>Načítava sa…</Muted> : checkins.length === 0 ? <Muted>Prvé hodnotenie príde týždeň po nastavení cieľa.</Muted> : (
+              <ul className="divide-y divide-line text-sm">
                 {/* a blocked lose target: no numbers of its proposals either */}
                 {checkins.map((c) => <li key={c.id} className="py-2">{checkinHistoryLine(c, hide || n.targetBlocked)}</li>)}
               </ul>
@@ -221,18 +223,19 @@ export function NutritionSection() {
       {n.targets.length > 0 && n.gates.module === 'ok' && (
         <Card>
           <CardTitle className="mb-1">História cieľov</CardTitle>
-          <ul className="divide-y divide-slate-200 text-sm dark:divide-slate-800">
+          <ul className="divide-y divide-line text-sm">
             {/* while weight loss is blocked, lose targets keep only their day, goal and reason (numbers only through visibleTarget) */}
             {[...n.targets].reverse().map((x) => <li key={x.id} className="py-2">{historyLine(x, hide, !n.gates.loseAllowed && x.goal === 'lose')}</li>)}
           </ul>
         </Card>
       )}
       <Card>
-        <Toggle label="Používať modul stravy" hint="Vypnutím zmizne karta stravy z obrazovky Dnes. Dáta ostanú." checked={settings.nutritionEnabled} onChange={(v) => void setSetting('nutritionEnabled', v)} />
+        <Toggle label="Používať modul stravy" hint="Vypnutím zmizne strava z obrazovky Dnes. Dáta ostanú." checked={settings.nutritionEnabled} onChange={(v) => void setSetting('nutritionEnabled', v)} />
       </Card>
 
       <Sheet open={confirmShow} onClose={() => setConfirmShow(false)} title="Zobraziť kalórie?">
-        <p className="mb-3">{profile?.sex === 'female' ? 'Uviedla' : 'Uviedol'} si poruchu príjmu potravy. Čísla kalórií môžu byť pri nej zaťažujúce. Naozaj ich chceš zobraziť?</p>
+        {/* worded without a verb form that would fix the gender */}
+        <p className="mb-3">V odpovediach máš uvedenú poruchu príjmu potravy. Čísla kalórií môžu byť pri nej zaťažujúce. Naozaj ich chceš zobraziť?</p>
         <div className="space-y-2">
           <Btn size="lg" className="w-full" onClick={() => setConfirmShow(false)}>Nechať skryté</Btn>
           <Btn size="lg" variant="secondary" className="w-full" onClick={() => { setConfirmShow(false); void setSetting('hideCalories', false) }}>Zobraziť</Btn>

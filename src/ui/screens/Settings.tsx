@@ -1,19 +1,22 @@
 // Settings: exercises and nutrition rows, profile, limitations, locations and equipment, appearance, training, backup and about.
-import { lazy, Suspense, useRef, useState } from 'react'
+import { lazy, Suspense, useEffect, useRef, useState } from 'react'
 import { useLiveQuery } from 'dexie-react-hooks'
 import { useApp } from '../../app/context'
 import { back, nav } from '../../app/router'
 import { db, setSetting } from '../../db/db'
-import { downloadFile, exportData, importBackup, markBackupDone, parseBackup, type Backup } from '../../db/backup'
+import { countsText, currentCounts, downloadFile, exportData, importBackup, markBackupDone, parseBackup, replaceQuestion, type Backup } from '../../db/backup'
 import { count, fmtDate, fmtDec, uid } from '../../core/text'
 import { patternLabel } from '../../core/generator'
 import { rebuildDerived, unhideExercise } from '../../db/repo'
 import { saveWeight } from '../../db/weightRepo'
 import type { BanReason, Limitation, Location, Profile } from '../../core/types'
 import { ActivityPicker } from '../ActivityPicker'
+import { errorText } from '../errors'
 import { Btn, Card, CardTitle, ChoiceChips, DangerAction, Field, ListRow, Muted, Notice, NumInput, Page, Sheet, Snackbar, Toggle, useBackClose } from '../kit'
+import { Icon } from '../icons'
 import { LocationEditor } from '../LocationEditor'
-import { goalSummary } from '../nutrition/texts'
+import { RowList, Section } from '../Section'
+import { GOAL_SHORT } from '../nutrition/texts'
 import { WEIGHT_INPUT_KG } from '../../core/nutrition/types'
 import { useNutrition } from '../nutrition/useNutrition'
 
@@ -22,47 +25,57 @@ const NutritionSection = lazy(() => import('./NutritionSettings').then((m) => ({
 const NutritionListPage = lazy(() => import('./NutritionLists').then((m) => ({ default: m.NutritionListPage })))
 
 const EXERCISES_ICON = 'M3 9v6M6 7v10M6 12h12M18 7v10M21 9v6'
-const SECTIONS = [
-  { id: 'strava', label: 'Strava a cieľ', icon: 'M5 3v6a2 2 0 0 0 4 0V3M7 3v18M17 21V3c-2 1-3 4-3 8h3' },
-  { id: 'profil', label: 'Profil a ciele', icon: 'M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21a8 8 0 0 1 16 0' },
-  { id: 'obmedzenia', label: 'Obmedzenia (zápästie, panva)', icon: 'M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z' },
-  { id: 'miesta', label: 'Miesta a vybavenie', icon: 'M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11zM12 12.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z' },
-  { id: 'trening', label: 'Tréning, časovač a obrázky', icon: 'M12 8v5l3 2M9 2h6M12 22a8 8 0 1 0 0-16 8 8 0 0 0 0 16z' },
-  { id: 'vzhlad', label: 'Vzhľad', icon: 'M12 3a9 9 0 1 0 0 18 9 9 0 1 0 0-18zM12 3v18' },
-  { id: 'zaloha', label: 'Záloha a úložisko', icon: 'M12 3v12M7 10l5 5 5-5M4 21h16' },
-  { id: 'o-aplikacii', label: 'O aplikácii a zdroje', icon: 'M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20zM12 11v6M12 7.5v.5' },
+/** The groups of the hub under the exercise library, in this order. */
+const GROUPS = ['Nastavenia', 'Dáta'] as const
+const SECTIONS: { id: string; label: string; group: (typeof GROUPS)[number]; icon: string }[] = [
+  { id: 'strava', label: 'Strava a cieľ', group: 'Nastavenia', icon: 'M5 3v6a2 2 0 0 0 4 0V3M7 3v18M17 21V3c-2 1-3 4-3 8h3' },
+  { id: 'profil', label: 'Profil', group: 'Nastavenia', icon: 'M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21a8 8 0 0 1 16 0' },
+  { id: 'obmedzenia', label: 'Obmedzenia (zápästie, panva)', group: 'Nastavenia', icon: 'M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z' },
+  { id: 'miesta', label: 'Miesta a vybavenie', group: 'Nastavenia', icon: 'M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11zM12 12.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z' },
+  { id: 'trening', label: 'Tréning, časovač a obrázky', group: 'Nastavenia', icon: 'M12 8v5l3 2M9 2h6M12 22a8 8 0 1 0 0-16 8 8 0 0 0 0 16z' },
+  { id: 'vzhlad', label: 'Vzhľad', group: 'Nastavenia', icon: 'M12 3a9 9 0 1 0 0 18 9 9 0 1 0 0-18zM12 3v18' },
+  { id: 'zaloha', label: 'Záloha a úložisko', group: 'Dáta', icon: 'M12 3v12M7 10l5 5 5-5M4 21h16' },
+  { id: 'o-aplikacii', label: 'O aplikácii a zdroje', group: 'Dáta', icon: 'M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20zM12 11v6M12 7.5v.5' },
 ]
 const THEMES = [['system', 'Podľa systému'], ['light', 'Svetlý'], ['dark', 'Tmavý']] as const
 const FONT_SCALES = [[1, 'Bežná'], [1.15, 'Väčšia'], [1.3, 'Najväčšia']] as const
+/** How long the quiet "Uložené" stays after a change is stored (the same time as after logging the weight). */
+const SAVED_MS = 2500
 
-/** Settings hub: one row per section with its current state. */
+/**
+ * Settings hub: the exercise library, the settings and the data as three headed groups, one row per section with its state in a
+ * few words (about 22 characters fit at 375 px and the largest text); the detail is in the section.
+ */
 function Hub() {
-  const { settings, locations, limitations, profile, prefs } = useApp()
+  const { settings, locations, limitations, profile, exercises } = useApp()
   const nutrition = useNutrition()
   const target = nutrition.target
-  const active = limitations.filter((l) => l.status === 'active').map((l) => l.bodyPart)
-  const hidden = Object.values(prefs).filter((p) => p.banned).length
+  const active = limitations.filter((l) => l.status === 'active').length
   const value: Record<string, string> = {
-    // numbers only through visibleTarget (never under 18, in pregnancy or for a blocked lose goal)
+    // the goal only through visibleTarget (never under 18, in pregnancy or for a blocked lose goal)
     strava: nutrition.loading ? ''
       : nutrition.gates.module === 'under18' || nutrition.gates.module === 'pregnancy' ? 'Nedostupné'
-      : nutrition.visibleTarget ? goalSummary(nutrition.visibleTarget, settings.hideCalories)
+      : nutrition.visibleTarget ? GOAL_SHORT[nutrition.visibleTarget.goal]
       : nutrition.targetBlocked ? 'Vyber nový cieľ'
       : target ? 'Najprv doplň profil' : 'Nenastavené',
     profil: profile ? `${count(profile.plannedSessionsPerWeek, 'tréning', 'tréningy', 'tréningov')} týždenne` : '',
-    obmedzenia: `${active.length ? `Aktívne: ${active.join(', ')}` : 'Žiadne aktívne'}${hidden ? ` · ${count(hidden, 'neponúkaný cvik', 'neponúkané cviky', 'neponúkaných cvikov')}` : ''}`,
-    miesta: locations.map((l) => l.name).join(', '),
-    trening: [settings.restSound && 'zvuk', settings.restVibrate && 'vibrácia', settings.showImages && 'obrázky'].filter(Boolean).join(', ') || 'bez zvuku, vibrácie a obrázkov',
-    vzhlad: `${THEMES.find(([v]) => v === settings.theme)?.[1] ?? ''} · ${FONT_SCALES.find(([v]) => v === settings.fontScale)?.[1] ?? 'vlastná'} veľkosť`,
-    zaloha: settings.lastBackupAt ? `Posledná záloha: ${fmtDate(settings.lastBackupAt)}` : 'Posledná záloha: zatiaľ žiadna',
+    obmedzenia: active ? count(active, 'aktívne', 'aktívne', 'aktívnych') : 'Žiadne aktívne',
+    miesta: count(locations.length, 'miesto', 'miesta', 'miest'),
+    trening: settings.restSound && settings.restVibrate ? 'Zvuk a vibrácia' : settings.restSound ? 'Len zvuk' : settings.restVibrate ? 'Len vibrácia' : 'Bez upozornenia',
+    vzhlad: THEMES.find(([v]) => v === settings.theme)?.[1] ?? '',
+    zaloha: settings.lastBackupAt ? `Naposledy ${fmtDate(settings.lastBackupAt)}` : 'Zatiaľ žiadna',
     'o-aplikacii': `Verzia ${__APP_VERSION__}`,
   }
   return (
     <Page title="Viac">
-      <Card className="divide-y divide-slate-200 overflow-hidden p-0 dark:divide-slate-800">
-        <ListRow icon={EXERCISES_ICON} label="Cviky" value="Knižnica cvikov, obľúbené a zakázané" onClick={() => nav('/exercises')} />
-        {SECTIONS.map((s) => <ListRow key={s.id} icon={s.icon} label={s.label} value={value[s.id]} onClick={() => nav(`/settings/${s.id}`)} />)}
-      </Card>
+      <Section lead title="Knižnica">
+        <RowList><ListRow icon={EXERCISES_ICON} label="Cviky" value={count(exercises.length, 'cvik', 'cviky', 'cvikov')} onClick={() => nav('/exercises')} /></RowList>
+      </Section>
+      {GROUPS.map((g) => (
+        <Section key={g} title={g}>
+          <RowList>{SECTIONS.filter((s) => s.group === g).map((s) => <ListRow key={s.id} icon={s.icon} label={s.label} value={value[s.id]} onClick={() => nav(`/settings/${s.id}`)} />)}</RowList>
+        </Section>
+      ))}
     </Page>
   )
 }
@@ -74,7 +87,7 @@ export function Settings({ section, sub }: { section?: string; sub?: string }) {
   const title = SECTIONS.find((s) => s.id === section)?.label ?? 'Nastavenia'
   return (
     <Page title={title} onBack={() => back('/settings')}>
-      {section === 'strava' && <Suspense fallback={<Muted>Načítavam…</Muted>}><NutritionSection /></Suspense>}
+      {section === 'strava' && <Suspense fallback={<Muted>Načítava sa…</Muted>}><NutritionSection /></Suspense>}
       {section === 'profil' && <ProfileSection />}
       {section === 'obmedzenia' && <LimitationsSection />}
       {section === 'miesta' && <LocationsSection />}
@@ -86,20 +99,38 @@ export function Settings({ section, sub }: { section?: string; sub?: string }) {
   )
 }
 
+/** Every change of the profile is stored at once. A typed number says "Uložené" under its field; a failed write is said in words. */
 function ProfileSection() {
   const { profile, settings } = useApp()
   const [p, setP] = useState<Profile | null>(profile)
   const weight = useLiveQuery(async () => (await db.weightEntries.orderBy('date').last())?.kg, [], undefined)
+  const [saved, setSaved] = useState<'age' | 'height' | 'weight' | null>(null)
+  const [error, setError] = useState('')
+  const timer = useRef<ReturnType<typeof setTimeout> | null>(null)
+  useEffect(() => () => { if (timer.current) clearTimeout(timer.current) }, [])
   if (!p) return null
-  const save = (next: Profile) => { setP(next); void db.profile.put({ ...next, updatedAt: new Date().toISOString() }) }
+  const stored = (write: PromiseLike<unknown>, field: typeof saved = null) => {
+    void Promise.resolve(write).then(() => {
+      setError(''); setSaved(field)
+      if (timer.current) clearTimeout(timer.current)
+      timer.current = setTimeout(() => setSaved(null), SAVED_MS)
+    }, (e: unknown) => { setSaved(null); setError(errorText(e, 'Zmena sa neuložila. Skús to znova.')) })
+  }
+  const save = (next: Profile, field?: typeof saved) => { setP(next); stored(db.profile.put({ ...next, updatedAt: new Date().toISOString() }), field) }
+  /** An empty field or a number out of range stores nothing, so the "Uložené" of the previous value goes away. */
+  const typed = (apply: (v: number) => void) => (v: number | null) => { if (v == null) setSaved(null); else apply(v) }
+  const weightHint = `${settings.hideWeight ? 'Hmotnosť je skrytá. ' : ''}${saved === 'weight' ? 'Uložené ako dnešný záznam.' : settings.hideWeight ? 'Nová hodnota sa uloží ako dnešný záznam.' : 'Uloží sa ako dnešný záznam.'}`
   return (
     <Card className="space-y-3">
       <ChoiceChips label="Pohlavie" options={[['male', 'Muž'], ['female', 'Žena']] as const} value={p.sex} onChange={(v) => save({ ...p, sex: v })} />
       <div className="grid grid-cols-3 gap-2">
-        <Field label="Vek"><NumInput className="w-full" min={10} max={100} value={p.ageYears} onChange={(v) => v != null && save({ ...p, ageYears: v })} /></Field>
-        <Field label="Výška (cm)"><NumInput className="w-full" min={100} max={250} value={p.heightCm} onChange={(v) => v != null && save({ ...p, heightCm: v })} /></Field>
-        <Field label="Hmotnosť (kg)" hint={settings.hideWeight ? "Hmotnosť je skrytá. Nová hodnota sa uloží ako dnešný záznam." : "Uloží sa ako dnešný záznam."}><NumInput className="w-full" step={0.1} min={WEIGHT_INPUT_KG.min} max={WEIGHT_INPUT_KG.max} value={settings.hideWeight ? null : weight ?? null} onChange={(v) => { if (v != null) void saveWeight(v) }} /></Field>
+        <Field label="Vek" hint={saved === 'age' ? 'Uložené' : undefined}><NumInput className="w-full" min={10} max={100} unit="rokov" ariaLabel="Vek" value={p.ageYears} onChange={typed((v) => save({ ...p, ageYears: v }, 'age'))} /></Field>
+        <Field label="Výška (cm)" hint={saved === 'height' ? 'Uložené' : undefined}><NumInput className="w-full" min={100} max={250} unit="cm" ariaLabel="Výška v cm" value={p.heightCm} onChange={typed((v) => save({ ...p, heightCm: v }, 'height'))} /></Field>
+        <Field label="Hmotnosť (kg)" hint={weightHint}><NumInput className="w-full" step={0.1} min={WEIGHT_INPUT_KG.min} max={WEIGHT_INPUT_KG.max} unit="kg" ariaLabel="Hmotnosť v kg" value={settings.hideWeight ? null : weight ?? null} onChange={typed((v) => stored(saveWeight(v), 'weight'))} /></Field>
       </div>
+      {/* the same confirmation for a screen reader, which does not see the line under the field change */}
+      <p role="status" className="sr-only">{saved ? 'Uložené' : ''}</p>
+      {error && <div role="alert"><Notice tone="danger">{error}</Notice></div>}
       <ChoiceChips label="Koľkokrát týždenne chceš trénovať" options={[[2, '2'], [3, '3'], [4, '4']] as const} value={p.plannedSessionsPerWeek} onChange={(n) => save({ ...p, plannedSessionsPerWeek: n })} hint="Podľa toho Dnes ukazuje, koľko tréningov máš tento týždeň za sebou." />
       <ActivityPicker value={p.activityLevel} onChange={(v) => save({ ...p, activityLevel: v })} />
     </Card>
@@ -116,13 +147,13 @@ function HiddenExercises() {
     <Card className="space-y-2">
       <CardTitle>Neponúkané cviky</CardTitle>
       <Muted>Nedostanú sa do tréningu ani medzi náhrady, kým to nezrušíš.</Muted>
-      {list.length === 0 && <Muted>Zatiaľ žiadne. Cvik skryješ počas tréningu v ponuke ⋯ (Bolí zápästie alebo Vymeniť cvik) alebo v zozname cvikov.</Muted>}
-      <ul className="divide-y divide-slate-200 dark:divide-slate-800">
+      {list.length === 0 && <Muted>Zatiaľ žiadne. Cvik skryješ počas tréningu v ďalších možnostiach cviku (Bolí zápästie alebo Vymeniť cvik) alebo v zozname cvikov.</Muted>}
+      <ul className="divide-y divide-line">
         {list.map((p) => (
           <li key={p.exerciseId} className="flex items-center gap-3 py-2">
             <span className="min-w-0 flex-1">
-              <span className="block font-medium">{byId.get(p.exerciseId)?.nameSk ?? p.exerciseId}</span>
-              <span className="block text-sm text-slate-500 dark:text-slate-400">{p.bannedReason ? BAN_REASON[p.bannedReason] : 'Zakázaný v zozname cvikov'}{p.bannedAt ? ` · od ${fmtDate(p.bannedAt)}` : ''}</span>
+              <span className="block break-words font-medium">{byId.get(p.exerciseId)?.nameSk ?? p.exerciseId}</span>
+              <span className="block text-sm text-muted">{p.bannedReason ? BAN_REASON[p.bannedReason] : 'Zakázaný v zozname cvikov'}{p.bannedAt ? ` · od ${fmtDate(p.bannedAt)}` : ''}</span>
             </span>
             <Btn size="sm" variant="secondary" onClick={() => void unhideExercise(p.exerciseId)}>Zrušiť</Btn>
           </li>
@@ -135,15 +166,21 @@ function HiddenExercises() {
 function LimitationsSection() {
   const { limitations } = useApp()
   const [form, setForm] = useState({ bodyPart: '', cannot: '', can: '' })
+  const [undo, setUndo] = useState<Limitation | null>(null) // a custom limitation deleted a moment ago
+  const [message, setMessage] = useState('') // a failed delete or undo
   const upd = (l: Limitation, patch: Partial<Limitation>) => db.limitations.put({ ...l, ...patch, updatedAt: new Date().toISOString(), resolvedAt: patch.status === 'resolved' ? new Date().toISOString() : undefined })
+  async function remove(l: Limitation) {
+    try { await db.limitations.delete(l.id) } catch (e) { setMessage(errorText(e)); return }
+    setUndo(l)
+  }
   return (
     <>
       <Notice>Sú to tvoje údaje, nie lekárske diagnózy. Aplikácia nediagnostikuje a nesľubuje nápravu. Pri bolesti sa obráť na fyzioterapeuta alebo lekára.</Notice>
       {limitations.map((l) => (
         <Card key={l.id} className="space-y-2">
           <Toggle label={l.bodyPart.charAt(0).toLocaleUpperCase('sk') + l.bodyPart.slice(1)} hint={l.status === 'active' ? 'Zapnuté: aplikácia ho zohľadňuje' : 'Vypnuté: aplikácia ho nezohľadňuje'} checked={l.status === 'active'} onChange={(v) => void upd(l, { status: v ? 'active' : 'resolved' })} />
-          <div className="text-sm"><b>Nejde:</b> {l.cannot}</div>
-          <div className="text-sm"><b>Ide:</b> {l.can}</div>
+          <div className="break-words text-sm"><b>Nejde:</b> {l.cannot}</div>
+          <div className="break-words text-sm"><b>Ide:</b> {l.can}</div>
           {l.code === 'pelvic_tilt' && (
             <ChoiceChips label="Typ náklonu panvy" options={[['unknown', 'Neviem'], ['anterior', 'Predný'], ['posterior', 'Zadný']] as const} value={l.pelvicTiltType} onChange={(v) => void upd(l, { pelvicTiltType: v })} />
           )}
@@ -153,7 +190,8 @@ function LimitationsSection() {
               <Toggle label="Kľak na štyroch na predlaktiach alebo päsťach zvládam bez bolesti" hint="Až potom sa ponúknu bird dog a mačka-krava. Klinický zdroj pre tieto varianty sa nenašiel, rozhoduješ ty." checked={!!l.quadrupedOk} onChange={(v) => void upd(l, { quadrupedOk: v })} />
             </>
           )}
-          {l.code === 'custom' && <Btn variant="ghost" size="sm" onClick={() => void db.limitations.delete(l.id)}>Zmazať</Btn>}
+          {/* deleted at once, with "Vrátiť" in the snackbar */}
+          {l.code === 'custom' && <Btn variant="danger-ghost" size="sm" className="-ml-3" aria-label={`Zmazať obmedzenie: ${l.bodyPart}`} onClick={() => void remove(l)}>Zmazať</Btn>}
         </Card>
       ))}
       <HiddenExercises />
@@ -164,7 +202,11 @@ function LimitationsSection() {
         <Field label="Čo ide"><input className="w-full" value={form.can} onChange={(e) => setForm({ ...form, can: e.target.value })} /></Field>
         <Muted>Vlastné obmedzenie je len poznámka. Cviky, ktoré ti nevyhovujú, skry počas tréningu alebo zakáž v zozname cvikov.</Muted>
         <Btn disabled={!form.bodyPart.trim()} onClick={async () => { const t = new Date().toISOString(); await db.limitations.put({ id: uid(), code: 'custom', ...form, pelvicTiltType: null, status: 'active', createdAt: t, updatedAt: t }); setForm({ bodyPart: '', cannot: '', can: '' }) }}>Pridať</Btn>
+        {!form.bodyPart.trim() && <Muted>Najprv vyplň časť tela.</Muted>}
       </Card>
+      {undo && <Snackbar text={`Obmedzenie ${undo.bodyPart} je zmazané.`} action="Vrátiť" onAction={() => { void db.limitations.put(undo).catch((e: unknown) => setMessage(errorText(e))); setUndo(null) }} onDone={() => setUndo(null)} />}
+      {/* an error is not a snackbar: it stays until it is closed */}
+      {message && <Notice tone="danger"><span className="flex items-start gap-2"><span className="min-w-0 flex-1" role="alert">{message}</span><Btn variant="ghost" size="sm" className="-my-2 shrink-0" onClick={() => setMessage('')}>Zavrieť</Btn></span></Notice>}
     </>
   )
 }
@@ -189,7 +231,7 @@ function LocationsSection() {
       <>
         <LocationEditor value={editing} onChange={setEditing} />
         <Notice>Zmena vybavenia platí od najbližšieho generovania. História ostáva.</Notice>
-        <div className="sticky bottom-[calc(4rem+env(safe-area-inset-bottom))] -mx-4 flex gap-2 border-t border-slate-200 bg-slate-50/95 px-4 py-2 backdrop-blur dark:border-slate-800 dark:bg-slate-950/95">
+        <div className="sticky bottom-[calc(4rem+env(safe-area-inset-bottom))] -mx-4 flex gap-2 border-t border-line bg-ground px-4 py-2">
           <Btn variant="secondary" size="lg" onClick={leave}>Zrušiť</Btn>
           <Btn size="lg" className="flex-1" onClick={() => void save()}>Uložiť</Btn>
         </div>
@@ -209,25 +251,40 @@ function LocationsSection() {
   }
   return (
     <>
-      {locations.map((l) => <Card key={l.id}><div className="flex items-center justify-between"><div><b>{l.name}</b><Muted>{count(l.equipment.length, 'položka vybavenia', 'položky vybavenia', 'položiek vybavenia')}</Muted></div><Btn variant="secondary" onClick={() => open(l)}>Upraviť</Btn></div></Card>)}
+      {locations.map((l) => (
+        <Card key={l.id}>
+          <div className="flex items-center justify-between gap-3">
+            <div className="min-w-0"><b className="break-words">{l.name}</b><Muted>{count(l.equipment.length, 'položka vybavenia', 'položky vybavenia', 'položiek vybavenia')}</Muted></div>
+            {/* the name tells the two buttons apart for a screen reader */}
+            <Btn variant="secondary" className="shrink-0" aria-label={`Upraviť: ${l.name}`} onClick={() => open(l)}>Upraviť</Btn>
+          </div>
+        </Card>
+      ))}
       {saved && <Snackbar text={saved} ms={3000} onDone={() => setSaved('')} />}
-      <Btn size="lg" variant="secondary" className="w-full" onClick={() => open({ id: uid(), name: 'Nové miesto', kind: 'other', equipment: [{ token: 'mat' }], archived: false, updatedAt: new Date().toISOString() })}>+ Pridať miesto</Btn>
+      <Btn size="lg" variant="secondary" className="w-full" onClick={() => open({ id: uid(), name: 'Nové miesto', kind: 'other', equipment: [{ token: 'mat' }], archived: false, updatedAt: new Date().toISOString() })}><Icon name="plus" className="mr-1.5 h-5 w-5 align-[-0.2em]" />Pridať miesto</Btn>
     </>
   )
 }
 
 function TrainingSection() {
   const { settings } = useApp()
+  const [undo, setUndo] = useState<string[] | null>(null) // the carried-over movements cleared a moment ago
   return (
     <Card>
-      <Toggle label="Displej nezhasína počas tréningu" hint="Používa Screen Wake Lock. Pri šetriči batérie nemusí fungovať." checked={settings.keepScreenOn} onChange={(v) => void setSetting('keepScreenOn', v)} />
+      <Toggle label="Displej nezhasína počas tréningu" hint="Počas tréningu ostane displej zapnutý. Šetrič batérie tomu môže zabrániť." checked={settings.keepScreenOn} onChange={(v) => void setSetting('keepScreenOn', v)} />
       <Toggle label="Zvuk na konci prestávky" checked={settings.restSound} onChange={(v) => void setSetting('restSound', v)} />
       <Toggle label="Vibrácia na konci prestávky" checked={settings.restVibrate} onChange={(v) => void setSetting('restVibrate', v)} />
-      <Toggle label="Zobrazovať obrázky cvikov" hint="Obrázky sa načítajú z free-exercise-db a uložia do cache prehliadača." checked={settings.showImages} onChange={(v) => void setSetting('showImages', v)} />
-      <Notice tone="warn">Časovač upozorní spoľahlivo len pri otvorenej aplikácii a zapnutom displeji. Na pozadí ho Chrome spomaľuje a bez servera sa upozornenie naplánovať nedá. Zvyšný čas sa po návrate vždy prepočíta správne.</Notice>
+      <Toggle label="Zobrazovať obrázky cvikov" hint="Obrázky sa sťahujú z internetu a po prvom zobrazení ostanú uložené v telefóne." checked={settings.showImages} onChange={(v) => void setSetting('showImages', v)} />
+      <Notice tone="warn">Koniec prestávky ohlási aplikácia spoľahlivo len vtedy, keď je otvorená a displej je zapnutý. Keď telefón zamkneš alebo prepneš do inej aplikácie, upozornenie môže meškať alebo neprísť. Zvyšný čas sa po návrate vždy prepočíta správne.</Notice>
       {settings.carryOver.length > 0 && (
-        <div className="mt-3 text-sm"><b>Doplní sa pri tréningu v posilňovni:</b> {settings.carryOver.map(patternLabel).join(', ')} <Btn size="sm" variant="ghost" onClick={() => void setSetting('carryOver', [])}>Vymazať</Btn></div>
+        <div className="mt-3 border-t border-line pt-3">
+          <p className="break-words text-sm"><b>Doplní sa pri tréningu v posilňovni:</b> {settings.carryOver.map(patternLabel).join(', ')}</p>
+          <Muted className="mt-1">Pre tieto pohyby sa pri tréningu mimo posilňovne nenašiel vhodný cvik, preto ich aplikácia pridá do tréningu v posilňovni (partia Celé telo, Horná časť alebo Ťah).</Muted>
+          {/* cleared at once, with "Vrátiť" in the snackbar */}
+          <Btn size="sm" variant="danger-ghost" className="-ml-3" onClick={() => { const old = settings.carryOver; void setSetting('carryOver', []).then(() => setUndo(old)) }}>Vymazať zoznam</Btn>
+        </div>
       )}
+      {undo && <Snackbar text="Zoznam na doplnenie je vymazaný." action="Vrátiť" onAction={() => { void setSetting('carryOver', undo); setUndo(null) }} onDone={() => setUndo(null)} />}
     </Card>
   )
 }
@@ -242,59 +299,114 @@ function LookSection() {
   )
 }
 
+/** The result of a backup action, shown next to the button that started it. `detail`: the technical reason, under the plain sentence. */
+interface BackupMsg { at: 'export' | 'import'; tone: 'info' | 'warn' | 'danger'; text: string; detail?: string }
+
+const BackupNotice = ({ msg }: { msg: BackupMsg }) => (
+  <div role={msg.tone === 'info' ? 'status' : 'alert'}>
+    <Notice tone={msg.tone}>{msg.text}{msg.detail && <span className="mt-1 block break-words">Podrobnosť: {msg.detail}</span>}</Notice>
+  </div>
+)
+
 function BackupSection() {
   const { settings, byId, rules, locations } = useApp()
   const fileRef = useRef<HTMLInputElement>(null)
   const [pending, setPending] = useState<{ backup: Backup; counts: Record<string, number> } | null>(null)
-  const [msg, setMsg] = useState<{ tone: 'info' | 'warn' | 'danger'; text: string } | null>(null)
+  const [armed, setArmed] = useState(false) // the question before "Nahradiť všetko" is shown
+  const [busy, setBusy] = useState(false)
+  const [msg, setMsg] = useState<BackupMsg | null>(null)
+  const [persistNote, setPersistNote] = useState('')
   const est = useLiveQuery(async () => { try { const e = await navigator.storage?.estimate?.(); return e ? { used: e.usage ?? 0, quota: e.quota ?? 0 } : null } catch { return null } }, [], null)
+  // what the app holds now in the tables of the chosen file: the question before a replace names it
+  const current = useLiveQuery(() => (pending ? currentCounts(pending.backup) : undefined), [pending])
 
-  async function doExport() {
-    const { json, filename, counts } = await exportData(rules.meta?.version)
-    const file = new File([json], filename, { type: 'application/json' })
-    if (navigator.canShare?.({ files: [file] })) {
-      try { await navigator.share({ files: [file], title: filename }); await markBackupDone(); setMsg({ tone: 'info', text: 'Záloha odoslaná cez zdieľanie.' }); return } catch { /* cancelled, save the file instead */ }
-    }
-    downloadFile(filename, json)
-    await markBackupDone()
-    setMsg({ tone: 'info', text: `Záloha uložená (${count(counts.workoutSessions, 'tréning', 'tréningy', 'tréningov')}, ${count(counts.setLogs, 'séria', 'série', 'sérií')}). Súbor nájdeš v priečinku Stiahnuté. Ulož ho aj mimo telefónu.` })
+  /** `at`: where the result is shown (the backup card, or the restore card for "Najprv zálohovať súčasné dáta"). */
+  async function doExport(at: BackupMsg['at']) {
+    if (busy) return
+    setBusy(true); setMsg(null)
+    try {
+      const { json, filename, counts } = await exportData(rules.meta?.version)
+      const file = new File([json], filename, { type: 'application/json' })
+      if (navigator.canShare?.({ files: [file] })) {
+        try { await navigator.share({ files: [file], title: filename }); await markBackupDone(); setMsg({ at, tone: 'info', text: 'Záloha odoslaná cez zdieľanie.' }); return } catch { /* cancelled, save the file instead */ }
+      }
+      downloadFile(filename, json)
+      await markBackupDone()
+      const what = countsText(counts)
+      setMsg({ at, tone: 'info', text: `Záloha je uložená${what ? ` (${what})` : ''}. Súbor nájdeš v priečinku Stiahnuté. Ulož ho aj mimo telefónu.` })
+    } catch (e) {
+      setMsg({ at, tone: 'danger', text: errorText(e, 'Zálohu sa nepodarilo vytvoriť. Dáta v aplikácii ostali bez zmeny. Skús to znova.') })
+    } finally { setBusy(false) }
   }
   async function onFile(f: File | undefined) {
     if (!f) return
-    const r = parseBackup(await f.text())
-    if (!r.ok) { setMsg({ tone: 'danger', text: r.error }); return }
+    setPending(null); setArmed(false)
+    let text: string
+    try { text = await f.text() } catch (e) { setMsg({ at: 'import', tone: 'danger', text: errorText(e, 'Súbor sa nepodarilo otvoriť. Vyber ho znova.') }); return }
+    const r = parseBackup(text)
+    if (!r.ok) { setMsg({ at: 'import', tone: 'danger', text: r.error, detail: r.detail }); return }
     setPending({ backup: r.backup, counts: r.counts }); setMsg(null)
   }
   async function doImport(mode: 'replace' | 'merge') {
-    if (!pending) return
-    await importBackup(pending.backup, mode)
-    await rebuildDerived({ byId, rules, locations }) // suggestions and records from the imported history
-    setPending(null)
-    setMsg({ tone: 'info', text: mode === 'replace' ? 'Záloha je obnovená.' : 'Záloha je zlúčená s existujúcimi dátami.' })
+    if (!pending || busy) return
+    setBusy(true); setMsg(null)
+    try {
+      // the import is one transaction, so a failure leaves the data as they were
+      try { await importBackup(pending.backup, mode) } catch (e) {
+        setMsg({ at: 'import', tone: 'danger', text: errorText(e, 'Obnova sa nepodarila. Dáta v aplikácii ostali bez zmeny. Skús to znova alebo vyber inú zálohu.') })
+        return
+      }
+      setPending(null); setArmed(false)
+      const done = mode === 'replace' ? 'Záloha je obnovená.' : 'Záloha je zlúčená s dátami v aplikácii.'
+      try { await rebuildDerived({ byId, rules, locations }) } catch (e) { // suggestions and records from the imported history
+        console.error(e)
+        setMsg({ at: 'import', tone: 'warn', text: `${done} Návrhy ďalších váh a rekordy sa z nej nepodarilo prepočítať. Vyber súbor znova a obnovu zopakuj.` })
+        return
+      }
+      setMsg({ at: 'import', tone: 'info', text: done })
+    } finally { setBusy(false) }
+  }
+  async function protect() {
+    const granted = (await navigator.storage?.persist?.().catch(() => false)) ?? false
+    await setSetting('persistGranted', granted)
+    setPersistNote(granted ? '' : 'Prehliadač to zatiaľ nepovolil. Skús to znova po nainštalovaní aplikácie.')
   }
 
+  const exportedAt = pending ? new Date(pending.backup.exportedAt) : null
+  const fileWhen = exportedAt && !Number.isNaN(exportedAt.getTime()) ? ` (${exportedAt.toLocaleString('sk-SK')})` : ''
+  const fileWhat = pending ? countsText(pending.counts) : ''
+  const importMsg = msg?.at === 'import' && <BackupNotice msg={msg} />
   return (
     <>
       <Notice tone="warn">Všetky dáta sú len v tomto telefóne. Vymazanie dát stránky v Chrome ich zmaže aj v nainštalovanej aplikácii. Záloha je jediná poistka, rob ju pravidelne a ulož aj mimo telefónu.</Notice>
-      {msg && <Notice tone={msg.tone}>{msg.text}</Notice>}
       <Card className="space-y-2">
-        <CardTitle>Export</CardTitle>
-        <Muted>{settings.lastBackupAt ? `Posledná záloha: ${fmtDate(settings.lastBackupAt)}` : 'Zatiaľ bez zálohy.'}</Muted>
-        <Btn size="lg" className="w-full" onClick={() => void doExport()}>Exportovať všetky dáta</Btn>
+        <CardTitle>Záloha do súboru</CardTitle>
+        <Muted>{settings.lastBackupAt ? `Posledná záloha: ${fmtDate(settings.lastBackupAt)}` : 'Zálohu zatiaľ nemáš.'}</Muted>
+        {/* while a file waits for a decision, "Zlúčiť" is the one filled action of the screen */}
+        <Btn size="lg" variant={pending ? 'secondary' : 'primary'} className="w-full" disabled={busy} onClick={() => void doExport('export')}>Zálohovať dáta</Btn>
+        {msg?.at === 'export' && <BackupNotice msg={msg} />}
       </Card>
       <Card className="space-y-2">
-        <CardTitle>Import</CardTitle>
-        <input ref={fileRef} type="file" accept="application/json,.json" className="hidden" onChange={(e) => void onFile(e.target.files?.[0])} />
-        <Btn variant="secondary" size="lg" className="w-full" onClick={() => fileRef.current?.click()}>Vybrať súbor zálohy</Btn>
-        {pending && (
-          <div className="space-y-2 rounded-xl bg-slate-100 p-3 text-sm dark:bg-slate-800">
-            <div>V zálohe ({new Date(pending.backup.exportedAt).toLocaleString('sk-SK')}): {count(pending.counts.workoutSessions, 'tréning', 'tréningy', 'tréningov')}, {count(pending.counts.setLogs, 'séria', 'série', 'sérií')}, {count(pending.counts.locations, 'miesto', 'miesta', 'miest')}.</div>
-            <div className="flex gap-2"><Btn variant="danger" className="flex-1" onClick={() => void doImport('replace')}>Nahradiť všetko</Btn><Btn className="flex-1" onClick={() => void doImport('merge')}>Zlúčiť</Btn></div>
-            <Muted>Nahradiť zmaže súčasné dáta v tabuľkách, ktoré sú v zálohe. Zlúčiť pridá chýbajúce a pri rovnakom zázname nechá novší.</Muted>
-            <Notice tone="warn">Pred nahradením si najprv exportuj súčasné dáta (tlačidlo vyššie), aby sa dalo vrátiť späť.</Notice>
-            <Btn variant="ghost" size="sm" onClick={() => setPending(null)}>Zrušiť</Btn>
+        <CardTitle>Obnova zo zálohy</CardTitle>
+        <input ref={fileRef} type="file" accept="application/json,.json" className="hidden" onChange={(e) => { const f = e.target.files?.[0]; e.target.value = ''; void onFile(f) }} />
+        <Btn variant="secondary" size="lg" className="w-full" disabled={busy} onClick={() => fileRef.current?.click()}>Vybrať súbor zálohy</Btn>
+        {pending ? (
+          <div className="space-y-3 border-t border-line pt-3">
+            <p className="text-sm font-medium">{fileWhat ? `V zálohe${fileWhen}: ${fileWhat}.` : `V zálohe${fileWhen} nie sú tréningy, váženia ani jedlá.`}</p>
+            <Notice tone="warn">Obnova mení dáta v tomto telefóne. Najprv si zálohuj, čo v ňom je teraz, aby sa k tomu dalo vrátiť.</Notice>
+            <Btn variant="secondary" className="w-full" disabled={busy} onClick={() => void doExport('import')}>Najprv zálohovať súčasné dáta</Btn>
+            {importMsg}
+            {!armed && (
+              <>
+                <Muted>Zlúčiť pridá záznamy, ktoré v aplikácii chýbajú. Pri rovnakom zázname ostane novší a nastavenia sa nemenia. Nahradiť všetko zmaže, čo je teraz v aplikácii, a nechá len obsah zálohy.</Muted>
+                <Btn size="lg" className="w-full" disabled={busy} onClick={() => void doImport('merge')}>Zlúčiť</Btn>
+                <Btn variant="ghost" className="w-full" disabled={busy} onClick={() => { setPending(null); setMsg(null) }}>Zrušiť</Btn>
+              </>
+            )}
+            <DangerAction label="Nahradiť všetko" question={replaceQuestion(current ?? {})} confirm="Nahradiť všetko" disabled={busy || !current}
+              direct={!!current && !countsText(current)} /* a fresh install has no records to lose: no question */ armed={armed} onArmedChange={setArmed} onConfirm={() => void doImport('replace')} />
           </div>
-        )}
+        ) : importMsg}
       </Card>
       <Card className="space-y-2">
         <ChoiceChips label="Pripomienka zálohy" options={[7, 14, 30, 0].map((d) => [d, d ? `po ${d} dňoch` : 'Vypnutá'] as const)} value={settings.backupReminderDays} onChange={(d) => void setSetting('backupReminderDays', d)} />
@@ -302,7 +414,8 @@ function BackupSection() {
       <Card className="space-y-2">
         <CardTitle>Ochrana pred automatickým zmazaním</CardTitle>
         <Muted>{settings.persistGranted ? 'Prehliadač dáta aplikácie chráni, pri nedostatku miesta ich sám nezmaže.' : 'Prehliadač ochranu zatiaľ nepotvrdil. Pri nedostatku miesta by mohol dáta zmazať, preto si rob zálohy.'}{est ? ` Využité ${fmtDec(est.used / 1048576)} MB z ${fmtDec(est.quota / 1073741824)} GB.` : ''}</Muted>
-        {!settings.persistGranted && <Btn variant="secondary" onClick={async () => setSetting('persistGranted', (await navigator.storage?.persist?.()) ?? false)}>Požiadať o ochranu</Btn>}
+        {!settings.persistGranted && <Btn variant="secondary" onClick={() => void protect()}>Chrániť pred zmazaním</Btn>}
+        {!settings.persistGranted && persistNote && <p role="status" className="text-sm font-medium text-warn-ink">{persistNote}</p>}
       </Card>
     </>
   )
@@ -313,17 +426,19 @@ function AboutSection() {
   return (
     <>
       <Card className="space-y-2 text-sm">
-        <p>Workout App je osobná aplikácia pre jedného používateľa. Beží offline, dáta sú len v prehliadači a nikam sa neposielajú.</p>
-        <p className="text-slate-500 dark:text-slate-400">Verzia {__APP_VERSION__} · dáta cvikov {rules.meta?.version}</p>
+        <p>Workout App je osobná aplikácia pre jedného človeka. Beží offline, dáta sú len v prehliadači a nikam sa neposielajú.</p>
+        <p className="text-muted">Verzia {__APP_VERSION__} · dáta cvikov {rules.meta?.version}</p>
         <p><b>Upozornenie:</b> aplikácia dáva všeobecné informácie o tréningu. Nie je to lekárska ani výživová rada, nediagnostikuje a nesľubuje nápravu zápästia ani držania tela. Pri bolesti cvičenie preruš a obráť sa na fyzioterapeuta alebo lekára. Výstupy generátora sú návrh, rozhoduješ ty.</p>
       </Card>
       <Card className="space-y-2 text-sm">
         <CardTitle>Zdroje a licencie</CardTitle>
         <ul className="list-disc space-y-1 pl-5">
-          <li>Údaje o cvikoch: <a className="text-sky-700 underline dark:text-sky-300" href="https://github.com/yuhonas/free-exercise-db" target="_blank" rel="noreferrer">free-exercise-db</a> (Unlicense). Pri 110 cvikoch je technika vlastný popis podľa citovaných zdrojov, pri ostatných skrátený preklad inštrukcií datasetu (pri cviku je to uvedené v zdrojoch).</li>
+          <li>Údaje o cvikoch: free-exercise-db (Unlicense). Pri 110 cvikoch je technika vlastný popis podľa citovaných zdrojov, pri ostatných skrátený preklad inštrukcií datasetu (pri cviku je to uvedené v zdrojoch).</li>
           <li>Obrázky cvikov sa načítajú z free-exercise-db ako odkazy. Ich pôvod nie je overený.</li>
           <li>Pravidlá tréningu: ACSM 2026 a citované metaanalýzy, zdroje sú v dokumentácii projektu.</li>
         </ul>
+        {/* a row of its own, so the link is a full-size target */}
+        <a className="-mx-2 flex min-h-12 items-center rounded-xl px-2 font-medium text-ink underline decoration-edge decoration-1 underline-offset-4 active:bg-well-press" href="https://github.com/yuhonas/free-exercise-db" target="_blank" rel="noreferrer">Otvoriť free-exercise-db na GitHube</a>
       </Card>
     </>
   )

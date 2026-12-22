@@ -17,8 +17,9 @@ export interface AppCtx {
   activeSession: WorkoutSession | null
 }
 const Ctx = createContext<AppCtx | null>(null)
-const THEME_LIGHT = '#f8fafc' // slate-50, the page background
-const THEME_DARK = '#020617' // slate-950
+// the status bar of the phone continues the dark top bar of the app (--band in index.css)
+const THEME_LIGHT = '#1d1f22'
+const THEME_DARK = '#08090a'
 export const useApp = (): AppCtx => {
   const c = useContext(Ctx)
   if (!c) throw new Error('useApp mimo AppProvider')
@@ -58,8 +59,8 @@ export function AppProvider({ children }: { children: ReactNode }) {
     return () => mq.removeEventListener('change', apply)
   }, [theme, scale])
 
-  if (error) return <div className="p-6 text-red-700">Nepodarilo sa načítať dáta aplikácie: {error}</div>
-  if (!stat || !settings || profile === undefined || active === undefined || locations === undefined) return <div className="grid h-dvh place-items-center text-slate-500 dark:text-slate-400">Načítavam…</div>
+  if (error) return <div className="p-6 text-danger-ink">Nepodarilo sa načítať dáta aplikácie: {error}</div>
+  if (!stat || !settings || profile === undefined || active === undefined || locations === undefined) return <div className="grid h-dvh place-items-center text-muted">Načítava sa…</div>
 
   const prefs = Object.fromEntries(prefsArr.map((p) => [p.exerciseId, p]))
   return <Ctx.Provider value={{ ...stat, profile, locations, limitations, settings, prefs, activeSession: active }}>{children}</Ctx.Provider>

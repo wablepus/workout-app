@@ -1,5 +1,5 @@
 // Database operations of the weekly check-in (design doc 13, section 6.8): what it needs, read through the indexes (only the tiny
-// tables, the targets and the exercise state, are read whole), and its save together with a changed target in one transaction.
+// tables, the targets and the exercise state, are read whole), and its save together with a changed target in one transaction, and the undo of it.
 import { checkinTargetChange, checkinText, type CheckinInput, type CheckinResult } from '../core/nutrition/checkin'
 import { summarizeDays, type DaySummary } from '../core/nutrition/intake'
 import { gates, latestTarget, visibleTarget } from '../core/nutrition/targets'
@@ -9,7 +9,7 @@ import { addDays, todayStr, uid, WEEK_DAYS } from '../core/text'
 import type { Profile, Rules } from '../core/types'
 import { isWorkout } from '../core/week'
 import { db, getSetting, type Settings } from './db'
-import { listTargets, saveTarget } from './targetRepo'
+import { listTargets, saveTarget, undoTarget, type TargetUndo } from './targetRepo'
 
 const nowIso = (): string => new Date().toISOString()
 
@@ -64,27 +64,37 @@ export async function loadCheckinInput(ctx: { rules: Rules; profile: Profile | n
   }
 }
 
+interface SaveCheckinOptions {
+  today: string; decision?: 'accepted' | 'declined'; acceptProtein?: boolean; target: NutritionTarget; rules: NutritionRules; body: Omit<BodyInput, 'weightKg'>
+}
+
+/** What `undoCheckin` needs: the stored row, the row the day had before (null: none) and the change of the target (null: none). */
+export interface CheckinUndo { checkinId: string; previous: Checkin | null; target: TargetUndo | null }
+
 /**
  * Stores the check-in of a day, one row per day. A second save of the same day merges into the row: the outcome, the proposal, the
  * decision and the changed target of the day stay unless the new save carries a new decision (a decline never replaces an accepted
  * change, which is already applied). The target changes only with `decision: 'accepted'` of a proposal (new energy) or
  * `acceptProtein` of an offered protein recalculation (same energy); the new target is valid from that day (`reason: 'checkin'`),
  * so a second change of the same day replaces the target of the day with both changes and keeps its note. The target and the
- * check-in are written in one transaction. The decision is stored only for a check-in that had a proposal.
+ * check-in are written in one transaction. The decision is stored only for a check-in that had a proposal. `undo` is what
+ * `undoCheckin` needs for "Späť".
  */
-export async function saveCheckin(result: CheckinResult, i: {
-  today: string; decision?: 'accepted' | 'declined'; acceptProtein?: boolean; target: NutritionTarget; rules: NutritionRules; body: Omit<BodyInput, 'weightKg'>
-}): Promise<Checkin> {
+export async function saveCheckinWithUndo(result: CheckinResult, i: SaveCheckinOptions): Promise<{ checkin: Checkin; undo: CheckinUndo }> {
   const view = { hideCalories: await getSetting('hideCalories'), hideWeight: await getSetting('hideWeight'), mode: await getSetting('nutritionMode') }
   const change = checkinTargetChange({ result, target: i.target, decision: i.decision, acceptProtein: i.acceptProtein, body: i.body, rules: i.rules })
   return db.transaction('rw', db.checkins, db.nutritionTargets, async () => {
     const existing = await db.checkins.where('date').equals(i.today).first()
     let targetId = existing?.targetId
+    let targetUndo: TargetUndo | null = null
     if (change) {
       // the note explains an energy change with the sentence of the check-in (without numbers when the calories are hidden);
       // a second change of the same day replaces the target of the day and keeps its note
       const note = change.kcal !== i.target.kcal ? checkinText(result, i.target, view, i.rules) : i.target.validFrom === i.today ? i.target.note : undefined
-      targetId = (await saveTarget(note ? { ...change, note } : change, i.today)).id
+      const previous = (await db.nutritionTargets.where('validFrom').equals(i.today).first()) ?? null
+      const written = await saveTarget(note ? { ...change, note } : change, i.today)
+      targetUndo = { written, previous }
+      targetId = written.id
     }
     const decided = i.decision != null && result.proposalKcal != null
     const keep = existing?.decision != null && (!decided || (existing.decision === 'accepted' && i.decision === 'declined'))
@@ -104,7 +114,22 @@ export async function saveCheckin(result: CheckinResult, i: {
     }
     if (targetId) row.targetId = targetId
     await db.checkins.put(row)
-    return row
+    return { checkin: row, undo: { checkinId: row.id, previous: existing ?? null, target: targetUndo } }
+  })
+}
+
+/** `saveCheckinWithUndo` for a caller that offers no undo. */
+export const saveCheckin = async (result: CheckinResult, i: SaveCheckinOptions): Promise<Checkin> => (await saveCheckinWithUndo(result, i)).checkin
+
+/**
+ * Undo of a saved check-in in one transaction: the target goes back and the check-in returns to the row the day had before, or is
+ * removed, so it is due again with the same proposal. When the target changed meanwhile, nothing is undone (a UserError says so).
+ */
+export async function undoCheckin(u: CheckinUndo): Promise<void> {
+  await db.transaction('rw', db.checkins, db.nutritionTargets, async () => {
+    if (u.target) await undoTarget(u.target)
+    if (u.previous) await db.checkins.put({ ...u.previous, updatedAt: nowIso() })
+    else await db.checkins.delete(u.checkinId)
   })
 }
 

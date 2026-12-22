@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { HOLD_IDLE, cancelHold, chainedNext, nextInBlock, nextTarget, planPosition, prefillFor, progressOf, restAfter, roundRestSec, showsLastTime, startHold, supersetBadge, supersetLetters, tickHold } from './session'
+import { HOLD_IDLE, STALE_HOURS, cancelHold, chainedNext, exerciseAfterSet, exerciseStep, isStale, needsLoadChoice, nextInBlock, nextTarget, planPosition, prefillFor, progressOf, restAfter, roundRestSec, showsLastTime, startHold, supersetBadge, supersetLetters, tickHold } from './session'
 import { fmtRir, setSummary } from './text'
 import { nearbyOptions } from './weights'
 import type { SessionExercise, SetLog } from './types'
@@ -30,6 +30,36 @@ describe('set order', () => {
   it('manual selection: after a set it stays in the block of the selected exercise', () => {
     expect(nextInBlock('c', items, [log('c', 1)])!.item.id).toBe('b')
     expect(nextInBlock('d', items, [log('d', 1)])).toBeNull()
+  })
+})
+
+describe('what the main button does for the exercise on screen', () => {
+  const items = [item('a', 0, 2), item('b', 1, 2), item('c', 2, 1)]
+  const doneA = [log('a', 1), log('a', 2)]
+  it('logs a set while prescribed sets are left', () => {
+    expect(exerciseStep(items[0], items, [])).toEqual({ kind: 'log' })
+    expect(exerciseStep(items[0], items, [log('a', 1)])).toEqual({ kind: 'log' })
+  })
+  it('leads to the first open exercise in plan order once the prescription is logged', () => {
+    expect(exerciseStep(items[0], items, doneA)).toEqual({ kind: 'next', item: items[1] })
+    // an exercise done ahead of the plan leads back to the first one that still has a set
+    expect(exerciseStep(items[2], items, [log('c', 1)])).toEqual({ kind: 'next', item: items[0] })
+    expect(exerciseStep(items[0], items, [...doneA, log('a', 3)])).toEqual({ kind: 'next', item: items[1] })
+  })
+  it('skipped and swapped exercises are not offered as the next one', () => {
+    const it2 = [item('a', 0, 1), item('b', 1, 2, { status: 'skipped' }), item('x', 1.01, 2, { status: 'swapped' }), item('c', 2, 1)]
+    expect(exerciseStep(it2[0], it2, [log('a', 1)])).toEqual({ kind: 'next', item: it2[3] })
+  })
+  it('offers to finish the workout when no exercise has a set left', () => {
+    expect(exerciseStep(items[0], items, [...doneA, log('b', 1), log('b', 2), log('c', 1)])).toEqual({ kind: 'finish' })
+  })
+  it('one more set than prescribed is logged only when asked for', () => {
+    expect(exerciseStep(items[0], items, doneA, true)).toEqual({ kind: 'log' })
+    expect(exerciseStep(items[0], items, doneA, false).kind).toBe('next')
+  })
+  it('a corrective item keeps logging', () => {
+    const corr = [item('k', 0, 1, { isCorrective: true }), item('a', 1, 1)]
+    expect(exerciseStep(corr[0], corr, [log('k', 1)])).toEqual({ kind: 'log' })
   })
 })
 
@@ -185,5 +215,92 @@ describe('standalone corrective block, "Minule" and the interval hold timer', ()
     t = tickHold(r, 15000)
     expect(t.run).toEqual({ done: 2, endAt: null })
     expect(startHold(t.run, 2, 6, 16000)).toBe(t.run) // all done
+  })
+})
+
+describe('first weight of an exercise with an external load', () => {
+  const rx = item('a', 0, 3).prescription
+  const input = { rx, lastInSession: null, setIndex: 0, options: [5, 7.5, 10], includeBodyweight: false }
+  const external = { loadType: 'external' as const }
+  it('must be chosen when nothing is known about the load', () => {
+    expect(needsLoadChoice(external, input)).toBe(true)
+    expect(needsLoadChoice(external, { ...input, lastLoadKg: null, suggestedLoad: null })).toBe(true)
+  })
+  it('is known from the prescription, the suggestion, the previous workout or a set of this workout', () => {
+    expect(needsLoadChoice(external, { ...input, rx: { ...rx, loadKg: 7.5 } })).toBe(false)
+    expect(needsLoadChoice(external, { ...input, suggestedLoad: 7.5 })).toBe(false)
+    expect(needsLoadChoice(external, { ...input, lastLoadKg: 7.5 })).toBe(false)
+    expect(needsLoadChoice(external, { ...input, lastInSession: { loadKg: 7.5, reps: 10, holdSec: null }, setIndex: 1 })).toBe(false)
+  })
+  it('is settled by an explicit choice, which the prefill then keeps (also after an undone first set)', () => {
+    expect(needsLoadChoice(external, { ...input, chosenLoad: 5, loadChosen: true })).toBe(false)
+    expect(prefillFor({ ...input, chosenLoad: 10 }).load).toBe(10)
+    expect(prefillFor({ ...input, suggestedLoad: 7.5, chosenLoad: 10 }).load).toBe(7.5)
+  })
+  it('is not asked for without weights to choose from, nor for load types whose default is no load', () => {
+    expect(needsLoadChoice(external, { ...input, options: [] })).toBe(false)
+    // a pure bodyweight exercise with an optional backpack, isometrics and mobility
+    for (const loadType of ['bodyweight', 'isometric', 'mobility'] as const) {
+      expect(needsLoadChoice({ loadType }, { ...input, options: [null, 5, 7.5], includeBodyweight: true })).toBe(false)
+    }
+  })
+})
+
+describe('first weight of an exercise that can be done with a weight or without one', () => {
+  const rx = item('a', 0, 3).prescription
+  const optional = { loadType: 'bodyweight_plus_external' as const }
+  const input = { rx, lastInSession: null, setIndex: 0, options: [null, 5, 7.5], includeBodyweight: true }
+  it('must be chosen when the exercise has no history, suggestion or choice', () => {
+    expect(needsLoadChoice(optional, input)).toBe(true)
+    expect(needsLoadChoice(optional, { ...input, lastLoadKg: null, lastReps: [], suggestedLoad: null })).toBe(true)
+  })
+  it('is known from the prescription, the suggestion or the previous workout, also when that one was done without a load', () => {
+    expect(needsLoadChoice(optional, { ...input, rx: { ...rx, loadKg: 5 } })).toBe(false)
+    expect(needsLoadChoice(optional, { ...input, suggestedLoad: 5 })).toBe(false)
+    expect(needsLoadChoice(optional, { ...input, lastLoadKg: 7.5, lastReps: [10, 9] })).toBe(false)
+    expect(needsLoadChoice(optional, { ...input, lastLoadKg: null, lastReps: [12, 12] })).toBe(false)
+  })
+  it('is settled by a set of this workout or by a choice, "no load" included', () => {
+    expect(needsLoadChoice(optional, { ...input, lastInSession: { loadKg: null, reps: 12, holdSec: null }, setIndex: 1 })).toBe(false)
+    expect(needsLoadChoice(optional, { ...input, chosenLoad: null, loadChosen: true })).toBe(false)
+    expect(needsLoadChoice(optional, { ...input, chosenLoad: 5, loadChosen: true })).toBe(false)
+    expect(prefillFor({ ...input, chosenLoad: null, loadChosen: true }).load).toBeNull()
+    expect(prefillFor({ ...input, chosenLoad: 5, loadChosen: true }).load).toBe(5)
+  })
+  it('is not asked for when the location has no weights for it', () => {
+    expect(needsLoadChoice(optional, { ...input, options: [null] })).toBe(false)
+    expect(needsLoadChoice(optional, { ...input, options: [] })).toBe(false)
+  })
+})
+
+describe('the exercise the screen moves to after a logged set', () => {
+  const items = [item('a', 0, 2), item('b', 1, 2), item('c', 2, 1)]
+  it('stays while the exercise has sets left and follows the plan order after its last set', () => {
+    expect(exerciseAfterSet(items[0], null, items, [log('a', 1)])).toBeNull()
+    expect(exerciseAfterSet(items[0], null, items, [log('a', 1), log('a', 2)])?.id).toBe('b')
+  })
+  it('returns to the first unfinished exercise after an exercise done ahead of the plan', () => {
+    expect(exerciseAfterSet(items[2], 'c', items, [log('a', 1), log('c', 1)])?.id).toBe('a')
+  })
+  it('stays in the block of a selected exercise while the block has a set to do', () => {
+    const sup = [item('a', 0, 2), item('b', 1, 2, { supersetGroup: 'A' }), item('c', 2, 2, { supersetGroup: 'A' })]
+    expect(exerciseAfterSet(sup[1], 'b', sup, [log('b', 1)])?.id).toBe('c')
+    expect(exerciseAfterSet(sup[2], 'c', sup, [log('b', 1), log('c', 1)])?.id).toBe('b')
+    expect(exerciseAfterSet(sup[2], 'c', sup, [log('b', 1), log('c', 1), log('b', 2), log('c', 2)])?.id).toBe('a')
+  })
+  it('names nothing after the last set of the workout and leaves out skipped exercises', () => {
+    expect(exerciseAfterSet(items[2], null, items, [log('a', 1), log('a', 2), log('b', 1), log('b', 2), log('c', 1)])).toBeNull()
+    const skipped = [item('a', 0, 1), item('b', 1, 2, { status: 'skipped' }), item('c', 2, 1)]
+    expect(exerciseAfterSet(skipped[0], null, skipped, [log('a', 1)])?.id).toBe('c')
+  })
+})
+
+describe('a forgotten workout', () => {
+  const at = (iso: string) => new Date(iso).getTime()
+  it('is one whose last set is at least the limit of hours old', () => {
+    expect(STALE_HOURS).toBe(3)
+    expect(isStale('2026-12-10T10:00:00Z', at('2026-12-10T12:59:59Z'))).toBe(false)
+    expect(isStale('2026-12-10T10:00:00Z', at('2026-12-10T13:00:00Z'))).toBe(true)
+    expect(isStale('2026-12-10T10:00:00Z', at('2026-12-11T08:00:00Z'))).toBe(true)
   })
 })

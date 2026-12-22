@@ -66,7 +66,7 @@ export function introCardCopy(id: IntroCardId, c: IntroContext): IntroCopy {
 
 /** The sample rows of the check-in card (a sample profile): no kilograms with hidden weight, no protein without logging. */
 export const introCheckinRows = (c: Pick<IntroContext, 'hideWeight' | 'mode'>): CheckinRow[] => [
-  ...(c.hideWeight ? [] : [{ label: 'Hmotnosť', value: '95,4 kg (priemer za 7 dní)' }, { label: 'Tempo', value: '+0,1 kg týždenne (cieľ asi +0,3 kg)' }]),
+  ...(c.hideWeight ? [] : [{ label: 'Hmotnosť', value: '95,4 kg', note: 'priemer za 7 dní' }, { label: 'Tempo', value: '+0,1 kg týždenne', note: 'cieľ asi +0,3 kg' }]),
   ...(c.mode === 'weight_only' ? [] : [{ label: 'Bielkoviny', value: '181 zo 190 g' }]),
   { label: 'Tréningy', value: '3 z 3' },
 ]

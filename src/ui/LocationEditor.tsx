@@ -1,10 +1,12 @@
 // Location equipment editor. Weights are computed from plates, not entered by hand (spec 4.2).
 // Common home equipment is listed first; gym machines are in a collapsed section (open for a gym or when something there is on).
-import { useState } from 'react'
+// A typed number out of range stays in its field with a note that names the range (never silently replaced).
+import { useId, useState } from 'react'
 import type { EquipmentItem, Location } from '../core/types'
 import { dumbbellWeights } from '../core/weights'
 import { count, fmtKg } from '../core/text'
 import { Card, CardTitle, Chip, Field, Muted, NumInput, Toggle } from './kit'
+import { Icon } from './icons'
 
 export const TOKEN_LABEL: Record<string, string> = {
   pushup_handles: 'Podpery na kľuky (pevné)', rack: 'Stojan na činku', bench_flat: 'Lavička rovná', bench_adjustable: 'Lavička polohovateľná',
@@ -26,6 +28,34 @@ type DB = Extract<EquipmentItem, { token: 'dumbbells' }>
 const num = (v: string, fallback = 0) => { const n = Number(v.replace(',', '.')); return Number.isFinite(n) ? n : fallback }
 const parseList = (s: string) => [...new Set(s.split(/[\s;]+|,(?=\s|$)/).map((x) => num(x, NaN)).filter((n) => Number.isFinite(n) && n > 0))].sort((a, b) => a - b)
 
+type Plate = { kg: number; count: number }
+const RangeNote = ({ id, text }: { id: string; text: string }) => <p id={id} role="alert" className="mt-1 text-sm font-medium text-warn-ink">{text}</p>
+
+/**
+ * One plate size: its weight and the number of pieces. The two fields share a row, so their range notes are written under the
+ * row (the note of the field itself would not fit next to it).
+ */
+function PlateRow({ plate, onChange, onRemove }: { plate: Plate; onChange: (p: Plate) => void; onRemove: () => void }) {
+  const id = useId()
+  const [kgOut, setKgOut] = useState(false)
+  const [countOut, setCountOut] = useState(false)
+  return (
+    <div className="mb-2">
+      <div className="flex items-center gap-2">
+        {/* min-w-0: at the largest text the two fields give way, so the row with its 48 px button stays inside the card */}
+        <NumInput className="w-24 min-w-0" step={0.25} min={0.25} max={50} ariaLabel="Hmotnosť kotúča (kg)" value={plate.kg} onChange={(v) => v != null && onChange({ ...plate, kg: v })} onOutOfRange={setKgOut} describedBy={kgOut ? `${id}-kg` : undefined} />
+        <span className="text-sm">kg ×</span>
+        <NumInput className="w-20 min-w-0" min={0} max={40} ariaLabel={`Počet kusov: kotúč ${fmtKg(plate.kg)}`} value={plate.count} onChange={(v) => v != null && onChange({ ...plate, count: Math.round(v) })} onOutOfRange={setCountOut} describedBy={countOut ? `${id}-n` : undefined} />
+        <span className="text-sm">ks</span>
+        {/* the weight in the name tells the rows apart for a screen reader */}
+        <button type="button" className="ml-auto grid h-12 w-12 shrink-0 place-items-center rounded-xl bg-well active:bg-well-press" aria-label={`Odstrániť kotúč ${fmtKg(plate.kg)}`} onClick={onRemove}><Icon name="close" className="h-5 w-5" /></button>
+      </div>
+      {kgOut && <RangeNote id={`${id}-kg`} text="Hmotnosť kotúča: zadaj 0,25 až 50 kg." />}
+      {countOut && <RangeNote id={`${id}-n`} text="Počet kusov: zadaj 0 až 40 ks." />}
+    </div>
+  )
+}
+
 export function LocationEditor({ value, onChange }: { value: Location; onChange: (l: Location) => void }) {
   const items = value.equipment
   const find = <T extends EquipmentItem>(token: string) => items.find((e) => e.token === token) as T | undefined
@@ -46,6 +76,8 @@ export function LocationEditor({ value, onChange }: { value: Location; onChange:
   const plate = db && 'kind' in db && db.kind === 'plate_loaded' ? db : null
   const gymOn = GYM.filter(has).length + (st ? 1 : 0)
   const [gymOpen, setGymOpen] = useState(() => value.kind === 'gym' || gymOn > 0)
+  // the plate rows have no id of their own: after one is removed the rest start again, so no row keeps the typed text of another
+  const [plateGen, setPlateGen] = useState(0)
 
   return (
     <div className="space-y-3">
@@ -61,23 +93,19 @@ export function LocationEditor({ value, onChange }: { value: Location; onChange:
         {plate && (
           <div className="space-y-2">
             <div className="grid grid-cols-2 gap-2">
-              <Field label="Počet jednoručiek"><NumInput className="w-full" min={1} max={4} value={plate.count} onChange={(v) => v != null && put('dumbbells', { ...plate, count: Math.round(v) })} ariaLabel="Počet jednoručiek" /></Field>
-              <Field label="Hmotnosť jednej tyče (kg)" hint="Odváž ju, nech sú váhy presné."><NumInput className="w-full" step={0.1} min={0} max={50} value={plate.barKg} onChange={(v) => v != null && put('dumbbells', { ...plate, barKg: v })} ariaLabel="Hmotnosť tyče v kg" /></Field>
+              <Field label="Počet jednoručiek"><NumInput className="w-full" min={1} max={4} unit="ks" value={plate.count} onChange={(v) => v != null && put('dumbbells', { ...plate, count: Math.round(v) })} ariaLabel="Počet jednoručiek" /></Field>
+              <Field label="Hmotnosť jednej tyče (kg)" hint="Odváž ju, nech sú váhy presné."><NumInput className="w-full" step={0.1} min={0} max={50} unit="kg" value={plate.barKg} onChange={(v) => v != null && put('dumbbells', { ...plate, barKg: v })} ariaLabel="Hmotnosť tyče v kg" /></Field>
             </div>
             <div>
-              <span className="mb-1 block text-sm font-medium text-slate-600 dark:text-slate-300">Kotúče (kusov spolu na všetky jednoručky)</span>
+              <span className="mb-1 block text-sm font-medium text-muted">Kotúče (kusov spolu na všetky jednoručky)</span>
               {plate.platesKg.map((p, i) => (
-                <div key={i} className="mb-2 flex items-center gap-2">
-                  <NumInput className="w-24" step={0.25} min={0.25} max={50} ariaLabel="Hmotnosť kotúča (kg)" value={p.kg} onChange={(v) => v != null && put('dumbbells', { ...plate, platesKg: plate.platesKg.map((x, j) => (j === i ? { ...x, kg: v } : x)) })} />
-                  <span className="text-sm">kg ×</span>
-                  <NumInput className="w-20" min={0} max={40} ariaLabel="Počet kusov" value={p.count} onChange={(v) => v != null && put('dumbbells', { ...plate, platesKg: plate.platesKg.map((x, j) => (j === i ? { ...x, count: Math.round(v) } : x)) })} />
-                  <span className="text-sm">ks</span>
-                  <button type="button" className="ml-auto h-12 w-12 rounded-lg bg-slate-200 dark:bg-slate-700" aria-label="Odstrániť kotúč" onClick={() => put('dumbbells', { ...plate, platesKg: plate.platesKg.filter((_, j) => j !== i) })}>×</button>
-                </div>
+                <PlateRow key={`${plateGen}-${i}`} plate={p}
+                  onChange={(next) => put('dumbbells', { ...plate, platesKg: plate.platesKg.map((x, j) => (j === i ? next : x)) })}
+                  onRemove={() => { put('dumbbells', { ...plate, platesKg: plate.platesKg.filter((_, j) => j !== i) }); setPlateGen((g) => g + 1) }} />
               ))}
-              <button type="button" className="h-12 rounded-lg bg-slate-200 px-3 text-sm dark:bg-slate-700" onClick={() => put('dumbbells', { ...plate, platesKg: [...plate.platesKg, { kg: 5, count: 2 }] })}>+ Pridať kotúč</button>
+              <button type="button" className="min-h-12 rounded-xl bg-well px-3 text-sm font-semibold active:bg-well-press" onClick={() => put('dumbbells', { ...plate, platesKg: [...plate.platesKg, { kg: 5, count: 2 }] })}><Icon name="plus" className="mr-1 h-4 w-4 align-[-0.15em]" />Pridať kotúč</button>
             </div>
-            <Field label="Najviac kotúčov na jednu stranu tyče" hint="0 = bez obmedzenia. Zadaj, koľko sa ich reálne zmestí.">
+            <Field label="Najviac kotúčov na jednu stranu tyče" hint="Zadaj, koľko sa ich na jednu stranu reálne zmestí. Nula znamená, že počet nie je obmedzený.">
               <input type="number" inputMode="numeric" min={0} className="w-24" value={plate.maxPlatesPerSide ?? 0} onChange={(e) => put('dumbbells', { ...plate, maxPlatesPerSide: Math.round(num(e.target.value)) || null })} />
             </Field>
           </div>
@@ -86,7 +114,7 @@ export function LocationEditor({ value, onChange }: { value: Location; onChange:
           <Field label="Dostupné váhy jednej činky (kg), oddelené čiarkou"><input className="w-full" defaultValue={db.weightsKg.join(', ')} onBlur={(e) => put('dumbbells', { ...db, weightsKg: parseList(e.target.value) })} /></Field>
         )}
         {db && (
-          <div className="mt-2 rounded-lg bg-slate-100 p-2 text-sm dark:bg-slate-800">
+          <div className="mt-2 rounded-lg bg-well p-2 text-sm">
             <div><b>Dve jednoručky naraz:</b> {dumbbellWeights(items, 2).map(fmtKg).join(' · ') || 'žiadne'}</div>
             <div className="mt-1"><b>Jedna jednoručka:</b> {dumbbellWeights(items, 1).map(fmtKg).join(' · ') || 'žiadne'}</div>
           </div>
@@ -115,10 +143,10 @@ export function LocationEditor({ value, onChange }: { value: Location; onChange:
         {HOME.map((t) => <Toggle key={t} label={TOKEN_LABEL[t]} checked={has(t)} onChange={(v) => put(t, v ? { token: t } : null)} />)}
       </Card>
 
-      <details className="rounded-2xl bg-white shadow-sm ring-1 ring-slate-200 dark:bg-slate-900 dark:ring-slate-800" open={gymOpen} onToggle={(e) => setGymOpen((e.currentTarget as HTMLDetailsElement).open)}>
+      <details className="rounded-2xl bg-surface shadow-card ring-1 ring-card-edge" open={gymOpen} onToggle={(e) => setGymOpen((e.currentTarget as HTMLDetailsElement).open)}>
         <summary className="flex min-h-14 cursor-pointer items-center justify-between gap-2 px-4 py-3">
           <span className="font-semibold">Posilňovňa a stroje</span>
-          <span className="text-sm text-slate-500 dark:text-slate-400">{gymOn ? `zapnuté: ${count(gymOn, 'položka', 'položky', 'položiek')}` : 'nič nezapnuté'}</span>
+          <span className="text-sm text-muted">{gymOn ? `zapnuté: ${count(gymOn, 'položka', 'položky', 'položiek')}` : 'nič nezapnuté'}</span>
         </summary>
         <div className="px-4 pb-4">
           <Toggle label="Závažia strojov a kladiek" hint="Spoločný krok a maximum závažia pre všetky stroje a kladky." checked={!!st} onChange={(v) => put('stack', v ? { token: 'stack', stepKg: 5, maxKg: 100 } : null)} />

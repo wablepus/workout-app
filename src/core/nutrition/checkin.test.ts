@@ -307,7 +307,7 @@ describe('week stats and the stored values', () => {
     const res = run({ target: target('gain', 3500, '2026-12-19') })
     expect(res).toMatchObject({ outcome: 'hold_data', reason: 'recent_change', avgWeight: null, rate: null, status: null, intakeAvgKcal: null, intakeDays: 0, daysSinceChange: 1, sinceSetup: true })
     expect(res.week).toMatchObject({ loggedDays: 0, avgKcal: null })
-    expect(text(res)).toBe('Cieľ nechávam. Spoľahlivé tempo potrebuje váženia z dlhšieho obdobia. Prvý návrh príde najskôr 6 týždňov po nastavení cieľa.')
+    expect(text(res)).toBe('Cieľ ostáva. Spoľahlivé tempo potrebuje váženia z dlhšieho obdobia. Prvý návrh príde najskôr 6 týždňov po nastavení cieľa.')
   })
 })
 
@@ -342,18 +342,18 @@ describe('checkinDue (weekday 1 = Monday; 2026-12-20 is a Sunday, so the due dat
 
 describe('checkinText', () => {
   it('the examples of the plan', () => {
-    expect(text(run({ weighIns: w(0.1), days: logged(3000, 6, 6) }))).toBe(`Priemerný príjem za posledné 2 týždne bol 3${NB}000 z 3${NB}500 kcal. Cieľ nechávam, skús sa mu najprv priblížiť.`)
-    expect(text(run({ weighIns: w(0.1), days: logged(3450, 6, 6) }))).toBe('Priberáš pomalšie, než je cieľ. Navrhujem +200 kcal denne (orientačne).')
-    expect(text(run({ weighIns: w(0.28), days: [] }))).toBe('Tempo sedí, cieľ nechávam.')
+    expect(text(run({ weighIns: w(0.1), days: logged(3000, 6, 6) }))).toBe(`Priemerný príjem za posledné 2 týždne bol 3${NB}000 z 3${NB}500 kcal. Cieľ ostáva, skús sa mu najprv priblížiť.`)
+    expect(text(run({ weighIns: w(0.1), days: logged(3450, 6, 6) }))).toBe('Priberáš pomalšie, než je cieľ. Návrh: +200 kcal denne (orientačne).')
+    expect(text(run({ weighIns: w(0.28), days: [] }))).toBe('Tempo sedí, cieľ ostáva.')
   })
   it('safety with and without numbers', () => {
     const lose = target('lose', 2700, '2026-10-01')
-    expect(text(run({ target: lose, weighIns: w(-1.2) }), lose)).toBe('Hmotnosť klesá o viac než 1 % týždenne už 2 týždne. Navrhujem zvýšiť príjem o 250 kcal denne.')
-    const hiddenSafety = 'Hmotnosť klesá rýchlejšie, než je pre telo dobré. Navrhujem jesť o niečo viac. Zváž aj podporu odborníka.'
+    expect(text(run({ target: lose, weighIns: w(-1.2) }), lose)).toBe('Hmotnosť klesá o viac než 1 % týždenne už 2 týždne. Návrh: zvýšiť príjem o 250 kcal denne.')
+    const hiddenSafety = 'Hmotnosť klesá rýchlejšie, než je pre telo dobré. Návrh: jesť o niečo viac. Zváž aj podporu odborníka.'
     expect(text(run({ target: lose, weighIns: w(-1.2), hideCalories: true }), lose, true)).toBe(hiddenSafety)
     // hidden weight: no percentage of the body weight either, also with the calories shown
     expect(text(run({ target: lose, weighIns: w(-1.2) }), lose, false, { hideWeight: true })).toBe(hiddenSafety)
-    expect(text(run({ weighIns: w(-1.2) }))).toBe('Hmotnosť klesá o viac než 1 % týždenne už 2 týždne. Navrhujem zvýšiť príjem o 150 kcal denne.') // clamped 3650
+    expect(text(run({ weighIns: w(-1.2) }))).toBe('Hmotnosť klesá o viac než 1 % týždenne už 2 týždne. Návrh: zvýšiť príjem o 150 kcal denne.') // clamped 3650
     const top = target('lose', 3050, '2026-10-01')
     expect(text(run({ target: top, weighIns: w(-1.2) }), top)).toBe('Hmotnosť klesá o viac než 1 % týždenne už 2 týždne. Poraď sa s odborníkom na výživu.')
     expect(text(run({ target: top, weighIns: w(-1.2) }), top, true)).toBe('Hmotnosť klesá rýchlejšie, než je pre telo dobré. Poraď sa s odborníkom na výživu.')
@@ -364,9 +364,9 @@ describe('checkinText', () => {
     expect(text(run({ weighIns: w(0.1), hideCalories: true, mode: 'weight_only' }), T, true, { mode: 'weight_only' })).toBe('Cieľ ostáva rovnaký. Sledujem hmotnosť a tréningy.')
   })
   it('hold_data: the wait for the first proposal never blames missing weigh-ins; missing weigh-ins only after it', () => {
-    const missing = 'Cieľ nechávam. Na tempo mi chýbajú váženia, stačí sa vážiť aspoň 3 razy týždenne.'
-    const waitSetup = 'Cieľ nechávam. Spoľahlivé tempo potrebuje váženia z dlhšieho obdobia. Prvý návrh príde najskôr 6 týždňov po nastavení cieľa.'
-    const waitChange = 'Cieľ nechávam. Spoľahlivé tempo potrebuje váženia z dlhšieho obdobia. Prvý návrh príde najskôr 6 týždňov po nastavení alebo zmene cieľa.'
+    const missing = 'Cieľ ostáva. Na tempo chýbajú váženia, stačí sa vážiť aspoň 3 razy týždenne.'
+    const waitSetup = 'Cieľ ostáva. Spoľahlivé tempo potrebuje váženia z dlhšieho obdobia. Prvý návrh príde najskôr 6 týždňov po nastavení cieľa.'
+    const waitChange = 'Cieľ ostáva. Spoľahlivé tempo potrebuje váženia z dlhšieho obdobia. Prvý návrh príde najskôr 6 týždňov po nastavení alebo zmene cieľa.'
     expect(text(run({ weighIns: w(0.1).slice(-10) }))).toBe(missing)
     const recent = target('gain', 3500, '2026-11-20')
     expect(text(run({ target: recent, weighIns: w(0.1) }), recent)).toBe(waitSetup)
@@ -381,14 +381,14 @@ describe('checkinText', () => {
     expect(text(run({ targets: later, weighIns: w(0.1) }))).toBe(waitChange)
     const proteinOnly = [target('gain', 3500, '2026-12-10'), target('gain', 3500, '2026-12-15', { proteinG: 195 })]
     expect(text(run({ target: proteinOnly[1], targets: proteinOnly }), proteinOnly[1])).toBe(waitSetup)
-    expect(text(run({ weighIns: w(0.1), days: logged(3450, 3, 6) }))).toBe('Cieľ nechávam. Nemám dosť zapísaných dní, aby som vedel, koľko naozaj ješ.')
+    expect(text(run({ weighIns: w(0.1), days: logged(3450, 3, 6) }))).toBe('Cieľ ostáva. Zapísaných dní je málo, preto sa nedá povedať, koľko naozaj ješ.')
   })
   it('proposal: the rate sentence, the signed change actually proposed and the note without intake data', () => {
-    expect(text(run({ weighIns: w(0.1), mode: 'weight_only' }))).toBe('Priberáš pomalšie, než je cieľ. Navrhujem +200 kcal denne (orientačne). Tvoj skutočný príjem nepoznám, ber to ako odhad.')
+    expect(text(run({ weighIns: w(0.1), mode: 'weight_only' }))).toBe('Priberáš pomalšie, než je cieľ. Návrh: +200 kcal denne (orientačne). Tvoj skutočný príjem aplikácia nepozná, ber to ako odhad.')
     const m = target('maintain', 3200, '2026-10-01')
-    expect(text(run({ target: m, weighIns: w(0.38), days: logged(3200, 6, 6) }), m)).toBe('Hmotnosť rastie. Navrhujem -250 kcal denne (orientačne).')
+    expect(text(run({ target: m, weighIns: w(0.38), days: logged(3200, 6, 6) }), m)).toBe('Hmotnosť rastie. Návrh: -250 kcal denne (orientačne).')
     const l = target('lose', 2550, '2026-10-01')
-    expect(text(run({ target: l, weighIns: w(0), days: logged(2550, 6, 6) }), l)).toBe('Chudneš pomalšie, než je cieľ. Navrhujem -150 kcal denne (orientačne).') // 2550 -> 2400
+    expect(text(run({ target: l, weighIns: w(0), days: logged(2550, 6, 6) }), l)).toBe('Chudneš pomalšie, než je cieľ. Návrh: -150 kcal denne (orientačne).') // 2550 -> 2400
   })
   it('floor', () => {
     const low = target('lose', 2400, '2026-10-01')

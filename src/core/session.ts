@@ -1,5 +1,5 @@
 // Set order during a workout (pure functions, tested). A superset alternates exercises in rounds and the rest comes only after the last exercise of a round.
-import type { Rx, SessionExercise, SetLog } from './types'
+import type { Exercise, Rx, SessionExercise, SetLog } from './types'
 
 export interface Target { item: SessionExercise; setNo: number; restSec: number }
 
@@ -77,6 +77,33 @@ export function chainedNext(itemId: string, items: SessionExercise[], setsBefore
   return t && t.item.id !== itemId ? t.item : null
 }
 
+/**
+ * What the main button does for the exercise on screen: 'log' = log its next set; 'next' = its prescribed work sets are all
+ * logged, so the button leads to the first exercise in plan order that still has a set to do; 'finish' = they are all logged and
+ * no exercise has a set left. `extraSet`: the person asked for one more set than prescribed. A corrective item always logs.
+ */
+export type ExerciseStep = { kind: 'log' } | { kind: 'next'; item: SessionExercise } | { kind: 'finish' }
+export function exerciseStep(item: SessionExercise, items: SessionExercise[], sets: SetLog[], extraSet = false): ExerciseStep {
+  if (item.isCorrective || extraSet || workDone(sets, item.id) < item.prescription.sets) return { kind: 'log' }
+  const t = nextTarget(items, sets)
+  return t ? { kind: 'next', item: t.item } : { kind: 'finish' }
+}
+
+/**
+ * The exercise the screen moves to once a set of `item` is logged, when that is another exercise; null when the screen stays on
+ * the same one or nothing is left to do. With an exercise selected by the person (`selectedId`) the screen stays in its block
+ * while the block has a set to do, otherwise it follows the plan order. `setsAfter`: the sets with the one just logged.
+ */
+export function exerciseAfterSet(item: SessionExercise, selectedId: string | null, items: SessionExercise[], setsAfter: SetLog[]): SessionExercise | null {
+  const t = (selectedId ? nextInBlock(selectedId, items, setsAfter) : null) ?? nextTarget(items, setsAfter)
+  return t && t.item.id !== item.id ? t.item : null
+}
+
+/** A workout counts as forgotten when its last set (or its start, without a set) is at least this many hours old. */
+export const STALE_HOURS = 3
+/** Nothing has been logged since `sinceIso` for STALE_HOURS or longer (`nowMs`: the current time in milliseconds). */
+export const isStale = (sinceIso: string, nowMs: number): boolean => (nowMs - new Date(sinceIso).getTime()) / 36e5 >= STALE_HOURS
+
 /** Superset badge such as "A1": the letter and the place of the exercise in the superset (a swapped row is replaced by its new row). */
 export function supersetBadge(items: SessionExercise[], item: SessionExercise): string | null {
   if (!item.supersetGroup) return null
@@ -140,11 +167,33 @@ export interface PrefillInput {
   /** load and reps of the previous workout with this exercise */
   lastLoadKg?: number | null
   lastReps?: number[]
+  /** load the person picked themselves for this exercise in this workout; used only when nothing above is known */
+  chosenLoad?: number | null
+  /** the person made that choice, also when it was "no load" (chosenLoad null) */
+  loadChosen?: boolean
   /** how many work sets are already logged (index of the set being prefilled) */
   setIndex: number
   /** loads available at the location (null = bodyweight); empty when the exercise has no load */
   options: (number | null)[]
   includeBodyweight: boolean
+}
+
+/** The load the inputs should start with, before it is matched to the loads of the location; null = nothing is known yet. */
+const wantedLoad = (p: PrefillInput): number | null =>
+  p.lastInSession ? p.lastInSession.loadKg : p.rx.loadKg ?? p.suggestedLoad ?? p.lastLoadKg ?? p.chosenLoad ?? null
+
+/**
+ * The person has to pick the weight before the set can be logged (one tap must not log a weight nobody chose):
+ * - an exercise with an external load, when nothing is known about the weight (no prescription, suggestion, previous workout,
+ *   set of this workout or choice);
+ * - an exercise that can be done with a weight or without one ('bodyweight_plus_external' with weights at the location), under the
+ *   same conditions; "no load" counts as known once the exercise was done or chosen that way (the picker offers "Bez záťaže").
+ * A pure bodyweight exercise (also with an optional backpack), isometrics and mobility keep their honest default: no load.
+ */
+export function needsLoadChoice(ex: Pick<Exercise, 'loadType'>, p: PrefillInput): boolean {
+  if (!p.options.some((o) => o != null) || wantedLoad(p) != null) return false
+  if (ex.loadType === 'external') return true
+  return ex.loadType === 'bodyweight_plus_external' && !p.lastInSession && !p.lastReps?.length && !p.loadChosen
 }
 
 /**
@@ -153,7 +202,7 @@ export interface PrefillInput {
  */
 export function prefillFor(p: PrefillInput): { load: number | null; reps: number; hold: number } {
   const last = p.lastInSession
-  const want = last ? last.loadKg : p.rx.loadKg ?? p.suggestedLoad ?? p.lastLoadKg ?? null
+  const want = wantedLoad(p)
   const nums = p.options.filter((o): o is number => o != null)
   let load: number | null = null
   if (p.options.length) {

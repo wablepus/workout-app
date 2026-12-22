@@ -15,9 +15,15 @@ export function matchesWords(text: string, query: string): boolean {
 export const fmtKg = (kg: number | null): string => (kg == null ? 'vlastná váha' : `${Number.isInteger(kg) ? kg : String(kg).replace('.', ',')} kg`)
 export const fmtNum = (n: number): string => (Number.isInteger(n) ? String(n) : String(Math.round(n * 10) / 10).replace('.', ','))
 
+/**
+ * A running time: minutes and seconds up to an hour ("0:05", "59:59"), then hours as well ("1:15:12"), so a long workout never
+ * reads as "75:12". Whole seconds; a negative time is shown as zero.
+ */
 export const fmtDuration = (sec: number): string => {
-  const m = Math.floor(sec / 60), s = Math.round(sec % 60)
-  return `${m}:${String(s).padStart(2, '0')}`
+  const total = Math.max(0, Math.round(sec))
+  const h = Math.floor(total / 3600), m = Math.floor((total % 3600) / 60), s = total % 60
+  const two = (n: number) => String(n).padStart(2, '0')
+  return h > 0 ? `${h}:${two(m)}:${two(s)}` : `${m}:${two(s)}`
 }
 
 export const todayStr = (d = new Date()): string => {
@@ -67,6 +73,21 @@ export function rirSentence(rir: readonly [number, number]): string {
 const SIDE = ' na každú stranu'
 
 /**
+ * How to choose the first weight of an exercise, with the numbers of its prescription: the top of the rep range and the target
+ * reserve, e.g. "Vyber váhu, s ktorou zvládneš 12 opakovaní a ešte ti ostanú 1-2 v rezerve." A reserve from 0 is "najviac 2",
+ * a reserve of 0 is said in words, and without a reserve only the repetitions are named. Without a rep range there is no number
+ * to aim at.
+ */
+export function firstLoadRule(rx: Pick<Rx, 'reps' | 'rir'>, opts: { unilateral?: boolean } = {}): string {
+  if (!rx.reps) return 'Vyber váhu, s ktorou začneš.'
+  const start = `Vyber váhu, s ktorou zvládneš ${count(rx.reps[1], 'opakovanie', 'opakovania', 'opakovaní')}${opts.unilateral ? SIDE : ''}`
+  if (!rx.rir) return `${start}.`
+  const [lo, hi] = rx.rir
+  if (hi <= 0) return `${start} a ďalšie by už nešlo.`
+  return `${start} a ešte ti ${plural(hi, 'ostane', 'ostanú', 'ostane')} ${lo <= 0 ? `najviac ${hi}` : fmtRange(rx.rir)} v rezerve.`
+}
+
+/**
  * Prescription line for the preview and the walkthrough, e.g. "3 × 8-12 na každú stranu · rezerva 1-2 · 8 kg na činku".
  * Reps with a hold are written out ("10 opakovaní, každé s výdržou 6 s") instead of the ambiguous "1 × 10 × 6 s".
  */
@@ -80,6 +101,24 @@ export function rxText(rx: Rx, opts: { unilateral?: boolean } = {}): string {
   if (rx.rir) parts.push(rirText(rx.rir))
   if (rx.loadKg != null) parts.push(fmtKg(rx.loadKg) + (rx.implementsCount === 2 ? ' na činku' : ''))
   return parts.join(' · ')
+}
+
+/** One value of a prescription with its label, e.g. { label: 'Prestávka', value: '90 s' }. Shown by RxFacts (ui/kit.tsx), which wraps whole values. */
+export interface RxFact { label: string; value: string }
+
+/**
+ * The prescription as separate labelled values (preview and walkthrough): sets, reps or hold, load, reserve, rest.
+ * `rest.round`: the rest comes after a whole round of a superset.
+ */
+export function rxFacts(rx: Pick<Rx, 'sets' | 'reps' | 'hold' | 'rir' | 'loadKg' | 'implementsCount'>, opts: { unilateral?: boolean; rest?: { sec: number; round?: boolean } } = {}): RxFact[] {
+  const side = opts.unilateral ? SIDE : ''
+  const out: RxFact[] = [{ label: rx.sets === 1 ? 'Séria' : 'Série', value: String(rx.sets) }]
+  if (rx.reps) out.push({ label: `Opakovania${side}`, value: fmtRange(rx.reps) })
+  if (rx.hold) out.push({ label: rx.reps ? 'Každé s výdržou' : `Výdrž${side}`, value: `${fmtRange(rx.hold)} s` })
+  if (rx.loadKg != null) out.push({ label: 'Váha', value: fmtLoad(rx.loadKg, rx.implementsCount) })
+  if (rx.rir) out.push({ label: 'Rezerva', value: fmtRange(rx.rir) })
+  if (opts.rest) out.push({ label: opts.rest.round ? 'Prestávka po kole' : 'Prestávka', value: `${opts.rest.sec} s` })
+  return out
 }
 
 /** Target of one set during the workout as parts that must not wrap inside, e.g. ["8-12 opak. na každú stranu", "rezerva 1-2"]. */
@@ -107,11 +146,20 @@ const kgExact = (kg: number): string => String(Math.round(kg * 1000) / 1000).rep
 /** Plates as a sum, e.g. "2,5 + 1,25". */
 const plateSum = (kg: number[]): string => kg.map(kgExact).join(' + ')
 
-/** How to load the weight, under the weight, e.g. "Kotúče na každú stranu: 2,5 + 1,25", per dumbbell for a pair, "Na každú stranu tyče: 20 kg". */
+/**
+ * How to load the weight as words and numbers, e.g. { words: 'Kotúče na každú stranu', value: '2,5 + 1,25 kg' } (per dumbbell for
+ * a pair), { words: 'Na každú stranu tyče', value: '20 kg' }. No value: there is nothing to put on. The numbers carry their unit.
+ */
+export function loadingParts(l: Loading): { words: string; value?: string } {
+  if (l.kind === 'barbell') return l.perSideKg > 0 ? { words: 'Na každú stranu tyče', value: `${kgExact(l.perSideKg)} kg` } : { words: 'Len tyč, bez kotúčov' }
+  if (!l.perSide.length) return { words: l.pair ? 'Len rukoväte, bez kotúčov' : 'Len rukoväť, bez kotúčov' }
+  return { words: l.pair ? 'Na každej činke na stranu' : 'Kotúče na každú stranu', value: `${plateSum(l.perSide)} kg` }
+}
+
+/** The same as one line, e.g. "Kotúče na každú stranu: 2,5 + 1,25 kg". */
 export function loadingText(l: Loading): string {
-  if (l.kind === 'barbell') return l.perSideKg > 0 ? `Na každú stranu tyče: ${kgExact(l.perSideKg)} kg` : 'Len tyč, bez kotúčov'
-  if (!l.perSide.length) return l.pair ? 'Len rukoväte, bez kotúčov' : 'Len rukoväť, bez kotúčov'
-  return `${l.pair ? 'Na každej činke na stranu' : 'Kotúče na každú stranu'}: ${plateSum(l.perSide)}`
+  const p = loadingParts(l)
+  return p.value ? `${p.words}: ${p.value}` : p.words
 }
 
 /** Short form for a weight chip, e.g. "2,5 + 1,25", "bez kotúčov", "20 na stranu". */
@@ -125,6 +173,21 @@ export const warmupText = (sets: WarmupSet[]): string => sets.map((s) => `${fmtK
 
 /** Load with "na činku" when the exercise uses two dumbbells (the same wording everywhere). */
 export const fmtLoad = (kg: number | null, implementsCount?: 1 | 2 | null): string => fmtKg(kg) + (kg != null && implementsCount === 2 ? ' na činku' : '')
+
+/** Name of the no-load option of an exercise with an optional load: "Bez záťaže", or "Bez batohu" when the load is a backpack. */
+export const noLoadText = (backpack?: boolean): string => (backpack ? 'Bez batohu' : 'Bez záťaže')
+
+/**
+ * What was done the previous time, always with a unit: "60 kg × 8, 8, 7 opak.", "8 kg na činku × 10, 9 opak.",
+ * "bez záťaže × 6 opak." (an optional load that was left out; `noLoad` is the name of that option), "8, 8, 7 opak." (an exercise
+ * with no load to choose) and "30, 25 s" (holds). Empty when there are no values.
+ */
+export function lastTimeText(v: { loadKg: number | null; values: readonly number[]; unit?: 'reps' | 'hold'; implementsCount?: 1 | 2 | null; noLoad?: string | null }): string {
+  if (!v.values.length) return ''
+  const done = `${v.values.join(', ')} ${v.unit === 'hold' ? 's' : 'opak.'}`
+  const load = v.loadKg != null ? fmtLoad(v.loadKg, v.implementsCount) : v.noLoad ? v.noLoad.toLocaleLowerCase('sk') : ''
+  return load ? `${load} × ${done}` : done
+}
 
 export const weekStart = (d = new Date()): Date => {
   const x = new Date(d.getFullYear(), d.getMonth(), d.getDate())
@@ -163,11 +226,46 @@ export function fromCount(n: number): 'z' | 'zo' {
   return x === 4 || x === 6 || x === 7 || x === 14 || x === 16 || x === 17 || tens === 4 || tens === 6 || tens === 7 ? 'zo' : 'z'
 }
 
+/**
+ * One plain sentence for the summary when the load of the best set went up against the previous time; null when none did.
+ * The numbers themselves are in the comparison below it.
+ */
+export function loadGainText(changes: { name: string; entry: { trend: 'up' | 'same' | 'down' | null; best: { loadKg: number | null }; prev: { loadKg: number | null } | null } }[]): string | null {
+  const up = changes.filter(({ entry: e }) => e.trend === 'up' && e.best.loadKg != null && e.prev?.loadKg != null && e.best.loadKg > e.prev.loadKg)
+  if (!up.length) return null
+  return `Oproti minulému tréningu stúpla váha pri ${up.length === 1 ? `cviku ${up[0].name}` : `${up.length} cvikoch`}.`
+}
+
 /** Slovak plural forms (one / 2-4 / many), e.g. 1 minúta, 2 minúty, 5 minút */
 export function plural(n: number, one: string, few: string, many: string): string { return n === 1 ? one : n >= 2 && n <= 4 ? few : many }
 
 /** The number with the noun in the right form, e.g. "1 tréning", "3 tréningy", "5 tréningov". */
 export function count(n: number, one: string, few: string, many: string): string { return `${fmtNum(n)} ${plural(n, one, few, many)}` }
+
+/** Logged work sets of the prescribed ones, e.g. "2 z 3 sérií", "1 zo 4 sérií", "1 z 1 série". */
+export const setsOfText = (done: number, total: number): string => `${done} ${fromCount(total)} ${total} ${plural(total, 'série', 'sérií', 'sérií')}`
+
+/**
+ * The same as a statement, e.g. "3 z 3 sérií hotové", "1 z 1 série hotová", "5 z 5 sérií hotových"; with more sets than
+ * prescribed "4 série hotové, v pláne 3".
+ */
+export function setsDoneText(done: number, total: number): string {
+  if (done > total) return `${count(done, 'séria hotová', 'série hotové', 'sérií hotových')}, v pláne ${total}`
+  return `${setsOfText(done, total)} ${plural(done, 'hotová', 'hotové', 'hotových')}`
+}
+
+/** Sets of the plan that are not logged yet, as a sentence: "Zostáva 1 séria.", "Zostávajú 3 série.", "Zostáva 11 sérií." */
+export const setsLeftText = (left: number): string => `${plural(left, 'Zostáva', 'Zostávajú', 'Zostáva')} ${count(left, 'séria', 'série', 'sérií')}.`
+
+/**
+ * The status after a set is logged: "Séria 3 zapísaná", or "Zapísané" for a corrective item, and what comes when the screen moves
+ * to another exercise: "· hneď A2" inside a superset (`chainBadge`, no rest in between), otherwise "· ďalej Kľuk" (`nextName`).
+ */
+export function setLoggedText(v: { setIndex: number; corrective?: boolean; chainBadge?: string | null; nextName?: string | null }): string {
+  const what = v.corrective ? 'Zapísané' : `Séria ${v.setIndex} zapísaná`
+  const then = v.chainBadge ? `hneď ${v.chainBadge}` : v.nextName ? `ďalej ${v.nextName}` : ''
+  return then ? `${what} · ${then}` : what
+}
 
 /** First letter upper case (generator messages start with a pattern label). */
 export const cap = (s: string): string => (s ? s.charAt(0).toLocaleUpperCase('sk') + s.slice(1) : s)

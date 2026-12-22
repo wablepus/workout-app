@@ -2,7 +2,13 @@
 // a food from the search with an amount, and a quick estimate. Every item is saved at once (no unsaved draft) and can be undone.
 // The sheet is mounted only while open, so it starts fresh every time; the day it logs to is fixed when it opens (a meal logged at
 // 00:01 from a sheet opened at 23:55 belongs to the day it was opened for). Without suggestions yet it opens on "Hľadať" (or on
-// "Rýchly odhad" in the mode without the food search).
+// "Odhad" in the mode without the food search).
+// The content of the sheet has a fixed height: the time and the tabs stay at the top, only the list between them and the dock
+// scrolls, and the dock at the bottom (the "Vrátiť" bar, the summary "V tomto jedle" and "Hotovo") has its place from the start.
+// So nothing moves under the finger when the tab changes, while a search is typed or when the first item is logged; for the same
+// reason the suggestions and my meals keep the order they had when the sheet opened. The amount of a food docks its "Späť" and
+// "Pridať" in the same place, so the main button of the sheet stays where "Hotovo" was (not while the amount is typed: there the
+// buttons stay under the field, above the keyboard).
 import { type ReactNode, useMemo, useState } from 'react'
 import { useLiveQuery } from 'dexie-react-hooks'
 import { useApp } from '../../app/context'
@@ -19,15 +25,24 @@ import { MineTab, SearchTab, SuggestedTab, type AddTab } from './AddMealTabs'
 import { AmountStep } from './AmountStep'
 import { CustomFoodForm } from './CustomFoodForm'
 import { QuickEstimate, type QuickValues } from './QuickEstimate'
-import { entryAmountText, errorText, fmtDayMonth, mealSummaryText, sumSnapshots } from './texts'
+import { errorText, fmtDayMonth, itemBarText, mealSummaryText, sumSnapshots, undoneText } from './texts'
 import { useBusy } from './useBusy'
 import { useFoods } from './useFoods'
-import { suggestionsFor, useRecentLogs } from './useSuggestions'
+import { suggestionsFor, useRecentLogs, type RecentLogs } from './useSuggestions'
 import { UndoBar, useUndo, type OfferUndo } from './useUndo'
 
 type Step = { kind: 'amount'; item: FoodItem; initial: FoodAmount | null } | { kind: 'custom'; name: string }
 
 const NO_SAVED: SavedMeal[] = []
+/**
+ * The fixed height of the content: what is left of the sheet (at most 88 % of the viewport, src/ui/kit.tsx) under its header,
+ * with room for a title that wraps to more lines, so the sheet itself never scrolls.
+ */
+const BODY = 'flex h-[calc(88vh_-_7rem_-_env(safe-area-inset-bottom))] flex-col'
+/** The one part that scrolls; from edge to edge of the sheet, as the lists in it. */
+const SCROLL = '-mx-4 min-h-0 flex-1 overflow-y-auto overscroll-contain px-4 pb-3 pt-2'
+/** The dock under it: the "Vrátiť" bar and the buttons of the view. */
+const DOCK = '-mx-4 shrink-0 space-y-2 border-t border-line px-4 pt-2'
 const byLastUse = (a: SavedMeal, b: SavedMeal): number => (b.lastUsedAt ?? '').localeCompare(a.lastUsedAt ?? '') || a.name.localeCompare(b.name, 'sk')
 
 export interface AddMealSheetProps {
@@ -43,7 +58,7 @@ export interface AddMealSheetProps {
   /** `mealId`: the meal the sheet was adding to when it closed (none when nothing was logged) */
   onClose: (mealId?: string) => void
   /**
-   * The "Späť" bar of the host: a write that closes the sheet, and a pending "Späť" of the sheet's own bar when the sheet closes
+   * The "Vrátiť" bar of the host: a write that closes the sheet, and a pending "Vrátiť" of the sheet's own bar when the sheet closes
    * (Hotovo, Zavrieť, the backdrop or the back gesture), so it is never lost.
    */
   onLogged: OfferUndo
@@ -74,8 +89,13 @@ function AddMealBody({ date: shownDate, mealId, initialTime, initialLabel, onClo
   const inner = useUndo()
 
   const meal = useLiveQuery(() => (current ? db.meals.get(current) : undefined), [current])
-  const mealEntries = useLiveQuery(() => (current ? db.foodEntries.where('mealId').equals(current).toArray() : []), [current], [])
-  const recent = useRecentLogs(today, r.suggest.recentDays)
+  // undefined until the first read: the summary then waits instead of saying that a meal with items is empty
+  const mealEntries = useLiveQuery(() => (current ? db.foodEntries.where('mealId').equals(current).toArray() : []), [current])
+  // the lists are made from what was logged when the sheet opened. An item logged here raises its own score and moves my meal to
+  // the top by its last use: a list that sorts itself again right after a tap would put another row under the finger.
+  const liveLogs = useRecentLogs(today, r.suggest.recentDays)
+  const [recent, setRecent] = useState<RecentLogs>()
+  if (!recent && liveLogs) setRecent(liveLogs)
   const mealTime = meal?.time ?? time
   const suggestions: Suggestion[] = recent ? suggestionsFor(recent, { hour: hourOf(mealTime), today, rules: r.suggest, light }) : []
   // the first tab, chosen once: the suggestions when there are any, else the way to log the first item
@@ -88,19 +108,19 @@ function AddMealBody({ date: shownDate, mealId, initialTime, initialLabel, onClo
   /** One write at a time (a double tap must not log twice); a failure is said in Slovak. Resolves to whether the write went through. */
   const guard = (fn: () => Promise<unknown>) => { setError(''); return run(fn, (e) => setError(errorText(e))) }
 
-  /** The meal created by this sheet may be gone after "Späť": the next item starts a new meal again. */
+  /** The meal created by this sheet may be gone after "Vrátiť": the next item starts a new meal again. */
   const forgetRemoved = (removed: string[]) => setCurrent((c) => (c && removed.includes(c) ? undefined : c))
 
-  /** Adds items to the open meal (creates it with the first one); the sheet stays open and offers "Späť" for exactly these items. */
-  const addItems = (items: NewEntry[], label: string) => guard(async () => {
-    const res = await addEntries({ date, time: mealTime, mealId: current, items, label: initialLabel })
+  /** Adds an item to the open meal (creates it with the first one); the sheet stays open and offers "Vrátiť" for exactly this item. */
+  const addItem = (item: NewEntry) => guard(async () => {
+    const res = await addEntries({ date, time: mealTime, mealId: current, items: [item], label: initialLabel })
     setCurrent(res.mealId)
-    inner.show(`Pridané: ${label}`, async () => forgetRemoved(await undoLog({ entryIds: res.entryIds, mealIds: [] })))
+    inner.show(`Pridané: ${itemBarText(item)}`, async () => forgetRemoved(await undoLog({ entryIds: res.entryIds, mealIds: [] })), undoneText(item.snapshot.name))
   })
 
   /**
    * My meal. A sheet that already holds a meal (opened for one, or a meal created here) adds its items into that meal and stays open;
-   * an empty sheet logs it as its own meal and closes. "Späť" removes exactly these items and gives the saved meal its counters back.
+   * an empty sheet logs it as its own meal and closes. "Vrátiť" removes exactly these items and gives the saved meal its counters back.
    */
   const logSaved = (s: SavedMeal, n: number) => {
     setServingsFor(null)
@@ -109,20 +129,20 @@ function AddMealBody({ date: shownDate, mealId, initialTime, initialLabel, onClo
       const into = current
       return guard(async () => {
         const res = await addSavedMealToMeal(s.id, into, n)
-        inner.show(`Pridané: ${label}`, async () => forgetRemoved(await undoLog(res.undo)))
+        inner.show(`Pridané: ${label}`, async () => forgetRemoved(await undoLog(res.undo)), undoneText(s.name))
       })
     }
     return guard(async () => {
       const res = await logSavedMeal(s.id, date, mealTime, n, initialLabel)
-      onLogged(`Zapísané: ${label}`, () => undoLog(res.undo))
+      onLogged(`Zapísané: ${label}`, () => undoLog(res.undo), undoneText(s.name))
       onClose(res.mealId)
     })
   }
 
   const pickSuggestion = (s: Suggestion) => {
     if (s.kind === 'saved') return void logSaved(s.meal, 1)
-    if (s.kind === 'food') return void addItems([{ kind: 'food', ref: s.ref, amount: s.amount, snapshot: s.snapshot, estimated: false }], [s.snapshot.name, entryAmountText(s.amount)].filter(Boolean).join(' '))
-    void addItems([{ kind: 'quick', snapshot: s.snapshot, estimated: true }], s.snapshot.name)
+    if (s.kind === 'food') return void addItem({ kind: 'food', ref: s.ref, amount: s.amount, snapshot: s.snapshot, estimated: false })
+    void addItem({ kind: 'quick', snapshot: s.snapshot, estimated: true })
   }
 
   const pickFood = (item: FoodItem) => guard(async () => {
@@ -134,7 +154,7 @@ function AddMealBody({ date: shownDate, mealId, initialTime, initialLabel, onClo
     const name = v.name || QUICK_NAME
     const res = await addEntries({ date, time: mealTime, mealId: current, items: [{ kind: 'quick', snapshot: { name, kcal: v.kcal, protein: v.protein }, estimated: true }], label: initialLabel })
     // the host's bar shows this write (one offer at a time: the newest write is the one to undo)
-    onLogged(`Zapísané: ${name}`, () => undoLog({ entryIds: res.entryIds, mealIds: [] }))
+    onLogged(`Zapísané: ${name}`, () => undoLog({ entryIds: res.entryIds, mealIds: [] }), undoneText(name))
     onClose(res.mealId)
   })
 
@@ -146,65 +166,93 @@ function AddMealBody({ date: shownDate, mealId, initialTime, initialLabel, onClo
   }
 
   const go = (t: AddTab) => { setTab(t); setStep(null); setServingsFor(null); if (t === 'search') setSearchOpened(true) }
-  /** A pending "Späť" of the sheet's own bar goes to the host's bar (the sheet's bar is gone with the sheet). */
-  const handOver = () => { if (inner.offer) onLogged(inner.offer.text, inner.offer.run) }
+  /** A pending "Vrátiť" of the sheet's own bar goes to the host's bar (the sheet's bar is gone with the sheet); a status or a notice does not. */
+  const handOver = () => { const o = inner.offer; if (o && !o.kind) onLogged(o.text, o.run, o.undone) }
   /** Every way of closing: Hotovo, the header "Zavrieť", the backdrop and the back gesture. */
   const close = () => { handOver(); onClose(current) }
 
-  // ---------- header: "Pridať jedlo · 12:15" (another day: "Pridať jedlo · 19. 12. · 12:15"), or "Pridať do: Obed"
+  // ---------- header: "Pridať jedlo" (another day: "Pridať jedlo · 19. 12.") with the time in a row under it, or "Pridať do: Obed"
   const title = mealId
     ? `Pridať do: ${meal ? mealDisplayName(meal, { bounds: r.mealNames.bounds }) : 'jedlo'}`
-    : (
-      <span className="flex flex-wrap items-center gap-x-1">
-        <span>{initialLabel ? `Pridať: ${initialLabel}` : 'Pridať jedlo'} · {date !== today ? `${fmtDayMonth(date)} · ` : ''}</span>
-        <input type="time" aria-label="Čas jedla" value={mealTime} onChange={(e) => changeTime(e.target.value)}
-          className="min-h-12 w-auto rounded-lg border-0 bg-transparent px-1 py-0 text-lg font-semibold text-sky-700 underline decoration-dotted underline-offset-4 dark:bg-transparent dark:text-sky-300" />
-      </span>
-    )
+    : `${initialLabel ? `Pridať: ${initialLabel}` : 'Pridať jedlo'}${date !== today ? ` · ${fmtDayMonth(date)}` : ''}`
 
-  const sum = sumSnapshots(mealEntries.map((e) => e.snapshot))
-  const ownPrimary = step != null || active === 'quick' || servingsFor != null
-  const tabs: [AddTab, string][] = [['suggested', 'Navrhované'], ['mine', 'Moje jedlá'], ...(light ? [] : [['search', 'Hľadať'] as [AddTab, string]]), ['quick', 'Rýchly odhad']]
+  const summary = mealEntries ? mealSummaryText(mealEntries.length, sumSnapshots(mealEntries.map((e) => e.snapshot)), hide) : ''
+  // "Hotovo" is the filled button once the meal has an item, unless the content has its own (an estimate, a count of servings)
+  const donePrimary = !!mealEntries?.length && active !== 'quick' && servingsFor == null
+  // a form with a keyboard shows a failed write above itself; a list shows it in the dock, so its rows stay where they are
+  const form = step != null || active === 'quick'
+  const notice = error ? <Notice tone="danger">{error}</Notice> : null
+  // a new view starts at its top
+  const view = step ? (step.kind === 'amount' ? `amount-${refKey(step.item.ref)}` : 'custom') : active
+  const tabs: [AddTab, string][] = [['suggested', 'Návrhy'], ['mine', 'Moje'], ...(light ? [] : [['search', 'Hľadať'] as [AddTab, string]]), ['quick', 'Odhad']]
+
+  const done = (
+    <div className="flex items-center gap-2">
+      <span className="min-w-0 flex-1 break-words text-sm font-medium">{summary}</span>
+      <Btn variant={donePrimary ? 'primary' : 'secondary'} className="shrink-0" onClick={close}>Hotovo</Btn>
+    </div>
+  )
+  /**
+   * The lower part of the sheet: the one part that scrolls and under it the dock with the "Vrátiť" bar and `actions`, the buttons
+   * of the view ("Hotovo" of a list, "Späť" and "Pridať" of an amount; none for a form whose buttons sit under its fields).
+   */
+  const lower = (body: ReactNode, actions: ReactNode | null): ReactNode => (
+    <>
+      <div key={view} className={SCROLL}>{body}</div>
+      {(actions || inner.offer) && (
+        <div className={DOCK}>
+          {!form && notice}
+          <UndoBar inline offer={inner.offer} onDone={inner.clear} />
+          {actions}
+        </div>
+      )}
+    </>
+  )
 
   let content: ReactNode
   if (step?.kind === 'amount') {
     content = (
-      <AmountStep key={refKey(step.item.ref)} item={step.item} initial={step.initial} confirmLabel="Pridať" onBack={() => setStep(null)}
-        onConfirm={(amount, snapshot) => addItems([{ kind: 'food', ref: step.item.ref, amount, snapshot, estimated: false }], [snapshot.name, entryAmountText(amount)].join(' ')).then((ok) => { if (ok) { setStep(null); setQuery('') } })} />
+      <AmountStep key={refKey(step.item.ref)} item={step.item} initial={step.initial} confirmLabel="Pridať" onBack={() => setStep(null)} frame={lower}
+        onConfirm={(amount, snapshot) => addItem({ kind: 'food', ref: step.item.ref, amount, snapshot, estimated: false }).then((ok) => { if (ok) { setStep(null); setQuery('') } })} />
     )
-  } else if (step?.kind === 'custom') {
-    content = <CustomFoodForm initialName={step.name} onCancel={() => setStep(null)} onSaved={(food) => setStep({ kind: 'amount', item: fromCustom(food), initial: null })} />
-  } else if (active === 'suggested') {
-    content = <SuggestedTab loaded={!!recent} suggestions={suggestions} light={light} hide={hide} onPick={pickSuggestion} onGo={go} />
-  } else if (active === 'mine') {
-    content = <MineTab loaded={!!recent} savedMeals={savedMeals} light={light} hide={hide} servingsFor={servingsFor} servings={servings}
-      onServingsFor={setServingsFor} onServings={setServings} onLog={(s, n) => void logSaved(s, n)} onGo={go} />
-  } else if (active === 'search') {
-    const recents = suggestions.flatMap((s) => (s.kind === 'food' ? [byRef.get(refKey(s.ref))].filter((f): f is FoodItem => !!f) : []))
-    content = <SearchTab foods={foods} query={query} onQuery={setQuery} recents={recents} hide={hide} onPickFood={(f) => void pickFood(f)} onAddOwn={(name) => setStep({ kind: 'custom', name })} onGo={go} />
   } else {
-    content = <QuickEstimate confirmLabel="Zapísať" onConfirm={logQuick} />
+    let body: ReactNode
+    if (step?.kind === 'custom') {
+      body = <CustomFoodForm initialName={step.name} onCancel={() => setStep(null)} onSaved={(food) => setStep({ kind: 'amount', item: fromCustom(food), initial: null })} />
+    } else if (active === 'suggested') {
+      body = <SuggestedTab loaded={!!recent} suggestions={suggestions} light={light} hide={hide} onPick={pickSuggestion} onGo={go} />
+    } else if (active === 'mine') {
+      body = <MineTab loaded={!!recent} savedMeals={savedMeals} light={light} hide={hide} servingsFor={servingsFor} servings={servings}
+        onServingsFor={setServingsFor} onServings={setServings} onLog={(s, n) => void logSaved(s, n)} onGo={go} />
+    } else if (active === 'search') {
+      const recents = suggestions.flatMap((s) => (s.kind === 'food' ? [byRef.get(refKey(s.ref))].filter((f): f is FoodItem => !!f) : []))
+      body = <SearchTab foods={foods} query={query} onQuery={setQuery} recents={recents} hide={hide} onPickFood={(f) => void pickFood(f)} onAddOwn={(name) => setStep({ kind: 'custom', name })} onGo={go} />
+    } else {
+      body = <QuickEstimate confirmLabel="Zapísať" onConfirm={logQuick} />
+    }
+    content = lower(body, step == null ? done : null)
   }
 
   return (
     // an open amount or own-food form: the back gesture and Escape return to the list instead of closing the sheet
     <Sheet open onClose={close} onBack={step ? () => setStep(null) : undefined} title={title}>
-      <div className="space-y-3">
-        {mealEntries.length > 0 && step == null && (
-          <div className="flex items-center gap-2 rounded-xl bg-slate-100 py-1 pl-3 pr-1 dark:bg-slate-800">
-            <span className="min-w-0 flex-1 text-sm font-medium">{mealSummaryText(mealEntries.length, sum, hide)}</span>
-            <Btn variant={ownPrimary ? 'secondary' : 'primary'} onClick={close}>Hotovo</Btn>
-          </div>
+      <div className={BODY}>
+        {!mealId && (
+          <label className="-mt-3 mb-2 flex min-h-12 w-fit shrink-0 items-center gap-2 text-sm text-muted">
+            Čas
+            <input type="time" aria-label="Čas jedla" value={mealTime} onChange={(e) => changeTime(e.target.value)}
+              className="min-h-12 w-auto rounded-lg border-0 bg-transparent px-1 py-0 text-base font-medium text-ink underline decoration-dotted underline-offset-4" />
+          </label>
         )}
         {step == null && (
-          <div role="radiogroup" aria-label="Ako zapísať" className="flex flex-wrap gap-2">
-            {tabs.map(([t, label]) => <Chip key={t} radio active={active === t} onClick={() => go(t)}>{label}</Chip>)}
+          // always one row: the labels share the width; if they ever do not fit, the row scrolls to the edge of the sheet
+          <div role="radiogroup" aria-label="Ako zapísať" className="-mx-4 flex shrink-0 gap-1.5 overflow-x-auto px-4 py-1">
+            {tabs.map(([t, label]) => <Chip key={t} radio dense className="min-h-12 flex-auto shrink-0" active={active === t} onClick={() => go(t)}>{label}</Chip>)}
           </div>
         )}
-        {error && <Notice tone="danger">{error}</Notice>}
+        {form && notice && <div className="mt-2 shrink-0">{notice}</div>}
         {content}
       </div>
-      {inner.offer && <div className="sticky bottom-0 mt-3"><UndoBar inline offer={inner.offer} onDone={inner.clear} /></div>}
     </Sheet>
   )
 }

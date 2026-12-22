@@ -1,7 +1,10 @@
 // "Hárok jedla": one logged meal (design doc 13, sections 6.5 and 7). Its items (tap to change the amount or the estimate, delete
-// with "Späť"), adding more items, the time and the name, saving it as my meal, logging it again today and deleting it.
-// Every change is saved at once; each write offers "Späť". The sheet is mounted only while open, so it starts fresh every time.
-import { type ReactNode, useId, useRef, useState } from 'react'
+// with "Vrátiť"), adding more items, the time and the name, saving it as my meal, logging it again today and deleting it.
+// Every change is saved at once; each write offers "Vrátiť". The sheet is mounted only while open, so it starts fresh every time.
+// The summary of the meal and "Hotovo" are docked at the bottom of the sheet, in thumb reach; the "Vrátiť" bar and a failed write
+// of the list sit in the same dock. Deleting the whole meal asks once and names what goes with it (its items); the first step is
+// a quiet button under a hairline at the end of the list, with room between it and the dock.
+import { type ReactNode, useEffect, useId, useRef, useState } from 'react'
 import { useLiveQuery } from 'dexie-react-hooks'
 import { useApp } from '../../app/context'
 import { db } from '../../db/db'
@@ -12,12 +15,13 @@ import { manualLabel, mealDisplayName, nowTime } from '../../core/nutrition/meal
 import type { FoodAmount, FoodEntry, FoodSnapshot } from '../../core/nutrition/types'
 import { norm } from '../../core/text'
 import { useToday } from '../../hooks/today'
-import { Btn, DangerAction, Muted, Notice, Sheet } from '../kit'
+import { Btn, DangerAction, Muted, Notice, Sheet, cx } from '../kit'
+import { Icon } from '../icons'
 import { AddMealSheet } from './AddMealSheet'
 import { AmountStep } from './AmountStep'
 import { QuickEstimate, type QuickValues } from './QuickEstimate'
 import { List } from './rows'
-import { energyProteinText, entryAmountText, errorText, fmtDayMonth, mealSummaryText, savedNameFor, sumSnapshots } from './texts'
+import { deleteMealQuestion, energyProteinText, entryAmountText, errorText, fmtDayMonth, itemBarText, mealSummaryText, savedNameFor, sumSnapshots, undoneText } from './texts'
 import { useBusy } from './useBusy'
 import { UndoBar, useUndo, type OfferUndo } from './useUndo'
 
@@ -27,17 +31,22 @@ export interface MealSheetProps {
   /** open with the form "Uložiť ako moje jedlo" (the hint under the meal in the day view) */
   startSave?: boolean
   onClose: () => void
-  /** a change that closed the sheet (the meal is gone): the screen shows the "Späť" bar */
+  /** a change that closed the sheet (the meal is gone): the screen shows the "Vrátiť" bar */
   onLogged: OfferUndo
 }
 
 type Edit = { kind: 'loading'; entry: FoodEntry } | { kind: 'food'; entry: FoodEntry; item: FoodItem } | { kind: 'quick'; entry: FoodEntry }
 
-const TRASH = 'M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3'
-const LABEL = 'mb-1 block text-sm font-medium text-slate-600 dark:text-slate-300'
-
-/** "Tvaroh 250 g" (an estimate without its amount). */
-const entryLabel = (e: { snapshot: FoodSnapshot; amount?: FoodAmount }): string => [e.snapshot.name, entryAmountText(e.amount)].filter(Boolean).join(' ')
+const LABEL = 'mb-1 block text-sm font-medium text-muted'
+/**
+ * The content of the sheet: as tall as it needs, at most what is left of the sheet under its header (the same room as in the add
+ * sheet), so the sheet itself never scrolls. The view scrolls inside and the dock under it keeps its place at the lower edge.
+ */
+const BODY = 'flex max-h-[calc(88vh_-_7rem_-_env(safe-area-inset-bottom))] flex-col'
+/** The part that scrolls, from edge to edge of the sheet as the list in it; the room at its top keeps the outline of a notice whole. */
+const SCROLL = '-mx-4 -mt-1 min-h-0 overflow-y-auto overscroll-contain px-4 pt-1'
+/** The dock: a part of its own under the scrolling one, so it never lies over a row or over the button that deletes the meal. */
+const DOCK = '-mx-4 shrink-0 space-y-2 border-t border-line px-4 pt-2'
 
 /**
  * The food of an entry for a new amount: an own food from the database, a built-in one from the food data, else rebuilt from the entry.
@@ -91,23 +100,29 @@ function MealBody({ mealId, startSave, onClose, onLogged }: MealSheetProps & { m
   const [time, setTime] = useState<string | null>(null) // the time while it is edited
   const [adding, setAdding] = useState(false)
   const [error, setError] = useState('')
+  const [deleteAsked, setDeleteAsked] = useState(false) // the question "Zmazať jedlo ...?" is shown
   const { run } = useBusy()
   const scrolled = useRef(false)
+  const deleteRef = useRef<HTMLDivElement>(null)
   const inner = useUndo()
+  // the question with its two buttons is taller than the button it replaces: at the end of a long list it scrolls into view
+  useEffect(() => { if (deleteAsked) deleteRef.current?.scrollIntoView({ block: 'nearest' }) }, [deleteAsked])
 
   /** One write at a time (a double tap must not write twice); a failure is said in Slovak. Resolves to whether the write went through. */
   const guard = (fn: () => Promise<unknown>, onError: (msg: string) => void = setError) => { setError(''); return run(fn, (e) => onError(errorText(e))) }
 
-  /** Closing keeps a pending "Späť": the screen shows it for the rest of its time. */
+  /** Closing keeps a pending "Vrátiť": the screen shows it for the rest of its time (a status or a notice of the bar ends with the sheet). */
   const close = () => {
-    if (inner.offer) onLogged(inner.offer.text, inner.offer.run)
+    const o = inner.offer
+    if (o && !o.kind) onLogged(o.text, o.run, o.undone)
     onClose()
   }
 
   let title = 'Jedlo'
   let body: ReactNode
+  let summary: string | null = null // the docked line "V tomto jedle"; only in the view of the items (not while one is edited)
   const meal = q?.meal ?? null
-  if (!q) body = <Muted>Načítavam…</Muted>
+  if (!q) body = <Muted>Načítava sa…</Muted>
   else if (!meal) body = <p>Toto jedlo už nie je zapísané.</p>
   else {
     const { entries } = q
@@ -117,6 +132,7 @@ function MealBody({ mealId, startSave, onClose, onLogged }: MealSheetProps & { m
     const clash = saveValue.trim() !== '' && savedNames.some((n) => norm(n) === norm(saveValue))
 
     async function openEntry(e: FoodEntry) {
+      setDeleteAsked(false) // the list leaves the view, and the question with it
       if (e.kind === 'quick' || !e.ref) return setEdit({ kind: 'quick', entry: e })
       setEdit({ kind: 'loading', entry: e })
       const item = await foodOf(e, light)
@@ -126,7 +142,7 @@ function MealBody({ mealId, startSave, onClose, onLogged }: MealSheetProps & { m
     const saveAmount = (e: FoodEntry, amount: FoodAmount, snapshot: FoodSnapshot) => guard(async () => {
       await updateEntry(e.id, { amount, snapshot })
       setEdit(null)
-      inner.show(`Uložené: ${entryLabel({ snapshot, amount })}`, () => updateEntry(e.id, { amount: e.amount, snapshot: e.snapshot }))
+      inner.show(`Uložené: ${itemBarText({ snapshot, amount })}`, () => updateEntry(e.id, { amount: e.amount, snapshot: e.snapshot }), undoneText(e.snapshot.name))
     })
 
     // with hidden calories the field is not there: the energy of the estimate stays as it was
@@ -134,17 +150,18 @@ function MealBody({ mealId, startSave, onClose, onLogged }: MealSheetProps & { m
       const snapshot: FoodSnapshot = { ...e.snapshot, name: v.name || QUICK_NAME, protein: v.protein, kcal: hide ? e.snapshot.kcal : v.kcal }
       await updateEntry(e.id, { snapshot })
       setEdit(null)
-      inner.show(`Uložené: ${snapshot.name}`, () => updateEntry(e.id, { snapshot: e.snapshot }))
+      inner.show(`Uložené: ${snapshot.name}`, () => updateEntry(e.id, { snapshot: e.snapshot }), undoneText(e.snapshot.name))
     })
 
-    /** The last item takes the meal with it: the sheet closes and the screen offers "Späť" for both. */
+    /** The last item takes the meal with it: the sheet closes and the screen offers "Vrátiť" for both. */
     const removeEntry = (e: FoodEntry) => guard(async () => {
       const d = await deleteEntry(e.id)
-      const text = `Zmazané: ${entryLabel(e)}`
+      const text = `Zmazané: ${itemBarText(e)}`
       const run = () => restoreEntry(d.entry, d.meal)
-      if (!d.mealRemoved) return inner.show(text, run)
+      const undone = undoneText(e.snapshot.name)
+      if (!d.mealRemoved) return inner.show(text, run, undone)
       onClose()
-      onLogged(text, run)
+      onLogged(text, run, undone)
     })
 
     // the time and the name are saved with every change (not through `guard`: a quick second change must not be dropped)
@@ -168,20 +185,21 @@ function MealBody({ mealId, startSave, onClose, onLogged }: MealSheetProps & { m
       void guard(async () => {
         const { undo } = await saveMealAs(meal.id, n)
         closeSaveForm()
-        inner.show('Uložené medzi moje jedlá.', () => undoSaveMealAs(undo))
+        inner.show('Uložené medzi moje jedlá.', () => undoSaveMealAs(undo), undoneText(`moje jedlo ${n}`))
       }, setSaveError)
     }
 
-    /** "Späť" removes only the copied items (an item added to the copy meanwhile stays). */
+    /** "Vrátiť" removes only the copied items (an item added to the copy meanwhile stays). */
     const logToday = () => guard(async () => {
       const res = await repeatMeal(meal.id, today, nowTime())
-      inner.show(`Zapísané aj dnes: ${name}`, () => undoLog(res.undo))
+      inner.show(`Zapísané aj dnes: ${name}`, () => undoLog(res.undo), undoneText(name))
     })
 
+    /** Asked once before (the question names the meal and its items); the screen then offers "Vrátiť" for the whole meal. */
     const removeMeal = () => guard(async () => {
       const d = await deleteMeal(meal.id)
       onClose()
-      onLogged(`Zmazané: ${name}`, () => restoreMeal(d.meal, d.entries))
+      onLogged(`Zmazané: ${name}`, () => restoreMeal(d.meal, d.entries), undoneText(name))
     })
 
     let content: ReactNode
@@ -198,36 +216,31 @@ function MealBody({ mealId, startSave, onClose, onLogged }: MealSheetProps & { m
         </div>
       )
     } else {
+      summary = mealSummaryText(entries.length, sumSnapshots(entries.map((e) => e.snapshot)), hide)
       content = (
         <div className="space-y-4">
-          {entries.length > 0 && (
-            <div className="flex items-center gap-2 rounded-xl bg-slate-100 py-1 pl-3 pr-1 dark:bg-slate-800">
-              <span className="min-w-0 flex-1 text-sm font-medium">{mealSummaryText(entries.length, sumSnapshots(entries.map((e) => e.snapshot)), hide)}</span>
-              <Btn variant={saveOpen ? 'secondary' : 'primary'} onClick={close}>Hotovo</Btn>
-            </div>
-          )}
           <div className="space-y-2">
             <Muted>Ťukni na položku a upravíš ju.</Muted>
             <List label="Položky jedla">
               {entries.map((e) => (
                 <li key={e.id} className="flex items-stretch">
-                  {/* the values wrap under the name when the name is long (narrow screen, large text), as in the day view */}
-                  <button type="button" onClick={() => void openEntry(e)} className="flex min-h-14 min-w-0 flex-1 flex-col justify-center py-2 pl-4 pr-2 text-left active:bg-slate-100 dark:active:bg-slate-800">
+                  {/* the values wrap under the name when the name is long (narrow screen, large text) */}
+                  <button type="button" onClick={() => void openEntry(e)} className="flex min-h-14 min-w-0 flex-1 flex-col justify-center py-2 pl-4 pr-2 text-left active:bg-well">
                     <span className="flex w-full flex-wrap items-baseline gap-x-3">
                       <span className="min-w-0 break-words font-medium leading-snug">{e.snapshot.name}</span>
                       <span className="ml-auto whitespace-nowrap text-sm font-medium tabular-nums">{energyProteinText(e.snapshot, hide)}</span>
                     </span>
-                    <span className="block text-sm text-slate-500 dark:text-slate-400">{e.kind === 'quick' ? 'rýchly odhad' : entryAmountText(e.amount)}</span>
+                    <span className="block text-sm text-muted">{e.kind === 'quick' ? 'rýchly odhad' : entryAmountText(e.amount)}</span>
                   </button>
                   <button type="button" aria-label={`Zmazať položku: ${e.snapshot.name}`} onClick={() => void removeEntry(e)}
-                    className="grid w-12 shrink-0 place-items-center text-slate-500 active:bg-slate-100 dark:text-slate-400 dark:active:bg-slate-800">
-                    <svg viewBox="0 0 24 24" className="h-6 w-6" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d={TRASH} /></svg>
+                    className="grid w-12 shrink-0 place-items-center text-muted active:bg-well">
+                    <Icon name="trash" />
                   </button>
                 </li>
               ))}
             </List>
           </div>
-          <Btn variant="secondary" className="w-full" onClick={() => setAdding(true)}>+ Pridať položku</Btn>
+          <Btn variant="secondary" className="w-full" onClick={() => setAdding(true)}><Icon name="plus" className="mr-1.5 h-5 w-5 align-[-0.2em]" />Pridať položku</Btn>
 
           <div className="flex flex-wrap gap-3">
             <div className="w-36 shrink-0">
@@ -238,13 +251,14 @@ function MealBody({ mealId, startSave, onClose, onLogged }: MealSheetProps & { m
               <label className={LABEL} htmlFor={`${id}-name`}>Názov jedla</label>
               <input id={`${id}-name`} className="w-full" value={nameText ?? name} maxLength={60} enterKeyHint="done" aria-describedby={`${id}-name-h`}
                 onFocus={() => setNameText(name)} onBlur={() => setNameText(null)} onChange={(e) => changeName(e.target.value)} />
-              <span id={`${id}-name-h`} className="mt-1 block text-xs text-slate-500 dark:text-slate-400">Prázdne pole vráti názov podľa času.</span>
+              <span id={`${id}-name-h`} className="mt-1 block text-sm text-muted">Prázdne pole vráti názov podľa času.</span>
             </div>
           </div>
 
           {saveOpen ? (
+            // opened from the hint of the day: the form scrolls into the visible part of the list (scroll-mb: with a little room under it)
             <form ref={(el) => { if (el && startSave && !scrolled.current) { scrolled.current = true; el.scrollIntoView({ block: 'nearest' }) } }}
-              className="space-y-2 rounded-xl bg-slate-50 p-3 ring-1 ring-slate-200 dark:bg-slate-950 dark:ring-slate-800" onSubmit={(e) => { e.preventDefault(); saveAs() }}>
+              className="scroll-mb-4 space-y-2 rounded-xl bg-ground p-3 ring-1 ring-line" onSubmit={(e) => { e.preventDefault(); saveAs() }}>
               <label className={LABEL} htmlFor={`${id}-saved`}>Názov môjho jedla</label>
               <input id={`${id}-saved`} className="w-full" value={saveValue} maxLength={60} enterKeyHint="done" autoFocus={!startSave} placeholder="napríklad Raňajky: vločky s tvarohom"
                 onChange={(e) => { setSaveName(e.target.value); setSaveError('') }} />
@@ -258,23 +272,43 @@ function MealBody({ mealId, startSave, onClose, onLogged }: MealSheetProps & { m
             </form>
           ) : <Btn variant="secondary" className="w-full" onClick={() => setSaveOpen(true)}>Uložiť ako moje jedlo</Btn>}
           {meal.date !== today && <Btn variant="secondary" className="w-full" onClick={() => void logToday()}>Zapísať aj dnes</Btn>}
-          <DangerAction direct label="Zmazať jedlo" question="Zmazať jedlo?" confirm="Zmazať" onConfirm={() => void removeMeal()} />
+          {/* the whole meal with its items would go: asked once, and the question names them (the hairline above is the action's own) */}
+          <div ref={deleteRef} className="scroll-mb-4">
+            <DangerAction label="Zmazať jedlo" question={deleteMealQuestion(name, entries.length)} confirm="Zmazať" onArmedChange={setDeleteAsked} onConfirm={() => void removeMeal()} />
+          </div>
         </div>
       )
     }
 
     title = [name, meal.date !== today && fmtDayMonth(meal.date), meal.time].filter(Boolean).join(' · ')
-    body = <div className="space-y-3">{error && <Notice tone="danger">{error}</Notice>}{content}</div>
+    // a form shows a failed write above itself; the list shows it in the dock, which is always in view
+    body = <div className="space-y-3">{edit && error && <Notice tone="danger">{error}</Notice>}{content}</div>
   }
+  const docked = summary != null || !!inner.offer
 
   return (
     <>
       {/* an open edit of an item: the back gesture and Escape return to the items instead of closing the sheet */}
       <Sheet open onClose={close} onBack={edit ? () => setEdit(null) : undefined} title={title}>
-        {body}
-        {inner.offer && <div className="sticky bottom-0 mt-3"><UndoBar inline offer={inner.offer} onDone={inner.clear} /></div>}
+        <div className={BODY}>
+          {/* above a dock the view ends with the usual 1rem, so the button that deletes the meal is not right at "Hotovo" */}
+          <div className={cx(SCROLL, docked ? 'pb-4' : 'pb-1')}>{body}</div>
+          {docked && (
+            <div className={DOCK}>
+              {summary != null && error && <Notice tone="danger">{error}</Notice>}
+              <UndoBar inline offer={inner.offer} onDone={inner.clear} />
+              {summary != null && (
+                <div className="flex items-center gap-2">
+                  <span className="min-w-0 flex-1 break-words text-sm font-medium">{summary}</span>
+                  {/* the one filled button of the sheet, unless the form "Uložiť ako moje jedlo" or the question before a delete shows its own */}
+                  <Btn variant={saveOpen || deleteAsked ? 'secondary' : 'primary'} className="shrink-0" onClick={close}>Hotovo</Btn>
+                </div>
+              )}
+            </div>
+          )}
+        </div>
       </Sheet>
-      {/* adding opens over the meal and returns to it; its "Späť" bars stay in this sheet */}
+      {/* adding opens over the meal and returns to it; its "Vrátiť" bars stay in this sheet */}
       {meal && <AddMealSheet open={adding} date={meal.date} mealId={meal.id} onClose={() => setAdding(false)} onLogged={inner.show} />}
     </>
   )

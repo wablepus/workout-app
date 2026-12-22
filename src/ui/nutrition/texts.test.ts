@@ -2,13 +2,15 @@ import { describe, expect, it } from 'vitest'
 import rulesJson from '../../../data/rules.json'
 import { computeTarget } from '../../core/nutrition/targets'
 import type { BodyInput, NutritionRules } from '../../core/nutrition/types'
+import { NOT_FOUND_ERROR } from '../errors'
 import {
   belowFloorText, breakdownLines, eatSentence, fmtDayMonth, fmtDayMonthYear, fmtAvgWeight, fmtSignedPct, fmtWeight, goalSentence, goalSummary,
   historyLine, loseBlockedText, macroLine, noRateText, perDayText, profileSentence, rateLine,
   amountPreview, copiedMealsText, dayIntakeText, dayMacroLine, dayTitle, energyProteinText, entryAmountText, errorText, foodDetailText, itemsLine, mealSummaryText, per100Text, sumSnapshots, weekAverageNote, weekAverageText,
   per100Short, SAVED_NAME_MAX, savedMealLine, savedNameFor, shorten, usedText,
   FITS_TEXT, fitsState, POST_WORKOUT_LOGGED, POST_WORKOUT_NOTE, postWorkoutText, PRE_WORKOUT_TEXT, proteinSpreadText,
-  blockedTargetText, deficitWarningText, firstStepLabel, goalRowLabel, hiddenWeightText, kcalBar, listValueText, loggedDaysText, manualRangeText, moreStepsText, targetBelowFloorText,
+  blockedTargetText, deficitWarningText, firstStepLabel, goalRowLabel, hiddenWeightText, INCOMPLETE_DAY, listValueText, loggedDaysText, manualRangeText, moreStepsText, targetBelowFloorText,
+  deleteMealQuestion, energyProteinParts, itemBarText, UNDONE, undoneText,
 } from './texts'
 
 const r = (rulesJson as unknown as { nutrition: NutritionRules }).nutrition
@@ -20,10 +22,13 @@ describe('nutrition texts', () => {
   it('formats days, weights and percents', () => {
     expect(fmtDayMonth('2026-12-20')).toBe('20. 12.')
     expect(fmtDayMonthYear('2027-01-03')).toBe('3. 1. 2027')
-    expect(fmtWeight(95)).toBe('95 kg')
+    // every body weight with one decimal: a weigh-in and an average read the same
+    expect(fmtWeight(95)).toBe('95,0 kg')
+    expect(fmtWeight(81.8)).toBe('81,8 kg')
     expect(fmtWeight(95.24)).toBe('95,2 kg')
     expect(fmtAvgWeight(94.97)).toBe('95,0 kg')
     expect(fmtAvgWeight(95.24)).toBe('95,2 kg')
+    expect(fmtAvgWeight(82)).toBe(fmtWeight(82))
     expect(fmtSignedPct(0.25)).toBe('+0,25')
     expect(fmtSignedPct(0.5)).toBe('+0,5')
     expect(fmtSignedPct(-0.75)).toBe('-0,75')
@@ -32,7 +37,7 @@ describe('nutrition texts', () => {
 
   it('describes the profile in one sentence with the activity in lower case', () => {
     expect(profileSentence({ sex: 'male', ageYears: 26, heightCm: 198, weightKg: 95, activityLabel: 'Sedavá práca, bežný pohyb a 2 až 4 tréningy' }))
-      .toBe('Počítam s týmito údajmi: muž, 26 rokov, 198 cm, 95 kg, sedavá práca, bežný pohyb a 2 až 4 tréningy.')
+      .toBe('Aplikácia počíta s týmito údajmi: muž, 26 rokov, 198 cm, 95,0 kg, sedavá práca, bežný pohyb a 2 až 4 tréningy.')
     expect(profileSentence({ sex: 'male', ageYears: 26, heightCm: 198, weightKg: 94.97, activityLabel: 'Veľmi aktívny', weightIsAverage: true })).toContain('198 cm, 95,0 kg,')
     expect(profileSentence({ sex: 'female', ageYears: 22, heightCm: 168, weightKg: 61.25, activityLabel: 'Veľmi aktívny' })).toContain('žena, 22 rokov, 168 cm, 61,3 kg, veľmi aktívny.')
   })
@@ -47,7 +52,7 @@ describe('nutrition texts', () => {
       `Pokojový výdaj (telo v pokoji): 2${NB}063 kcal`,
       `Denný výdaj s tvojou aktivitou (× 1,55): 3${NB}197 kcal`,
       `Úprava podľa cieľa (× 1,10): 3${NB}500 kcal po zaokrúhlení`,
-      'Bielkoviny: 2,0 g na kg × 95 kg = 190 g',
+      'Bielkoviny: 2,0 g na kg × 95,0 kg = 190 g',
       'Tuky: 25 % kalórií, sacharidy: zvyšok',
     ])
     expect(goalSummary({ goal: 'gain', ...res.numbers }, false)).toBe(`Naberať svaly · 3${NB}500 kcal · 190 g bielkovín`)
@@ -78,11 +83,12 @@ describe('nutrition texts', () => {
     expect(rateLine({ kgPerWeek: -0.3, pctPerWeek: -0.32, spanDays: 35 }, null, 95)).toBe('Tempo za posledných 5 týždňov: -0,3 kg týždenne (-0,32 %).')
     expect(rateLine({ kgPerWeek: 0, pctPerWeek: 0, spanDays: 28 }, [-0.25, 0.25], 95)).toContain('Cieľ je asi -0,2 až +0,2 kg týždenne (-0,25 až +0,25 %).')
     expect(rateLine({ kgPerWeek: -0.5, pctPerWeek: -0.5, spanDays: 21 }, [-0.75, -0.25], 95)).toContain('Cieľ je asi -0,7 až -0,2 kg týždenne (-0,75 až -0,25 %).')
-    expect(noRateText(21)).toBe('Tempo ukážem, keď budeš mať váženia aspoň z 3 týždňov.')
+    expect(noRateText(21)).toBe('Tempo aplikácia ukáže, keď budeš mať váženia aspoň z 3 týždňov.')
   })
 
   it('writes the history of targets', () => {
-    expect(historyLine({ validFrom: '2026-12-20', goal: 'gain', kcal: 3500, proteinG: 190, reason: 'initial' }, false)).toBe(`20. 12. 2026 · Naberať svaly · 3${NB}500 kcal · 190 g · výpočet`)
+    expect(historyLine({ validFrom: '2026-12-20', goal: 'gain', kcal: 3500, proteinG: 190, reason: 'initial' }, false)).toBe(`20. 12. 2026 · Naberať svaly · 3${NB}500 kcal · 190 g bielk. · výpočet`)
+    expect(historyLine({ validFrom: '2026-12-20', goal: 'gain', kcal: 3500, proteinG: 190, reason: 'initial' }, true)).toBe('20. 12. 2026 · Naberať svaly · 190 g bielk. · výpočet')
     expect(historyLine({ validFrom: '2026-12-21', goal: 'lose', kcal: 2700, proteinG: 209, reason: 'manual' }, false)).toContain('ručná úprava')
   })
   it('a lose target whose numbers may not be shown (blocked lose goal) has no numbers in the history', () => {
@@ -93,6 +99,10 @@ describe('nutrition texts', () => {
 
   it('the goal row of the day: the goal as the label, the numbers as the value', () => {
     expect(goalRowLabel('gain')).toBe('Cieľ: Naberať svaly')
+  })
+
+  it('the switch of an incomplete day is worded as an action, so it reads right while it is off', () => {
+    expect(INCOMPLETE_DAY).toEqual({ label: 'Označiť deň ako neúplný', hint: 'Neúplný deň sa nepočíta do priemerov.' })
   })
 
   it('the blocked goal card names the reason of the BMI; the eating disorder answer is not repeated', () => {
@@ -125,11 +135,11 @@ describe('nutrition texts', () => {
 describe('nutrition texts with hidden weight', () => {
   it('leaves out the body weight', () => {
     expect(profileSentence({ sex: 'male', ageYears: 26, heightCm: 198, weightKg: 95, activityLabel: 'Veľmi aktívny', hideWeight: true }))
-      .toBe('Počítam s týmito údajmi: muž, 26 rokov, 198 cm, aktuálna hmotnosť, veľmi aktívny.')
+      .toBe('Aplikácia počíta s týmito údajmi: muž, 26 rokov, 198 cm, aktuálna hmotnosť, veľmi aktívny.')
     const res = computeTarget(body, 'gain', r)
     if (!res.ok) throw new Error('expected a target')
     const lines = breakdownLines({ numbers: res.numbers, basis: res.basis, proteinGPerKg: res.proteinGPerKg, rules: r, hideWeight: true })
-    expect(lines.join(' ')).not.toMatch(/95 kg/)
+    expect(lines.join(' ')).not.toMatch(/95(,0)? kg/)
     expect(lines[3]).toBe('Bielkoviny: 2,0 g na kg telesnej hmotnosti = 190 g')
   })
   it('the goals of the setup say the direction without kilograms', () => {
@@ -150,13 +160,48 @@ describe('food logging texts', () => {
     expect(dayTitle('2026-12-19', '2026-12-20')).toBe('Sobota 19. 12.')
     expect(dayTitle('2026-12-14', '2026-12-20')).toBe('Pondelok 14. 12.')
   })
-  it('shows energy and protein, an unknown energy and hidden calories', () => {
-    expect(energyProteinText({ kcal: 1240, protein: 38.04 }, false)).toBe(`1${NB}240 kcal · 38 g`)
-    expect(energyProteinText({ kcal: null, protein: 30.55 }, false)).toBe('kcal neznáme · 30,6 g')
+  it('shows energy and protein, an unknown energy and hidden calories; next to the calories the grams say they are protein', () => {
+    expect(energyProteinText({ kcal: 1240, protein: 38.04 }, false)).toBe(`1${NB}240 kcal · 38 g bielk.`)
+    expect(energyProteinText({ kcal: 548, protein: 24.2 }, false)).toBe('548 kcal · 24,2 g bielk.')
+    expect(energyProteinText({ kcal: null, protein: 30.55 }, false)).toBe('kcal neznáme · 30,6 g bielk.')
     expect(energyProteinText({ kcal: 520, protein: 38 }, true)).toBe('38 g bielkovín')
     expect(sumSnapshots([snap(520, 38), snap(200, 6.25)])).toEqual({ kcal: 720, protein: 44.3 })
     expect(sumSnapshots([snap(520, 38), snap(null, 20)])).toEqual({ kcal: null, protein: 58 })
     expect(sumSnapshots([])).toEqual({ kcal: 0, protein: 0 })
+  })
+  it('gives the same values apart for the column of a meal row: the calories first, the protein second', () => {
+    expect(energyProteinParts({ kcal: 1240, protein: 38.04 }, false)).toEqual([`1${NB}240 kcal`, '38 g bielk.'])
+    expect(energyProteinParts({ kcal: null, protein: 30.55 }, false)).toEqual(['kcal neznáme', '30,6 g bielk.'])
+    // hidden calories: one line, and no kcal in it
+    expect(energyProteinParts({ kcal: 520, protein: 38 }, true)).toEqual(['38 g bielkovín'])
+    for (const v of [{ kcal: 548, protein: 24.2 }, { kcal: null, protein: 3 }]) {
+      for (const hide of [false, true]) expect(energyProteinParts(v, hide).join(' · ')).toBe(energyProteinText(v, hide))
+    }
+  })
+  it('names an item in the undo bar by its name and the amount in grams or millilitres, without the text of the portion', () => {
+    const banana = { name: 'Banán, čerstvý (bez šupky)', kcal: 90, protein: 1.1 }
+    expect(itemBarText({ snapshot: banana, amount: { grams: 101, portionLabel: '1 ks (malý, dĺžka 15 - 17,5 cm, 101 g)', portionCount: 1 } })).toBe('Banán, čerstvý (bez šupky) 101 g')
+    expect(itemBarText({ snapshot: banana, amount: { grams: 202, portionLabel: '1 ks (malý, dĺžka 15 - 17,5 cm, 101 g)', portionCount: 2 } })).toBe('Banán, čerstvý (bez šupky) 202 g')
+    expect(itemBarText({ snapshot: { name: 'Tvaroh' }, amount: { grams: 250 } })).toBe('Tvaroh 250 g')
+    expect(itemBarText({ snapshot: { name: 'Mlieko' }, amount: { grams: 330.5, unit: 'ml' } })).toBe('Mlieko 330,5 ml')
+    // a quick estimate has no amount
+    expect(itemBarText({ snapshot: { name: 'Obed v jedálni' } })).toBe('Obed v jedálni')
+  })
+  it('says what an undo took back', () => {
+    expect(undoneText('Banán')).toBe('Vrátené: Banán')
+    expect(undoneText('zmena cieľa')).toBe('Vrátené: zmena cieľa')
+    expect(UNDONE).toBe('Vrátené.')
+  })
+  it('the question before a meal is deleted names the meal and counts its items in the right form', () => {
+    expect(deleteMealQuestion('Raňajky', 3)).toBe('Zmazať jedlo Raňajky s 3 položkami?')
+    expect(deleteMealQuestion('Obed', 1)).toBe('Zmazať jedlo Obed s 1 položkou?')
+    expect(deleteMealQuestion('Večera', 2)).toBe('Zmazať jedlo Večera s 2 položkami?')
+    expect(deleteMealQuestion('Večera', 5)).toBe('Zmazať jedlo Večera s 5 položkami?')
+    // "so" before a number spoken with s or š at its start (štyrmi, šiestimi, siedmimi, štrnástimi)
+    for (const n of [4, 6, 7, 14, 16, 17]) expect(deleteMealQuestion('Obed', n)).toBe(`Zmazať jedlo Obed so ${n} položkami?`)
+    for (const n of [8, 9, 10, 11, 12, 13, 15, 18, 19, 20]) expect(deleteMealQuestion('Obed', n)).toBe(`Zmazať jedlo Obed s ${n} položkami?`)
+    // a meal without items (it should not exist): the question still names it
+    expect(deleteMealQuestion('Desiata', 0)).toBe('Zmazať jedlo Desiata?')
   })
   it('lists the items of a meal with their amounts in grams or millilitres', () => {
     expect(entryAmountText({ grams: 330, unit: 'ml' })).toBe('330 ml')
@@ -195,10 +240,10 @@ describe('food logging texts', () => {
   it('an empty window says when the average comes and that today does not count', () => {
     const empty = { loggedDays: 0, avgKcal: null, avgProtein: null, kcalDays: 0, proteinDays: 0 }
     const t = { kcal: 3500, proteinG: 190 }
-    expect(weekAverageText(empty, t, false)).toBe('Priemer za 7 dní ukážem od zajtra, dnešok sa do neho nepočíta.')
-    expect(weekAverageText(empty, t, true)).toBe('Priemer za 7 dní ukážem od zajtra, dnešok sa do neho nepočíta.')
+    expect(weekAverageText(empty, t, false)).toBe('Priemer za 7 dní aplikácia ukáže od zajtra, dnešok sa do neho nepočíta.')
+    expect(weekAverageText(empty, t, true)).toBe('Priemer za 7 dní aplikácia ukáže od zajtra, dnešok sa do neho nepočíta.')
     // logged days that are all marked as not logged whole: no average yet, and the reason
-    expect(weekAverageText({ ...empty, loggedDays: 2 }, t, false)).toBe('Priemer za 7 dní ukážem po prvom celom zapísanom dni, dnešok sa do neho nepočíta.')
+    expect(weekAverageText({ ...empty, loggedDays: 2 }, t, false)).toBe('Priemer za 7 dní aplikácia ukáže po prvom celom zapísanom dni, dnešok sa do neho nepočíta.')
   })
   it('explains the goal of logged days in a separate line only while fewer are logged (the 4 of 7 is practice, no promise of reliability)', () => {
     const s = (loggedDays: number) => ({ loggedDays, avgKcal: 3000, avgProtein: 170, kcalDays: loggedDays, proteinDays: loggedDays })
@@ -216,37 +261,34 @@ describe('food logging texts', () => {
     expect(dayIntakeText({ ...t, kcal: 0, kcalUnknown: true }, false)).toBe('Zapísané: kcal neznáme · 82 g bielkovín')
     expect(dayIntakeText(t, true)).toBe('Zapísané: 82 g bielkovín')
   })
-  it('the calorie bar: missing calories say so, an unknown day is never "0 kcal"', () => {
-    const t = { kcal: 1240.4, kcalUnknown: false, protein: 82, carbs: 0, fat: 0, fiber: 0, entries: 2 }
-    expect(kcalBar(t, 3500)).toEqual({ value: `1${NB}240 / 3${NB}500`, sr: `Kalórie: 1${NB}240 z 3${NB}500 kcal` })
-    expect(kcalBar({ ...t, kcalUnknown: true }, 3500)).toEqual({ value: `1${NB}240 / 3${NB}500 · chýbajú kcal`, sr: `Kalórie: 1${NB}240 z 3${NB}500 kcal, niektorá položka nemá kalórie` })
-    expect(kcalBar({ ...t, kcal: 0, kcalUnknown: true }, 3500)).toEqual({ value: `kcal neznáme · cieľ 3${NB}500`, sr: `Kalórie: neznáme, cieľ 3${NB}500 kcal` })
-    expect(kcalBar({ ...t, kcal: 1000 }, 4000).sr).toBe(`Kalórie: 1${NB}000 zo 4${NB}000 kcal`)
-  })
   it('the values of a row in the add sheet: calories and protein with its name', () => {
-    expect(listValueText({ kcal: 168.4, protein: 30 }, false)).toBe('168 kcal · bielkoviny 30 g')
-    expect(listValueText({ kcal: null, protein: 30.55 }, false)).toBe('kcal neznáme · bielkoviny 30,6 g')
-    expect(listValueText({ kcal: 168, protein: 30 }, true)).toBe('bielkoviny 30 g')
+    expect(listValueText({ kcal: 168.4, protein: 30 }, false)).toBe('168 kcal · 30 g bielkovín')
+    expect(listValueText({ kcal: null, protein: 30.55 }, false)).toBe('kcal neznáme · 30,6 g bielkovín')
+    expect(listValueText({ kcal: 168, protein: 30 }, true)).toBe('30 g bielkovín')
   })
   it('turns errors of the database into Slovak sentences', () => {
     const coded = (code: string, message: string) => Object.assign(new Error(message), { code })
-    expect(errorText(coded('not_found', 'Meal m1 does not exist'))).toBe('Toto jedlo už neexistuje. Obnov obrazovku.')
+    expect(errorText(coded('not_found', 'Meal m1 does not exist'))).toBe(NOT_FOUND_ERROR) // the shared sentence; its wording is tested in src/ui/errors.test.ts
     expect(errorText(coded('duplicate_name', 'Jedlo s týmto názvom už máš.'))).toBe('Jedlo s týmto názvom už máš.')
     expect(errorText(new Error('Transaction aborted'))).toBe('Zápis sa nepodaril. Skús to znova.')
     expect(errorText('boom')).toBe('Zápis sa nepodaril. Skús to znova.')
     expect(errorText(null)).toBe('Zápis sa nepodaril. Skús to znova.')
   })
   it('describes foods and amounts without NaN or null', () => {
-    const rice = { unit: 'g' as const, state: 'cooked' as const, per100: { kcal: 130, protein: 2.69, carbs: null, fat: 0.28, fiber: null } }
+    const rice = { name: 'Omeleta', unit: 'g' as const, state: 'cooked' as const, per100: { kcal: 130, protein: 2.69, carbs: null, fat: 0.28, fiber: null } }
     expect(per100Text(rice, false)).toBe('na 100 g: 130 kcal · 2,7 g bielkovín')
     expect(per100Text({ ...rice, unit: 'ml' }, true)).toBe('na 100 ml: 2,7 g bielkovín')
     expect(foodDetailText(rice, false)).toBe('tepelne upravené · na 100 g: 130 kcal · 2,7 g bielkovín')
+    expect(foodDetailText({ ...rice, name: 'Ryža, varená' }, false)).toBe('na 100 g: 130 kcal · 2,7 g bielkovín') // the name says the state
     expect(foodDetailText({ ...rice, state: 'as_sold' }, false)).toBe('na 100 g: 130 kcal · 2,7 g bielkovín')
     expect(amountPreview({ name: 'r', kcal: 325, protein: 6.7, carbs: 69.4, fat: 0.7 }, false, true)).toBe('325 kcal · 6,7 g bielkovín · tuky 0,7 g · sacharidy 69,4 g')
     expect(amountPreview({ name: 'r', kcal: 325, protein: 6.7, fat: 0.7 }, false, true)).toBe('325 kcal · 6,7 g bielkovín · tuky 0,7 g')
     expect(amountPreview({ name: 'r', kcal: 325, protein: 6.7, carbs: 69.4, fat: 0.7 }, true, false)).toBe('6,7 g bielkovín')
-    expect(mealSummaryText(2, { kcal: 845, protein: 51 }, false)).toBe('V tomto jedle: 2 položky · 845 kcal · 51 g')
+    expect(mealSummaryText(2, { kcal: 845, protein: 51 }, false)).toBe('V tomto jedle: 2 položky · 845 kcal · 51 g bielk.')
     expect(mealSummaryText(1, { kcal: 845, protein: 51 }, true)).toBe('V tomto jedle: 1 položka · 51 g bielkovín')
+    // the add sheet before its first item: the summary has its place from the start and shows no zeros
+    expect(mealSummaryText(0, { kcal: 0, protein: 0 }, false)).toBe('V tomto jedle zatiaľ nič nie je.')
+    expect(mealSummaryText(0, { kcal: 0, protein: 0 }, true)).toBe('V tomto jedle zatiaľ nič nie je.')
     expect(copiedMealsText(1)).toBe('Skopírované 1 jedlo')
     expect(copiedMealsText(3)).toBe('Skopírované 3 jedlá')
     expect(copiedMealsText(5)).toBe('Skopírovaných 5 jedál')
@@ -257,13 +299,13 @@ describe('food logging texts', () => {
   })
   it('describes saved meals and own foods in the settings lists', () => {
     const meal = { items: [{ snapshot: { name: 'a', kcal: 420, protein: 30 } }, { snapshot: { name: 'b', kcal: 300, protein: 14 } }], useCount: 7 }
-    expect(savedMealLine(meal, false)).toBe('720 kcal · 44 g · použité 7 ráz')
+    expect(savedMealLine(meal, false)).toBe('720 kcal · 44 g bielk. · použité 7 ráz')
     expect(savedMealLine(meal, true)).toBe('44 g bielkovín · použité 7 ráz')
-    expect(savedMealLine({ ...meal, useCount: 1 }, false)).toBe('720 kcal · 44 g · použité 1 raz')
-    expect(savedMealLine({ items: [{ snapshot: { name: 'q', kcal: null, protein: 35 } }], useCount: 0 }, false)).toBe('kcal neznáme · 35 g · zatiaľ nepoužité')
+    expect(savedMealLine({ ...meal, useCount: 1 }, false)).toBe('720 kcal · 44 g bielk. · použité 1 raz')
+    expect(savedMealLine({ items: [{ snapshot: { name: 'q', kcal: null, protein: 35 } }], useCount: 0 }, false)).toBe('kcal neznáme · 35 g bielk. · zatiaľ nepoužité')
     expect(usedText(3)).toBe('použité 3 razy')
     const food = { unit: 'g' as const, per100: { kcal: 130, protein: 2.69, carbs: 28, fat: 0.3, fiber: null } }
-    expect(per100Short(food, false)).toBe('na 100 g: 130 kcal · 2,7 g')
+    expect(per100Short(food, false)).toBe('na 100 g: 130 kcal · 2,7 g bielk.')
     expect(per100Short(food, true)).toBe('na 100 g: 2,7 g bielkovín')
   })
   it('prefills the name of a saved meal from the label or the first two items, at most 40 characters', () => {
@@ -282,13 +324,13 @@ describe('food logging texts', () => {
 
 describe('training and feedback texts (N3)', () => {
   const tm = r.trainingMeals
-  it('the advice after a workout, in the form of the person', () => {
+  it('the advice after a workout, in the form of the person; without a known sex it fixes no gender', () => {
     expect(postWorkoutText({ kind: 'eat', proteinG: 38 }, tm, 'male')).toBe('Ideálne sa najedz do 1 až 2 hodín, napríklad jedlo s približne 38 g bielkovín.')
     expect(postWorkoutText({ kind: 'no_rush' }, tm, 'male')).toBe('S jedlom sa neponáhľaj, bielkoviny si mal pred tréningom.')
     expect(postWorkoutText({ kind: 'no_rush' }, tm, 'female')).toBe('S jedlom sa neponáhľaj, bielkoviny si mala pred tréningom.')
-    expect(postWorkoutText({ kind: 'no_rush' }, tm, null)).toBe('S jedlom sa neponáhľaj, bielkoviny si mal pred tréningom.')
+    expect(postWorkoutText({ kind: 'no_rush' }, tm, null)).toBe('S jedlom sa neponáhľaj, bielkoviny máš z jedla pred tréningom.')
     expect(POST_WORKOUT_NOTE).toBe('Je to bežná porcia, nie dávka navyše.')
-    expect(POST_WORKOUT_LOGGED).toBe('✓ Jedlo po tréningu zapísané.')
+    expect(POST_WORKOUT_LOGGED).toBe('Jedlo po tréningu zapísané.')
     expect(PRE_WORKOUT_TEXT).toBe('Jedlo so sacharidmi 1 až 3 hodiny vopred môže pomôcť výkonu.')
   })
   it('the hint to spread protein', () => {
@@ -304,9 +346,9 @@ describe('training and feedback texts (N3)', () => {
     expect(fitsState({ protein: 30, kcal: -50 }, 0, 4)).toBe('energy_met')
     expect(fitsState({ protein: 30, kcal: null }, 0, 4)).toBe('energy_unknown')
     expect(fitsState({ protein: -5, kcal: null }, 0, 4)).toBe('energy_unknown')
-    expect(FITS_TEXT.no_history).toBe('Zatiaľ nemám z čoho vyberať. Návrhy sa objavia, keď budeš mať zapísaných pár jedál.')
+    expect(FITS_TEXT.no_history).toBe('Aplikácia zatiaľ nemá z čoho vyberať. Návrhy sa objavia, keď budeš mať zapísaných pár jedál.')
     expect(FITS_TEXT.met).toBe('Dnešný cieľ máš splnený.')
-    expect(FITS_TEXT.energy_unknown).toBe('Niektorá položka dnes nemá kalórie, preto neviem, čo sa ešte zmestí.')
+    expect(FITS_TEXT.energy_unknown).toBe('Niektorá položka dnes nemá kalórie, preto aplikácia nevie, čo sa ešte zmestí.')
     // one word for the calories everywhere the person reads it
     for (const s of Object.values(FITS_TEXT)) expect(s).not.toMatch(/nergi/)
   })
@@ -319,7 +361,22 @@ describe('training and feedback texts (N3)', () => {
     expect(moreStepsText(1, 4)).toBe('Ďalšie kroky (1 zo 4)')
   })
   it('never uses an en or em dash', () => {
-    const all = [postWorkoutText({ kind: 'eat', proteinG: 38 }, tm, 'male'), postWorkoutText({ kind: 'no_rush' }, tm, 'female'), POST_WORKOUT_NOTE, POST_WORKOUT_LOGGED, PRE_WORKOUT_TEXT, proteinSpreadText(3, 24), ...Object.values(FITS_TEXT)]
+    const all = [postWorkoutText({ kind: 'eat', proteinG: 38 }, tm, 'male'), postWorkoutText({ kind: 'no_rush' }, tm, 'female'), postWorkoutText({ kind: 'no_rush' }, tm, null), POST_WORKOUT_NOTE, POST_WORKOUT_LOGGED, PRE_WORKOUT_TEXT, proteinSpreadText(3, 24), ...Object.values(FITS_TEXT)]
     for (const s of all) expect(s).not.toMatch(DASHES)
+  })
+})
+
+describe('the voice of the nutrition texts', () => {
+  it('the app is "aplikácia" in the third person, never a verb in the first person', () => {
+    const FIRST_PERSON = /(?<!\p{L})(ukážem|ukážeme|neviem|nemám|viem|počítam|potrebujem|navrhnem|navrhujem|doplním|doplníme)(?!\p{L})/iu
+    const empty = { loggedDays: 0, avgKcal: null, avgProtein: null, kcalDays: 0, proteinDays: 0 }
+    const t = { kcal: 3500, proteinG: 190 }
+    const profile = profileSentence({ sex: 'female', ageYears: 30, heightCm: 170, weightKg: 65, activityLabel: 'Veľmi aktívny' })
+    const all = [profile, noRateText(21), weekAverageText(empty, t, false), weekAverageText({ ...empty, loggedDays: 2 }, t, true), ...Object.values(FITS_TEXT),
+      belowFloorText('lose', 1500, false), belowFloorText('gain', 1500, true), undoneText('Banán'), deleteMealQuestion('Obed', 2)]
+    for (const s of all) expect(s).not.toMatch(FIRST_PERSON)
+    expect(profile).toMatch(/^Aplikácia počíta s týmito údajmi: /)
+    expect(noRateText(21)).toContain('aplikácia ukáže')
+    expect(FITS_TEXT.energy_unknown).toContain('aplikácia nevie')
   })
 })

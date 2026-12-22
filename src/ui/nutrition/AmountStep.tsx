@@ -1,12 +1,13 @@
-// How much of a food: a portion with a count, or grams (millilitres). Prefilled with the last amount, else the first portion,
-// else 100 g; a live preview of the amount and its values. A typed amount out of range is said under the field and blocks the
-// confirm (never silently replaced). The confirm button sits right under the fields, so the keyboard does not hide it.
-import { useId, useState } from 'react'
+// How much of a food: a portion with a count, or grams (millilitres). Prefilled with the last amount, else the first portion
+// (a plain volume is never chosen in advance), else 100 g; a live preview of the amount and its values. A typed amount out of range is said under the field and blocks the
+// confirm (never silently replaced). The buttons sit right under the fields, so the keyboard does not hide them; a sheet of a
+// fixed height (`frame`) gets them apart and docks them at its lower edge while the amount is a count of portions.
+import { type ReactNode, useId, useState } from 'react'
 import { useApp } from '../../app/context'
-import { portionText, snapshotOf, STATE_LABEL, type FoodItem } from '../../core/nutrition/foods'
+import { isVolumeLabel, portionLabel, portionText, snapshotOf, stateLabel, type FoodItem } from '../../core/nutrition/foods'
 import type { FoodAmount, FoodSnapshot } from '../../core/nutrition/types'
 import { fmtInt, fmtNum } from '../../core/text'
-import { Btn, ChoiceChips, Muted, NumInput, Stepper } from '../kit'
+import { Btn, Chip, Muted, NumInput, Stepper } from '../kit'
 import { amountPreview } from './texts'
 import { useBusy } from './useBusy'
 
@@ -15,14 +16,24 @@ const MAX_AMOUNT = 5000
 type Choice = number | 'g' // index of a portion, or a free amount in grams (millilitres)
 
 function start(item: FoodItem, initial: FoodAmount | null | undefined): { choice: Choice; count: number; grams: number | null } {
-  const i = initial?.portionLabel ? item.portions.findIndex((p) => p.label === initial.portionLabel) : -1
+  // an amount logged before the labels were translated still finds its portion
+  const last = initial?.portionLabel
+  const i = last ? item.portions.findIndex((p) => p.label === last || p.label === portionLabel(last)) : -1
   if (i >= 0) return { choice: i, count: initial?.portionCount ?? 1, grams: initial?.grams ?? null }
   if (initial?.grams != null) return { choice: 'g', count: 1, grams: initial.grams }
-  if (item.portions.length) return { choice: 0, count: 1, grams: null }
+  if (item.portions.length && !isVolumeLabel(item.portions[0].label)) return { choice: 0, count: 1, grams: null }
   return { choice: 'g', count: 1, grams: 100 }
 }
 
-export function AmountStep({ item, initial, confirmLabel, onConfirm, onBack }: { item: FoodItem; initial?: FoodAmount | null; confirmLabel: string; onConfirm: (amount: FoodAmount, snapshot: FoodSnapshot) => void | Promise<unknown>; onBack: () => void }) {
+/**
+ * `frame`: the add sheet, whose height is fixed. It places the fields in its scrolling part and the buttons in its dock, where
+ * "Hotovo" of the list is, so the main button does not jump between the two steps. `actions` is null while the amount is typed:
+ * docked buttons would be behind the keyboard, so they stay right under the field (inside `fields`).
+ */
+export function AmountStep({ item, initial, confirmLabel, onConfirm, onBack, frame }: {
+  item: FoodItem; initial?: FoodAmount | null; confirmLabel: string; onConfirm: (amount: FoodAmount, snapshot: FoodSnapshot) => void | Promise<unknown>; onBack: () => void
+  frame?: (fields: ReactNode, actions: ReactNode | null) => ReactNode
+}) {
   const { settings } = useApp()
   const id = useId()
   const init = start(item, initial)
@@ -36,7 +47,8 @@ export function AmountStep({ item, initial, confirmLabel, onConfirm, onBack }: {
   const total = portion ? Math.round(portion.grams * count * 10) / 10 : grams
   const invalid = !portion && outOfRange
   const snapshot = !invalid && total != null && total > 0 ? snapshotOf(item, total) : null
-  const state = item.state ? STATE_LABEL[item.state] : null
+  const state = stateLabel(item)
+  const choices: [Choice, string][] = [...item.portions.map((p, i): [Choice, string] => [i, portionText(p, unit)]), ['g', unit === 'ml' ? 'mililitre' : 'gramy']]
   const range = `Zadaj ${fmtInt(MIN_AMOUNT)} až ${fmtInt(MAX_AMOUNT)} ${unit}.`
 
   const confirm = () => run(async () => {
@@ -46,27 +58,44 @@ export function AmountStep({ item, initial, confirmLabel, onConfirm, onBack }: {
     await onConfirm(amount, snapshot)
   })
 
-  return (
+  const actions = (
+    <div className="flex gap-2">
+      <Btn variant="secondary" size="lg" onClick={onBack}>Späť</Btn>
+      <Btn size="lg" className="flex-1" disabled={!snapshot || busy} onClick={() => void confirm()}>{confirmLabel}</Btn>
+    </div>
+  )
+  // a count of portions is set with the two buttons of the stepper: no keyboard opens, so the buttons can be docked
+  const docked = !!frame && !!portion
+  const fields = (
     <div className="space-y-4">
       <div>
         <div className="text-lg font-semibold leading-snug">{item.name}</div>
         {state && <Muted>{state}</Muted>}
       </div>
       {item.portions.length > 0 && (
-        <ChoiceChips label="Množstvo" value={choice} onChange={(c) => { setChoice(c); setOutOfRange(false) }}
-          options={[...item.portions.map((p, i) => [i, portionText(p, unit)] as const), ['g', unit === 'ml' ? 'mililitre' : 'gramy'] as const]} />
+        <div>
+          <div id={`${id}-choice`} className="mb-1 text-sm font-medium text-muted">Množstvo</div>
+          <div role="radiogroup" aria-labelledby={`${id}-choice`} className="flex flex-wrap gap-2">
+            {/* a long measure wraps inside its chip instead of running out of the sheet at a large text size */}
+            {choices.map(([c, label]) => (
+              <Chip key={String(c)} radio active={c === choice} className="min-h-12 max-w-full py-1" onClick={() => { setChoice(c); setOutOfRange(false) }}>
+                <span className="block whitespace-normal leading-snug">{label}</span>
+              </Chip>
+            ))}
+          </div>
+        </div>
       )}
       {portion ? (
         <div>
-          <div className="mb-1 text-sm font-medium text-slate-600 dark:text-slate-300">Počet porcií</div>
+          <div className="mb-1 text-sm font-medium text-muted">Počet porcií</div>
           <Stepper label="Počet porcií" value={count} onChange={setCount} step={0.5} min={0.5} max={20} format={(v) => `${fmtNum(v)} × ${portion.label}`} />
         </div>
       ) : (
         <label className="block">
-          <span className="mb-1 block text-sm font-medium text-slate-600 dark:text-slate-300">{`Množstvo v ${unit}`}</span>
+          <span className="mb-1 block text-sm font-medium text-muted">{`Množstvo v ${unit}`}</span>
           <NumInput className="w-full" value={grams} onChange={setGrams} min={MIN_AMOUNT} max={MAX_AMOUNT} step={0.1} ariaLabel={`Množstvo v ${unit}`} placeholder="100"
             onOutOfRange={setOutOfRange} describedBy={invalid ? `${id}-range` : undefined} />
-          {invalid && <span id={`${id}-range`} role="alert" className="mt-1 block text-sm font-medium text-amber-900 dark:text-amber-200">{range}</span>}
+          {invalid && <span id={`${id}-range`} role="alert" className="mt-1 block text-sm font-medium text-warn-ink">{range}</span>}
         </label>
       )}
       {!invalid && (
@@ -74,10 +103,8 @@ export function AmountStep({ item, initial, confirmLabel, onConfirm, onBack }: {
           {snapshot ? `${fmtNum(total ?? 0)} ${unit} · ${amountPreview(snapshot, settings.hideCalories, settings.nutritionMode === 'full')}` : range}
         </p>
       )}
-      <div className="flex gap-2">
-        <Btn variant="secondary" size="lg" onClick={onBack}>Späť</Btn>
-        <Btn size="lg" className="flex-1" disabled={!snapshot || busy} onClick={() => void confirm()}>{confirmLabel}</Btn>
-      </div>
+      {!docked && actions}
     </div>
   )
+  return frame ? frame(fields, docked ? actions : null) : fields
 }

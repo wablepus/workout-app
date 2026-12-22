@@ -15,6 +15,57 @@ export interface FoodItem {
   portions: { label: string; grams: number }[]
 }
 
+/** The number words of the household measures: one, two to four, more. */
+const pieces = (n: string): string => (n.includes('/') ? 'kusa' : Number(n) === 1 ? 'kus' : Number(n) < 5 ? 'kusy' : 'kusov')
+
+/** "1 šálka (US cup, 240 ml), kocky": [amount, words before the bracket, millilitres, note, words after it]. */
+const CUP = /^(?:(\S+) )?šálk[ay](.*?) \((?:1\/2 )?US cup, (?:cca )?(\d+) ml(?:; ([^)]+))?\)(.*)$/
+const CUP_ML = 240
+const PIECES = /^(cca )?(\d+(?:\/\d+)?) ks(?: ([^(]+?))?(?: \((.*)\))?$/
+const SPOONS = /^(\d+) (?:polievková )?(lyžica|lyžice|lyžička|lyžičky)(?:, ([^(]+)| \((.*)\))?$/
+const SPOON_NAME: Record<string, string> = { lyžica: 'PL (polievková lyžica', lyžice: 'PL (polievkové lyžice', lyžička: 'ČL (čajová lyžička', lyžičky: 'ČL (čajové lyžičky' }
+
+/**
+ * The label of a portion of the built-in data as a Slovak household measure. Only words change, never a weight: an American cup is
+ * shown as the volume the data gives (a part of a cup as that part of the volume), ounces and pounds are left out, an egg keeps the
+ * European size the data names. A label without anything to translate stays as it is, so it is safe to call it twice.
+ */
+export function portionLabel(label: string): string {
+  const cup = CUP.exec(label)
+  if (cup) {
+    const [, amount = '1', before, ml, note, after] = cup
+    const [a, b = 1] = amount.replace(',', '.').split('/').map(Number)
+    // the data gives either the volume of a whole cup or already the volume of the part
+    const volume = Number(ml) === CUP_ML ? Math.round((CUP_ML * a) / b) : Number(ml)
+    return `${volume} ml${before}${note ? ` (${note})` : ''}${after}`.replace(/(\d+) ks\)/, (_, n: string) => `${n} ${pieces(n)})`)
+  }
+  const l = label
+    .replace(/^1 fl oz \((.*)\)$/, '$1')
+    .replace(/\d+(?:,\d+)? (?:fl )?oz, /, '')
+    .replace(/\(US [a-z ]+, pribl\. /, '(pribl. ')
+    .replace('(US large)', '(pribl. veľkosť M)') // the size the data gives for the same egg elsewhere
+    .replace('(US small)', '(malé)')
+    .replace(/\(americká(?: porcia)?, /, '(')
+    .replace(/ \(zo? [^)]*surov[^)]*\)$/, '') // the raw weight it was made from would read as the weight of the portion
+    .replace(' (3 unce)', '')
+    .replace(' jigger', '')
+    .replace(' podľa OFF', '')
+  const ks = PIECES.exec(l)
+  if (ks) {
+    const details = [ks[3], ks[4]].filter(Boolean).join(', ')
+    return `${ks[1] ?? ''}${ks[2]} ${pieces(ks[2])}${details ? ` (${details})` : ''}`
+  }
+  const spoon = SPOONS.exec(l)
+  if (spoon) return `${spoon[1]} ${[SPOON_NAME[spoon[2]], spoon[3] ?? spoon[4]].filter(Boolean).join(', ')})`
+  return l
+}
+
+/** Entries and saved meals logged before `portionLabel` keep the old label; only a label with an American measure is translated. */
+const shownLabel = (label: string): string => (/\bUS\b|\boz\b|americk/.test(label) ? portionLabel(label) : label)
+
+/** A plain volume of a food ("240 ml, kocky"): offered, but never chosen in advance, because nobody counts food in it. */
+export const isVolumeLabel = (label: string): boolean => /^(?:cca )?\d+ ml\b/.test(label)
+
 /** Shape of one record of data/foods.usda.json and data/foods.off.json (only the fields the app reads). */
 export interface BuiltInFood {
   id: string
@@ -39,7 +90,7 @@ export function fromBuiltIn(raw: BuiltInFood, source: 'usda' | 'off'): FoodItem 
     state: raw.state,
     unit: raw.per100,
     per100: { kcal: raw.per100g.kcal, protein: raw.per100g.protein, carbs: net, fat: raw.per100g.fat, fiber },
-    portions: raw.portions.map((p) => ({ label: p.labelSk, grams: p.grams })),
+    portions: raw.portions.map((p) => ({ label: portionLabel(p.labelSk), grams: p.grams })),
   }
 }
 
@@ -56,6 +107,15 @@ export function fromCustom(c: CustomFood): FoodItem {
 }
 
 export const STATE_LABEL: Record<FoodState, string | null> = { raw: 'surové', cooked: 'tepelne upravené', dry: 'v suchom stave', prepared: 'hotové jedlo', as_sold: null }
+
+/** Words of a name (without diacritics) that already say the state. */
+const STATE_IN_NAME: Record<FoodState, RegExp | null> = {
+  raw: /surov|cerstv|neprazen/, cooked: /varen|pecen|smazen|prazen|prazan|dusen|grilovan|upraven/, dry: /\bsuch|susen|prasok/, prepared: /hotov|varen|pripraven/, as_sold: null,
+}
+
+/** The state of a food for the line under its name, or null when there is none or the name already says it ("Ryža, varená"). */
+export const stateLabel = (item: Pick<FoodItem, 'name' | 'state'>): string | null =>
+  item.state && !STATE_IN_NAME[item.state]?.test(norm(item.name)) ? STATE_LABEL[item.state] : null
 
 export const refKey = (r: FoodRef): string => `${r.source}:${r.id}`
 
@@ -103,26 +163,37 @@ export function snapshotOf(item: FoodItem, grams: number): FoodSnapshot {
   return s
 }
 
-const AMOUNT_IN_LABEL = /\d+(?:[.,]\d+)?\s*(g|ml)\b/
-
-/** A portion label that already says its amount ("1 balenie (250 g)", "pohár 250 ml"); such a label is not followed by the grams again. */
-export const labelHasAmount = (label: string): boolean => AMOUNT_IN_LABEL.test(label)
-
-/** The text of a portion choice: "1 ks (120 g)", or the label alone when it already says its amount ("1 balenie (250 g)"). */
-export const portionText = (p: { label: string; grams: number }, unit: 'g' | 'ml'): string =>
-  labelHasAmount(p.label) ? p.label : `${p.label} (${fmtNum(p.grams)} ${unit})`
+const AMOUNTS_IN_LABEL = /(\d+(?:[.,]\d+)?)\s*(g|ml)\b/g
+/** The weight of one portion worked out from an entry is rounded, so it is compared with this tolerance. */
+const SAME_AMOUNT = 0.11
 
 /**
- * "250 g", "330 ml", "1 ks (120 g)", "2 × 1 ks (240 g)"; a label that says its amount: "1 balenie (250 g)" and
+ * A portion label that already says the amount of the portion ("1 balenie (250 g)", "pohár 250 ml"); such a label is not followed by
+ * the grams again. Another number in it (a volume of a food in grams) does not count.
+ */
+export const labelHasAmount = (label: string, grams: number, unit: 'g' | 'ml'): boolean =>
+  [...label.matchAll(AMOUNTS_IN_LABEL)].some((m) => m[2] === unit && Math.abs(Number(m[1].replace(',', '.')) - grams) < SAME_AMOUNT)
+
+/** The amount behind a label, inside its brackets when it ends with them: "1 kus (120 g)", "1 kus (veľká, 230 g)". */
+const withAmount = (label: string, amount: string): string => (label.endsWith(')') ? `${label.slice(0, -1)}, ${amount})` : `${label} (${amount})`)
+
+/** The text of a portion choice: "1 kus (120 g)", or the label alone when it already says its amount ("1 balenie (250 g)"). */
+export const portionText = (p: { label: string; grams: number }, unit: 'g' | 'ml'): string =>
+  labelHasAmount(p.label, p.grams, unit) ? p.label : withAmount(p.label, `${fmtNum(p.grams)} ${unit}`)
+
+/**
+ * "250 g", "330 ml", "1 kus (120 g)", "2 × 1 kus (240 g)"; a label with brackets: "1 balenie (250 g)" and
  * "2 × 1 balenie (250 g), spolu 500 g". Empty text when there is no amount.
  */
 export function amountText(a: FoodAmount | undefined, unit: 'g' | 'ml'): string {
   if (a?.grams == null) return ''
   const total = `${fmtNum(a.grams)} ${unit}`
   if (!a.portionLabel || !a.portionCount) return total
-  const one = a.portionCount === 1
-  if (labelHasAmount(a.portionLabel)) return one ? a.portionLabel : `${fmtNum(a.portionCount)} × ${a.portionLabel}, spolu ${total}`
-  return one ? `${a.portionLabel} (${total})` : `${fmtNum(a.portionCount)} × ${a.portionLabel} (${total})`
+  const label = shownLabel(a.portionLabel)
+  const own = labelHasAmount(label, a.grams / a.portionCount, unit)
+  if (a.portionCount === 1) return own ? label : withAmount(label, total)
+  const several = `${fmtNum(a.portionCount)} × ${label}`
+  return own || label.endsWith(')') ? `${several}, spolu ${total}` : `${several} (${total})`
 }
 
 /**
@@ -142,7 +213,7 @@ export function itemFromEntry(e: { ref?: FoodRef; amount?: FoodAmount; snapshot:
     aliases: [],
     unit: a?.unit ?? 'g',
     per100: { kcal: per(s.kcal), protein: per(s.protein), carbs: s.carbs != null ? per(s.carbs) : null, fat: per(s.fat ?? 0), fiber: s.fiber != null ? per(s.fiber) : null },
-    portions: a?.portionLabel && a.portionCount ? [{ label: a.portionLabel, grams: r1(g / a.portionCount) }] : [],
+    portions: a?.portionLabel && a.portionCount ? [{ label: shownLabel(a.portionLabel), grams: r1(g / a.portionCount) }] : [],
   }
 }
 

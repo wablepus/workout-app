@@ -53,8 +53,8 @@ describe('remainingText', () => {
     expect(remainingText({ protein: 0, kcal: 0 }, false)).toBe('Bielkoviny máš splnené. Kalórie sú presne na cieli.')
   })
   it('unknown calories say why the rest is not known (one word for it: kalórie, never energia)', () => {
-    expect(remainingText({ protein: 20, kcal: null }, false)).toBe('Zostáva 20 g bielkovín. Niektorá položka nemá kalórie, preto zvyšok kalórií nepoznám.')
-    expect(remainingText({ protein: -3, kcal: null }, false)).toBe('Bielkoviny máš splnené. Niektorá položka nemá kalórie, preto zvyšok kalórií nepoznám.')
+    expect(remainingText({ protein: 20, kcal: null }, false)).toBe('Zostáva 20 g bielkovín. Niektorá položka nemá kalórie, preto zvyšok kalórií nie je známy.')
+    expect(remainingText({ protein: -3, kcal: null }, false)).toBe('Bielkoviny máš splnené. Niektorá položka nemá kalórie, preto zvyšok kalórií nie je známy.')
     for (const r of [{ protein: 5, kcal: 5 }, { protein: -5, kcal: -5 }, { protein: 0, kcal: 0 }, { protein: 5, kcal: null }]) expect(remainingText(r, false)).not.toMatch(/nergi/)
   })
   it('hidden calories give only the protein sentence', () => {

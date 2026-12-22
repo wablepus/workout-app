@@ -1,14 +1,20 @@
-// Exercise library: a sticky search (every word on its own, with a clear button) and one row of filter chips; the choice of
-// location, muscle and movement opens in a sheet (UX-17, U-20). The detail has the own note and "Moje tréningy" (F-1).
-import { useMemo, useState } from 'react'
+// Exercise library: a sticky search (every word on its own, with a clear button), then the filter chips, which wrap to more rows
+// so every one is on screen; the choice of location, muscle and movement opens in a sheet (UX-17, U-20). The list is rows from edge
+// to edge with hairlines between them (DESIGN.md: rows, not a feed of cards).
+// The detail has the favourite and the ban (a coal fill when on; a ban says so in a snackbar with an undo), the own note and
+// "Moje tréningy" (F-1).
+import { useMemo, useRef, useState } from 'react'
 import { useApp } from '../../app/context'
 import { back, nav } from '../../app/router'
 import { buildPool, wristActive } from '../../core/generator'
 import { MUSCLE_SK, PATTERN_SK, count, matchesWords } from '../../core/text'
-import { hideExercise, savePref, unhideExercise } from '../../db/repo'
+import type { ExercisePref } from '../../core/types'
+import { hideExercise, restorePref, savePref, unhideExercise } from '../../db/repo'
 import { ExerciseThumb } from '../ExerciseImage'
 import { ExerciseView } from '../ExerciseView'
-import { Btn, Card, CardTitle, Chip, Muted, Page, Sheet, Snackbar, cx } from '../kit'
+import { errorText } from '../errors'
+import { Btn, Card, CardTitle, Chip, Muted, Notice, Page, Sheet, Snackbar, UNDO_MS, cx } from '../kit'
+import { Icon } from '../icons'
 
 type FilterKind = 'loc' | 'muscle' | 'pattern'
 
@@ -16,8 +22,8 @@ type FilterKind = 'loc' | 'muscle' | 'pattern'
 function Option({ label, active, onClick }: { label: string; active: boolean; onClick: () => void }) {
   return (
     <li>
-      <button type="button" role="radio" aria-checked={active} onClick={onClick} className={cx('flex min-h-12 w-full items-center justify-between gap-2 rounded-xl px-3 text-left active:bg-slate-100 dark:active:bg-slate-800', active && 'font-semibold text-sky-800 dark:text-sky-300')}>
-        <span className="min-w-0">{label}</span>{active && <span aria-hidden="true">✓</span>}
+      <button type="button" role="radio" aria-checked={active} onClick={onClick} className={cx('flex min-h-12 w-full items-center justify-between gap-2 rounded-xl px-3 text-left active:bg-well', active && 'font-semibold text-ink')}>
+        <span className="min-w-0">{label}</span>{active && <Icon name="check" className="h-5 w-5" />}
       </button>
     </li>
   )
@@ -48,42 +54,54 @@ export function Exercises() {
   const reset = () => { setLoc('all'); setPattern(''); setMuscle(''); setFavOnly(false); setBannedOnly(false) }
   const locName = locations.find((l) => l.id === loc)?.name
   const pick = (fn: () => void) => { fn(); setSheet(null); setLimit(60) }
-  const chip = 'shrink-0'
+  // a chip that opens a sheet of options (a chevron to the right, as on every row that opens a sheet): a long chosen value (the
+  // name of a location) is cut inside the chip, the sheet shows it whole
+  const pickChip = 'inline-flex max-w-full items-center'
+  const pickLabel = 'min-w-0 truncate'
 
   return (
     <Page title="Cviky" onBack={() => back('/settings')}>
-      <div className="sticky top-0 z-10 -mx-4 space-y-2 bg-slate-50/95 px-4 pb-2 pt-2 backdrop-blur dark:bg-slate-950/95">
+      {/* only the search stays on screen while the list scrolls; the chips take two rows and would cover too much of it */}
+      <div className="sticky top-0 z-10 -mx-4 bg-ground px-4 py-2">
         <div className="relative">
           <input type="search" enterKeyHint="search" className="w-full pr-12" placeholder="Hľadať (aj bez diakritiky, aj po anglicky)" value={q} onChange={(e) => { setQ(e.target.value); setLimit(60) }} aria-label="Hľadať cvik" />
-          {q && <button type="button" aria-label="Vymazať hľadanie" className="absolute right-1 top-1/2 grid h-11 w-11 -translate-y-1/2 place-items-center rounded-lg text-2xl leading-none text-slate-500 active:bg-slate-200 dark:text-slate-400 dark:active:bg-slate-700" onClick={() => setQ('')}>×</button>}
-        </div>
-        <div className="-mx-4 flex gap-2 overflow-x-auto px-4 pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden" role="group" aria-label="Filtre">
-          <Chip className={chip} active={loc !== 'all'} onClick={() => setSheet('loc')}>{locName ? `Dostupné: ${locName}` : 'Miesto'} ▾</Chip>
-          <Chip className={chip} active={!!muscle} onClick={() => setSheet('muscle')}>{muscle ? MUSCLE_SK[muscle] ?? muscle : 'Sval'} ▾</Chip>
-          <Chip className={chip} active={!!pattern} onClick={() => setSheet('pattern')}>{pattern ? PATTERN_SK[pattern] ?? pattern : 'Pohyb'} ▾</Chip>
-          <Chip className={chip} active={favOnly} onClick={() => setFavOnly(!favOnly)}>★ Obľúbené</Chip>
-          <Chip className={chip} active={bannedOnly} onClick={() => setBannedOnly(!bannedOnly)}>⛔ Zakázané</Chip>
-        </div>
-        <div className="flex min-h-8 items-center justify-between gap-2">
-          <span className="text-sm text-slate-600 dark:text-slate-300" aria-live="polite">{count(list.length, 'cvik', 'cviky', 'cvikov')}</span>
-          {filtered && <Btn variant="ghost" size="sm" className="min-h-8" onClick={reset}>Zrušiť filtre</Btn>}
+          {q && <button type="button" aria-label="Vymazať hľadanie" className="absolute right-0 top-1/2 grid h-12 w-12 -translate-y-1/2 place-items-center rounded-xl text-muted active:bg-well-press" onClick={() => setQ('')}><Icon name="close" className="h-5 w-5" /></button>}
         </div>
       </div>
+      <div className="flex flex-wrap gap-2" role="group" aria-label="Filtre">
+        <Chip className={pickChip} active={loc !== 'all'} onClick={() => setSheet('loc')}><span className={pickLabel}>{locName ? `Dostupné: ${locName}` : 'Miesto'}</span><Icon name="chevron-right" className="ml-1 h-4 w-4" /></Chip>
+        <Chip className={pickChip} active={!!muscle} onClick={() => setSheet('muscle')}><span className={pickLabel}>{muscle ? MUSCLE_SK[muscle] ?? muscle : 'Sval'}</span><Icon name="chevron-right" className="ml-1 h-4 w-4" /></Chip>
+        <Chip className={pickChip} active={!!pattern} onClick={() => setSheet('pattern')}><span className={pickLabel}>{pattern ? PATTERN_SK[pattern] ?? pattern : 'Pohyb'}</span><Icon name="chevron-right" className="ml-1 h-4 w-4" /></Chip>
+        <Chip active={favOnly} onClick={() => { setFavOnly(!favOnly); setLimit(60) }}><Icon name="star" solid className="mr-1.5 h-4 w-4 align-[-0.15em]" />Obľúbené</Chip>
+        <Chip active={bannedOnly} onClick={() => { setBannedOnly(!bannedOnly); setLimit(60) }}><Icon name="ban" className="mr-1.5 h-4 w-4 align-[-0.15em]" />Zakázané</Chip>
+      </div>
+      <div className="flex min-h-12 flex-wrap items-center justify-between gap-x-2">
+        <span className="text-sm text-muted" aria-live="polite">{count(list.length, 'cvik', 'cviky', 'cvikov')}</span>
+        {filtered && <Btn variant="ghost" size="sm" className="-mr-3" onClick={reset}>Zrušiť filtre</Btn>}
+      </div>
       {bannedOnly && <Muted>Zakázané cviky sa v tréningu nikdy neponúknu. Zákaz zrušíš v detaile cviku.</Muted>}
-      {list.slice(0, limit).map((e) => (
-        <button key={e.id} type="button" className="block w-full text-left" onClick={() => nav(`/exercises/${e.id}`)}>
-          <Card className="flex items-center gap-3 p-3 active:bg-slate-100 dark:active:bg-slate-800">
-            <ExerciseThumb ex={e} size="sm" />
-            <span className="min-w-0 flex-1">
-              <span className="block font-semibold leading-tight">{e.nameSk}</span>
-              <span className="block truncate text-xs text-slate-500 dark:text-slate-400">{e.nameEn}</span>
-              <span className="mt-0.5 block text-xs text-slate-500 dark:text-slate-400">{[...new Set([e.primaryMuscles.map((m) => MUSCLE_SK[m] ?? m).join(', '), PATTERN_SK[e.pattern] ?? e.pattern])].filter(Boolean).join(' · ')}{wrist && e.wrist.palmsOnFloor ? (e.wrist.handlesOk && e.wrist.forearmsOk ? ' · zápästie: na podperách alebo predlaktiach' : e.wrist.forearmsOk ? ' · zápästie: na predlaktiach' : ' · zápästie: na podperách') : ''}</span>
-            </span>
-            {(prefs[e.id]?.favorite || prefs[e.id]?.banned) && <span className="shrink-0 text-lg" aria-label={prefs[e.id]?.banned ? 'zakázaný' : 'obľúbený'}>{prefs[e.id]?.favorite ? '★' : ''}{prefs[e.id]?.banned ? '⛔' : ''}</span>}
-          </Card>
-        </button>
-      ))}
-      {list.length === 0 && <Card><Muted>Nič sa nenašlo.{filtered ? ' Skús zrušiť filtre.' : ''}</Muted></Card>}
+      {list.length > 0 && (
+        <ul className="-mx-4 divide-y divide-line border-y border-line">
+          {list.slice(0, limit).map((e) => {
+            const fav = !!prefs[e.id]?.favorite, banned = !!prefs[e.id]?.banned
+            return (
+              <li key={e.id}>
+                <button type="button" className="flex min-h-14 w-full items-center gap-3 px-4 py-2 text-left focus-visible:-outline-offset-2 active:bg-well" onClick={() => nav(`/exercises/${e.id}`)}>
+                  <ExerciseThumb ex={e} size="sm" />
+                  <span className="min-w-0 flex-1">
+                    <span className="block break-words font-medium leading-tight">{e.nameSk}</span>
+                    <span className="mt-0.5 block text-sm text-muted">{[...new Set([e.primaryMuscles.map((m) => MUSCLE_SK[m] ?? m).join(', '), PATTERN_SK[e.pattern] ?? e.pattern])].filter(Boolean).join(' · ')}{wrist && e.wrist.palmsOnFloor ? (e.wrist.handlesOk && e.wrist.forearmsOk ? ' · zápästie: na podperách alebo predlaktiach' : e.wrist.forearmsOk ? ' · zápästie: na predlaktiach' : ' · zápästie: na podperách') : ''}</span>
+                  </span>
+                  {/* the shape tells the two marks apart (a filled star, a crossed circle), not a colour */}
+                  {(fav || banned) && <span className="flex shrink-0 gap-1" role="img" aria-label={banned ? 'zakázaný' : 'obľúbený'}>{fav && <Icon name="star" solid className="h-5 w-5" />}{banned && <Icon name="ban" className="h-5 w-5" />}</span>}
+                  <Icon name="chevron-right" className="h-5 w-5 text-muted" />
+                </button>
+              </li>
+            )
+          })}
+        </ul>
+      )}
+      {list.length === 0 && <Muted>Nič sa nenašlo.{filtered ? ' Skús zrušiť filtre.' : ''}</Muted>}
       {list.length > limit && <Btn variant="secondary" className="w-full" onClick={() => setLimit(limit + 60)}>Zobraziť ďalšie</Btn>}
 
       <Sheet open={sheet === 'loc'} onClose={() => setSheet(null)} title="Miesto">
@@ -114,22 +132,59 @@ export function ExerciseScreen({ id }: { id: string }) {
   const ex = byId.get(id)
   const pref = prefs[id]
   const [note, setNote] = useState<string | null>(null)
-  const [msg, setMsg] = useState('')
-  if (!ex) return <Page title="Cvik" onBack>Cvik sa nenašiel.</Page>
+  // one message at a time. `restore`: the preference before a ban, offered back with "Vrátiť" until the next change or the timeout
+  const [snack, setSnack] = useState<{ text: string; restore?: { prev: ExercisePref | undefined } } | null>(null)
+  const [error, setError] = useState('')
+  const banning = useRef(false)
+  if (!ex) {
+    return (
+      <Page title="Cvik" onBack>
+        <p>Cvik sa nenašiel.</p>
+        <Btn className="w-full" onClick={() => nav('/exercises', true)}>Prejsť na Cviky</Btn>
+      </Page>
+    )
+  }
+  /**
+   * A failure is said on the screen instead of being lost. The changes do not wait for each other: leaving the note field by
+   * tapping a button is one gesture, and both the note and the button must go through.
+   */
+  const act = async (fn: () => Promise<void>) => {
+    setError('')
+    try { await fn() } catch (e) { setError(errorText(e)) }
+  }
+  const ban = async () => {
+    if (banning.current) return // a second tap before the screen caught up would offer back the ban itself
+    banning.current = true
+    await act(async () => {
+      const prev = await hideExercise(id)
+      if (!prev?.banned) setSnack({ text: 'Cvik sa nebude ponúkať', restore: { prev } })
+    })
+    banning.current = false
+  }
+  const unban = () => act(async () => { await unhideExercise(id); setSnack(null) })
+  const undoBan = (prev: ExercisePref | undefined) => act(async () => { await restorePref(id, prev); setSnack(null) })
+  const toggleFavorite = () => act(async () => { await savePref(id, { favorite: !pref?.favorite }); setSnack(null) })
+  // a note saved after a ban ends the offer of the undo: the kept preference no longer has this note
+  const saveNote = (text: string) => act(async () => { await savePref(id, { note: text }); setSnack({ text: 'Poznámka uložená' }) })
   return (
     <Page title={ex.nameSk} onBack>
+      {/* on = a coal fill, the sign of a selected option; the full red button is kept for the confirm step of a destructive action */}
       <div className="grid grid-cols-2 gap-2">
-        <Btn variant={pref?.favorite ? 'primary' : 'secondary'} onClick={() => void savePref(id, { favorite: !pref?.favorite })}>{pref?.favorite ? '★ Obľúbený' : '☆ Obľúbiť'}</Btn>
-        <Btn variant={pref?.banned ? 'danger' : 'secondary'} onClick={() => void (pref?.banned ? unhideExercise(id) : hideExercise(id))}>{pref?.banned ? '⛔ Zakázaný' : 'Zakázať'}</Btn>
+        <Btn variant={pref?.favorite ? 'primary' : 'secondary'} onClick={() => void toggleFavorite()}><Icon name="star" solid={!!pref?.favorite} className="mr-1.5 h-5 w-5 align-[-0.2em]" />{pref?.favorite ? 'Obľúbený' : 'Obľúbiť'}</Btn>
+        <Btn variant={pref?.banned ? 'primary' : 'secondary'} onClick={() => void (pref?.banned ? unban() : ban())}>{pref?.banned && <Icon name="ban" className="mr-1.5 h-5 w-5 align-[-0.2em]" />}{pref?.banned ? 'Zakázaný' : 'Zakázať'}</Btn>
       </div>
+      {error && <Notice tone="danger">{error}</Notice>}
       <Card><ExerciseView ex={ex} showName={false} showHistory onOpen={(i) => nav(`/exercises/${i}`)} /></Card>
       <Card>
         <CardTitle className="mb-1"><label htmlFor="own-note">Moja poznámka</label></CardTitle>
         <textarea id="own-note" className="w-full" rows={3} placeholder="Napríklad: sedadlo na 4, široký úchop bolí" value={note ?? pref?.note ?? ''} onChange={(e) => setNote(e.target.value)}
-          onBlur={() => { if (note != null && note.trim() !== (pref?.note ?? '')) void savePref(id, { note }).then(() => setMsg('Poznámka uložená')) }} />
+          onBlur={() => { if (note != null && note.trim() !== (pref?.note ?? '')) void saveNote(note) }} />
         <Muted className="mt-1">Poznámku uvidíš aj počas tréningu pri tomto cviku.</Muted>
       </Card>
-      {msg && <Snackbar text={msg} ms={3000} onDone={() => setMsg('')} />}
+      {snack && (
+        <Snackbar text={snack.text} ms={snack.restore ? UNDO_MS : 3000} onDone={() => setSnack(null)}
+          action={snack.restore ? 'Vrátiť' : undefined} onAction={snack.restore ? () => void undoBan(snack.restore?.prev) : undefined} />
+      )}
     </Page>
   )
 }

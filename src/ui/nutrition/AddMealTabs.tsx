@@ -1,11 +1,13 @@
-// The three list tabs of the add sheet (design doc 13, section 6.5): "Navrhované" (one tap logs), "Moje jedlá" (one tap logs, or
+// The three list tabs of the add sheet (design doc 13, section 6.5): "Návrhy" (one tap logs), "Moje" (one tap logs, or
 // "Viac porcií") and "Hľadať" (a food, then its amount). The sheet keeps the state and the writes; the tabs only show and report taps.
+// Each tab is the content of the scrolling part of the sheet (AddMealSheet), whose height is fixed.
 import type { FoodItem } from '../../core/nutrition/foods'
 import { refKey, searchFoods } from '../../core/nutrition/foods'
 import type { Suggestion } from '../../core/nutrition/suggest'
 import type { SavedMeal } from '../../core/nutrition/types'
 import { fmtNum } from '../../core/text'
 import { Btn, Muted, Notice, Stepper, cx } from '../kit'
+import { Icon } from '../icons'
 import { List, Row } from './rows'
 import { entryAmountText, foodDetailText, listValueText, sumSnapshots } from './texts'
 import type { useFoods } from './useFoods'
@@ -19,7 +21,7 @@ const savedValue = (s: SavedMeal, hide: boolean): string => listValueText(sumSna
 export function SuggestedTab({ loaded, suggestions, light, hide, onPick, onGo }: {
   loaded: boolean; suggestions: Suggestion[]; light: boolean; hide: boolean; onPick: (s: Suggestion) => void; onGo: (t: AddTab) => void
 }) {
-  if (!loaded) return <Muted>Načítavam…</Muted>
+  if (!loaded) return <Muted>Načítava sa…</Muted>
   if (suggestions.length === 0) {
     return (
       <div className="space-y-3">
@@ -34,7 +36,7 @@ export function SuggestedTab({ loaded, suggestions, light, hide, onPick, onGo }:
   return (
     <div className="space-y-2">
       <Muted>Ťukni a položka sa hneď zapíše.</Muted>
-      <List label="Navrhované">
+      <List label="Návrhy">
         {suggestions.map((s) => (
           <li key={s.key}>
             {s.kind === 'saved'
@@ -52,7 +54,7 @@ export function MineTab({ loaded, savedMeals, light, hide, servingsFor, servings
   loaded: boolean; savedMeals: SavedMeal[]; light: boolean; hide: boolean; servingsFor: string | null; servings: number
   onServingsFor: (id: string | null) => void; onServings: (n: number) => void; onLog: (s: SavedMeal, n: number) => void; onGo: (t: AddTab) => void
 }) {
-  if (!loaded) return <Muted>Načítavam…</Muted>
+  if (!loaded) return <Muted>Načítava sa…</Muted>
   if (savedMeals.length === 0) {
     return (
       <div className="space-y-3">
@@ -67,14 +69,15 @@ export function MineTab({ loaded, savedMeals, light, hide, servingsFor, servings
       <List label="Moje jedlá">
         {savedMeals.map((s) => (
           <li key={s.id}>
-            <div className="flex items-stretch">
+            <div className="flex items-center">
               <div className="min-w-0 flex-1"><Row title={s.name} value={savedValue(s, hide)} onClick={() => onLog(s, 1)} /></div>
-              <button type="button" aria-label={`Zapísať viac porcií: ${s.name}`} aria-expanded={servingsFor === s.id}
+              {/* a text action next to the row (underlined, as every text action), not a second bold label */}
+              <Btn variant="ghost" size="sm" aria-label={`Zapísať viac porcií: ${s.name}`} aria-expanded={servingsFor === s.id}
                 onClick={() => { onServingsFor(servingsFor === s.id ? null : s.id); onServings(2) }}
-                className={cx('w-20 shrink-0 px-1 text-sm font-semibold leading-tight text-sky-700 active:bg-slate-100 dark:text-sky-300 dark:active:bg-slate-800', servingsFor === s.id && 'bg-slate-100 dark:bg-slate-800')}>Viac porcií</button>
+                className={cx('mr-1 shrink-0 whitespace-nowrap', servingsFor === s.id && 'bg-well')}>Viac porcií</Btn>
             </div>
             {servingsFor === s.id && (
-              <div className="space-y-2 bg-slate-50 px-4 py-3 dark:bg-slate-950">
+              <div className="space-y-2 bg-ground px-4 py-3">
                 <Stepper label="Počet porcií" value={servings} onChange={onServings} step={0.5} min={0.5} max={5} format={(v) => `${fmtNum(v)} ×`} />
                 <Btn className="w-full" onClick={() => onLog(s, servings)}>Zapísať</Btn>
               </div>
@@ -107,7 +110,7 @@ export function SearchTab({ foods, query, onQuery, recents, hide, onPickFood, on
   else if (!query.trim()) {
     list = recents.length ? (
       <div className="space-y-1">
-        <h3 className="text-sm font-medium text-slate-600 dark:text-slate-300">Nedávne</h3>
+        <h3 className="text-sm font-medium text-muted">Nedávne</h3>
         <List label="Nedávne">{recents.map((f) => <li key={refKey(f.ref)}><Row title={f.name} sub={foodDetailText(f, hide)} onClick={() => onPickFood(f)} /></li>)}</List>
       </div>
     ) : <Muted>Hľadá sa aj bez diakritiky a podľa viacerých slov, napríklad „kurac prsia“.</Muted>
@@ -130,12 +133,18 @@ export function SearchTab({ foods, query, onQuery, recents, hide, onPickFood, on
     )
   }
   return (
-    <div className="space-y-3">
-      <div className="relative">
-        {/* autofocus: the search tab exists to type, the keyboard opens right away */}
-        <input type="search" autoFocus enterKeyHint="search" className="w-full pr-12" aria-label="Hľadať potravinu" placeholder="Napríklad ryža, tvaroh, banán"
-          value={query} onChange={(e) => onQuery(e.target.value)} />
-        {query && <button type="button" aria-label="Vymazať hľadanie" className="absolute right-1 top-1/2 grid h-11 w-11 -translate-y-1/2 place-items-center rounded-lg text-2xl leading-none text-slate-500 active:bg-slate-200 dark:text-slate-400 dark:active:bg-slate-700" onClick={() => onQuery('')}>×</button>}
+    <div>
+      {/* the field stays at the top of the scrolling part of the sheet while the results scroll under it (it reaches up through
+          the top padding of that part and from edge to edge, so no row shows beside or above it). A sticky offset is measured from
+          the inner edge of that padding, so it is negative by the same 0.5rem: the field then rests where it lies in the flow
+          and does not cover the first lines of the list before anything is scrolled. */}
+      <div className="sticky -top-2 z-10 -mx-4 -mt-2 bg-surface px-4 pb-3 pt-2">
+        <div className="relative">
+          {/* autofocus: the search tab exists to type, the keyboard opens right away */}
+          <input type="search" autoFocus enterKeyHint="search" className="w-full pr-12" aria-label="Hľadať potravinu" placeholder="Napríklad ryža, tvaroh, banán"
+            value={query} onChange={(e) => onQuery(e.target.value)} />
+          {query && <button type="button" aria-label="Vymazať hľadanie" className="absolute right-0 top-1/2 grid h-12 w-12 -translate-y-1/2 place-items-center rounded-xl text-muted active:bg-well-press" onClick={() => onQuery('')}><Icon name="close" className="h-5 w-5" /></button>}
+        </div>
       </div>
       {list}
     </div>

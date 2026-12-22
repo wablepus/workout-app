@@ -1,5 +1,5 @@
 // Phase B1 training features: wrist (hidden exercises, sensitive wrist, pain substitutes), warm-up, plates, supersets at home,
-// bands at the gym, "Znova", "Navrhni mi tréning" and the standalone corrective block.
+// bands at the gym, "Iný návrh", "Navrhni mi tréning" and the standalone corrective block.
 import { describe, expect, it } from 'vitest'
 import exercisesJson from '../../data/exercises.json'
 import rulesJson from '../../data/rules.json'
@@ -10,7 +10,7 @@ import {
   sensitiveWristOk, supersetPartner, wristAlternatives, wristLoad, wristPainAdvice, type Focus, type GenInput, type HistorySession,
 } from './generator'
 import { loadOptions, loadingFor, locationTokens, platesPerSide, warmupLoads } from './weights'
-import { loadingShort, loadingText, warmupText } from './text'
+import { loadingParts, loadingShort, loadingText, warmupText } from './text'
 import { suggestWorkout, type SuggestInput } from './suggest'
 
 const exercises = (exercisesJson as unknown as { exercises: Exercise[] }).exercises
@@ -50,13 +50,15 @@ describe('how to load a weight (under the weight and in the weight grid)', () =>
   it('home: one dumbbell or a pair of plate-loaded dumbbells', () => {
     const one = loadingFor(ex('one-arm-dumbbell-row'), home, 15.5)
     expect(one).toEqual({ kind: 'dumbbell', perSide: [2.5, 2.5, 1.25], pair: false })
-    expect(loadingText(one!)).toBe('Kotúče na každú stranu: 2,5 + 2,5 + 1,25')
+    expect(loadingText(one!)).toBe('Kotúče na každú stranu: 2,5 + 2,5 + 1,25 kg')
+    expect(loadingParts(one!)).toEqual({ words: 'Kotúče na každú stranu', value: '2,5 + 2,5 + 1,25 kg' })
     const pair = loadingFor(ex('hammer-curls'), home, 8)
     expect(pair).toEqual({ kind: 'dumbbell', perSide: [2.5], pair: true })
     expect(loadingShort(pair!)).toBe('2,5')
-    expect(loadingText(pair!)).toBe('Na každej činke na stranu: 2,5')
+    expect(loadingText(pair!)).toBe('Na každej činke na stranu: 2,5 kg')
     const bare = loadingFor(ex('hammer-curls'), home, 3)!
     expect(loadingText(bare)).toBe('Len rukoväte, bez kotúčov')
+    expect(loadingParts(bare)).toEqual({ words: 'Len rukoväte, bez kotúčov' })
     expect(loadingShort(bare)).toBe('bez kotúčov')
   })
   it('gym: fixed dumbbells need nothing, a barbell gets the load per side', () => {
@@ -159,7 +161,7 @@ describe('supersets at home without re-plating (U-8)', () => {
   })
 })
 
-describe('"Znova": another valid plan', () => {
+describe('"Iný návrh": another valid plan', () => {
   it('each slot takes another candidate where it has one, and the plan keeps all rules', () => {
     for (const loc of [home, gym]) for (const focus of FOCI) {
       const first = generate(input({ location: loc, focus, budgetMin: 45 }))
@@ -262,24 +264,35 @@ describe('"Navrhni mi tréning": the body part by the recovery rule (F-4)', () =
   it('the part not trained for 48 h and more wins, with the reason', () => {
     const s = sug({ history: [session(20, upper), session(4 * 24 + 2, lower)] })
     expect(s.focus).toBe('lower')
-    expect(s.reason).toBe('Nohy si netrénoval 4 dni, hornú časť si trénoval pred 20 hodinami. Dnes preto dolná časť.')
+    expect(s.reason).toBe('Nohy sú bez tréningu 4 dni, horná časť mala tréning pred 20 hodinami. Dnes preto dolná časť.')
     expect(sug({ history: [session(30, lower), session(3 * 24, upper)] }).focus).toBe('upper')
   })
   it('both recovered: the whole body; neither: the one trained longer ago, with a larger reserve', () => {
     const both = sug({ history: [session(3 * 24, upper), session(4 * 24, lower)] })
     expect(both.focus).toBe('full')
-    expect(both.reason).toBe('Hornú časť si netrénoval 3 dni a nohy si netrénoval 4 dni. Obe partie sú oddýchnuté, preto celé telo.')
+    expect(both.reason).toBe('Horná časť je bez tréningu 3 dni a nohy sú bez tréningu 4 dni. Obe partie sú oddýchnuté, preto celé telo.')
     const neither = sug({ history: [session(40, upper), session(20, lower)] })
     expect(neither.focus).toBe('upper')
     expect(neither.reason).toMatch(/väčšou rezervou/)
     const tie = sug({ history: [session(30, { ...upper, ...lower })] })
     expect(tie.focus).toBe('full')
-    expect(tie.reason).toBe('Celé telo si trénoval pred 30 hodinami. Dnes s väčšou rezervou, bez zlyhania.')
+    expect(tie.reason).toBe('Celé telo malo tréning pred 30 hodinami. Dnes s väčšou rezervou, bez zlyhania.')
+  })
+  it('a workout less than an hour ago is "pred chvíľou", from one hour on it is counted in hours', () => {
+    const both = { ...upper, ...lower }
+    const reason = (hoursAgo: number) => sug({ history: [session(hoursAgo, both)] }).reason
+    expect(reason(0.01)).toBe('Celé telo malo tréning pred chvíľou. Dnes s väčšou rezervou, bez zlyhania.')
+    expect(reason(0.9)).toBe('Celé telo malo tréning pred chvíľou. Dnes s väčšou rezervou, bez zlyhania.')
+    expect(reason(1)).toBe('Celé telo malo tréning pred hodinou. Dnes s väčšou rezervou, bez zlyhania.')
+    expect(reason(1.4)).toBe('Celé telo malo tréning pred hodinou. Dnes s väčšou rezervou, bez zlyhania.')
+    expect(reason(2)).toBe('Celé telo malo tréning pred 2 hodinami. Dnes s väčšou rezervou, bez zlyhania.')
+    // the same for one part: the upper body minutes ago, the legs yesterday
+    expect(sug({ history: [session(0.2, upper), session(26, lower)] }).reason).toBe('Nohy mali tréning pred 26 hodinami, horná časť mala tréning pred chvíľou. Dnes dolná časť s väčšou rezervou, bez zlyhania.')
   })
   it('fewer than 2 sets on a muscle do not count as training it', () => {
     const s = sug({ history: [session(10, { chest: 1.5, quadriceps: 1 })] })
     expect(s.focus).toBe('full')
-    expect(s.reason).toBe('Hornú časť ani nohy si zatiaľ netrénoval, začni celým telom.')
+    expect(s.reason).toBe('Horná časť ani nohy zatiaľ nemali tréning, začni celým telom.')
   })
   it('the last chosen location and time, else the location of the last workout', () => {
     expect(sug({ last: { locId: 'gym', time: null } })).toMatchObject({ locationId: 'gym', budgetMin: null })

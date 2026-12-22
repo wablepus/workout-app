@@ -21,9 +21,9 @@ export function ExerciseView({ ex, onOpen, showName = true, showHistory }: { ex:
     <div className="space-y-3">
       <div>
         {showName && <div className="text-lg font-bold">{ex.nameSk}</div>}
-        <div className="text-sm text-slate-500 dark:text-slate-400">{ex.nameEn}{aliases.length ? ` · ${aliases.join(', ')}` : ''}</div>
+        <div className="text-sm text-muted"><span lang="en">{ex.nameEn}</span>{aliases.length ? ` · ${aliases.join(', ')}` : ''}</div>
         <div className="mt-1 flex flex-wrap gap-1 text-xs">
-          {[PATTERN_SK[ex.pattern] ?? ex.pattern, ex.mechanic === 'compound' ? 'viackĺbový' : 'izolovaný', TIER_SK[ex.tier], ex.unilateral ? 'jednostranný' : ''].filter(Boolean).map((t) => <span key={t} className="rounded-full bg-slate-200 px-2 py-0.5 dark:bg-slate-700">{t}</span>)}
+          {[PATTERN_SK[ex.pattern] ?? ex.pattern, ex.mechanic === 'compound' ? 'viackĺbový' : 'izolovaný', TIER_SK[ex.tier], ex.unilateral ? 'jednostranný' : ''].filter(Boolean).map((t) => <span key={t} className="rounded-full bg-well px-2 py-0.5">{t}</span>)}
         </div>
       </div>
       <ExerciseHero ex={ex} />
@@ -38,8 +38,8 @@ export function ExerciseView({ ex, onOpen, showName = true, showHistory }: { ex:
       {(ex.progression.easier || ex.progression.harder) && <div className="flex flex-wrap gap-2">{link(ex.progression.easier, 'Ľahší')}{link(ex.progression.harder, 'Ťažší')}</div>}
       <Muted>Pri bolesti cvik ukonči a obráť sa na fyzioterapeuta alebo lekára. Popisy sú všeobecné a nenahrádzajú odborné vedenie.</Muted>
       <details className="text-sm">
-        <summary className="min-h-12 cursor-pointer py-3 font-medium text-slate-600 dark:text-slate-300">Zdroje</summary>
-        <ul className="mt-1 space-y-1">{ex.sources.map((s, i) => <li key={i}><a className="text-sky-700 underline dark:text-sky-300" href={s.url} target="_blank" rel="noreferrer">{s.title}</a>{s.licence ? ` (${s.licence})` : ''}</li>)}</ul>
+        <summary className="min-h-12 cursor-pointer py-3 font-medium text-muted">Zdroje</summary>
+        <ul className="mt-1 space-y-1">{ex.sources.map((s, i) => <li key={i}><a className="text-ink underline" href={s.url} target="_blank" rel="noreferrer">{s.title}</a>{s.licence ? ` (${s.licence})` : ''}</li>)}</ul>
         {ex.media.images.length > 0 && <Muted className="mt-1">Obrázky: free-exercise-db, pôvod nie je overený, len odkazy.</Muted>}
       </details>
     </div>

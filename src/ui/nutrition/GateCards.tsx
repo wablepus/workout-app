@@ -11,7 +11,7 @@ export function ProfileIncompleteCard() {
   return (
     <Card className="space-y-2">
       <CardTitle>Najprv doplň profil</CardTitle>
-      <p>Na výpočet potrebujem pohlavie, vek, výšku a hmotnosť.</p>
+      <p>Na výpočet aplikácia potrebuje pohlavie, vek, výšku a hmotnosť.</p>
       <Btn size="lg" className="w-full" onClick={() => nav('/settings/profil')}>Doplniť profil</Btn>
     </Card>
   )

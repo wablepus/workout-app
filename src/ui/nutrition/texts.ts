@@ -2,30 +2,35 @@
 // No abbreviations (BMR, TDEE, PAL, EWMA) and no kcal number when the calories are hidden.
 import { cap, count, fmtDec, fmtInt, fmtNum, fmtSigned, fromCount, parseDay, plural } from '../../core/text'
 import { WEEKDAY_NAME } from '../../core/week'
-import { amountText, STATE_LABEL, type FoodItem } from '../../core/nutrition/foods'
+import { amountText, stateLabel, type FoodItem } from '../../core/nutrition/foods'
+import { errorText as sharedErrorText } from '../errors'
 import type { DayTotals, Remaining, WeekStats } from '../../core/nutrition/intake'
 import type { FirstStep } from '../../core/nutrition/intro'
 import type { FoodAmount, FoodSnapshot, Goal, NutritionRules, Sex, TargetBasis, TargetNumbers, TrainingMealRules } from '../../core/nutrition/types'
 
 export const GOAL_LABEL: Record<Goal, string> = { gain: 'Naberať svaly', maintain: 'Udržať hmotnosť a spevniť', lose: 'Schudnúť tuk' }
+/** The goal in one word, for a row that has no room for the full label (Viac). */
+export const GOAL_SHORT: Record<Goal, string> = { gain: 'Naberanie', maintain: 'Udržiavanie', lose: 'Chudnutie' }
+/** The unit of protein in a compact row, next to the calories: the grams alone would not say what they are. */
+const PROTEIN_G_SHORT = 'g bielk.'
 
 /** "20. 12." for a local day "YYYY-MM-DD". */
 export const fmtDayMonth = (d: string): string => { const x = parseDay(d); return `${x.getDate()}. ${x.getMonth() + 1}.` }
 /** "20. 12. 2026" for a local day. */
 export const fmtDayMonthYear = (d: string): string => `${fmtDayMonth(d)} ${parseDay(d).getFullYear()}`
 
-/** A single weigh-in with one decimal at most, e.g. "95 kg", "95,2 kg". */
-export const fmtWeight = (kg: number): string => `${fmtNum(Math.round(kg * 10) / 10)} kg`
-/** An average weight always with one decimal (94,97 is "95,0 kg", never "95 kg", which would look like a weigh-in). */
-export const fmtAvgWeight = (kg: number): string => `${fmtDec(kg, 1)} kg`
+/** A body weight always with one decimal, e.g. "95,0 kg", "95,2 kg": a weigh-in, an average and the weight of the profile read the same. */
+export const fmtWeight = (kg: number): string => `${fmtDec(kg, 1)} kg`
+/** An average weight: the same format as every body weight (94,97 is "95,0 kg"). */
+export const fmtAvgWeight = fmtWeight
 
 /** Percent with up to two decimals and a sign, trailing zeros dropped, e.g. "+0,25", "+0,5", "-0,75", "0". */
 export const fmtSignedPct = (n: number): string => fmtSigned(n, 2).replace(/,?0+$/, '') || '0'
 
-/** "Počítam s týmito údajmi: muž, 26 rokov, 198 cm, 95 kg, sedavá práca, bežný pohyb a 2 až 4 tréningy." (hideWeight: no kg value) */
+/** "Aplikácia počíta s týmito údajmi: muž, 26 rokov, 198 cm, 95,0 kg, sedavá práca, bežný pohyb a 2 až 4 tréningy." (hideWeight: no kg value) */
 export function profileSentence(p: { sex: 'male' | 'female'; ageYears: number; heightCm: number; weightKg: number; activityLabel: string; hideWeight?: boolean; weightIsAverage?: boolean }): string {
   const activity = p.activityLabel.charAt(0).toLocaleLowerCase('sk') + p.activityLabel.slice(1)
-  return `Počítam s týmito údajmi: ${p.sex === 'male' ? 'muž' : 'žena'}, ${count(p.ageYears, 'rok', 'roky', 'rokov')}, ${fmtNum(p.heightCm)} cm, ${p.hideWeight ? 'aktuálna hmotnosť' : p.weightIsAverage ? fmtAvgWeight(p.weightKg) : fmtWeight(p.weightKg)}, ${activity}.`
+  return `Aplikácia počíta s týmito údajmi: ${p.sex === 'male' ? 'muž' : 'žena'}, ${count(p.ageYears, 'rok', 'roky', 'rokov')}, ${fmtNum(p.heightCm)} cm, ${p.hideWeight ? 'aktuálna hmotnosť' : p.weightIsAverage ? fmtAvgWeight(p.weightKg) : fmtWeight(p.weightKg)}, ${activity}.`
 }
 
 /** "3 500 kcal · 190 g bielkovín", or only the protein when the calories are hidden. */
@@ -107,7 +112,7 @@ export function rateLine(r: { kgPerWeek: number; pctPerWeek: number; spanDays: n
 }
 
 /** Shown while there is no rate yet. */
-export const noRateText = (minSpanDays: number): string => `Tempo ukážem, keď budeš mať váženia aspoň z ${count(Math.round(minSpanDays / 7), 'týždňa', 'týždňov', 'týždňov')}.`
+export const noRateText = (minSpanDays: number): string => `Tempo aplikácia ukáže, keď budeš mať váženia aspoň z ${count(Math.round(minSpanDays / 7), 'týždňa', 'týždňov', 'týždňov')}.`
 
 /** "Naberať svaly · 3 500 kcal · 190 g bielkovín" (hub row), without kcal when hidden. */
 export const goalSummary = (t: { goal: Goal; kcal: number; proteinG: number }, hideCalories: boolean): string => `${GOAL_LABEL[t.goal]} · ${perDayText(t, hideCalories)}`
@@ -118,11 +123,11 @@ export const goalRowLabel = (goal: Goal): string => `Cieľ: ${GOAL_LABEL[goal]}`
 export const REASON_LABEL = { initial: 'výpočet', manual: 'ručná úprava', checkin: 'týždenné hodnotenie' } as const
 
 /**
- * "20. 12. 2026 · Naberať svaly · 3 500 kcal · 190 g · výpočet" (history of targets). `hideNumbers`: a target whose numbers may not
- * be shown (a lose target while weight loss is blocked) keeps only its day, goal and reason.
+ * "20. 12. 2026 · Naberať svaly · 3 500 kcal · 190 g bielk. · výpočet" (history of targets). `hideNumbers`: a target whose numbers
+ * may not be shown (a lose target while weight loss is blocked) keeps only its day, goal and reason.
  */
 export function historyLine(t: { validFrom: string; goal: Goal; kcal: number; proteinG: number; reason: keyof typeof REASON_LABEL }, hideCalories: boolean, hideNumbers = false): string {
-  const numbers = hideNumbers ? [] : [!hideCalories && `${fmtInt(t.kcal)} kcal`, `${fmtInt(t.proteinG)} g`]
+  const numbers = hideNumbers ? [] : [!hideCalories && `${fmtInt(t.kcal)} kcal`, `${fmtInt(t.proteinG)} ${PROTEIN_G_SHORT}`]
   return [fmtDayMonthYear(t.validFrom), GOAL_LABEL[t.goal], ...numbers, REASON_LABEL[t.reason]].filter(Boolean).join(' · ')
 }
 
@@ -135,29 +140,35 @@ export const fmtG = (g: number): string => fmtNum(Math.round(g * 10) / 10)
 export const dayTitle = (date: string, today: string): string =>
   date === today ? 'Dnes' : `${cap(WEEKDAY_NAME[(parseDay(date).getDay() + 6) % 7])} ${fmtDayMonth(date)}`
 
-/** Calories and protein of a meal or an item: "520 kcal · 38 g", "kcal neznáme · 38 g"; with hidden calories "38 g bielkovín". */
-export function energyProteinText(v: { kcal: number | null; protein: number }, hideCalories: boolean): string {
-  if (hideCalories) return `${fmtG(v.protein)} g bielkovín`
-  return `${v.kcal == null ? KCAL_UNKNOWN : `${fmtInt(v.kcal)} kcal`} · ${fmtG(v.protein)} g`
+/**
+ * Calories and protein of a meal or an item in a compact row: "520 kcal · 38 g bielk.", "kcal neznáme · 38 g bielk."; with hidden
+ * calories "38 g bielkovín".
+ */
+export const energyProteinText = (v: { kcal: number | null; protein: number }, hideCalories: boolean): string => energyProteinParts(v, hideCalories).join(' · ')
+
+/**
+ * The same values apart, for a column that stacks them (a meal of the day): ["520 kcal", "38 g bielk."], ["kcal neznáme", "38 g bielk."];
+ * with hidden calories only ["38 g bielkovín"].
+ */
+export function energyProteinParts(v: { kcal: number | null; protein: number }, hideCalories: boolean): string[] {
+  if (hideCalories) return [`${fmtG(v.protein)} g bielkovín`]
+  return [v.kcal == null ? KCAL_UNKNOWN : `${fmtInt(v.kcal)} kcal`, `${fmtG(v.protein)} ${PROTEIN_G_SHORT}`]
 }
+
+/**
+ * The switch of a day that is not logged whole (the day on Strava, and its sample in the walkthrough). The label is an action, so
+ * it reads right in both positions of the switch; the hint says what an incomplete day means.
+ */
+export const INCOMPLETE_DAY = { label: 'Označiť deň ako neúplný', hint: 'Neúplný deň sa nepočíta do priemerov.' } as const
 
 /** The one word for calories that are not known (an item without calories); "neúplný" is only the day the person marks. */
 export const KCAL_UNKNOWN = 'kcal neznáme'
 /** The suffix of a sum where some items have no calories. */
 export const KCAL_MISSING = 'chýbajú kcal'
 
-/** The values of a row in the add sheet and in "Čo sa ešte zmestí": "168 kcal · bielkoviny 30 g", with hidden calories "bielkoviny 30 g". */
+/** The values of a row in the add sheet and in "Čo sa ešte zmestí": "168 kcal · 30 g bielkovín", with hidden calories "30 g bielkovín". */
 export const listValueText = (v: { kcal: number | null; protein: number }, hideCalories: boolean): string =>
-  [hideCalories ? null : v.kcal == null ? KCAL_UNKNOWN : `${fmtInt(v.kcal)} kcal`, `bielkoviny ${fmtG(v.protein)} g`].filter(Boolean).join(' · ')
-
-/** The calorie bar of the day: "1 240 / 3 500", "· chýbajú kcal" when some items have none, never "0 kcal" for an unknown day. */
-export function kcalBar(t: Pick<DayTotals, 'kcal' | 'kcalUnknown'>, targetKcal: number): { value: string; sr: string } {
-  if (t.kcalUnknown && t.kcal === 0) return { value: `${KCAL_UNKNOWN} · cieľ ${fmtInt(targetKcal)}`, sr: `Kalórie: neznáme, cieľ ${fmtInt(targetKcal)} kcal` }
-  return {
-    value: `${fmtInt(t.kcal)} / ${fmtInt(targetKcal)}${t.kcalUnknown ? ` · ${KCAL_MISSING}` : ''}`,
-    sr: `Kalórie: ${fmtInt(t.kcal)} ${fromCount(targetKcal)} ${fmtInt(targetKcal)} kcal${t.kcalUnknown ? ', niektorá položka nemá kalórie' : ''}`,
-  }
-}
+  [hideCalories ? null : v.kcal == null ? KCAL_UNKNOWN : `${fmtInt(v.kcal)} kcal`, `${fmtG(v.protein)} g bielkovín`].filter(Boolean).join(' · ')
 
 /** Energy and protein of several snapshots; the energy is null (unknown) when any of them has no energy. */
 export function sumSnapshots(s: FoodSnapshot[]): { kcal: number | null; protein: number } {
@@ -169,9 +180,34 @@ export function sumSnapshots(s: FoodSnapshot[]): { kcal: number | null; protein:
 /** The amount of an entry as text; the unit is stored with the amount (millilitres), grams otherwise. */
 export const entryAmountText = (a: FoodAmount | undefined): string => amountText(a, a?.unit ?? 'g')
 
+/** The amount as its total alone, without the portion: "101 g", "330 ml"; empty text when there is no amount. */
+const totalAmountText = (a: FoodAmount | undefined): string => (a?.grams != null ? `${fmtNum(a.grams)} ${a.unit ?? 'g'}` : '')
+
 /** The amount in a one-line list: several portions only as the total ("500 g"), so the line has no ", spolu" inside it. */
 const shortAmountText = (a: FoodAmount | undefined): string =>
-  a?.grams != null && a.portionLabel && a.portionCount != null && a.portionCount !== 1 ? `${fmtNum(a.grams)} ${a.unit ?? 'g'}` : entryAmountText(a)
+  a?.portionLabel && a.portionCount != null && a.portionCount !== 1 ? totalAmountText(a) : entryAmountText(a)
+
+/**
+ * An item in the "Vrátiť" bar: its name and the amount as grams (millilitres) alone, "Banán, čerstvý (bez šupky) 101 g". The bar
+ * has two lines, so the text of the portion stays in the meal sheet; an estimate has no amount.
+ */
+export const itemBarText = (e: { snapshot: Pick<FoodSnapshot, 'name'>; amount?: FoodAmount }): string =>
+  [e.snapshot.name, totalAmountText(e.amount)].filter(Boolean).join(' ')
+
+/** The status after "Vrátiť" names what was taken back: "Vrátené: Banán". */
+export const undoneText = (what: string): string => `Vrátené: ${what}`
+/** The same status when the caller did not name the thing. */
+export const UNDONE = 'Vrátené.'
+
+/** "s" before a number, "so" where the spoken number starts with s, z, š or ž (so 4, so 6, so 7, so 14): the same numbers as "zo". */
+const withCount = (n: number): 's' | 'so' => (fromCount(n) === 'zo' ? 'so' : 's')
+
+/**
+ * The question before a logged meal is deleted names what goes with it: "Zmazať jedlo Raňajky s 3 položkami?", "Zmazať jedlo Obed
+ * s 1 položkou?", "Zmazať jedlo Večera so 7 položkami?". The word "jedlo" carries the case, so any name reads right after it.
+ */
+export const deleteMealQuestion = (name: string, items: number): string =>
+  `Zmazať jedlo ${name}${items > 0 ? ` ${withCount(items)} ${items} ${plural(items, 'položkou', 'položkami', 'položkami')}` : ''}?`
 
 /** The items of a meal in one line: "Ovsené vločky 80 g · Jogurt 500 g" (the meal sheet shows the full amount). */
 export const itemsLine = (items: { snapshot: FoodSnapshot; amount?: FoodAmount }[]): string =>
@@ -190,14 +226,14 @@ export const dayMacroLine = (t: Pick<DayTotals, 'fat' | 'carbs' | 'fiber'>): str
 const ofTarget = (value: number, target: number): string => `${fmtInt(value)} ${fromCount(Math.round(target))} ${fmtInt(target)}`
 
 /**
- * "Priemer za 7 dní: 3 120 z 3 500 kcal · 172 z 190 g bielkovín" (the card "Tento týždeň"). The window is the 7 completed days
- * before today: today is still in progress and would pull the average down after the first meal. Without a day to average the
- * sentence says when the average comes and that today does not count.
+ * "Priemer za 7 dní: 3 120 z 3 500 kcal · 172 z 190 g bielkovín" (the section "Posledných 7 dní"). The window is the 7 completed
+ * days before today: today is still in progress and would pull the average down after the first meal. Without a day to average
+ * the sentence says when the average comes and that today does not count.
  */
 export function weekAverageText(s: WeekStats, target: Pick<TargetNumbers, 'kcal' | 'proteinG'>, hideCalories: boolean, days = 7): string {
   if (s.avgProtein == null) {
     const when = s.loggedDays === 0 ? 'od zajtra' : 'po prvom celom zapísanom dni'
-    return `Priemer za ${count(days, 'deň', 'dni', 'dní')} ukážem ${when}, dnešok sa do neho nepočíta.`
+    return `Priemer za ${count(days, 'deň', 'dni', 'dní')} aplikácia ukáže ${when}, dnešok sa do neho nepočíta.`
   }
   const energy = hideCalories ? null : s.avgKcal == null ? KCAL_UNKNOWN : `${ofTarget(s.avgKcal, target.kcal)} kcal`
   return `Priemer za ${count(days, 'deň', 'dni', 'dní')}: ${[energy, `${ofTarget(s.avgProtein, target.proteinG)} g bielkovín`].filter(Boolean).join(' · ')}`
@@ -216,9 +252,9 @@ export const weekAverageNote = (s: WeekStats, goalDays: number, days = 7): strin
 export const per100Text = (item: Pick<FoodItem, 'unit' | 'per100'>, hideCalories: boolean): string =>
   `na 100 ${item.unit}: ${hideCalories ? '' : `${fmtInt(item.per100.kcal)} kcal · `}${fmtG(item.per100.protein)} g bielkovín`
 
-/** The small line under a search result: the state (raw, cooked...) and the values per 100 g. */
-export const foodDetailText = (item: Pick<FoodItem, 'unit' | 'per100' | 'state'>, hideCalories: boolean): string =>
-  [item.state ? STATE_LABEL[item.state] : null, per100Text(item, hideCalories)].filter(Boolean).join(' · ')
+/** The small line under a search result: the state (raw, cooked...) unless the name says it, and the values per 100 g. */
+export const foodDetailText = (item: Pick<FoodItem, 'name' | 'unit' | 'per100' | 'state'>, hideCalories: boolean): string =>
+  [stateLabel(item), per100Text(item, hideCalories)].filter(Boolean).join(' · ')
 
 /** Live preview of an amount: "325 kcal · 6,7 g bielkovín", in the mode "Všetko" also fat and carbs (when known). */
 export function amountPreview(s: FoodSnapshot, hideCalories: boolean, full: boolean): string {
@@ -227,9 +263,9 @@ export function amountPreview(s: FoodSnapshot, hideCalories: boolean, full: bool
   return parts.filter(Boolean).join(' · ')
 }
 
-/** "V tomto jedle: 2 položky · 845 kcal · 51 g". */
+/** "V tomto jedle: 2 položky · 845 kcal · 51 g bielk."; an empty meal (the add sheet before its first item) says so instead of zeros. */
 export const mealSummaryText = (n: number, sum: { kcal: number | null; protein: number }, hideCalories: boolean): string =>
-  `V tomto jedle: ${count(n, 'položka', 'položky', 'položiek')} · ${energyProteinText(sum, hideCalories)}`
+  n === 0 ? 'V tomto jedle zatiaľ nič nie je.' : `V tomto jedle: ${count(n, 'položka', 'položky', 'položiek')} · ${energyProteinText(sum, hideCalories)}`
 
 /** "Skopírované 2 jedlá", "Skopírovaných 5 jedál". */
 export const copiedMealsText = (n: number): string => `${plural(n, 'Skopírované', 'Skopírované', 'Skopírovaných')} ${count(n, 'jedlo', 'jedlá', 'jedál')}`
@@ -237,11 +273,11 @@ export const copiedMealsText = (n: number): string => `${plural(n, 'Skopírovan�
 /** "použité 7 ráz", "použité 1 raz"; a saved meal never logged: "zatiaľ nepoužité". */
 export const usedText = (n: number): string => (n > 0 ? `použité ${count(n, 'raz', 'razy', 'ráz')}` : 'zatiaľ nepoužité')
 
-/** The line of a saved meal in the settings: "720 kcal · 44 g · použité 7 ráz" (energy of one serving). */
+/** The line of a saved meal in the settings: "720 kcal · 44 g bielk. · použité 7 ráz" (energy of one serving). */
 export const savedMealLine = (s: { items: { snapshot: FoodSnapshot }[]; useCount: number }, hideCalories: boolean): string =>
   `${energyProteinText(sumSnapshots(s.items.map((i) => i.snapshot)), hideCalories)} · ${usedText(s.useCount)}`
 
-/** Short values of an own food: "na 100 g: 130 kcal · 2,7 g"; with hidden calories "na 100 g: 2,7 g bielkovín". */
+/** Short values of an own food: "na 100 g: 130 kcal · 2,7 g bielk."; with hidden calories "na 100 g: 2,7 g bielkovín". */
 export const per100Short = (item: Pick<FoodItem, 'unit' | 'per100'>, hideCalories: boolean): string =>
   `na 100 ${item.unit}: ${energyProteinText({ kcal: item.per100.kcal, protein: item.per100.protein }, hideCalories)}`
 
@@ -258,16 +294,8 @@ export function shorten(s: string, max: number): string {
   return word.replace(/[\s,]+$/, '')
 }
 
-/**
- * The message of a failed write, in plain Slovak and in one place: a meal or an entry deleted meanwhile (code 'not_found'),
- * a name already taken (code 'duplicate_name', the repository's own Slovak message), anything else a general sentence.
- */
-export function errorText(e: unknown): string {
-  const code = (e as { code?: unknown } | null)?.code
-  if (code === 'not_found') return 'Toto jedlo už neexistuje. Obnov obrazovku.'
-  if (code === 'duplicate_name' && e instanceof Error) return e.message
-  return 'Zápis sa nepodaril. Skús to znova.'
-}
+/** The message of a failed write on the nutrition screens: the shared mapping (src/ui/errors.ts) with the general sentence about a write. */
+export const errorText = (e: unknown): string => sharedErrorText(e, 'Zápis sa nepodaril. Skús to znova.')
 
 /** Prefilled name for "Uložiť ako moje jedlo": the meal's own name, else the names of its first two items ("Ovsené vločky, Tvaroh"). */
 export const savedNameFor = (label: string | undefined, names: string[]): string =>
@@ -275,14 +303,17 @@ export const savedNameFor = (label: string | undefined, names: string[]): string
 
 // ---------- training and feedback (N3). Practice is never worded as a proven fact.
 
-/** The advice of the card after a workout (design doc 13, section 6.6); "si mal" or "si mala" by the profile. */
+/**
+ * The advice of the card after a workout (design doc 13, section 6.6); "si mal" or "si mala" by the profile, and a wording that
+ * fixes no gender while the profile does not say.
+ */
 export function postWorkoutText(a: { kind: 'no_rush' } | { kind: 'eat'; proteinG: number }, tm: TrainingMealRules, sex: Sex | null): string {
-  if (a.kind === 'no_rush') return `S jedlom sa neponáhľaj, bielkoviny si ${sex === 'female' ? 'mala' : 'mal'} pred tréningom.`
+  if (a.kind === 'no_rush') return sex ? `S jedlom sa neponáhľaj, bielkoviny si ${sex === 'female' ? 'mala' : 'mal'} pred tréningom.` : 'S jedlom sa neponáhľaj, bielkoviny máš z jedla pred tréningom.'
   const [lo, hi] = tm.postAdviceHours
   return `Ideálne sa najedz do ${lo} až ${hi} hodín, napríklad jedlo s približne ${fmtInt(a.proteinG)} g bielkovín.`
 }
 export const POST_WORKOUT_NOTE = 'Je to bežná porcia, nie dávka navyše.'
-export const POST_WORKOUT_LOGGED = '✓ Jedlo po tréningu zapísané.'
+export const POST_WORKOUT_LOGGED = 'Jedlo po tréningu zapísané.'
 /** The single hint before a workout (design doc 13, section 6.6, point 3). */
 export const PRE_WORKOUT_TEXT = 'Jedlo so sacharidmi 1 až 3 hodiny vopred môže pomôcť výkonu.'
 
@@ -307,9 +338,9 @@ export const FITS_TEXT: Record<Exclude<FitsState, 'list'>, string> = {
   met: 'Dnešný cieľ máš splnený.',
   protein_met: 'Bielkoviny máš na dnes splnené. Zvyšok kalórií doplň, čím chceš.',
   energy_met: 'Kalórie na dnes máš splnené.',
-  energy_unknown: 'Niektorá položka dnes nemá kalórie, preto neviem, čo sa ešte zmestí.',
+  energy_unknown: 'Niektorá položka dnes nemá kalórie, preto aplikácia nevie, čo sa ešte zmestí.',
   none_fit: 'Z jedál, ktoré zapisuješ často, sa dnes už nič nezmestí.',
-  no_history: 'Zatiaľ nemám z čoho vyberať. Návrhy sa objavia, keď budeš mať zapísaných pár jedál.',
+  no_history: 'Aplikácia zatiaľ nemá z čoho vyberať. Návrhy sa objavia, keď budeš mať zapísaných pár jedál.',
 }
 
 // ---------- first steps (design doc 13, section 6.10)

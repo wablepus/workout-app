@@ -1,7 +1,7 @@
 import 'fake-indexeddb/auto'
 import { beforeEach, describe, expect, it } from 'vitest'
 import { db, getSetting, NUTRITION_SETTING_KEYS, SETTINGS_DEFAULT, setSetting } from './db'
-import { EXCLUDED_TABLES, backupTables, exportData, importBackup, parseBackup } from './backup'
+import { EXCLUDED_TABLES, backupTables, countsText, currentCounts, exportData, importBackup, parseBackup, replaceQuestion } from './backup'
 import { defaultGym, defaultHome, defaultLimitations } from './defaults'
 import type { Rules } from '../core/types'
 import rulesJson from '../../data/rules.json'
@@ -114,6 +114,89 @@ describe('backup', () => {
     expect(parseBackup('{"a":1}').ok).toBe(false)
     expect(parseBackup('nie json').ok).toBe(false)
     expect(parseBackup(JSON.stringify({ app: 'workout-app', schemaVersion: 99, tables: {} })).ok).toBe(false)
+  })
+})
+
+describe('what a rejected backup file says', () => {
+  const fail = (text: string) => { const p = parseBackup(text); if (p.ok) throw new Error('expected a rejected file'); return p }
+  const TECHNICAL = /JSON|schém|tabuľk|kľúč|schemaVersion/i
+
+  it('the main sentence is plain and gives the next step; the technical reason is only in the detail', () => {
+    const files = [
+      'nie json',
+      '{"a":1}',
+      'null',
+      JSON.stringify({ app: 'workout-app', tables: {} }),
+      JSON.stringify({ app: 'workout-app', schemaVersion: 99, tables: {} }),
+      JSON.stringify({ app: 'workout-app', schemaVersion: 1 }),
+      JSON.stringify({ app: 'workout-app', schemaVersion: 1, tables: { setLogs: 'x' } }),
+      JSON.stringify({ app: 'workout-app', schemaVersion: 1, tables: { setLogs: [{ reps: 1 }] } }),
+    ]
+    for (const f of files) {
+      const p = fail(f)
+      expect(p.error, f).not.toMatch(TECHNICAL)
+      expect(p.error, f).toMatch(/Vyber|Aktualizuj/)
+      expect(p.detail, f).not.toBe('')
+    }
+  })
+
+  it('a file that is not a backup of this app points at the right file and its name', () => {
+    expect(fail('nie json').error).toBe('Súbor sa nedá prečítať. Vyber súbor, ktorý vytvorila táto aplikácia tlačidlom Zálohovať dáta. Jeho názov sa začína workout-app-zaloha.')
+    expect(fail('{"a":1}').error).toBe('Toto nie je záloha z tejto aplikácie. Vyber súbor, ktorý vytvorila táto aplikácia tlačidlom Zálohovať dáta. Jeho názov sa začína workout-app-zaloha.')
+  })
+
+  it('the name in the advice is the name the export gives the file', async () => {
+    expect((await exportData()).filename.startsWith('workout-app-zaloha')).toBe(true)
+  })
+
+  it('a newer schema asks for an update, a missing schema number is a damaged file', () => {
+    const newer = fail(JSON.stringify({ app: 'workout-app', schemaVersion: 99, tables: {} }))
+    expect(newer.error).toBe('Záloha je z novšej verzie aplikácie, než je táto. Aktualizuj aplikáciu a potom súbor vyber znova.')
+    expect(newer.detail).toContain('99')
+    expect(fail(JSON.stringify({ app: 'workout-app', tables: {} })).error).toContain('poškodený alebo neúplný')
+  })
+
+  it('the detail names the table and the key of a broken record', () => {
+    expect(fail(JSON.stringify({ app: 'workout-app', schemaVersion: 1, tables: { setLogs: [{ reps: 1 }] } })).detail).toBe('Tabuľka setLogs obsahuje záznam bez kľúča id.')
+    expect(fail(JSON.stringify({ app: 'workout-app', schemaVersion: 1, tables: { setLogs: 'x' } })).detail).toBe('Tabuľka setLogs nie je zoznam.')
+  })
+})
+
+describe('what a replace import would delete', () => {
+  beforeEach(async () => { await db.delete(); await db.open() })
+
+  it('counts the rows the app holds now, only in the tables the file contains', async () => {
+    await seed()
+    await db.weightEntries.put({ id: 'w1', date: '2026-12-10', kg: 95, updatedAt: t('07:00') })
+    const full = parseBackup((await exportData()).json)
+    const partial = parseBackup(JSON.stringify({ app: 'workout-app', schemaVersion: 1, exportedAt: '', tables: { workoutSessions: [], setLogs: [] } }))
+    if (!full.ok || !partial.ok) throw new Error('expected readable backups')
+    await db.setLogs.put({ id: 'l2', sessionId: 's1', sessionExerciseId: 'e1', exerciseId: 'pushups', setIndex: 2, kind: 'work', loadKg: null, reps: 10, holdSec: null, rir: 2, completedAt: t('10:15') })
+    const all = await currentCounts(full.backup)
+    expect(all.workoutSessions).toBe(1)
+    expect(all.setLogs).toBe(2) // the database as it is now, not the file
+    expect(all.weightEntries).toBe(1)
+    expect(all.locations).toBe(2)
+    expect(Object.keys(all).sort()).toEqual(backupTables().sort())
+    expect(await currentCounts(partial.backup)).toEqual({ workoutSessions: 1, setLogs: 2 })
+  })
+
+  it('names the counts with the right noun forms and a space in thousands', () => {
+    expect(countsText({ workoutSessions: 1, setLogs: 3, weightEntries: 5, meals: 2 })).toBe('1 tréning, 3 série, 5 vážení a 2 jedlá')
+    expect(countsText({ workoutSessions: 12, setLogs: 1240 })).toBe('12 tréningov a 1\u00a0240 sérií')
+    expect(countsText({ workoutSessions: 0, setLogs: 0, weightEntries: 4, locations: 2 })).toBe('4 váženia')
+    expect(countsText({ locations: 2, settings: 9 })).toBe('')
+  })
+
+  it('the question names what is lost and that it cannot be undone', () => {
+    expect(replaceQuestion({ workoutSessions: 12, setLogs: 240, weightEntries: 30, meals: 0, profile: 1, locations: 2, settings: 9 }))
+      .toBe('Nahradiť všetko zálohou? Zmaže sa, čo je teraz v aplikácii: 12 tréningov, 240 sérií a 30 vážení, a tiež profil, miesta a nastavenia. Nedá sa to vrátiť.')
+    // an app without workouts still loses its profile, places and settings
+    expect(replaceQuestion({ workoutSessions: 0, setLogs: 0, profile: 1, locations: 2, settings: 9 }))
+      .toBe('Nahradiť všetko zálohou? Zmaže sa, čo je teraz v aplikácii: profil, miesta a nastavenia. Nedá sa to vrátiť.')
+    // a file with the workout tables only keeps the profile, the places and the settings of the app, so it does not name them
+    expect(replaceQuestion({ workoutSessions: 2, setLogs: 0 })).toBe('Nahradiť všetko zálohou? Zmaže sa, čo je teraz v aplikácii: 2 tréningy. Nedá sa to vrátiť.')
+    expect(replaceQuestion({})).toBe('Nahradiť všetko zálohou? Zmaže sa, čo je teraz v aplikácii. Nedá sa to vrátiť.')
   })
 })
 

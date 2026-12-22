@@ -6,6 +6,7 @@ import { saveWeight } from '../../db/weightRepo'
 import { todayStr } from '../../core/text'
 import { WEIGHT_INPUT_KG } from '../../core/nutrition/types'
 import { Btn } from '../kit'
+import { Icon } from '../icons'
 import { errorText } from './texts'
 
 /** `primary`: the main button of the screen (the weight screen); elsewhere it is a secondary action. */
@@ -41,8 +42,8 @@ export function WeightQuickAdd({ date, onSaved, primary, label = 'Hmotnosť v kg
           aria-label={label} aria-invalid={!!error} aria-describedby={error ? `${id}-e` : undefined} />
         <Btn type="submit" variant={primary ? 'primary' : 'secondary'}>Zapísať</Btn>
       </form>
-      {saved && <p className="mt-1 text-sm font-medium text-emerald-800 dark:text-emerald-300" role="status">✓ Uložené</p>}
-      {error && <p id={`${id}-e`} role="alert" className="mt-1 text-sm font-medium text-amber-900 dark:text-amber-200">{error}</p>}
+      {saved && <p className="mt-1 text-sm font-medium text-ink" role="status"><Icon name="check" className="mr-1 h-4 w-4 align-[-0.15em]" />Uložené</p>}
+      {error && <p id={`${id}-e`} role="alert" className="mt-1 text-sm font-medium text-warn-ink">{error}</p>}
     </div>
   )
 }

@@ -17,7 +17,7 @@ import { WeightQuickAdd } from '../nutrition/WeightQuickAdd'
 import { StepBar, StepProgress } from '../Wizard'
 import { belowFloorText, deficitWarningText, eatSentence, errorText, fmtDayMonth, goalSentence, loseBlockedText, macroLine, profileSentence } from '../nutrition/texts'
 
-const STEPS = ['Skôr než začneme', 'Čo chceš dosiahnuť?', 'Tvoj denný cieľ']
+const STEPS = ['Najprv pár otázok', 'Čo chceš dosiahnuť?', 'Tvoj denný cieľ']
 const GOALS: Goal[] = ['gain', 'maintain', 'lose']
 
 /** The goal chosen in advance by the address "#/strava/nastavenie?cil=maintain" (anything else: none). */
@@ -39,7 +39,7 @@ export function NutritionSetup() {
   const groupId = useId()
   useEffect(() => { window.scrollTo(0, 0); setError('') }, [step]) // each step starts at its title, without the error of another step
 
-  if (n.loading) return <Page title="Strava"><Muted>Načítavam…</Muted></Page>
+  if (n.loading) return <Page title="Strava"><Muted>Načítava sa…</Muted></Page>
   const b = n.body
   if (n.gates.module === 'profile_incomplete' || n.gates.module === 'under18' || !b || !n.weight) return <Redirect to="/strava" />
 
@@ -104,9 +104,9 @@ export function NutritionSetup() {
             return (
               <button key={g} type="button" role="radio" aria-checked={on} aria-disabled={blocked || undefined} onClick={() => { if (!blocked) setGoal(g) }}
                 className={cx('flex min-h-12 w-full items-start gap-3 rounded-2xl px-4 py-3 text-left ring-1',
-                  blocked ? 'cursor-not-allowed bg-slate-100 text-slate-500 ring-slate-200 dark:bg-slate-900 dark:text-slate-400 dark:ring-slate-800'
-                    : on ? 'bg-sky-50 ring-2 ring-sky-700 dark:bg-sky-950 dark:ring-sky-400' : 'bg-white ring-slate-300 active:bg-slate-100 dark:bg-slate-900 dark:ring-slate-700 dark:active:bg-slate-800')}>
-                <span aria-hidden="true" className={cx('mt-0.5 grid h-5 w-5 shrink-0 place-items-center rounded-full ring-2', on ? 'ring-sky-700 dark:ring-sky-400' : 'ring-slate-400')}>{on && <span className="h-2.5 w-2.5 rounded-full bg-sky-700 dark:bg-sky-400" />}</span>
+                  blocked ? 'cursor-not-allowed bg-well text-muted ring-line'
+                    : on ? 'bg-well ring-2 ring-coal' : 'bg-surface ring-edge active:bg-well')}>
+                <span aria-hidden="true" className={cx('mt-0.5 grid h-5 w-5 shrink-0 place-items-center rounded-full ring-2', on ? 'ring-coal' : 'ring-edge')}>{on && <span className="h-2.5 w-2.5 rounded-full bg-coal" />}</span>
                 <span className="min-w-0">
                   <span className="block text-lg font-semibold leading-snug">{GOAL_LABEL[g]}</span>
                   <span className="mt-0.5 block text-sm">{blocked && n.gates.loseBlockedBy ? loseBlockedText(n.gates.loseBlockedBy, r.safety.minBmi) : goalSentence(g, paceKgPerWeek(g, b.weightKg, r), settings.hideWeight)}</span>
@@ -144,12 +144,12 @@ export function NutritionSetup() {
       content = (
         <>
           <Card className="space-y-3">
-            <div className="text-sm font-medium text-slate-500 dark:text-slate-400">{GOAL_LABEL[g]}</div>
+            <div className="text-sm font-medium text-muted">{GOAL_LABEL[g]}</div>
             <GoalNumbers target={res.numbers} hideCalories={hide} />
             <p className="text-base">{eatSentence(res.numbers, hide)}</p>
             {!hide && (
               <div>
-                <p className="text-sm text-slate-600 dark:text-slate-300">{macroLine(res.numbers)}</p>
+                <p className="text-sm text-muted">{macroLine(res.numbers)}</p>
                 <Muted>Tuky a sacharidy si rozdeľ, ako ti vyhovuje.</Muted>
               </div>
             )}

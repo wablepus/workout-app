@@ -1,10 +1,14 @@
-// The day on Strava (modes 'full' and 'light'; design doc 13, section 7 "Strava: deň"), in the order of use: the day header, the
-// news, the weekly check-in, the offer of the lighter mode and the warning of a target under the safety floor; the intake of the
-// shown day against the target valid on that day (today also what remains, which opens "Čo sa ešte zmestí", and the protein hint);
-// the meals; the day actions; the card "Tento týždeň" (the week strip and the averages); the compact first steps; the rows to the
-// weight and the goal; and the pinned "+ Jedlo" within thumb reach above the bottom navigation (the one main button of the screen).
+// The day on Strava (modes 'full' and 'light'; design doc 13, section 7 "Strava: deň"). The lead is the day: its header, the intake as
+// large numerals against the target valid on that day, today also what remains (it opens "Čo sa ešte zmestí"); the macros and the
+// protein tip are rows that open. Under it at most one framed notice (a target under the safety floor, the weekly check-in or the
+// offer of the lighter mode, in this order; the others follow after the meals). Then without frames: the meals and the day actions,
+// "Jedlo tento týždeň" (the week strip, Monday to Sunday), "Posledných 7 dní" (the averages of the 7 completed days before today,
+// under their own heading because they are not the week of the strip), the first steps (framed, only for a new person), the rows to
+// the weight and the goal, the news. "+ Jedlo" (the one main button of the screen) is a full-width bar docked above the bottom
+// navigation, in thumb reach; the "Vrátiť" bar and a failed write (a danger notice that stays until it is closed) show inside
+// that dock, so nothing floats over the content.
 // The shown day is local state; while it is today it follows the real date past midnight.
-import { type ReactNode, lazy, Suspense, useState } from 'react'
+import { type ReactNode, lazy, Suspense, useCallback, useRef, useState } from 'react'
 import { useLiveQuery } from 'dexie-react-hooks'
 import { useApp } from '../../app/context'
 import { nav } from '../../app/router'
@@ -16,41 +20,48 @@ import { proteinSpreadHint, remaining, remainingText, weekStats } from '../../co
 import { nowTime } from '../../core/nutrition/mealContext'
 import { belowFloor, latestTarget, visibleTargetOn } from '../../core/nutrition/targets'
 import { avg7 } from '../../core/nutrition/trend'
-import type { BodyInput, NutritionTarget } from '../../core/nutrition/types'
-import { addDays, WEEK_DAYS } from '../../core/text'
-import { Btn, Card, CardTitle, ListRow, Muted, Page, Toggle } from '../kit'
+import type { NutritionTarget } from '../../core/nutrition/types'
+import { addDays, count, parseDay, todayStr, WEEK_DAYS, weekStart } from '../../core/text'
+import { weekCells, type WeekWords } from '../../core/weekCells'
+import { Btn, Card, ListRow, Muted, Page, Toggle } from '../kit'
+import { Icon } from '../icons'
+import { Disclosure, RowList, Section } from '../Section'
+import { WeekStrip } from '../WeekStrip'
 import { AddMealSheet } from './AddMealSheet'
 import { useCheckin } from './CheckinCard'
 import { DayView, type MealHint } from './DayView'
 import { FirstStepsCard } from './FirstSteps'
 import { FitsSheet, RemainingButton } from './FitsSheet'
-import { IntakeBars } from './IntakeBars'
+import { Numbers } from './Numbers'
+import { intakeNumbers, weekNumbers } from './numbersView'
 import { TargetFloorNotice } from './TargetView'
 import {
-  copiedMealsText, dayIntakeText, dayMacroLine, dayTitle, errorText, fmtAvgWeight, fmtDayMonth, fmtWeight, goalRowLabel, loggedDaysText, perDayText, proteinSpreadText,
-  weekAverageNote, weekAverageText,
+  copiedMealsText, dayMacroLine, dayTitle, errorText, fmtAvgWeight, fmtDayMonth, fmtWeight, goalRowLabel, INCOMPLETE_DAY, loggedDaysText, perDayText,
+  proteinSpreadText, undoneText, weekAverageNote, weekAverageText,
 } from './texts'
 import { postWorkoutRow } from './training'
 import { useBusy } from './useBusy'
-import { useDay, useDaySummaries } from './useDay'
+import { useDay, useDaySummaries, useWorkoutDays } from './useDay'
 import type { NutritionState } from './useNutrition'
-import { UndoBar, useUndo } from './useUndo'
-import { WeekStrip } from './WeekStrip'
+import { ErrorNotice, UndoBar, useUndo } from './useUndo'
 
 // the meal sheet is loaded on its first opening (it is not part of the first view)
 const MealSheet = lazy(() => import('./MealSheet').then((m) => ({ default: m.MealSheet })))
 
+/** The facts of the week strip on Strava: a day with food logged, the dot = a workout (design doc 13, section 6.6, point 4). */
+const WEEK_WORDS: WeekWords = { done: 'zapísané jedlo', open: 'nič nezapísané', mark: 'tréning' }
+
 /** Day header: arrows to the previous and the next day (at most today), the day in the middle and a quiet way back to today. */
 function DayHeader({ date, today, onPick }: { date: string; today: string; onPick: (d: string) => void }) {
-  const arrow = 'grid h-12 w-12 shrink-0 place-items-center rounded-xl text-3xl leading-none text-sky-700 active:bg-slate-200/70 disabled:text-slate-300 dark:text-sky-300 dark:active:bg-slate-800 dark:disabled:text-slate-700'
+  const arrow = 'grid h-12 w-12 shrink-0 place-items-center rounded-xl text-ink active:bg-well-press disabled:text-line'
   return (
     <div className="flex items-center gap-1">
-      <button type="button" className={arrow} aria-label="Predchádzajúci deň" onClick={() => onPick(addDays(date, -1))}>‹</button>
+      <button type="button" className={arrow} aria-label="Predchádzajúci deň" onClick={() => onPick(addDays(date, -1))}><Icon name="chevron-left" /></button>
       <div className="min-w-0 flex-1 text-center">
         <h2 className="break-words text-lg font-semibold leading-tight" aria-live="polite">{dayTitle(date, today)}</h2>
         {date !== today && <Btn variant="ghost" size="sm" onClick={() => onPick(today)}>Dnes</Btn>}
       </div>
-      <button type="button" className={arrow} aria-label="Nasledujúci deň" disabled={date >= today} onClick={() => onPick(addDays(date, 1))}>›</button>
+      <button type="button" className={arrow} aria-label="Nasledujúci deň" disabled={date >= today} onClick={() => onPick(addDays(date, 1))}><Icon name="chevron-right" /></button>
     </div>
   )
 }
@@ -63,6 +74,17 @@ export function DayScreen({ n, target, news, overlay }: { n: NutritionState; tar
   const [mealOpen, setMealOpen] = useState<{ id: string; save?: boolean } | null>(null)
   const [hintMeal, setHintMeal] = useState<string | null>(null)
   const [fitsOpen, setFitsOpen] = useState(false)
+  const [error, setError] = useState('') // a failed write of the screen: a notice in the dock until it is closed
+  const [dockH, setDockH] = useState(0)
+  const dockObserver = useRef<ResizeObserver | null>(null)
+  // the dock grows with the "Vrátiť" bar and a notice; the page gets the same room at its end, so no row hides behind the dock
+  const dockRef = useCallback((el: HTMLDivElement | null) => {
+    dockObserver.current?.disconnect()
+    dockObserver.current = null
+    if (!el || typeof ResizeObserver === 'undefined') return
+    dockObserver.current = new ResizeObserver(() => setDockH(el.offsetHeight))
+    dockObserver.current.observe(el)
+  }, [])
   const { busy, run } = useBusy()
   const undo = useUndo()
   const checkin = useCheckin(n, undo.show)
@@ -80,22 +102,29 @@ export function DayScreen({ n, target, news, overlay }: { n: NutritionState; tar
   const week = useDaySummaries(addDays(today, -WEEK_DAYS), addDays(today, -1))
   // the count carries its day: right after a change of the day the previous result must not offer a repeat for the new day
   const prev = useLiveQuery(async () => ({ date, meals: await db.meals.where('date').equals(addDays(date, -1)).count() }), [date])
+  // the strip shows the week of the shown day
+  const monday = todayStr(weekStart(parseDay(date)))
+  const sunday = addDays(monday, WEEK_DAYS - 1)
+  const stripDays = useDaySummaries(monday, sunday)
+  const workoutDays = useWorkoutDays(monday, sunday)
   const hide = settings.hideCalories
   const r = rules.nutrition
 
   const pick = (d: string) => setPicked(d >= today ? null : d)
   const openAdd = (mealId?: string) => setAdd({ mealId })
-  const failed = (e: unknown) => undo.show(errorText(e))
+  const failed = (e: unknown) => setError(errorText(e))
   const showRepeat = !day.loading && day.meals.length === 0 && prev?.date === date && prev.meals > 0
   const dayTarget = visibleTargetOn(n.targets, date, n.gates)
   const stats = week ? weekStats(week) : null
+  const averages = stats ? weekNumbers(stats, target, hide) : null
+  const loggedDays = new Set((stripDays ?? []).filter((d) => d.totals.entries > 0).map((d) => d.date))
   const statsNote = stats ? weekAverageNote(stats, r.logging.loggedDaysGoalPerWeek) : null
 
-  /** Copies the day before; "Späť" removes only the copied items (an item added meanwhile stays). */
+  /** Copies the day before; "Vrátiť" removes only the copied items (an item added meanwhile stays). */
   const repeatPrevious = () => run(async () => {
     const res = await repeatDay(addDays(date, -1), date)
     if (res.mealIds.length === 0) return undo.show(date === today ? 'Včera nie je nič zapísané.' : 'V deň predtým nie je nič zapísané.')
-    undo.show(copiedMealsText(res.mealIds.length), () => undoLog(res.undo))
+    undo.show(copiedMealsText(res.mealIds.length), () => undoLog(res.undo), undoneText(count(res.mealIds.length, 'jedlo', 'jedlá', 'jedál')))
   }, failed)
 
   /** Whichever button: the offer is not shown again. */
@@ -120,7 +149,7 @@ export function DayScreen({ n, target, news, overlay }: { n: NutritionState; tar
   const rest = remaining(target, day.totals)
   const fitsOffered = date === today && !day.loading && !hide && rest.kcal != null
   const weightKg = n.weight?.kg ?? target.basis.weightKg
-  // the protein hint: from the afternoon on, closed for the day by its "×"
+  // the protein hint: from the afternoon on, closed for the day by its cross
   const spreadId = proteinSpreadHintId(today)
   const spread = date === today && !day.loading && !settings.nutritionHintsSeen.includes(spreadId)
     ? proteinSpreadHint({ meals: day.meals.map((m) => ({ protein: m.totals.protein })), remainingProtein: rest.protein, weightKg, time: nowTime(), r })
@@ -136,77 +165,88 @@ export function DayScreen({ n, target, news, overlay }: { n: NutritionState; tar
     : last ? `Posledné váženie: ${fmtWeight(last.kg)} (${fmtDayMonth(last.date)})`
     : 'Zatiaľ bez váženia'
 
+  // what needs a decision, the most important first: one right under the numbers, the others after the meals
+  const notices: { id: string; el: ReactNode }[] = []
+  if (n.body && belowFloor(target, n.body, r)) notices.push({ id: 'floor', el: <Card><TargetFloorNotice target={target} body={n.body} /></Card> })
+  if (checkin.card) notices.push({ id: 'checkin', el: checkin.card })
+  if (offerLighterMode({ ...offerBase, entries: windowEntries })) notices.push({
+    id: 'lighter',
+    el: (
+      <Card className="space-y-3">
+        <p>Zapisovanie ti nesedí? Skús ľahší režim: stačí odhad bielkovín a kalórií, alebo len váženie.</p>
+        <div className="flex flex-wrap gap-2">
+          <Btn variant="secondary" className="flex-1 whitespace-nowrap" disabled={busy} onClick={() => answerOffer('light')}>Bielkoviny a kalórie</Btn>
+          <Btn variant="secondary" className="flex-1 whitespace-nowrap" disabled={busy} onClick={() => answerOffer('weight_only')}>Len váženie</Btn>
+        </div>
+        <Btn variant="ghost" className="w-full" disabled={busy} onClick={() => answerOffer('full')}>Nechať všetko</Btn>
+        <Muted>Režim zmeníš kedykoľvek vo Viac &gt; Strava a cieľ. Zapísané jedlá ostanú.</Muted>
+      </Card>
+    ),
+  })
+  const [firstNotice, ...laterNotices] = notices
+
   return (
     <Page title="Strava">
       <DayHeader date={date} today={today} onPick={pick} />
-      {news}
-      {checkin.card}
-      {offerLighterMode({ ...offerBase, entries: windowEntries }) && (
-        <Card className="space-y-3">
-          <p>Zapisovanie ti nesedí? Skús ľahší režim: stačí odhad bielkovín a kalórií, alebo len váženie.</p>
-          <div className="flex flex-wrap gap-2">
-            <Btn variant="secondary" className="flex-1 whitespace-nowrap" disabled={busy} onClick={() => answerOffer('light')}>Bielkoviny a kalórie</Btn>
-            <Btn variant="secondary" className="flex-1 whitespace-nowrap" disabled={busy} onClick={() => answerOffer('weight_only')}>Len váženie</Btn>
-          </div>
-          <Btn variant="ghost" className="w-full" disabled={busy} onClick={() => answerOffer('full')}>Nechať všetko</Btn>
-          <Muted>Režim zmeníš kedykoľvek vo Viac &gt; Strava a cieľ. Zapísané jedlá ostanú.</Muted>
-        </Card>
-      )}
-      {n.body && <TargetFloorCard target={target} body={n.body} />}
-      <Card className="space-y-3">
-        {dayTarget ? <IntakeBars totals={day.totals} target={dayTarget} hideCalories={hide} /> : (
-          // a day before the first target (or with a target whose numbers may not be shown): the intake alone, nothing to compare with
-          <div>
-            <p className="font-medium">{dayIntakeText(day.totals, hide)}</p>
-            {!latestTarget(n.targets, date) && <Muted>V tento deň ešte nebol nastavený cieľ.</Muted>}
-          </div>
-        )}
-        {settings.nutritionMode === 'full' && day.totals.entries > 0 && <p className="text-sm text-slate-600 dark:text-slate-300">{dayMacroLine(day.totals)}</p>}
-        {date === today && !day.loading && (fitsOffered
-          ? <RemainingButton text={remainingText(rest, hide)} onClick={() => setFitsOpen(true)} />
-          : <p className="font-medium">{remainingText(rest, hide)}</p>)}
-        {spread?.show && (
-          <div className="flex items-start gap-1 rounded-xl bg-slate-100 py-1 pl-3 pr-1 dark:bg-slate-800">
-            <p className="min-w-0 flex-1 py-2 text-sm text-slate-600 dark:text-slate-300">{proteinSpreadText(r.proteinDistribution.meals, spread.perMealG)}</p>
-            <button type="button" aria-label="Zavrieť radu na dnes" onClick={() => void markHintSeen(spreadId).catch(failed)}
-              className="grid h-12 w-12 shrink-0 place-items-center rounded-lg text-2xl leading-none text-slate-600 active:bg-slate-200 dark:text-slate-300 dark:active:bg-slate-700">×</button>
-          </div>
-        )}
-      </Card>
-      <DayView date={date} day={day} onAdd={openAdd} onOpenMeal={(id) => setMealOpen({ id })} hint={hint} postWorkout={postWorkout && { endTime: postWorkout.endTime, onLog: () => openAdd() }} />
-      {(showRepeat || day.totals.entries > 0) && (
-        <Card className="space-y-2">
-          {showRepeat && <Btn variant="secondary" className="w-full" disabled={busy} onClick={() => void repeatPrevious()}>{date === today ? 'Zopakovať včerajšok' : 'Zopakovať deň predtým'}</Btn>}
-          {day.totals.entries > 0 && <Toggle label="Deň nie je zapísaný celý" hint="Nezapočíta sa do priemerov." checked={day.incomplete} onChange={(v) => void setDayIncomplete(date, v).catch(failed)} />}
-        </Card>
-      )}
-      <Card className="space-y-3">
-        <CardTitle>Tento týždeň</CardTitle>
-        <WeekStrip date={date} onPick={pick} />
-        {stats && (
-          <div className="space-y-1">
-            <p className="font-medium">{weekAverageText(stats, target, hide, WEEK_DAYS)}</p>
-            {stats.avgProtein != null && <p className="text-sm text-slate-600 dark:text-slate-300">{loggedDaysText(stats, WEEK_DAYS)}</p>}
-            {statsNote && <Muted>{statsNote}</Muted>}
-            <Muted>Jednotlivé dni sa nehodnotia, dôležitý je týždeň.</Muted>
-          </div>
-        )}
-      </Card>
-      <FirstStepsCard n={n} onAddMeal={() => openAdd()} savedMeals={savedMeals} checkin={checkin} weighField="secondary" />
-      <div className="overflow-hidden rounded-2xl bg-white shadow-sm ring-1 ring-slate-200 dark:bg-slate-900 dark:ring-slate-800">
-        <ListRow label="Hmotnosť a trend" value={weightValue} onClick={() => nav('/hmotnost')} />
-        <div className="border-t border-slate-200 dark:border-slate-800" />
-        <ListRow wrap label={goalRowLabel(target.goal)} value={perDayText(target, hide)} onClick={() => nav('/settings/strava')} />
+      <div>
+        <Numbers view={intakeNumbers(day.totals, dayTarget, hide)} loading={day.loading} />
+        {/* a day before the first target: the intake alone, nothing to compare with */}
+        {!dayTarget && !latestTarget(n.targets, date) && <Muted className="mt-1">V tento deň ešte nebol nastavený cieľ.</Muted>}
+        <div className="mt-2">
+          {date === today && !day.loading && (fitsOffered
+            ? <RemainingButton text={remainingText(rest, hide)} onClick={() => setFitsOpen(true)} />
+            : <p className="py-2 font-medium">{remainingText(rest, hide)}</p>)}
+          {settings.nutritionMode === 'full' && day.totals.entries > 0 && (
+            <Disclosure label="Tuky, sacharidy a vláknina"><p className="text-base tabular-nums">{dayMacroLine(day.totals)}</p></Disclosure>
+          )}
+          {spread?.show && (
+            <Disclosure label="Tip k bielkovinám">
+              <p className="text-base">{proteinSpreadText(r.proteinDistribution.meals, spread.perMealG)}</p>
+              <Btn variant="ghost" size="sm" className="-ml-3 mt-1" onClick={() => void markHintSeen(spreadId).catch(failed)}>Dnes už nezobrazovať</Btn>
+            </Disclosure>
+          )}
+        </div>
       </div>
-      {/* room for the pinned button, so it never covers the last row */}
-      <div aria-hidden="true" className="h-16" />
+      {firstNotice && <div className="mt-6">{firstNotice.el}</div>}
+      <DayView date={date} day={day} onAdd={openAdd} onOpenMeal={(id) => setMealOpen({ id })} hint={hint} postWorkout={postWorkout && { endTime: postWorkout.endTime, onLog: () => openAdd() }} />
+      {showRepeat && <Btn variant="secondary" className="w-full" disabled={busy} onClick={() => void repeatPrevious()}>{date === today ? 'Zopakovať včerajšok' : 'Zopakovať deň predtým'}</Btn>}
+      {day.totals.entries > 0 && <Toggle label={INCOMPLETE_DAY.label} hint={INCOMPLETE_DAY.hint} checked={day.incomplete} onChange={(v) => void setDayIncomplete(date, v).catch(failed)} />}
+      {laterNotices.map((x) => <div key={x.id} className="mt-6">{x.el}</div>)}
+      <Section title="Jedlo tento týždeň">
+        <WeekStrip cells={weekCells({ monday, today, done: loggedDays, marked: workoutDays, words: WEEK_WORDS })} words={WEEK_WORDS} picked={date} onPick={pick} />
+      </Section>
+      {/* its own heading: the averages are of the 7 completed days before today, not of the Monday to Sunday week of the strip */}
+      {stats && (
+        <Section title={`Posledných ${WEEK_DAYS} dní`}>
+          {averages ? (
+            <div className="space-y-2">
+              <h3 className="text-sm font-semibold">Priemer na deň</h3>
+              <Numbers view={averages} size="md" />
+              <Muted>{loggedDaysText(stats, WEEK_DAYS)}. {statsNote ? `${statsNote} ` : ''}Jednotlivé dni sa nehodnotia, dôležitý je týždeň.</Muted>
+            </div>
+          ) : <Muted>{weekAverageText(stats, target, hide, WEEK_DAYS)}</Muted>}
+        </Section>
+      )}
+      <FirstStepsCard n={n} onAddMeal={() => openAdd()} savedMeals={savedMeals} checkin={checkin} weighField="secondary" />
+      <div className="mt-6">
+        <RowList>
+          <ListRow label="Hmotnosť a trend" value={weightValue} onClick={() => nav('/hmotnost')} />
+          <ListRow wrap label={goalRowLabel(target.goal)} value={perDayText(target, hide)} onClick={() => nav('/settings/strava')} />
+        </RowList>
+      </div>
+      {news}
+      {/* room for the dock at the end of the page, so the last row is never behind it: the page keeps 7rem for the navigation
+          (4rem and the safe area), the rest is the measured height of the dock; until it is measured, the height of the dock
+          with the button alone (4.5rem) */}
+      <div aria-hidden="true" className="h-[calc(1.5rem+env(safe-area-inset-bottom))]" style={dockH ? { height: `calc(${dockH}px - 3rem + env(safe-area-inset-bottom))` } : undefined} />
 
-      <div className="pointer-events-none fixed inset-x-0 bottom-[calc(4rem+env(safe-area-inset-bottom))] z-20">
-        {undo.offer && <div className="mx-auto max-w-xl px-4 pb-2"><UndoBar inline offer={undo.offer} onDone={undo.clear} /></div>}
-        <div className="pointer-events-auto border-t border-slate-200 bg-slate-50/95 px-4 py-2 backdrop-blur dark:border-slate-800 dark:bg-slate-950/95">
-          <div className="mx-auto max-w-xl">
-            <Btn size="lg" className="w-full" onClick={() => openAdd()}>+ Jedlo</Btn>
-          </div>
+      {/* the dock: a bar of the whole width fixed above the bottom navigation, with a hairline above it like the navigation. It is a
+          surface of its own, so the button, the "Vrátiť" bar and a notice never lie on a row, a switch or a number of the page. */}
+      <div ref={dockRef} className="fixed inset-x-0 bottom-[calc(4rem+env(safe-area-inset-bottom))] z-20 border-t border-line bg-surface">
+        <div className="mx-auto max-w-xl space-y-2 px-4 py-2">
+          {error && <ErrorNotice text={error} onClose={() => setError('')} />}
+          <UndoBar inline offer={undo.offer} onDone={undo.clear} />
+          <Btn size="lg" className="w-full" onClick={() => openAdd()}><Icon name="plus" className="mr-1.5 h-5 w-5 align-[-0.2em]" />Jedlo</Btn>
         </div>
       </div>
       <AddMealSheet open={add != null} date={date} mealId={add?.mealId} onClose={afterAdd} onLogged={undo.show} />
@@ -217,11 +257,4 @@ export function DayScreen({ n, target, news, overlay }: { n: NutritionState; tar
       {overlay}
     </Page>
   )
-}
-
-/** The warning of a target under the safety floor as its own card (only while it applies). */
-function TargetFloorCard({ target, body }: { target: NutritionTarget; body: BodyInput }) {
-  const { rules } = useApp()
-  if (!belowFloor(target, body, rules.nutrition)) return null
-  return <Card><TargetFloorNotice target={target} body={body} /></Card>
 }

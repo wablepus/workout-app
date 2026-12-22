@@ -1,6 +1,9 @@
 // Unified food view: conversion of the built-in and custom records, snapshots, amount texts and search.
 import { describe, expect, it } from 'vitest'
-import { amountText, fromBuiltIn, fromCustom, itemFromEntry, labelHasAmount, portionText, QUICK_NAME, refKey, scaleAmount, scaleSnapshot, searchFoods, snapshotOf, STATE_LABEL, type BuiltInFood, type FoodItem } from './foods'
+import offJson from '../../../data/foods.off.json'
+import usdaJson from '../../../data/foods.usda.json'
+import { amountText, fromBuiltIn, fromCustom, isVolumeLabel, itemFromEntry, labelHasAmount, portionLabel, portionText, QUICK_NAME, refKey, scaleAmount, scaleSnapshot, searchFoods, snapshotOf, STATE_LABEL, stateLabel, type BuiltInFood, type FoodItem } from './foods'
+import { fmtNum } from '../text'
 import type { CustomFood } from './types'
 
 const rice: BuiltInFood = { id: 'ryza', nameSk: 'Ryža biela, varená', category: 'prilohy-strukoviny', state: 'cooked', aliasesSk: ['ryza varena'], per100: 'g', per100g: { kcal: 130, protein: 2.69, carbs: 28.17, fat: 0.28, fiber: 0.4 }, portions: [{ labelSk: '1 šálka', grams: 158 }] }
@@ -78,20 +81,110 @@ describe('amountText', () => {
   it('a label that already says its amount is not followed by the grams again', () => {
     expect(amountText({ grams: 250, portionLabel: '1 balenie (250 g)', portionCount: 1 }, 'g')).toBe('1 balenie (250 g)')
     expect(amountText({ grams: 500, portionLabel: '1 balenie (250 g)', portionCount: 2 }, 'g')).toBe('2 × 1 balenie (250 g), spolu 500 g')
-    expect(amountText({ grams: 750, portionLabel: 'plechovka 330ml', portionCount: 2.5 }, 'ml')).toBe('2,5 × plechovka 330ml, spolu 750 ml')
+    expect(amountText({ grams: 825, portionLabel: 'plechovka 330ml', portionCount: 2.5 }, 'ml')).toBe('2,5 × plechovka 330ml, spolu 825 ml')
     expect(amountText({ grams: 37.5, portionLabel: 'lyžica (12,5 g)', portionCount: 3 }, 'g')).toBe('3 × lyžica (12,5 g), spolu 37,5 g')
   })
 })
 
 describe('labelHasAmount and portionText', () => {
-  it('a label has an amount when a number is followed by g or ml', () => {
-    for (const l of ['1 balenie (250 g)', 'kelímok 150g', 'pohár 250 ml', 'lyžica (12,5 g)', '1 plátok (8.5 g)']) expect(labelHasAmount(l)).toBe(true)
-    for (const l of ['1 ks', 'stredný', '1 hrnček', '2 kg vrece', 'porcia 1 gramáž', '100 gramov']) expect(labelHasAmount(l)).toBe(false)
+  it('a label says its amount when it names exactly the weight of the portion in the unit of the food', () => {
+    for (const [l, n, u] of [['1 balenie (250 g)', 250, 'g'], ['kelímok 150g', 150, 'g'], ['pohár 250 ml', 250, 'ml'], ['lyžica (12,5 g)', 12.5, 'g'], ['1 plátok (8.5 g)', 8.5, 'g']] as const) expect(labelHasAmount(l, n, u)).toBe(true)
+    for (const l of ['1 ks', 'stredný', '1 hrnček', '100 kg vrece', 'porcia 100 gramáž', '100 gramov', '240 ml', 'z 380 g mäsa']) expect(labelHasAmount(l, 100, 'g')).toBe(false)
+  })
+  it('the weight joins the brackets a label already has', () => {
+    expect(portionText({ label: '1 kus (veľká)', grams: 230 }, 'g')).toBe('1 kus (veľká, 230 g)')
+    expect(portionText({ label: '240 ml', grams: 158 }, 'g')).toBe('240 ml (158 g)')
+    expect(amountText({ grams: 50, portionLabel: '1 kus (veľká)', portionCount: 1 }, 'g')).toBe('1 kus (veľká, 50 g)')
+    expect(amountText({ grams: 100, portionLabel: '1 kus (veľká)', portionCount: 2 }, 'g')).toBe('2 × 1 kus (veľká), spolu 100 g')
   })
   it('a chip shows the grams only when the label does not', () => {
     expect(portionText({ label: '1 ks', grams: 120 }, 'g')).toBe('1 ks (120 g)')
     expect(portionText({ label: '1 pohár', grams: 250 }, 'ml')).toBe('1 pohár (250 ml)')
     expect(portionText({ label: '1 balenie (250 g)', grams: 250 }, 'g')).toBe('1 balenie (250 g)')
+  })
+})
+
+describe('portionLabel', () => {
+  it.each([
+    ['1 ks', '1 kus'],
+    ['4 ks (veľké)', '4 kusy (veľké)'],
+    ['cca 23 ks', 'cca 23 kusov'],
+    ['1/2 ks (priemer cca 9,5 cm)', '1/2 kusa (priemer cca 9,5 cm)'],
+    ['1 ks malá (priemer asi 10 cm)', '1 kus (malá, priemer asi 10 cm)'],
+    ['1 ks cherry', '1 kus (cherry)'],
+    ['1 ks (US large, pribl. veľkosť M)', '1 kus (pribl. veľkosť M)'],
+    ['1 ks (US small)', '1 kus (malé)'],
+    ['praženica z 1 vajca (US large)', 'praženica z 1 vajca (pribl. veľkosť M)'],
+    ['1 lyžica', '1 PL (polievková lyžica)'],
+    ['1 polievková lyžica', '1 PL (polievková lyžica)'],
+    ['2 lyžice', '2 PL (polievkové lyžice)'],
+    ['1 lyžica, nasekaná', '1 PL (polievková lyžica, nasekaná)'],
+    ['1 lyžička (utlačená)', '1 ČL (čajová lyžička, utlačená)'],
+    ['1 šálka (US cup, 240 ml)', '240 ml'],
+    ['šálka (US cup, 240 ml), nasekané', '240 ml, nasekané'],
+    ['1 šálka kociek (US cup, 240 ml)', '240 ml kociek'],
+    ['1 šálka, nakrájaná (US cup, 240 ml)', '240 ml, nakrájaná'],
+    ['0,5 šálky (US cup, 240 ml), kocky', '120 ml, kocky'],
+    ['1 šálka (US cup, 240 ml), polovice jadier (50 ks)', '240 ml, polovice jadier (50 kusov)'],
+    ['1/4 šálky (US cup, 240 ml)', '60 ml'],
+    ['1/3 šálky (US cup, cca 80 ml)', '80 ml'],
+    ['1/2 šálky (1/2 US cup, 120 ml)', '120 ml'],
+    ['2/3 šálky (US cup, 160 ml; 1 porcia)', '160 ml (1 porcia)'],
+    ['1 šálka (6 fl oz, cca 180 ml)', '1 šálka (cca 180 ml)'],
+    ['1 fl oz (cca 30 ml)', 'cca 30 ml'],
+    ['1 odmerka jigger (1,5 fl oz, cca 44 ml)', '1 odmerka (cca 44 ml)'],
+    ['1 konzerva (3,75 oz, odkvapkaný obsah)', '1 konzerva (odkvapkaný obsah)'],
+    ['1 plechovka (americká, cca 355 ml)', '1 plechovka (cca 355 ml)'],
+    ['1 objednávka (americká porcia, bez prílohy)', '1 objednávka (bez prílohy)'],
+    ['1 porcia (z 1/2 lb, cca 227 g surového mäsa)', '1 porcia'],
+    ['85 g (3 unce)', '85 g'],
+    ['1 plátok (tenký)', '1 plátok (tenký)'],
+    ['1 balenie (250 g)', '1 balenie (250 g)'],
+  ])('%s -> %s', (from, to) => {
+    expect(portionLabel(from)).toBe(to)
+    expect(portionLabel(to)).toBe(to) // a label already translated stays
+  })
+
+  it('every built-in portion: no American measure, its own weight from the data always shown, no two alike in one food', () => {
+    for (const [source, foods] of [['usda', usdaJson.foods], ['off', offJson.foods]] as const) {
+      for (const raw of foods as unknown as BuiltInFood[]) {
+        const item = fromBuiltIn(raw, source)
+        expect(item.portions.map((p) => p.grams)).toEqual(raw.portions.map((p) => p.grams))
+        const texts = item.portions.map((p) => portionText(p, item.unit))
+        expect(new Set(texts).size, raw.id).toBe(texts.length)
+        for (const [k, t] of texts.entries()) {
+          expect(t).not.toMatch(/\bUS\b|\boz\b|\bcup\b|\blb\b|unce|americk|OFF|\bks\b|[\u2013\u2014]/)
+          expect(t).toContain(`${fmtNum(item.portions[k].grams)} ${item.unit}`)
+        }
+      }
+    }
+  })
+
+  it('a volume is not a piece (it is never chosen in advance)', () => {
+    for (const l of ['240 ml', '120 ml, kocky', 'cca 30 ml']) expect(isVolumeLabel(l)).toBe(true)
+    for (const l of ['1 kus', '1 pohár (200 ml)', '1 PL (polievková lyžica)']) expect(isVolumeLabel(l)).toBe(false)
+  })
+
+  it('an entry logged with an old label is shown without the American measure; the person\'s own label is not touched', () => {
+    expect(amountText({ grams: 158, portionLabel: '1 šálka (US cup, 240 ml)', portionCount: 1 }, 'g')).toBe('240 ml (158 g)')
+    expect(amountText({ grams: 100, portionLabel: '1 ks (US large, pribl. veľkosť M)', portionCount: 2 }, 'g')).toBe('2 × 1 kus (pribl. veľkosť M), spolu 100 g')
+    expect(amountText({ grams: 30, portionLabel: 'moja lyžica', portionCount: 1 }, 'g')).toBe('moja lyžica (30 g)')
+    const item = itemFromEntry({ ref: { source: 'usda', id: 'r' }, amount: { grams: 158, portionLabel: '1 šálka (US cup, 240 ml)', portionCount: 1 }, snapshot: { name: 'Ryža', kcal: 205, protein: 4 } })
+    expect(item?.portions).toEqual([{ label: '240 ml', grams: 158 }])
+  })
+})
+
+describe('stateLabel', () => {
+  it('is left out when the name already says the state', () => {
+    for (const [name, state] of [['Ryža biela, varená', 'cooked'], ['Kuracie prsia bez kože, grilované', 'cooked'], ['Zemiaky, surové', 'raw'], ['Banán, čerstvý (bez šupky)', 'raw'], ['Cícer, suchý', 'dry'], ['Sušené figy', 'dry'], ['Kakao prášok nesladené', 'dry'], ['Puding, uvarený z mlieka', 'prepared']] as const) expect(stateLabel({ name, state })).toBeNull()
+  })
+  it('stays when the name does not say it', () => {
+    expect(stateLabel({ name: 'Omeleta (z vajec, bez prísad)', state: 'cooked' })).toBe('tepelne upravené')
+    expect(stateLabel({ name: 'Vlašské orechy, lúpané', state: 'raw' })).toBe('surové')
+    expect(stateLabel({ name: 'Chia semienka', state: 'dry' })).toBe('v suchom stave')
+    expect(stateLabel({ name: 'Lasagne s mäsom', state: 'prepared' })).toBe('hotové jedlo')
+    expect(stateLabel({ name: 'Rožok', state: 'as_sold' })).toBeNull()
+    expect(stateLabel({ name: 'Moja potravina' })).toBeNull()
   })
 })
 

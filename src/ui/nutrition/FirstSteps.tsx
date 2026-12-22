@@ -7,6 +7,7 @@ import { useApp } from '../../app/context'
 import { db, setSetting } from '../../db/db'
 import { firstSteps, type FirstStep } from '../../core/nutrition/intro'
 import { Btn, Card, CardTitle, Muted, cx } from '../kit'
+import { Icon } from '../icons'
 import type { CheckinEntry } from './CheckinCard'
 import { firstCheckinText } from './checkinView'
 import { firstStepLabel, moreStepsText } from './texts'
@@ -15,8 +16,8 @@ import { WeightQuickAdd } from './WeightQuickAdd'
 
 function Check({ done }: { done: boolean }) {
   return done
-    ? <span aria-hidden="true" className="grid h-6 w-6 shrink-0 place-items-center rounded-full bg-slate-200 text-sm font-bold text-slate-600 dark:bg-slate-800 dark:text-slate-300">✓</span>
-    : <span aria-hidden="true" className="h-6 w-6 shrink-0 rounded-full ring-2 ring-inset ring-slate-400 dark:ring-slate-500" />
+    ? <span className="grid h-6 w-6 shrink-0 place-items-center rounded-full bg-coal text-on-coal"><Icon name="check" className="h-4 w-4" /></span>
+    : <span aria-hidden="true" className="h-6 w-6 shrink-0 rounded-full ring-2 ring-inset ring-edge" />
 }
 
 /**
@@ -45,8 +46,8 @@ export function FirstStepsCard({ n, onAddMeal, savedMeals, checkin, weighField }
 
   /** The action of an open step. */
   const action = (s: FirstStep) => {
-    if (s.id === 'weigh_today') return weighField ? <div className="mt-2"><WeightQuickAdd primary={weighField === 'primary'} label="Dnešná hmotnosť v kg" /></div> : <Muted>Zapíšeš ju v karte Hmotnosť.</Muted>
-    if (s.id === 'weigh_3_days') return <Muted>Z {s.need} vážení už viem počítať priemer.</Muted>
+    if (s.id === 'weigh_today') return weighField ? <div className="mt-2"><WeightQuickAdd primary={weighField === 'primary'} label="Dnešná hmotnosť v kg" /></div> : <Muted>Zapíšeš ju v časti Hmotnosť.</Muted>
+    if (s.id === 'weigh_3_days') return <Muted>Z {s.need} vážení už aplikácia vie počítať priemer.</Muted>
     if (s.id === 'first_meal') return onAddMeal ? <Btn variant="secondary" size="sm" className="mt-2" onClick={onAddMeal}>Zapísať jedlo</Btn> : null
     if (s.id === 'first_saved_meal') return <Muted>Otvor zapísané jedlo a ťukni na Uložiť ako moje jedlo.</Muted>
     if (s.id === 'first_checkin') return checkin.due ? <Btn variant="secondary" size="sm" className="mt-2" onClick={checkin.open}>Pozrieť</Btn> : checkin.next ? <Muted>{firstCheckinText(checkin.next)}</Muted> : null
@@ -56,7 +57,7 @@ export function FirstStepsCard({ n, onAddMeal, savedMeals, checkin, weighField }
     <li key={s.id} className="flex gap-3">
       <Check done={s.done} />
       <div className="min-w-0 flex-1">
-        <span className={cx('block', s.done ? 'text-slate-500 line-through decoration-slate-300 dark:text-slate-400 dark:decoration-slate-600' : 'font-medium')}>
+        <span className={cx('block', s.done ? 'text-muted line-through decoration-edge' : 'font-medium')}>
           {firstStepLabel(s)}<span className="sr-only">{s.done ? ', splnené' : ', zatiaľ nesplnené'}</span>
         </span>
         {!s.done && action(s)}
@@ -65,12 +66,12 @@ export function FirstStepsCard({ n, onAddMeal, savedMeals, checkin, weighField }
   )
 
   return (
-    <Card>
+    <Card className="mt-6">
       <CardTitle>Prvé kroky</CardTitle>
       <ul className="mt-2 space-y-3">{expanded ? steps.map(item) : item(next)}</ul>
       <div className="mt-2 flex flex-wrap items-center justify-between gap-x-2">
         <Btn variant="ghost" size="sm" className="-ml-3" aria-expanded={expanded} onClick={() => setExpanded(!expanded)}>
-          <span aria-hidden="true" className={cx('mr-1 inline-block transition-transform', expanded && 'rotate-90')}>›</span>{moreStepsText(doneCount, steps.length)}
+          <Icon name="chevron-down" className={cx('mr-1 h-4 w-4 align-[-0.15em] transition-transform', expanded && 'rotate-180')} />{moreStepsText(doneCount, steps.length)}
         </Btn>
         <Btn variant="ghost" size="sm" onClick={() => void setSetting('nutritionFirstStepsHidden', true)}>Skryť</Btn>
       </div>

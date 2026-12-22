@@ -1,5 +1,6 @@
 // Database operations of the daily targets and of the settings of the module that the screens write as actions: the safety answers,
 // the intro cards and one-time hints already seen and the answer to the lighter mode offer.
+import { UserError } from '../core/errors'
 import { byValidity } from '../core/nutrition/targets'
 import type { NutritionTarget } from '../core/nutrition/types'
 import { todayStr, uid } from '../core/text'
@@ -18,6 +19,19 @@ export async function saveTarget(t: Omit<NutritionTarget, 'id' | 'validFrom' | '
     const row: NutritionTarget = { ...t, id: existing?.id ?? uid(), validFrom, createdAt: existing?.createdAt ?? now, updatedAt: now }
     await db.nutritionTargets.put(row)
     return row
+  })
+}
+
+/** What `undoTarget` needs: the row a save wrote and the target the day had before it (null: none). */
+export interface TargetUndo { written: NutritionTarget; previous: NutritionTarget | null }
+
+/** Takes a saved target back: the target the day had before returns, or the row goes away. A target changed since then is not overwritten. */
+export async function undoTarget(u: TargetUndo): Promise<void> {
+  await db.transaction('rw', db.nutritionTargets, async () => {
+    const now = await db.nutritionTargets.get(u.written.id)
+    if (now?.updatedAt !== u.written.updatedAt) throw new UserError('Cieľ sa medzitým znova zmenil, preto ostáva.')
+    if (u.previous) await db.nutritionTargets.put({ ...u.previous, updatedAt: nowIso() })
+    else await db.nutritionTargets.delete(u.written.id)
   })
 }
 

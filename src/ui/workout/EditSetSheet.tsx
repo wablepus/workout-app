@@ -1,13 +1,15 @@
-// Sheet to correct a logged set, the same during the workout and in the history (F-12): reps and the reserve on top,
-// weights around the logged one first (expandable to all), a two-step delete at the bottom.
+// Sheet to correct a logged set, the same during the workout and in the history (F-12). The fields come in the order of the set
+// table: the weight (the ones around the logged one first, expandable to all), the reps or the hold, the reserve; a two-step
+// delete at the bottom.
 import { useState } from 'react'
-import { fmtKg, fmtRir } from '../../core/text'
+import { fmtKg, fmtRir, noLoadText } from '../../core/text'
 import { nearbyOptions } from '../../core/weights'
 import type { SetLog } from '../../core/types'
 import { Btn, Chip, DangerAction, Muted, Sheet, Stepper } from '../kit'
 
 export const RIR_LABEL = 'Rezerva: koľko opakovaní by ešte išlo'
-export const Label = ({ children }: { children: string }) => <div className="mb-1 text-xs font-medium text-slate-600 dark:text-slate-300">{children}</div>
+export const Label = ({ children }: { children: string }) => <div className="mb-1 text-sm font-medium text-muted">{children}</div>
+const REPS_MIN = 1 // a set has at least one repetition
 const REPS_MAX = 100
 const EDIT_WEIGHT_RADIUS = 4 // weights around the logged one first (3 rows of 3)
 
@@ -20,6 +22,8 @@ interface Props {
   /** weights offered (null = without load); empty = the weight is not edited */
   options: (number | null)[]
   weightLabel: string
+  /** name of the no-load option; "Bez záťaže" unless the caller knows better ("Bez batohu") */
+  noLoadLabel?: string
   busy?: boolean
   /** a line under the inputs, e.g. that the history is recomputed */
   hint?: string
@@ -35,7 +39,7 @@ export function EditSetSheet({ set, onClose, ...rest }: Props) {
   )
 }
 
-function EditSetForm({ set, options, weightLabel, busy, hint, onSave, onDelete }: Omit<Props, 'onClose' | 'set'> & { set: SetLog }) {
+function EditSetForm({ set, options, weightLabel, noLoadLabel = noLoadText(), busy, hint, onSave, onDelete }: Omit<Props, 'onClose' | 'set'> & { set: SetLog }) {
   const [v, setV] = useState<SetPatch>({ loadKg: set.loadKg, reps: set.reps, holdSec: set.holdSec, rir: set.rir })
   const [all, setAll] = useState(false)
   const [deleteAsk, setDeleteAsk] = useState(false) // while asking about the delete, only the question is shown
@@ -44,19 +48,20 @@ function EditSetForm({ set, options, weightLabel, busy, hint, onSave, onDelete }
   return (
     <>
       {!deleteAsk && <div className="space-y-4">
-        {v.reps != null && <div><Label>Opakovania</Label><Stepper label="Opakovania" value={v.reps} onChange={(reps) => setV({ ...v, reps })} min={0} max={REPS_MAX} /></div>}
+        {v.reps != null && opts.length > 0 && (
+          <div>
+            <Label>{weightLabel}</Label>
+            {/* the words of the no-load option may wrap inside their chip at a large text size */}
+            <div className="grid grid-cols-3 gap-2">{(all ? opts : nearbyOptions(opts, v.loadKg, EDIT_WEIGHT_RADIUS)).map((w) => <Chip key={String(w)} active={v.loadKg === w} dense onClick={() => setV({ ...v, loadKg: w })}>{w == null ? <span className="block whitespace-normal leading-tight">{noLoadLabel}</span> : fmtKg(w)}</Chip>)}</div>
+            {!all && opts.length > EDIT_WEIGHT_RADIUS * 2 + 1 && <Btn variant="ghost" size="sm" className="mt-1 w-full" onClick={() => setAll(true)}>Všetky váhy ({opts.length})</Btn>}
+          </div>
+        )}
+        {v.reps != null && <div><Label>Opakovania</Label><Stepper label="Opakovania" value={v.reps} onChange={(reps) => setV({ ...v, reps })} min={REPS_MIN} max={REPS_MAX} /></div>}
         {v.holdSec != null && <div><Label>Výdrž</Label><Stepper label="Výdrž" value={v.holdSec} onChange={(holdSec) => setV({ ...v, holdSec })} step={5} min={1} max={600} format={(x) => `${x} s`} /></div>}
         {v.reps != null && (
           <div>
             <Label>{RIR_LABEL}</Label>
             <div className="grid grid-cols-5 gap-2" role="group" aria-label="Rezerva opakovaní">{[0, 1, 2, 3, 4].map((r) => <Chip key={r} active={v.rir === r} onClick={() => setV({ ...v, rir: v.rir === r ? null : r })} dense>{fmtRir(r)}</Chip>)}</div>
-          </div>
-        )}
-        {v.reps != null && opts.length > 0 && (
-          <div>
-            <Label>{weightLabel}</Label>
-            <div className="grid grid-cols-3 gap-2">{(all ? opts : nearbyOptions(opts, v.loadKg, EDIT_WEIGHT_RADIUS)).map((w) => <Chip key={String(w)} active={v.loadKg === w} dense onClick={() => setV({ ...v, loadKg: w })}>{w == null ? 'Bez' : fmtKg(w)}</Chip>)}</div>
-            {!all && opts.length > EDIT_WEIGHT_RADIUS * 2 + 1 && <Btn variant="ghost" size="sm" className="mt-1 w-full" onClick={() => setAll(true)}>Všetky váhy ({opts.length})</Btn>}
           </div>
         )}
         {hint && <Muted>{hint}</Muted>}

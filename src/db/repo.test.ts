@@ -3,9 +3,9 @@ import { beforeEach, describe, expect, it } from 'vitest'
 import exercisesJson from '../../data/exercises.json'
 import rulesJson from '../../data/rules.json'
 import type { Exercise, Limitation, Rules, Workout } from '../core/types'
-import { db } from './db'
+import { db, getSetting } from './db'
 import { defaultGym, defaultHome, defaultLimitations } from './defaults'
-import { abandonSession, addExerciseToSession, addedOrder, closeStaleSession, deleteFinishedSet, deleteSession, deleteSet, finishSession, hideExercise, loadExerciseLogData, logSet, rebuildDerived, removeEmptyExercise, restoreExercise, restorePref, revertSwap, savePref, skipExercise, startSession, swapExercise, unhideExercise, updateFinishedSet } from './repo'
+import { abandonSession, addExerciseToSession, addedOrder, closeStaleSession, deleteFinishedSet, deleteSession, deleteSet, endedToday, finishSession, hideExercise, loadExerciseLogData, logSet, rebuildDerived, removeEmptyExercise, reopenSession, restoreExercise, restorePref, revertSwap, savePref, skipExercise, startSession, swapExercise, unhideExercise, updateFinishedSet } from './repo'
 import { buildCorrective, buildPool, prescribe } from '../core/generator'
 import { nextTarget } from '../core/session'
 import { exerciseLog } from '../core/progress'
@@ -380,5 +380,115 @@ describe('phase B2: added exercise order, editing a finished workout, preference
     const d = await loadExerciseLogData([row.id])
     const log = exerciseLog(row.id, d.sessions, d.items, d.sets)
     expect(log.map((e) => [e.best.loadKg, e.trend])).toEqual([[8, 'up'], [5.5, null]])
+  })
+})
+
+describe('taking finishing back ("Pokračovať v tréningu")', () => {
+  const press = byId.get('dumbbell-floor-press')!
+  /** Three exercises (row, curl, floor press), the corrective block and a pattern that cannot be done at home. */
+  const longWorkout = (): Workout => {
+    const w = workout()
+    const block = (ex: Exercise, slotKey: string) => ({ items: [{ exerciseId: ex.id, slotKey, priority: 2, role: 'accessory' as const, rx: prescribe(ex, home, undefined, rules), alternatives: [] }], warmupSets: 0 })
+    return { ...w, blocks: [...w.blocks, block(curl, 'bi'), block(press, 'hpush')], movedPatterns: ['vertical_pull'], corrective: buildCorrective(rules, defaultLimitations().map((l): Limitation => ({ ...l, status: 'active' })), exercises, home, {}) }
+  }
+  const rowsOf = (id: string) => db.sessionExercises.where('sessionId').equals(id).sortBy('order')
+  const setsOf = (id: string) => db.setLogs.where('sessionId').equals(id).sortBy('completedAt')
+  const statesNow = async () => (await db.exerciseState.toArray()).sort((a, b) => a.exerciseId.localeCompare(b.exerciseId))
+  /** Records without their ids (a recompute writes the same records under new ids). */
+  const recordsNow = async () => (await db.personalRecords.toArray()).map(({ id: _id, ...r }) => r).sort((a, b) => `${a.sessionId}${a.exerciseId}${a.type}`.localeCompare(`${b.sessionId}${b.exerciseId}${b.type}`))
+
+  it('a workout finished today is in progress again with its sets; rows, states and records are as before finishing', async () => {
+    // two finished workouts first, so there are records before the one that is reopened
+    let a = ''
+    for (const load of [5.5, 8]) {
+      a = await startSession(workout(), byId, 'manual')
+      const sa = (await db.sessionExercises.where('sessionId').equals(a).first())!
+      for (let i = 0; i < 3; i++) await logSet(sa, { loadKg: load, reps: 10, holdSec: null, rir: 2 })
+      await finishSession(a, ctx)
+    }
+
+    const b = await startSession(longWorkout(), byId, 'manual')
+    const [rowB, curlB, pressB, ...corrB] = await rowsOf(b)
+    expect(corrB.length).toBeGreaterThan(0)
+    expect(corrB.every((r) => r.isCorrective)).toBe(true)
+    for (let i = 0; i < 3; i++) await logSet(rowB, { loadKg: 10.5, reps: 10, holdSec: null, rir: 2 })
+    await skipExercise(pressB.id) // skipped by hand; the curl is left planned
+    for (const c of corrB) await logSet(c, { loadKg: null, reps: c.prescription.reps?.[0] ?? null, holdSec: c.prescription.hold?.[0] ?? null, rir: null })
+    const before = { session: (await db.workoutSessions.get(b))!, rows: await rowsOf(b), sets: await setsOf(b), states: await statesNow(), records: await recordsNow(), sessionA: (await db.workoutSessions.get(a))! }
+    expect(before.records.length).toBeGreaterThan(0)
+    expect(before.states.find((st) => st.exerciseId === row.id)!.bestLoadKg).toBe(8)
+
+    const done = await finishSession(b, ctx)
+    expect(done.status).toBe('done')
+    expect(done.corrective.done).toBe(true)
+    expect((await db.sessionExercises.get(curlB.id))!.status).toBe('skipped')
+    expect((await db.exerciseState.get(row.id))!.bestLoadKg).toBe(10.5)
+    expect((await recordsNow()).length).toBeGreaterThan(before.records.length)
+    expect(await db.correctiveLogs.count()).toBe(1)
+    expect(await getSetting('carryOver')).toEqual(['vertical_pull'])
+
+    const open = await reopenSession(b, ctx)
+    expect(open.status).toBe('in_progress')
+    const session = (await db.workoutSessions.get(b))!
+    expect('endedAt' in session).toBe(false)
+    expect('summary' in session).toBe(false)
+    expect({ ...session, updatedAt: '' }).toEqual({ ...before.session, updatedAt: '' })
+    const rows = await rowsOf(b)
+    expect(rows).toEqual(before.rows)
+    expect(rows.map((r) => r.status).slice(0, 3)).toEqual(['done', 'planned', 'skipped']) // the exercise skipped by hand stays skipped
+    expect(rows.some((r) => 'skippedByFinish' in r)).toBe(false)
+    expect(await setsOf(b)).toEqual(before.sets)
+    expect(await statesNow()).toEqual(before.states)
+    expect(await recordsNow()).toEqual(before.records)
+    expect(await db.workoutSessions.get(a)).toEqual(before.sessionA)
+    expect(await db.correctiveLogs.count()).toBe(0)
+    expect(await getSetting('carryOver')).toEqual(['vertical_pull']) // stays; finishing again derives the same
+    expect(nextTarget(rows, await setsOf(b))!.item.id).toBe(curlB.id) // the workout goes on with the exercise that was left
+
+    expect((await reopenSession(b, ctx)).status).toBe('in_progress') // a second call changes nothing
+    expect(await rowsOf(b)).toEqual(before.rows)
+
+    const again = await finishSession(b, ctx)
+    expect(again.summary!.prs.length).toBeGreaterThan(0)
+    expect((await db.exerciseState.get(row.id))!.bestLoadKg).toBe(10.5)
+    expect(await db.correctiveLogs.count()).toBe(1)
+    expect(await getSetting('carryOver')).toEqual(['vertical_pull'])
+  })
+
+  it('refused for a workout that ended before today, for one that was not finished and while another one is in progress', async () => {
+    const a = await startSession(workout(), byId, 'manual')
+    const sa = (await db.sessionExercises.where('sessionId').equals(a).first())!
+    await logSet(sa, { loadKg: 8, reps: 10, holdSec: null, rir: 2 })
+    await finishSession(a, ctx)
+    const finished = (await db.workoutSessions.get(a))!
+    const state = await db.exerciseState.get(row.id)
+
+    await db.workoutSessions.update(a, { endedAt: new Date(Date.now() - 2 * 864e5).toISOString() })
+    await expect(reopenSession(a, ctx)).rejects.toThrow(/ukončenom dnes/)
+    expect((await db.workoutSessions.get(a))!.status).toBe('done')
+    await db.workoutSessions.put(finished)
+
+    const b = await startSession(workout(), byId, 'manual')
+    await expect(reopenSession(a, ctx)).rejects.toThrow(/rozpracovaný tréning/)
+    expect(await db.workoutSessions.get(a)).toEqual(finished)
+    expect(await db.exerciseState.get(row.id)).toEqual(state)
+
+    await abandonSession(b)
+    await expect(reopenSession(b, ctx)).rejects.toThrow(/ukončenom dnes/)
+    expect((await db.workoutSessions.get(b))!.status).toBe('abandoned')
+    await expect(reopenSession('not-there', ctx)).rejects.toThrow(/nenašiel/)
+
+    expect((await reopenSession(a, ctx)).status).toBe('in_progress') // nothing else is in progress now
+    expect(await db.exerciseState.get(row.id)).toBeUndefined() // its sets no longer count until it is finished again
+  })
+
+  it('"ended today" follows the local date of the end, not of the start', () => {
+    const lateEnd = new Date(2026, 11, 10, 23, 30).toISOString() // local time
+    expect(endedToday({ status: 'done', endedAt: lateEnd }, '2026-12-10')).toBe(true)
+    expect(endedToday({ status: 'done', endedAt: lateEnd }, '2026-12-11')).toBe(false)
+    expect(endedToday({ status: 'done', endedAt: new Date(2026, 11, 11, 0, 20).toISOString() }, '2026-12-11')).toBe(true) // started the evening before
+    expect(endedToday({ status: 'abandoned', endedAt: lateEnd }, '2026-12-10')).toBe(false)
+    expect(endedToday({ status: 'in_progress' }, '2026-12-10')).toBe(false)
+    expect(endedToday({ status: 'done', endedAt: new Date().toISOString() })).toBe(true) // the default day is today
   })
 })

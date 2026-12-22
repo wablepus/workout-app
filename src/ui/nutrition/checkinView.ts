@@ -6,16 +6,18 @@ import type { Checkin, Goal, NutritionRules, NutritionTarget } from '../../core/
 import { addDays, cap, count, fmtInt, fmtNum, fmtSigned, fromCount, parseDay, plural, WEEK_DAYS } from '../../core/text'
 import { fmtAvgWeight, fmtDayMonth, fmtDayMonthYear, perDayText } from './texts'
 
-export interface CheckinRow { label: string; value: string }
+/** `note`: the quiet second line under the label (the days a value is made of, the target rate), so the value stays on one line. */
+export interface CheckinRow { label: string; value: string; note?: string }
 
 const days = (n: number): string => count(n, 'deň', 'dni', 'dní')
-/** "(6 zapísaných dní)", "(1 zapísaný deň)". */
-const loggedDays = (n: number): string => `(${n} ${plural(n, 'zapísaný', 'zapísané', 'zapísaných')} ${plural(n, 'deň', 'dni', 'dní')})`
+/** "za 7 dní, 6 zapísaných dní", "za 14 dní, 1 zapísaný deň"; without a logged day only the period. */
+const periodNote = (period: number, n: number): string =>
+  `za ${days(period)}${n > 0 ? `, ${n} ${plural(n, 'zapísaný', 'zapísané', 'zapísaných')} ${plural(n, 'deň', 'dni', 'dní')}` : ''}`
 /** "3 420 z 3 500", "3 zo 4". */
 const of = (value: number, total: number): string => `${fmtInt(value)} ${fromCount(Math.round(total))} ${fmtInt(total)}`
 
 /**
- * Label on the left, value on the right: the 7-day average weight, the rate against the target rate (kg with one decimal), the
+ * Label on the left with its days as a note, value on the right: the 7-day average weight, the rate against the target rate (kg with one decimal), the
  * intake, the protein and the workouts against the plan. The intake is the one the sentence talks about: the decision window
  * (14 days) for a proposal and a hold for the intake, else the 7 completed days before today; the protein is always the 7 days and
  * names them when the intake row above it does not. Hidden weight: no weight and no rate (both are kilograms of the body). The mode
@@ -25,9 +27,9 @@ export function checkinRows(i: { result: CheckinResult; target: NutritionTarget;
   const { result: res, target: t } = i
   const rows: CheckinRow[] = []
   if (!i.hideWeight) {
-    rows.push({ label: 'Hmotnosť', value: res.avgWeight ? `${fmtAvgWeight(res.avgWeight.kg)} (priemer za ${days(i.rules.trend.averageDays)})` : 'málo vážení' })
+    rows.push({ label: 'Hmotnosť', ...(res.avgWeight ? { value: fmtAvgWeight(res.avgWeight.kg), note: `priemer za ${days(i.rules.trend.averageDays)}` } : { value: 'málo vážení' }) })
     const pace = t.ratePctPerWeek === 0 ? 'cieľ bez zmeny' : `cieľ asi ${fmtSigned((t.ratePctPerWeek / 100) * (res.rate?.to.kg ?? 0), 1)} kg`
-    rows.push({ label: 'Tempo', value: res.rate ? `${fmtSigned(res.rate.kgPerWeek, 1)} kg týždenne (${pace})` : 'zatiaľ sa nedá určiť' })
+    rows.push({ label: 'Tempo', ...(res.rate ? { value: `${fmtSigned(res.rate.kgPerWeek, 1)} kg týždenne`, note: pace } : { value: 'zatiaľ sa nedá určiť' }) })
   }
   if (i.mode !== 'weight_only') {
     const w = res.week
@@ -35,13 +37,13 @@ export function checkinRows(i: { result: CheckinResult; target: NutritionTarget;
     const intakeShown = !i.hideCalories
     if (intakeShown) {
       const [avg, n, period] = decision ? [res.intakeAvgKcal, res.intakeDays, i.rules.checkin.intakeWindowDays] : [w.avgKcal, w.kcalDays, WEEK_DAYS]
-      rows.push({ label: `Príjem za ${days(period)}`, value: avg != null ? `${of(avg, t.kcal)} kcal ${loggedDays(n)}` : 'málo zápisov' })
+      rows.push({ label: 'Príjem', value: avg != null ? `${of(avg, t.kcal)} kcal` : 'málo zápisov', note: periodNote(period, avg != null ? n : 0) })
     }
-    const protein = w.avgProtein != null ? `${of(w.avgProtein, t.proteinG)} g` : null
+    const protein = w.avgProtein != null ? `${of(w.avgProtein, t.proteinG)} g` : 'málo zápisov'
     // the protein row names its days itself unless the intake row above it names the same 7 days
     rows.push(intakeShown && !decision
-      ? { label: 'Bielkoviny', value: protein ?? 'málo zápisov' }
-      : { label: `Bielkoviny za ${days(WEEK_DAYS)}`, value: protein ? `${protein} ${loggedDays(w.proteinDays)}` : 'málo zápisov' })
+      ? { label: 'Bielkoviny', value: protein }
+      : { label: 'Bielkoviny', value: protein, note: periodNote(WEEK_DAYS, w.avgProtein != null ? w.proteinDays : 0) })
   }
   rows.push({ label: 'Tréningy', value: `${res.workouts} ${fromCount(i.planned)} ${i.planned}` })
   return rows
@@ -96,8 +98,8 @@ export function checkinSavedText(i: { result: CheckinResult; target: NutritionTa
   const kcal = i.decision === 'accepted' && i.result.proposalKcal != null ? i.result.proposalKcal : null
   const protein = i.acceptProtein && i.result.proteinRecalc ? i.result.proteinRecalc.proteinG : null
   if (kcal == null && protein == null) return null
-  if (i.hideCalories) return protein != null ? `Nový cieľ: ${fmtInt(protein)} g bielkovín` : 'Cieľ je upravený.'
-  return `Nový cieľ: ${perDayText({ kcal: kcal ?? i.target.kcal, proteinG: protein ?? i.target.proteinG }, false)}`
+  if (i.hideCalories) return protein != null ? `Cieľ zmenený: ${fmtInt(protein)} g bielkovín` : 'Cieľ zmenený'
+  return `Cieľ zmenený: ${perDayText({ kcal: kcal ?? i.target.kcal, proteinG: protein ?? i.target.proteinG }, false)}`
 }
 
 const OUTCOME_PHRASE: Record<Exclude<Checkin['outcome'], 'proposal'>, string> = {

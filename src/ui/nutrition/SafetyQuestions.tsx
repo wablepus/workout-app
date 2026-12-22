@@ -15,13 +15,15 @@ export const MEDICAL_NOTICE = 'Ak máš ochorenie (napríklad obličiek alebo cu
  */
 export function SafetyQuestions({ sex, value, onChange, consequences, caloriesHidden = true, hideWeightOffer }: { sex: 'male' | 'female' | null; value: SafetyValue; onChange: (v: SafetyValue) => void; consequences?: boolean; caloriesHidden?: boolean; hideWeightOffer?: { checked: boolean; onChange: (v: boolean) => void } }) {
   const female = sex === 'female'
+  // the form of the verb follows the profile; while the profile does not say, the label fixes no gender
+  const edLabel = sex ? `Mám alebo som ${female ? 'mala' : 'mal'} poruchu príjmu potravy` : 'Porucha príjmu potravy, teraz alebo v minulosti'
   return (
     <Card className="space-y-1">
       <CardTitle>Pre tvoju bezpečnosť</CardTitle>
       <Muted>Odpovede ostávajú len v tomto telefóne. Podľa nich aplikácia skryje to, čo by ti mohlo uškodiť.</Muted>
       {female && <Toggle label="Som tehotná alebo dojčím" checked={value.pregnancy} onChange={(v) => onChange({ ...value, pregnancy: v })} />}
       {female && consequences && value.pregnancy && <Notice>Aplikácia nepočíta ciele ani deficit. O strave sa poraď s lekárom alebo pôrodnou asistentkou.</Notice>}
-      <Toggle label={`Mám alebo som ${female ? 'mala' : 'mal'} poruchu príjmu potravy`} hint="Napríklad anorexia, bulímia alebo záchvatové prejedanie." checked={value.edHistory} onChange={(v) => onChange({ ...value, edHistory: v })} />
+      <Toggle label={edLabel} hint="Napríklad anorexia, bulímia alebo záchvatové prejedanie." checked={value.edHistory} onChange={(v) => onChange({ ...value, edHistory: v })} />
       {value.edHistory && hideWeightOffer && <div className="pl-4"><Toggle label="Skryť aj hmotnosť" hint={HIDE_WEIGHT_HINT} checked={hideWeightOffer.checked} onChange={hideWeightOffer.onChange} /></div>}
       {consequences && value.edHistory && (
         <Notice>

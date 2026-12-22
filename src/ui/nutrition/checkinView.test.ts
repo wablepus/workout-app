@@ -31,9 +31,9 @@ describe('checkinRows', () => {
   const onTrack = { outcome: 'on_track' as const, stepKcal: undefined, proposalKcal: undefined }
   it('weight, rate (kg first, the target rate in kg), intake of the 7 days, protein and workouts', () => {
     expect(checkinRows({ ...view, result: result(onTrack), target: target() })).toEqual([
-      { label: 'Hmotnosť', value: '95,4 kg (priemer za 7 dní)' },
-      { label: 'Tempo', value: '+0,1 kg týždenne (cieľ asi +0,3 kg)' },
-      { label: 'Príjem za 7 dní', value: `3${NB}420 z 3${NB}500 kcal (6 zapísaných dní)` },
+      { label: 'Hmotnosť', value: '95,4 kg', note: 'priemer za 7 dní' },
+      { label: 'Tempo', value: '+0,1 kg týždenne', note: 'cieľ asi +0,3 kg' },
+      { label: 'Príjem', value: `3${NB}420 z 3${NB}500 kcal`, note: 'za 7 dní, 6 zapísaných dní' },
       { label: 'Bielkoviny', value: '181 zo 190 g' },
       { label: 'Tréningy', value: '3 z 3' },
     ])
@@ -41,31 +41,32 @@ describe('checkinRows', () => {
   it('a proposal and a hold for the intake show the intake of the decision window (14 days), so the row and the sentence agree', () => {
     for (const outcome of ['proposal', 'hold_adherence'] as const) {
       const rows = checkinRows({ ...view, result: result({ outcome, intakeAvgKcal: 3050, intakeDays: 11 }), target: target() })
-      expect(rows[2]).toEqual({ label: 'Príjem za 14 dní', value: `3${NB}050 z 3${NB}500 kcal (11 zapísaných dní)` })
-      expect(rows[3]).toEqual({ label: 'Bielkoviny za 7 dní', value: '181 zo 190 g (6 zapísaných dní)' }) // the protein row names its own days
+      expect(rows[2]).toEqual({ label: 'Príjem', value: `3${NB}050 z 3${NB}500 kcal`, note: 'za 14 dní, 11 zapísaných dní' })
+      expect(rows[3]).toEqual({ label: 'Bielkoviny', value: '181 zo 190 g', note: 'za 7 dní, 6 zapísaných dní' }) // the protein row names its own days
     }
   })
   it('little data: few weigh-ins, no rate yet, no complete logged day', () => {
     const rows = checkinRows({ ...view, result: result({ outcome: 'hold_data', stepKcal: undefined, proposalKcal: undefined, avgWeight: null, rate: null, status: null, intakeAvgKcal: null, intakeDays: 0, week: week({ loggedDays: 0, avgKcal: null, avgProtein: null, kcalDays: 0, proteinDays: 0 }) }), target: target() })
     expect(rows.map((x) => x.value)).toEqual(['málo vážení', 'zatiaľ sa nedá určiť', 'málo zápisov', 'málo zápisov', '3 z 3'])
+    expect(rows.map((x) => x.note)).toEqual([undefined, undefined, 'za 7 dní', undefined, undefined])
   })
   it('maintenance: the target rate is "no change"; one logged day is "1 zapísaný deň"', () => {
     const rows = checkinRows({ ...view, result: result({ ...onTrack, rate: { kgPerWeek: -0.14, pctPerWeek: -0.15, spanDays: 21, lowPrecision: false, from: avg(95), to: avg(94.9) }, week: week({ kcalDays: 1 }) }), target: target({ goal: 'maintain', ratePctPerWeek: 0 }) })
-    expect(rows[1].value).toBe('-0,1 kg týždenne (cieľ bez zmeny)')
-    expect(rows[2].value).toBe(`3${NB}420 z 3${NB}500 kcal (1 zapísaný deň)`)
+    expect(rows[1]).toMatchObject({ value: '-0,1 kg týždenne', note: 'cieľ bez zmeny' })
+    expect(rows[2].note).toBe('za 7 dní, 1 zapísaný deň')
   })
   it('workouts against the plan with the right preposition', () => {
     expect(checkinRows({ ...view, planned: 4, result: result(onTrack), target: target() }).at(-1)).toEqual({ label: 'Tréningy', value: '3 zo 4' })
   })
   it('hidden calories: no kcal anywhere; the protein row then names its days', () => {
     const rows = checkinRows({ ...view, hideCalories: true, result: result({ outcome: 'hidden', stepKcal: undefined, proposalKcal: undefined }), target: target() })
-    expect(rows.map((x) => x.label)).toEqual(['Hmotnosť', 'Tempo', 'Bielkoviny za 7 dní', 'Tréningy'])
-    expect(rows[2].value).toBe('181 zo 190 g (6 zapísaných dní)')
+    expect(rows.map((x) => x.label)).toEqual(['Hmotnosť', 'Tempo', 'Bielkoviny', 'Tréningy'])
+    expect(rows[2]).toMatchObject({ value: '181 zo 190 g', note: 'za 7 dní, 6 zapísaných dní' })
     expect(JSON.stringify(rows)).not.toMatch(/kcal/)
   })
   it('hidden weight: no weight and no rate in kilograms', () => {
     const rows = checkinRows({ ...view, hideWeight: true, result: result(), target: target() })
-    expect(rows.map((x) => x.label)).toEqual(['Príjem za 14 dní', 'Bielkoviny za 7 dní', 'Tréningy'])
+    expect(rows.map((x) => x.label)).toEqual(['Príjem', 'Bielkoviny', 'Tréningy'])
     expect(JSON.stringify(rows)).not.toMatch(/kg/)
   })
   it('weight only mode: no intake and no protein rows', () => {
@@ -147,16 +148,16 @@ describe('proposalNote', () => {
 describe('checkinSavedText', () => {
   const base = { result: result({ proteinRecalc: { proteinG: 194, weightKg: 97.3 } }), target: target(), hideCalories: false }
   it('says the new target only when the target changed', () => {
-    expect(checkinSavedText({ ...base, decision: 'accepted', acceptProtein: false })).toBe(`Nový cieľ: 3${NB}700 kcal · 190 g bielkovín`)
-    expect(checkinSavedText({ ...base, decision: 'accepted', acceptProtein: true })).toBe(`Nový cieľ: 3${NB}700 kcal · 194 g bielkovín`)
-    expect(checkinSavedText({ ...base, decision: 'declined', acceptProtein: true })).toBe(`Nový cieľ: 3${NB}500 kcal · 194 g bielkovín`)
+    expect(checkinSavedText({ ...base, decision: 'accepted', acceptProtein: false })).toBe(`Cieľ zmenený: 3${NB}700 kcal · 190 g bielkovín`)
+    expect(checkinSavedText({ ...base, decision: 'accepted', acceptProtein: true })).toBe(`Cieľ zmenený: 3${NB}700 kcal · 194 g bielkovín`)
+    expect(checkinSavedText({ ...base, decision: 'declined', acceptProtein: true })).toBe(`Cieľ zmenený: 3${NB}500 kcal · 194 g bielkovín`)
     expect(checkinSavedText({ ...base, decision: 'declined', acceptProtein: false })).toBeNull()
     expect(checkinSavedText({ ...base, acceptProtein: false })).toBeNull()
     expect(checkinSavedText({ ...base, result: result(), acceptProtein: true })).toBeNull() // nothing offered, nothing changes
   })
   it('without kcal when the calories are hidden', () => {
-    expect(checkinSavedText({ ...base, hideCalories: true, decision: 'accepted', acceptProtein: false })).toBe('Cieľ je upravený.')
-    expect(checkinSavedText({ ...base, hideCalories: true, decision: 'accepted', acceptProtein: true })).toBe('Nový cieľ: 194 g bielkovín')
+    expect(checkinSavedText({ ...base, hideCalories: true, decision: 'accepted', acceptProtein: false })).toBe('Cieľ zmenený')
+    expect(checkinSavedText({ ...base, hideCalories: true, decision: 'accepted', acceptProtein: true })).toBe('Cieľ zmenený: 194 g bielkovín')
   })
 })
 

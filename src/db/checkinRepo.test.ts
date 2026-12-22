@@ -3,12 +3,13 @@
 import 'fake-indexeddb/auto'
 import { beforeEach, describe, expect, it } from 'vitest'
 import rulesJson from '../../data/rules.json'
+import { UserError } from '../core/errors'
 import { CORRECTIVE_FOCUS } from '../core/generator'
 import { evaluateCheckin } from '../core/nutrition/checkin'
 import { lastEnergyChange } from '../core/nutrition/targets'
 import { addDays } from '../core/text'
 import type { Profile, Rules, SessionExercise, SetLog, WorkoutSession } from '../core/types'
-import { lastCheckin, listCheckins, loadCheckinInput, saveCheckin } from './checkinRepo'
+import { lastCheckin, listCheckins, loadCheckinInput, saveCheckin, saveCheckinWithUndo, undoCheckin } from './checkinRepo'
 import { db, getSetting, setSetting, SETTINGS_DEFAULT } from './db'
 import { addEntries, setDayIncomplete } from './foodLogRepo'
 import { listTargets, saveTarget } from './targetRepo'
@@ -127,12 +128,56 @@ describe('weekly check-in', () => {
     const c = await saveCheckin(result, { today, decision: 'accepted', target: i.target, rules: rules.nutrition, body: i.body })
     const targets = await listTargets()
     expect(targets).toHaveLength(2)
-    expect(targets[1]).toMatchObject({ validFrom: today, kcal: 3700, proteinG: 190, reason: 'checkin', note: 'Priberáš pomalšie, než je cieľ. Navrhujem +200 kcal denne (orientačne).' })
+    expect(targets[1]).toMatchObject({ validFrom: today, kcal: 3700, proteinG: 190, reason: 'checkin', note: 'Priberáš pomalšie, než je cieľ. Návrh: +200 kcal denne (orientačne).' })
     expect(c).toMatchObject({ date: today, outcome: 'proposal', proposalKcal: 3700, decision: 'accepted', targetId: targets[1].id, loggedDays: 7, workouts: 0, avgKcal: 3450, avgProteinG: 180, window: { from: addDays(today, -7), to: addDays(today, -1) } })
     expect(c.avgWeightKg).toBeCloseTo(95 + (0.1 / 7) * 46, 9)
     expect(c.rateKgPerWeek).toBeCloseTo(0.1, 9)
     expect(await db.checkins.get(c.id)).toEqual(c)
     expect(lastEnergyChange(targets)).toBe(today)
+  })
+
+  it('undo of an accepted proposal: the previous target is valid again, the check-in is gone and the same proposal comes again', async () => {
+    const before = await saveTarget(input(3500), '2026-10-01')
+    await weighIns(0.1)
+    await meals(3450, 14)
+    const { input: i, result } = await evaluate()
+    const opts = { today, decision: 'accepted' as const, target: i.target, rules: rules.nutrition, body: i.body }
+    const { undo } = await saveCheckinWithUndo(result, opts)
+    expect((await listTargets()).map((t) => t.kcal)).toEqual([3500, 3700])
+    await undoCheckin(undo)
+    expect(await listTargets()).toEqual([before])
+    expect(await lastCheckin()).toBeNull()
+    const again = await evaluate()
+    expect(again.result).toEqual(result)
+    await saveCheckin(again.result, { ...opts, target: again.input.target })
+    expect((await listTargets()).map((t) => t.kcal)).toEqual([3500, 3700])
+  })
+
+  it('undo brings back the target and the check-in the day already had', async () => {
+    await saveTarget(input(3500), '2026-10-01')
+    const ofToday = await saveTarget(input(3500, { reason: 'manual', note: 'moja' }), today)
+    await weighIns(0.1)
+    await meals(3450, 14)
+    const { input: i, result } = await evaluate()
+    const opts = { today, target: i.target, rules: rules.nutrition, body: i.body }
+    const declined = await saveCheckin(result, { ...opts, decision: 'declined' })
+    const { undo, checkin } = await saveCheckinWithUndo(result, { ...opts, decision: 'accepted' })
+    expect(checkin.targetId).toBe(ofToday.id) // the target of the day was replaced in place
+    await undoCheckin(undo)
+    expect((await listTargets())[1]).toEqual({ ...ofToday, updatedAt: expect.any(String) })
+    expect(await listCheckins()).toEqual([{ ...declined, updatedAt: expect.any(String) }])
+  })
+
+  it('undo never overwrites a later change of the target: it says so and changes nothing', async () => {
+    await saveTarget(input(3500), '2026-10-01')
+    await weighIns(0.1)
+    await meals(3450, 14)
+    const { input: i, result } = await evaluate()
+    const { undo, checkin } = await saveCheckinWithUndo(result, { today, decision: 'accepted', target: i.target, rules: rules.nutrition, body: i.body })
+    await db.nutritionTargets.update(checkin.targetId as string, { kcal: 3600, updatedAt: '2099-01-01T00:00:00.000Z' })
+    await expect(undoCheckin(undo)).rejects.toBeInstanceOf(UserError)
+    expect((await listTargets()).map((t) => t.kcal)).toEqual([3500, 3600])
+    expect(await lastCheckin()).toEqual(checkin)
   })
 
   it('a declined proposal leaves the one target', async () => {
@@ -191,7 +236,7 @@ describe('weekly check-in', () => {
     const a = await evaluate()
     expect(a.result).toMatchObject({ outcome: 'proposal', proposalKcal: 3300, proteinRecalc: { proteinG: 198 } })
     const first = await saveCheckin(a.result, { today, decision: 'accepted', target: a.input.target, rules: rules.nutrition, body: a.input.body })
-    const note = 'Priberáš rýchlejšie, než je cieľ. Navrhujem -200 kcal denne (orientačne).'
+    const note = 'Priberáš rýchlejšie, než je cieľ. Návrh: -200 kcal denne (orientačne).'
     expect((await listTargets())[1]).toMatchObject({ kcal: 3300, proteinG: 190, note })
     const b = await evaluate() // opened again: the energy changed today, the protein offer is still there
     expect(b.result).toMatchObject({ outcome: 'hold_data', reason: 'recent_change', proteinRecalc: { proteinG: 198 } })
@@ -247,7 +292,7 @@ describe('weekly check-in', () => {
     expect(result).toMatchObject({ outcome: 'safety', proposalKcal: 2950 })
     const c = await saveCheckin(result, { today, decision: 'accepted', target: i.target, rules: rules.nutrition, body: i.body })
     const t = (await listTargets())[1]
-    expect(t).toMatchObject({ kcal: 2950, goal: 'lose', reason: 'checkin', note: 'Hmotnosť klesá rýchlejšie, než je pre telo dobré. Navrhujem jesť o niečo viac. Zváž aj podporu odborníka.' })
+    expect(t).toMatchObject({ kcal: 2950, goal: 'lose', reason: 'checkin', note: 'Hmotnosť klesá rýchlejšie, než je pre telo dobré. Návrh: jesť o niečo viac. Zváž aj podporu odborníka.' })
     expect(t.note).not.toMatch(/kcal|\d{3}/)
     expect(c).toMatchObject({ outcome: 'safety', decision: 'accepted', targetId: t.id })
   })

@@ -5,23 +5,23 @@ import { nav } from '../../app/router'
 import { lastEnergyChange } from '../../core/nutrition/targets'
 import { avg7, rateSentence, rateStatus, weeklyRate, type WeighIn } from '../../core/nutrition/trend'
 import type { NutritionTarget } from '../../core/nutrition/types'
-import { count, daysBetween, fmtNum } from '../../core/text'
-import { Card, CardTitle, Muted, Notice } from '../kit'
+import { count, daysBetween, fmtNum, fmtSigned } from '../../core/text'
+import { HelpButton, ListRow, Muted, Notice } from '../kit'
+import { RowList, Section } from '../Section'
 import type { NutritionState } from './useNutrition'
 import { WeightChart } from './WeightChart'
 import { WeightQuickAdd } from './WeightQuickAdd'
 import { fmtAvgWeight, fmtDayMonth, fmtWeight, hiddenWeightText, noRateText, rateLine } from './texts'
 
-/** Row at the bottom of a card that opens another screen (the whole row is the tap target). */
-export function CardLink({ label, onClick }: { label: string; onClick: () => void }) {
-  return (
-    <button type="button" onClick={onClick} className="-mx-4 -mb-4 mt-3 flex min-h-12 w-[calc(100%+2rem)] items-center justify-between gap-2 rounded-b-2xl border-t border-slate-200 px-4 py-2 text-left font-medium text-sky-700 active:bg-slate-100 dark:border-slate-800 dark:text-sky-300 dark:active:bg-slate-800">
-      <span className="min-w-0">{label}</span><span aria-hidden="true" className="text-xl">›</span>
-    </button>
-  )
-}
+/** One number of the trend with its label above it. */
+const TrendNumber = ({ label, value }: { label: string; value: string }) => (
+  <div>
+    <div className="text-sm text-muted">{label}</div>
+    <div className="text-2xl font-bold tabular-nums">{value}</div>
+  </div>
+)
 
-/** The average, the rate and the notes under them (the values are visible: the caller checks hideWeight). */
+/** The average and the weekly rate as numbers, one sentence under them and the rest behind a "?" (the values are visible: the caller checks hideWeight). */
 export function TrendSummary({ weighIns, target, targets, today }: { weighIns: WeighIn[]; target: NutritionTarget | null; targets: NutritionTarget[]; today: string }) {
   const { rules } = useApp()
   const r = rules.nutrition
@@ -33,49 +33,45 @@ export function TrendSummary({ weighIns, target, targets, today }: { weighIns: W
   const change = target ? lastEnergyChange(targets) : null
   const settling = change != null && daysBetween(change, today) < t.excludeDaysAfterEnergyChange + t.rateMinSpanDays
   if (!last) return null
+  const verdict = rate && target && goal ? rateSentence(target.goal, rateStatus(rate.pctPerWeek, goal.rateBandPct), rate.pctPerWeek) : null
+  const sentence = !avg ? `Priemer za ${t.averageDays} dní aplikácia ukáže, keď sa za ${t.averageDays} dní odvážiš aspoň ${t.minWeighInsLowPrecision}-krát.`
+    : !rate ? noRateText(t.rateMinSpanDays)
+    : settling ? 'Tempo zatiaľ ber s rezervou, cieľ je čerstvo nastavený alebo zmenený.' : verdict
   return (
     <div className="space-y-2">
-      {avg ? (
-        <div>
-          <div className="text-sm text-slate-500 dark:text-slate-400">Priemer za {t.averageDays} dní{avg.lowPrecision ? ` (priemer z ${count(avg.n, 'váženia', 'vážení', 'vážení')}, menej presný)` : ''}</div>
-          <div className="text-2xl font-bold tabular-nums">{fmtAvgWeight(avg.kg)}</div>
+      <div className="flex items-start justify-between gap-2">
+        <div className="flex min-w-0 flex-wrap gap-x-6 gap-y-2">
+          {avg
+            ? <TrendNumber label={`Priemer za ${t.averageDays} dní${avg.lowPrecision ? ', menej presný' : ''}`} value={fmtAvgWeight(avg.kg)} />
+            : <TrendNumber label={`Posledné váženie (${fmtDayMonth(last.date)})`} value={fmtWeight(last.kg)} />}
+          {rate && <TrendNumber label="Tempo týždenne" value={`${fmtSigned(rate.kgPerWeek, 1)} kg`} />}
         </div>
-      ) : (
-        <div>
-          <div className="text-sm text-slate-500 dark:text-slate-400">Posledné váženie ({fmtDayMonth(last.date)})</div>
-          <div className="text-2xl font-bold tabular-nums">{fmtWeight(last.kg)}</div>
-          <Muted>Priemer za {t.averageDays} dní ukážem, keď sa za {t.averageDays} dní odvážiš aspoň {t.minWeighInsLowPrecision}-krát.</Muted>
-        </div>
-      )}
-      <Muted>Výkyv o 0,5 až 1 kg zo dňa na deň je bežný a neznamená tuk ani sval.</Muted>
-      {rate ? (
-        <div className="space-y-1">
-          {target && goal && <p className="font-medium">{rateSentence(target.goal, rateStatus(rate.pctPerWeek, goal.rateBandPct), rate.pctPerWeek)}</p>}
-          <p className="text-sm">{rateLine(rate, goal ? goal.rateBandPct : null, rate.to.kg)}</p>
-          {target?.goal === 'lose' && goal?.warnRatePct != null && rate.pctPerWeek < goal.warnRatePct && (
-            <Notice tone="warn">Hmotnosť klesá o viac než {fmtNum(Math.abs(goal.warnRatePct))} % týždenne. Zváž vyšší príjem.</Notice>
-          )}
-          {settling && <Muted>Tempo ešte zahŕňa obdobie krátko po nastavení alebo zmene cieľa, keď hmotnosť kolíše viac. Ber ho s rezervou.</Muted>}
-        </div>
-      ) : (
-        <Muted>{noRateText(t.rateMinSpanDays)}</Muted>
+        <HelpButton title="Ako čítať trend" label="Ako čítať trend hmotnosti">
+          <p>Výkyv o 0,5 až 1 kg zo dňa na deň je bežný a neznamená tuk ani sval.</p>
+          {avg && <p>Priemer za {t.averageDays} dní je z {count(avg.n, 'váženia', 'vážení', 'vážení')}{avg.lowPrecision ? ', preto je menej presný' : ''}.</p>}
+          {rate ? <p>{rateLine(rate, goal ? goal.rateBandPct : null, rate.to.kg)}</p> : <p>{noRateText(t.rateMinSpanDays)}</p>}
+          {rate && settling && <p>{verdict ? `${verdict} ` : ''}Tempo ešte zahŕňa obdobie krátko po nastavení alebo zmene cieľa, keď hmotnosť kolíše viac. Ber ho s rezervou.</p>}
+        </HelpButton>
+      </div>
+      {sentence && <p className="text-sm text-ink">{sentence}</p>}
+      {rate && target?.goal === 'lose' && goal?.warnRatePct != null && rate.pctPerWeek < goal.warnRatePct && (
+        <Notice tone="warn">Hmotnosť klesá o viac než {fmtNum(Math.abs(goal.warnRatePct))} % týždenne. Zváž vyšší príjem.</Notice>
       )}
     </div>
   )
 }
 
 /**
- * Card on the nutrition screen: the weigh-in field, the average, the rate, a small chart of 4 weeks and the row to the weight screen.
+ * Section of the nutrition screen: the weigh-in field, the average, the rate, a small chart of 4 weeks and the row to the weight screen.
  * `n`: the state the screen already loaded (one live read per screen); nothing is shown while it loads.
- * `quickAdd`: the weigh-in field at the top of the card ('primary' when it is the main button of the screen), or null for none.
+ * `quickAdd`: the weigh-in field at the top of the section ('primary' when it is the main button of the screen), or null for none.
  */
 export function WeightTrendCard({ n, quickAdd }: { n: NutritionState; quickAdd: 'primary' | 'secondary' | null }) {
   const { settings, rules } = useApp()
   if (n.loading) return null
   const goalTarget = n.visibleTarget
   return (
-    <Card>
-      <CardTitle className="mb-2">Hmotnosť</CardTitle>
+    <Section title="Hmotnosť">
       {quickAdd && <div className="mb-3"><WeightQuickAdd primary={quickAdd === 'primary'} label="Dnešná hmotnosť v kg" /></div>}
       {settings.hideWeight ? (
         <Notice>{hiddenWeightText(settings.nutritionSafety?.edHistory ?? false)}</Notice>
@@ -85,9 +81,9 @@ export function WeightTrendCard({ n, quickAdd }: { n: NutritionState; quickAdd: 
           <WeightChart entries={n.weighIns} alpha={rules.nutrition.trend.ewmaAlpha} days={28} />
         </div>
       ) : (
-        <Muted>Zatiaľ žiadne váženie. Zapíš prvé a o pár dní tu uvidíš trend.</Muted>
+        <Muted>Zapíš prvé váženie a o pár dní tu uvidíš trend.</Muted>
       )}
-      <CardLink label={n.weighIns.length ? 'Trend a história' : 'Zapísať prvé váženie'} onClick={() => nav('/hmotnost')} />
-    </Card>
+      <div className="mt-3"><RowList><ListRow label={n.weighIns.length ? 'Trend a história' : 'Zapísať prvé váženie'} onClick={() => nav('/hmotnost')} /></RowList></div>
+    </Section>
   )
 }

@@ -1,7 +1,8 @@
 // "Jedlo po tréningu" in the summary of a workout (design doc 13, section 6.6, point 2): a gentle advice and a way to log the meal.
 // The summary leaves it out for a standalone corrective block. Not shown when the module is off, before a target exists or when its
 // numbers may not be shown (gates, a blocked lose goal); in the mode 'weight_only' without the button. The meal gets its label
-// "po tréningu" from its time (nothing is stored); the "Späť" of the logged meal is a bar on the summary screen.
+// "po tréningu" from its time (nothing is stored); the "Vrátiť" of the logged meal is a bar on the summary screen, and an undo
+// that failed is a notice under the card.
 import { useState } from 'react'
 import { useLiveQuery } from 'dexie-react-hooks'
 import { useApp } from '../../app/context'
@@ -12,11 +13,12 @@ import { addDays } from '../../core/text'
 import type { WorkoutSession } from '../../core/types'
 import { useToday } from '../../hooks/today'
 import { Btn, Card, CardTitle, Muted } from '../kit'
+import { Icon } from '../icons'
 import { AddMealSheet } from './AddMealSheet'
 import { POST_WORKOUT_LOGGED, POST_WORKOUT_NOTE, postWorkoutText } from './texts'
 import { postWorkoutState } from './training'
 import { useNutrition } from './useNutrition'
-import { UndoBar, useUndo } from './useUndo'
+import { ErrorNotice, UndoBar, useUndo } from './useUndo'
 
 export function PostWorkoutCard({ session }: { session: WorkoutSession }) {
   const { settings, rules, profile } = useApp()
@@ -49,11 +51,13 @@ export function PostWorkoutCard({ session }: { session: WorkoutSession }) {
               {advice.kind === 'eat' && <Muted className="mt-1">{POST_WORKOUT_NOTE}</Muted>}
               {settings.nutritionMode !== 'weight_only' && <Btn variant="secondary" size="sm" className="mt-3" onClick={() => setOpen(true)}>Zapísať jedlo</Btn>}
             </>
-          ) : <p className="mt-1">{POST_WORKOUT_LOGGED}</p>}
+          ) : <p className="mt-1"><Icon name="check" className="mr-1 h-4 w-4 align-[-0.15em]" />{POST_WORKOUT_LOGGED}</p>}
         </Card>
       )}
       <AddMealSheet open={open} date={today} initialTime={nowTime()} onClose={() => setOpen(false)} onLogged={undo.show} />
-      <UndoBar offer={undo.offer} onDone={undo.clear} />
+      {/* an undo that failed: a notice under the card, in the page (the bar floats over it and leaves by itself) */}
+      {undo.error && <div className="mt-3"><ErrorNotice text={undo.error} onClose={undo.clear} /></div>}
+      <UndoBar errorInPage offer={undo.offer} onDone={undo.clear} />
     </>
   )
 }

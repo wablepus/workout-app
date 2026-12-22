@@ -9,10 +9,10 @@ import type { NutritionTarget } from '../../core/nutrition/types'
 import { fromCount } from '../../core/text'
 import { Btn, cx, Toggle, useBackClose, useEscape } from '../kit'
 import { CheckinRowList } from './CheckinSheet'
-import { TrainingBadge } from './DayView'
+import { MealRowText } from './DayView'
 import { introCardCopy, introCheckinRows } from './introView'
 import { SampleRow } from './rows'
-import { energyProteinText, listValueText } from './texts'
+import { energyProteinParts, INCOMPLETE_DAY, listValueText } from './texts'
 import { GoalNumbers } from './TargetView'
 
 /** Decorative chart: dots that jump around and a calm line through them. */
@@ -22,14 +22,14 @@ function MiniChart() {
   const x = (i: number) => 12 + i * 25
   return (
     <svg viewBox="0 0 300 100" className="block h-auto w-full" aria-hidden="true">
-      {dots.map((v, i) => <circle key={i} cx={x(i)} cy={v} r="4" className="fill-slate-400 dark:fill-slate-500" />)}
-      <path d={trend.map((v, i) => `${i ? 'L' : 'M'}${x(i)} ${v}`).join(' ')} fill="none" className="stroke-sky-700 dark:stroke-sky-400" strokeWidth="3" strokeLinecap="round" />
+      {dots.map((v, i) => <circle key={i} cx={x(i)} cy={v} r="4" className="fill-muted " />)}
+      <path d={trend.map((v, i) => `${i ? 'L' : 'M'}${x(i)} ${v}`).join(' ')} fill="none" className="stroke-ink " strokeWidth="3" strokeLinecap="round" />
     </svg>
   )
 }
 
 const Preview = ({ children }: { children: ReactNode }) => (
-  <div className="rounded-2xl bg-white p-4 shadow-sm ring-1 ring-slate-200 dark:bg-slate-900 dark:ring-slate-800">{children}</div>
+  <div className="rounded-2xl bg-surface p-4 shadow-card ring-1 ring-card-edge">{children}</div>
 )
 
 export function NutritionIntro({ cards, target, onClose }: { cards: IntroCardId[]; target: NutritionTarget | null; onClose: () => void }) {
@@ -68,14 +68,14 @@ export function NutritionIntro({ cards, target, onClose }: { cards: IntroCardId[
     const search = settings.nutritionMode === 'full'
     preview = (
       <Preview>
-        <div className="divide-y divide-slate-200 dark:divide-slate-800">
+        <div className="divide-y divide-line">
           <SampleRow title="Raňajky: vločky s tvarohom" sub="moje jedlo" value={listValueText({ kcal: 720, protein: 44 }, hide)} />
           {search && <SampleRow title="Ovsené vločky" sub="80 g" value={listValueText({ kcal: 300, protein: 10.6 }, hide)} />}
           <SampleRow title="Obed v jedálni" sub="rýchly odhad" value={listValueText({ kcal: 650, protein: 35 }, hide)} />
         </div>
         {/* the real switch of the day view, only to look at (inert: no tap, not read twice) */}
-        <div inert aria-hidden="true" className="mt-2 border-t border-slate-200 pt-1 dark:border-slate-800">
-          <Toggle label="Deň nie je zapísaný celý" hint="Nezapočíta sa do priemerov." checked onChange={() => undefined} />
+        <div inert aria-hidden="true" className="mt-2 border-t border-line pt-1">
+          <Toggle label={INCOMPLETE_DAY.label} hint={INCOMPLETE_DAY.hint} checked onChange={() => undefined} />
         </div>
       </Preview>
     )
@@ -97,20 +97,14 @@ export function NutritionIntro({ cards, target, onClose }: { cards: IntroCardId[
     preview = (
       <Preview>
         <div className="py-1">
-          <span className="flex flex-wrap items-baseline gap-x-2 gap-y-1">
-            <span className="text-sm tabular-nums text-slate-500 dark:text-slate-400">19:40</span>
-            <span className="font-semibold">Večera</span>
-            <TrainingBadge label="post" />
-            <span className="ml-auto whitespace-nowrap text-sm font-medium tabular-nums">{energyProteinText({ kcal: 650, protein: 42 }, hide)}</span>
-          </span>
-          <span className="block text-sm text-slate-500 dark:text-slate-400">Kuracie prsia 200 g · Ryža 250 g</span>
+          <MealRowText time="19:40" name="Večera" training="post" items="Kuracie prsia 200 g · Ryža 250 g" values={energyProteinParts({ kcal: 650, protein: 42 }, hide)} />
         </div>
       </Preview>
     )
   }
 
   return (
-    <div ref={dialog} tabIndex={-1} className="fixed inset-0 z-50 flex flex-col bg-slate-50 outline-none dark:bg-slate-950" role="dialog" aria-modal="true" aria-labelledby="nutrition-intro-title">
+    <div ref={dialog} tabIndex={-1} className="fixed inset-0 z-50 flex flex-col bg-ground outline-none" role="dialog" aria-modal="true" aria-labelledby="nutrition-intro-title">
       <header className="mx-auto w-full max-w-xl px-4 pt-3">
         <div className="flex items-center justify-between gap-2">
           <span className="min-w-0 font-semibold">Ako funguje strava</span>
@@ -132,10 +126,10 @@ export function NutritionIntro({ cards, target, onClose }: { cards: IntroCardId[
           <p className="text-lg leading-relaxed">{copy.text}</p>
         </div>
       </div>
-      <footer className="border-t border-slate-200 bg-white/95 px-4 pb-[calc(0.75rem+env(safe-area-inset-bottom))] pt-3 dark:border-slate-800 dark:bg-slate-900/95">
+      <footer className="border-t border-line bg-surface/95 px-4 pb-[calc(0.75rem+env(safe-area-inset-bottom))] pt-3">
         {cards.length > 1 && (
           <div className="mb-3 flex justify-center gap-2" role="img" aria-label={`Karta ${i + 1} ${fromCount(cards.length)} ${cards.length}`}>
-            {cards.map((c, k) => <span key={c} className={cx('h-2.5 w-2.5 rounded-full', k === i ? 'bg-sky-700 dark:bg-sky-400' : 'bg-slate-300 dark:bg-slate-700')} />)}
+            {cards.map((c, k) => <span key={c} className={cx('h-2.5 w-2.5 rounded-full', k === i ? 'bg-coal' : 'bg-well-press')} />)}
           </div>
         )}
         <div className="mx-auto flex max-w-xl gap-2">

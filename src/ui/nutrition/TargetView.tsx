@@ -6,6 +6,7 @@ import { belowFloor } from '../../core/nutrition/targets'
 import type { BodyInput, Goal, NutritionRules, TargetBasis, TargetNumbers } from '../../core/nutrition/types'
 import { fmtInt } from '../../core/text'
 import { Btn, Muted, Notice } from '../kit'
+import { Icon } from '../icons'
 import { breakdownLines, targetBelowFloorText } from './texts'
 
 export { GOAL_LABEL } from './texts'
@@ -13,8 +14,8 @@ export { GOAL_LABEL } from './texts'
 function Big({ value, unit, label }: { value: string; unit: string; label: string }) {
   return (
     <div className="min-w-0">
-      <div className="whitespace-nowrap text-3xl font-bold tabular-nums leading-tight text-slate-900 dark:text-slate-100">{value} <span className="text-lg font-semibold">{unit}</span></div>
-      <div className="text-sm text-slate-500 dark:text-slate-400">{label}</div>
+      <div className="whitespace-nowrap text-3xl font-bold tabular-nums leading-tight text-ink">{value} <span className="text-lg font-semibold">{unit}</span></div>
+      <div className="text-sm text-muted">{label}</div>
     </div>
   )
 }
@@ -48,8 +49,9 @@ export function TargetFloorNotice({ target, body }: { target: Pick<TargetNumbers
 export function Breakdown(p: { numbers: TargetNumbers; basis: TargetBasis; proteinGPerKg: number; goal: Goal; rules: NutritionRules; hideWeight?: boolean }) {
   return (
     <details className="group">
-      <summary className="flex min-h-12 cursor-pointer list-none items-center gap-2 font-medium text-sky-700 dark:text-sky-300">
-        <span aria-hidden="true" className="inline-block transition-transform group-open:rotate-90">›</span>
+      <summary className="flex min-h-12 cursor-pointer list-none items-center gap-2 font-medium text-ink">
+        {/* opens in place: the chevron points down and turns up when open (as Disclosure in src/ui/Section.tsx) */}
+        <Icon name="chevron-down" className="h-4 w-4 align-[-0.15em] transition-transform group-open:rotate-180" />
         Ako sa to počíta
       </summary>
       <ul className="space-y-1 text-sm">

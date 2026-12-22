@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { addDays, cap, count, daysBetween, distinctAliases, doseText, fmtDec, fromCount, fmtInt, fmtLoad, fmtRange, fmtSigned, parseDay, plural, rirSentence, rirText, rxText, setTargetParts } from './text'
+import { addDays, cap, count, daysBetween, distinctAliases, doseText, firstLoadRule, fmtDec, fmtDuration, fromCount, fmtInt, fmtLoad, fmtRange, fmtSigned, lastTimeText, loadGainText, noLoadText, parseDay, plural, rirSentence, rirText, rxFacts, rxText, setLoggedText, setTargetParts, setsDoneText, setsLeftText, setsOfText } from './text'
 import type { Rx } from './types'
 
 const rx = (over: Partial<Rx> = {}): Rx => ({ sets: 3, reps: [8, 12], rir: [1, 2], restSec: 90, loadKg: null, implementsCount: null, ...over })
@@ -52,6 +52,152 @@ describe('prescriptions in plain words', () => {
     expect(rirSentence([0, 1])).toBe('Sériu ukonči, keď cítiš, že zvládneš ešte najviac 1 opakovanie.')
     expect(rirSentence([3, 5])).toBe('Sériu ukonči, keď cítiš, že zvládneš ešte 3-5 opakovaní.')
     expect(rirSentence([0, 0])).toBe('Sériu ukonči, keď cítiš, že ďalšie opakovanie už nezvládneš.')
+  })
+})
+
+describe('a running time', () => {
+  it('is minutes and seconds up to an hour', () => {
+    expect(fmtDuration(0)).toBe('0:00')
+    expect(fmtDuration(5)).toBe('0:05')
+    expect(fmtDuration(90)).toBe('1:30')
+    expect(fmtDuration(59 * 60 + 59)).toBe('59:59')
+  })
+  it('gets hours from 60 minutes on, with minutes in two digits', () => {
+    expect(fmtDuration(3600)).toBe('1:00:00')
+    expect(fmtDuration(75 * 60 + 12)).toBe('1:15:12')
+    expect(fmtDuration(372 * 60 + 45)).toBe('6:12:45')
+    expect(fmtDuration(10 * 3600 + 5 * 60 + 7)).toBe('10:05:07')
+  })
+  it('rounds to whole seconds without ever showing 60 seconds, and a negative time is zero', () => {
+    expect(fmtDuration(59.6)).toBe('1:00')
+    expect(fmtDuration(3599.5)).toBe('1:00:00')
+    expect(fmtDuration(-3)).toBe('0:00')
+  })
+})
+
+describe('how to choose the first weight', () => {
+  it('names the top of the rep range and the target reserve', () => {
+    expect(firstLoadRule(rx())).toBe('Vyber váhu, s ktorou zvládneš 12 opakovaní a ešte ti ostanú 1-2 v rezerve.')
+    expect(firstLoadRule(rx({ reps: [6, 10], rir: [1, 3] }))).toBe('Vyber váhu, s ktorou zvládneš 10 opakovaní a ešte ti ostanú 1-3 v rezerve.')
+  })
+  it('the words agree with the numbers', () => {
+    expect(firstLoadRule(rx({ reps: [1, 1], rir: [1, 1] }))).toBe('Vyber váhu, s ktorou zvládneš 1 opakovanie a ešte ti ostane 1 v rezerve.')
+    expect(firstLoadRule(rx({ reps: [3, 4], rir: [2, 2] }))).toBe('Vyber váhu, s ktorou zvládneš 4 opakovania a ešte ti ostanú 2 v rezerve.')
+    expect(firstLoadRule(rx({ reps: [15, 20], rir: [3, 5] }))).toBe('Vyber váhu, s ktorou zvládneš 20 opakovaní a ešte ti ostane 3-5 v rezerve.')
+  })
+  it('a reserve from zero is an upper limit and a reserve of zero is said in words', () => {
+    expect(firstLoadRule(rx({ rir: [0, 2] }))).toBe('Vyber váhu, s ktorou zvládneš 12 opakovaní a ešte ti ostanú najviac 2 v rezerve.')
+    expect(firstLoadRule(rx({ rir: [0, 1] }))).toBe('Vyber váhu, s ktorou zvládneš 12 opakovaní a ešte ti ostane najviac 1 v rezerve.')
+    expect(firstLoadRule(rx({ rir: [0, 0] }))).toBe('Vyber váhu, s ktorou zvládneš 12 opakovaní a ďalšie by už nešlo.')
+  })
+  it('without a reserve only the repetitions are named, and a unilateral exercise counts per side', () => {
+    expect(firstLoadRule(rx({ rir: null }))).toBe('Vyber váhu, s ktorou zvládneš 12 opakovaní.')
+    expect(firstLoadRule(rx(), { unilateral: true })).toBe('Vyber váhu, s ktorou zvládneš 12 opakovaní na každú stranu a ešte ti ostanú 1-2 v rezerve.')
+  })
+  it('without a rep range there is no number to aim at', () => {
+    expect(firstLoadRule(rx({ reps: undefined, hold: [20, 40], rir: null }))).toBe('Vyber váhu, s ktorou začneš.')
+  })
+})
+
+describe('status after a logged set', () => {
+  it('names the set, or just says it is logged for a corrective item', () => {
+    expect(setLoggedText({ setIndex: 1 })).toBe('Séria 1 zapísaná')
+    expect(setLoggedText({ setIndex: 1, corrective: true })).toBe('Zapísané')
+  })
+  it('names the exercise the screen moves to', () => {
+    expect(setLoggedText({ setIndex: 3, nextName: 'Kľuk so širokým úchopom' })).toBe('Séria 3 zapísaná · ďalej Kľuk so širokým úchopom')
+    expect(setLoggedText({ setIndex: 1, corrective: true, nextName: 'Mačka a krava' })).toBe('Zapísané · ďalej Mačka a krava')
+    expect(setLoggedText({ setIndex: 2, nextName: null })).toBe('Séria 2 zapísaná')
+  })
+  it('inside a superset the badge of the exercise that follows right away comes instead', () => {
+    expect(setLoggedText({ setIndex: 1, chainBadge: 'A2' })).toBe('Séria 1 zapísaná · hneď A2')
+    expect(setLoggedText({ setIndex: 1, chainBadge: 'A2', nextName: 'Drep' })).toBe('Séria 1 zapísaná · hneď A2')
+  })
+})
+
+describe('sets left in the plan', () => {
+  it('the verb and the noun follow the count', () => {
+    expect(setsLeftText(1)).toBe('Zostáva 1 séria.')
+    expect(setsLeftText(3)).toBe('Zostávajú 3 série.')
+    expect(setsLeftText(11)).toBe('Zostáva 11 sérií.')
+  })
+})
+
+describe('prescription as labelled values', () => {
+  const facts = (...a: Parameters<typeof rxFacts>) => rxFacts(...a).map((f) => `${f.label}: ${f.value}`)
+  it('sets, reps, load, reserve and rest are separate values', () => {
+    expect(facts(rx({ loadKg: 8, implementsCount: 2 }), { rest: { sec: 90 } })).toEqual(['Série: 3', 'Opakovania: 8-12', 'Váha: 8 kg na činku', 'Rezerva: 1-2', 'Prestávka: 90 s'])
+  })
+  it('the rest of a superset is after the round, and without a rest there is no value for it', () => {
+    expect(facts(rx(), { rest: { sec: 60, round: true } }).at(-1)).toBe('Prestávka po kole: 60 s')
+    expect(facts(rx({ rir: null }))).toEqual(['Série: 3', 'Opakovania: 8-12'])
+  })
+  it('unilateral exercises say the count is per side', () => {
+    expect(facts(rx({ rir: null }), { unilateral: true })).toEqual(['Série: 3', 'Opakovania na každú stranu: 8-12'])
+    expect(facts(rx({ reps: undefined, hold: [20, 40], rir: null }), { unilateral: true })).toEqual(['Série: 3', 'Výdrž na každú stranu: 20-40 s'])
+  })
+  it('reps with a hold name both values', () => {
+    expect(facts(rx({ sets: 1, reps: [10, 10], hold: [6, 6], rir: null }))).toEqual(['Séria: 1', 'Opakovania: 10', 'Každé s výdržou: 6 s'])
+  })
+  it('no label or value carries a separator', () => {
+    for (const f of rxFacts(rx({ loadKg: 8, implementsCount: 2 }), { unilateral: true, rest: { sec: 90 } })) expect(`${f.label}${f.value}`).not.toContain('·')
+  })
+})
+
+describe('what was done the previous time', () => {
+  it('a load comes with its unit and the repetitions with theirs', () => {
+    expect(lastTimeText({ loadKg: 60, values: [8, 8, 7] })).toBe('60 kg × 8, 8, 7 opak.')
+    expect(lastTimeText({ loadKg: 10.5, values: [10, 9], implementsCount: 2 })).toBe('10,5 kg na činku × 10, 9 opak.')
+    expect(lastTimeText({ loadKg: 60, values: [6], noLoad: noLoadText() })).toBe('60 kg × 6 opak.')
+  })
+  it('an optional load that was left out is named, a backpack by its own name', () => {
+    expect(lastTimeText({ loadKg: null, values: [6], noLoad: noLoadText() })).toBe('bez záťaže × 6 opak.')
+    expect(lastTimeText({ loadKg: null, values: [12, 10], noLoad: noLoadText(true) })).toBe('bez batohu × 12, 10 opak.')
+  })
+  it('an exercise with no load to choose shows the repetitions only, holds are in seconds', () => {
+    expect(lastTimeText({ loadKg: null, values: [8, 8, 7] })).toBe('8, 8, 7 opak.')
+    expect(lastTimeText({ loadKg: null, values: [30, 25], unit: 'hold' })).toBe('30, 25 s')
+    expect(lastTimeText({ loadKg: 5, values: [40], unit: 'hold' })).toBe('5 kg × 40 s')
+  })
+  it('nothing done gives no text, and no number is left without a unit', () => {
+    expect(lastTimeText({ loadKg: 60, values: [] })).toBe('')
+    for (const t of [lastTimeText({ loadKg: null, values: [6] }), lastTimeText({ loadKg: null, values: [6], noLoad: noLoadText() }), lastTimeText({ loadKg: 20, values: [6] })]) expect(t).toMatch(/ opak\.$/)
+  })
+  it('the no-load option is never a bare "Bez"', () => {
+    expect(noLoadText()).toBe('Bez záťaže')
+    expect(noLoadText(true)).toBe('Bez batohu')
+  })
+})
+
+describe('logged sets of the prescribed ones', () => {
+  it('the preposition and the noun follow the prescribed count', () => {
+    expect(setsOfText(2, 3)).toBe('2 z 3 sérií')
+    expect(setsOfText(1, 4)).toBe('1 zo 4 sérií')
+    expect(setsOfText(0, 1)).toBe('0 z 1 série')
+  })
+  it('the statement agrees with the number of logged sets', () => {
+    expect(setsDoneText(3, 3)).toBe('3 z 3 sérií hotové')
+    expect(setsDoneText(1, 1)).toBe('1 z 1 série hotová')
+    expect(setsDoneText(5, 5)).toBe('5 z 5 sérií hotových')
+    expect(setsDoneText(4, 4)).toBe('4 zo 4 sérií hotové')
+  })
+  it('more sets than prescribed are counted as they are', () => {
+    expect(setsDoneText(4, 3)).toBe('4 série hotové, v pláne 3')
+    expect(setsDoneText(2, 1)).toBe('2 série hotové, v pláne 1')
+  })
+})
+
+describe('what went well in the summary', () => {
+  const change = (name: string, now: number | null, before: number | null, trend: 'up' | 'same' | 'down' | null = 'up') =>
+    ({ name, entry: { trend, best: { loadKg: now }, prev: { loadKg: before } } })
+  it('names the exercise whose weight went up, or counts them', () => {
+    expect(loadGainText([change('Drep', 62.5, 60), change('Tlak', 40, 40)])).toBe('Oproti minulému tréningu stúpla váha pri cviku Drep.')
+    expect(loadGainText([change('Drep', 62.5, 60), change('Tlak', 42.5, 40)])).toBe('Oproti minulému tréningu stúpla váha pri 2 cvikoch.')
+  })
+  it('says nothing when no weight went up', () => {
+    expect(loadGainText([])).toBeNull()
+    expect(loadGainText([change('Drep', 60, 60), change('Tlak', 40, 42.5, 'down'), change('Kľuk', null, null)])).toBeNull()
+    expect(loadGainText([{ name: 'Drep', entry: { trend: null, best: { loadKg: 60 }, prev: null } }])).toBeNull()
   })
 })
 

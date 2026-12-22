@@ -75,7 +75,7 @@ describe('card "Raz týždenne hodnotenie"', () => {
   })
   it('the sample rows: the rate in kg first, no kg with hidden weight, no protein without logging', () => {
     expect(introCheckinRows(ctx())).toEqual([
-      { label: 'Hmotnosť', value: '95,4 kg (priemer za 7 dní)' }, { label: 'Tempo', value: '+0,1 kg týždenne (cieľ asi +0,3 kg)' },
+      { label: 'Hmotnosť', value: '95,4 kg', note: 'priemer za 7 dní' }, { label: 'Tempo', value: '+0,1 kg týždenne', note: 'cieľ asi +0,3 kg' },
       { label: 'Bielkoviny', value: '181 zo 190 g' }, { label: 'Tréningy', value: '3 z 3' },
     ])
     expect(introCheckinRows(ctx({ hideWeight: true })).map((x) => x.label)).toEqual(['Bielkoviny', 'Tréningy'])

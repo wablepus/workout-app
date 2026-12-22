@@ -222,6 +222,8 @@ export interface SessionExercise {
   supersetGroup?: string
   warmupSets?: number
   status: 'planned' | 'done' | 'skipped' | 'swapped'
+  /** set by finishing a workout on the rows it marked skipped (no logged set), so reopening the workout restores exactly those */
+  skippedByFinish?: true
   isCorrective?: boolean
   note?: string
   swappedFromExerciseId?: string

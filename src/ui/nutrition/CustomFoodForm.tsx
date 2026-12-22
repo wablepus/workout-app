@@ -13,16 +13,16 @@ import { useBusy } from './useBusy'
 const MAX_KCAL_100 = 900
 const MAX_G_100 = 100
 const MAX_PORTION_G = 5000
-const OPTIONAL = 'nepovinné'
+const OPTIONAL = 'voliteľné'
 
 function NumField({ label, unit, value, onChange, max, step, placeholder, onOutOfRange, out }: { label: string; unit: string; value: number | null; onChange: (v: number | null) => void; max: number; step?: number; placeholder?: string; onOutOfRange: (out: boolean) => void; out: boolean }) {
   const id = useId()
   return (
     <label className="min-w-28 flex-1">
-      <span className="mb-1 block text-sm font-medium text-slate-600 dark:text-slate-300">{label}</span>
+      <span className="mb-1 block text-sm font-medium text-muted">{label}</span>
       <NumInput className="w-full" value={value} onChange={onChange} min={0} max={max} step={step} placeholder={placeholder} ariaLabel={placeholder === OPTIONAL ? `${label}, ${OPTIONAL}` : label}
         onOutOfRange={onOutOfRange} describedBy={out ? id : undefined} />
-      {out && <span id={id} role="alert" className="mt-1 block text-sm font-medium text-amber-900 dark:text-amber-200">{`Zadaj 0 až ${fmtInt(max)} ${unit}.`}</span>}
+      {out && <span id={id} role="alert" className="mt-1 block text-sm font-medium text-warn-ink">{`Zadaj 0 až ${fmtInt(max)} ${unit}.`}</span>}
     </label>
   )
 }
@@ -78,7 +78,7 @@ export function CustomFoodForm({ initial, initialName, onSaved, onCancel }: { in
   return (
     <form className="space-y-4" onSubmit={(e) => { e.preventDefault(); void save() }}>
       <label className="block" htmlFor={`${id}-name`}>
-        <span className="mb-1 block text-sm font-medium text-slate-600 dark:text-slate-300">Názov</span>
+        <span className="mb-1 block text-sm font-medium text-muted">Názov</span>
         <input id={`${id}-name`} className="w-full" value={name} maxLength={80} placeholder="napríklad Ryža basmati z Lidla" onChange={(e) => { setName(e.target.value); setError('') }} />
       </label>
       <Group title="Na 100 g (z obalu)">
@@ -88,9 +88,9 @@ export function CustomFoodForm({ initial, initialName, onSaved, onCancel }: { in
         <NumField label="Tuky (g)" unit="g" {...num('fat', fat, setFat)} max={MAX_G_100} step={0.1} />
         <NumField label="Vláknina (g)" unit="g" {...num('fiber', fiber, setFiber)} max={MAX_G_100} step={0.1} placeholder={OPTIONAL} />
       </Group>
-      <Group title="Porcia (nepovinné)">
+      <Group title={`Porcia (${OPTIONAL})`}>
         <label className="min-w-36 flex-[2]" htmlFor={`${id}-portion`}>
-          <span className="mb-1 block text-sm font-medium text-slate-600 dark:text-slate-300">Názov porcie</span>
+          <span className="mb-1 block text-sm font-medium text-muted">Názov porcie</span>
           <input id={`${id}-portion`} className="w-full" value={portionLabel} maxLength={40} placeholder="1 ks" onChange={(e) => setPortionLabel(e.target.value)} />
         </label>
         <NumField label="Gramy" unit="g" {...num('portion', portionG, setPortionG)} max={MAX_PORTION_G} placeholder="120" />

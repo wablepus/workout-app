@@ -1,11 +1,12 @@
 // Database operations: starting and finishing a workout, logging sets, recomputing derived state, history for the generator.
-import Dexie from 'dexie'
+import Dexie, { type Table } from 'dexie'
 import { db, setSetting, getSetting, type PersonalRecord } from './db'
 import { updateState, type WorkSet } from '../core/progression'
 import { fractionalSets, type CountedSet } from '../core/volume'
 import { buildPool, type HistorySession } from '../core/generator'
 import { supersetLetters } from '../core/session'
 import { fmtKg, todayStr, uid } from '../core/text'
+import { UserError } from '../core/errors'
 import type { BanReason, CorrectiveItem, Exercise, ExercisePref, ExerciseState, Limitation, Location, Rules, Rx, SessionExercise, SetLog, Workout, WorkoutSession } from '../core/types'
 
 export async function startSession(w: Workout, byId: Map<string, Exercise>, origin: 'plan' | 'manual'): Promise<string> {
@@ -25,7 +26,7 @@ export async function startSession(w: Workout, byId: Map<string, Exercise>, orig
   }
   for (const c of w.corrective) items.push(correctiveToItem(c, id, order++, byId))
   await db.transaction('rw', db.workoutSessions, db.sessionExercises, async () => {
-    if (await db.workoutSessions.where('status').equals('in_progress').count()) throw new Error('Už máš rozpracovaný tréning. Najprv ho ukonči.')
+    if (await db.workoutSessions.where('status').equals('in_progress').count()) throw new UserError('Už máš rozpracovaný tréning. Najprv ho ukonči.')
     await db.workoutSessions.add(session)
     await db.sessionExercises.bulkAdd(items)
   })
@@ -206,11 +207,20 @@ const groupBySession = <T extends { sessionId: string }>(rows: T[]): Map<string,
   return out
 }
 
+/**
+ * A row that finishing marked skipped: it was still planned and had no set. The mark is a plain property of the stored row (not an
+ * index, so the database schema stays as it is). reopenSession puts back exactly these rows and leaves the exercises the person
+ * skipped by hand as they are. A workout finished before the mark existed has none: reopened, its skipped rows stay skipped and
+ * the person puts them back in the plan of the workout.
+ */
+type FinishedRow = SessionExercise
+const finishedRows = (): Table<FinishedRow, string> => db.sessionExercises as Table<FinishedRow, string>
+
 /** Finishing a workout: summary, records, per-exercise progression and pattern carry-over. All in one transaction; a second call changes nothing. */
 export async function finishSession(sessionId: string, ctx: Omit<ProgressCtx, 'limitations' | 'prefs'>, opts: { endedAt?: string } = {}): Promise<WorkoutSession> {
   return db.transaction('rw', PROGRESS_TABLES(), async () => {
     const session = await db.workoutSessions.get(sessionId)
-    if (!session) throw new Error('Tréning sa nenašiel')
+    if (!session) throw new UserError('Tréning sa nenašiel.')
     if (session.status !== 'in_progress') return session // already finished (e.g. double tap)
     const items = await db.sessionExercises.where('sessionId').equals(sessionId).toArray()
     const sets = await db.setLogs.where('sessionId').equals(sessionId).toArray()
@@ -222,7 +232,7 @@ export async function finishSession(sessionId: string, ctx: Omit<ProgressCtx, 'l
     const prevStates: Record<string, ExerciseState> = {}
     for (const s of await db.exerciseState.bulkGet(ids)) if (s) prevStates[s.exerciseId] = s
     const res = computeSessionProgress(session, items, sets, prevStates, { ...ctx, locations, limitations, prefs }, endedAt)
-    for (const it of items) if (it.status === 'planned' && !sets.some((s) => s.sessionExerciseId === it.id)) await db.sessionExercises.update(it.id, { status: 'skipped' })
+    for (const it of items) if (it.status === 'planned' && !sets.some((s) => s.sessionExerciseId === it.id)) await finishedRows().update(it.id, { status: 'skipped', skippedByFinish: true })
     await db.exerciseState.bulkPut(Object.values(res.states))
     if (res.records.length) await db.personalRecords.bulkAdd(res.records)
 
@@ -246,6 +256,43 @@ export async function finishSession(sessionId: string, ctx: Omit<ProgressCtx, 'l
 }
 
 /**
+ * A finished workout that ended today: the only kind whose finishing can be taken back (reopenSession). The day is the local
+ * day of the end, not of the start; `today` is the local day 'YYYY-MM-DD' (a screen passes the one it re-renders on).
+ */
+export const endedToday = (s: Pick<WorkoutSession, 'status' | 'endedAt'>, today: string = todayStr()): boolean =>
+  s.status === 'done' && !!s.endedAt && todayStr(new Date(s.endedAt)) === today
+
+/**
+ * Takes finishing back ("Pokračovať v tréningu" in the summary and in the history detail). Only for a workout that is done and
+ * ended today (local date), and only while no other workout is in progress. The workout is in progress again, without its end
+ * time and summary; the exercises that finishing marked skipped are planned again; the corrective log written for this workout is
+ * removed; progression, records and the summaries of the other workouts are recomputed from the rest of the history
+ * (rebuildDerived), so they are what they were before this workout was finished.
+ * The carry-over setting stays as finishing left it: finishing the workout again derives the same change from the same workout.
+ * A workout that is already in progress is returned as it is (a double tap).
+ */
+export async function reopenSession(sessionId: string, ctx: Omit<ProgressCtx, 'limitations' | 'prefs'>): Promise<WorkoutSession> {
+  return db.transaction('rw', PROGRESS_TABLES(), async () => {
+    const session = await db.workoutSessions.get(sessionId)
+    if (!session) throw new UserError('Tréning sa nenašiel.')
+    if (session.status === 'in_progress') return session
+    if (!endedToday(session)) throw new UserError('Pokračovať sa dá len v tréningu ukončenom dnes.')
+    if (await db.workoutSessions.where('status').equals('in_progress').count()) throw new UserError('Už máš rozpracovaný tréning. Najprv ho ukonči.')
+    const { endedAt: _endedAt, summary: _summary, ...rest } = session
+    void _endedAt; void _summary
+    const open: WorkoutSession = { ...rest, status: 'in_progress', corrective: { included: session.corrective.included, done: false }, updatedAt: new Date().toISOString() }
+    await db.workoutSessions.put(open)
+    const withSets = new Set((await db.setLogs.where('sessionId').equals(sessionId).toArray()).map((s) => s.sessionExerciseId))
+    for (const it of await finishedRows().where('sessionId').equals(sessionId).toArray()) {
+      if (it.skippedByFinish && it.status === 'skipped' && !withSets.has(it.id)) await finishedRows().update(it.id, { status: 'planned', skippedByFinish: undefined })
+    }
+    await db.correctiveLogs.filter((c) => c.sessionId === sessionId).delete()
+    await rebuildDerived(ctx)
+    return open
+  })
+}
+
+/**
  * Closes a forgotten unfinished workout: with at least one logged set it is finished at the time of the last set
  * (so its duration is right), without sets it is abandoned. A workout that is no longer in progress is left as it is.
  */
@@ -254,7 +301,7 @@ export async function closeStaleSession(sessionId: string, ctx: Omit<ProgressCtx
   if (lastSet) return (await finishSession(sessionId, ctx, { endedAt: lastSet })).status === 'abandoned' ? 'abandoned' : 'finished'
   const status = await db.transaction('rw', db.workoutSessions, db.setLogs, async () => {
     const session = await db.workoutSessions.get(sessionId)
-    if (!session) throw new Error('Tréning sa nenašiel')
+    if (!session) throw new UserError('Tréning sa nenašiel.')
     if (session.status !== 'in_progress') return session.status
     if (await db.setLogs.where('sessionId').equals(sessionId).count()) return 'has_sets' as const // a set was logged meanwhile
     const now = new Date().toISOString()

@@ -33,7 +33,7 @@ export function remainingText(r: Remaining, hideCalories: boolean): string {
   const kcal = r.kcal == null ? null : Math.round(r.kcal)
   if (!proteinDone && kcal != null && kcal > 0) return `Zostáva ${fmtInt(protein)} g bielkovín a ${fmtInt(kcal)} kcal.`
   const first = proteinDone ? 'Bielkoviny máš splnené.' : `Zostáva ${fmtInt(protein)} g bielkovín.`
-  const second = kcal == null ? 'Niektorá položka nemá kalórie, preto zvyšok kalórií nepoznám.'
+  const second = kcal == null ? 'Niektorá položka nemá kalórie, preto zvyšok kalórií nie je známy.'
     : kcal > 0 ? `Zostáva ${fmtInt(kcal)} kcal.`
     : kcal < 0 ? `Kalórie sú o ${fmtInt(-kcal)} kcal nad cieľom.`
     : 'Kalórie sú presne na cieli.'
