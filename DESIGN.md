@@ -1,6 +1,6 @@
 ---
 name: Workout App
-description: Charcoal on chalk for every control; saturated colour only on the plates, so colour always means load.
+description: Charcoal on chalk for every control. Colour has four meanings only - a plate is load, orange and teal are calories and protein, green is done, and a dark tint of the top bar is the area (Tréning navy, Strava dark green).
 colors:
   ground: "#f3f4f2"
   surface: "#ffffff"
@@ -32,6 +32,12 @@ colors:
   plate-green: "#2f9a4b"
   plate-white: "#f7f7f5"
   steel: "#aab0b6"
+  kcal: "#d9661f"
+  protein: "#168f8a"
+  done: "#16845a"
+  on-done: "#ffffff"
+  area-training: "#18244a"
+  area-food: "#12332a"
 typography:
   display:
     fontFamily: "system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif"
@@ -214,7 +220,7 @@ components:
 
 **Creative North Star: "Chalk and Iron"**
 
-The app is read between sets: an adult with the phone in one hand, at arm's length, in gym light or at home in the evening. Everything that can be tapped or read is charcoal on a chalk-grey ground, and the numbers of the current set are the largest thing on the screen. The only saturated colour in the interface sits on the plates of a loaded dumbbell, drawn in the colour code of the International Weightlifting Federation, so a spot of colour always means load and never decoration.
+The app is read between sets: an adult with the phone in one hand, at arm's length, in gym light or at home in the evening. Everything that can be tapped or read is charcoal on a chalk-grey ground, and the numbers of the current set are the largest thing on the screen. Colour is rare and always says something: the plates of a loaded dumbbell, the two numbers of the day, a done mark, and the dark tint that tells Tréning from Strava.
 
 The structure is a table with a docked action panel, not a feed of cards. The sets of an exercise are rows of one table; the current set is a tinted block with two outlined value boxes and a - / + pair under each; the main button and the rest countdown stay docked at the bottom, in thumb reach. Home screens use headed sections under a hairline and keep the card for what needs a decision now.
 
@@ -222,7 +228,7 @@ The system refuses the fitness-app default: gradient hero cards, progress rings,
 
 **Key Characteristics:**
 - Charcoal on chalk for every control; one coal fill means main action, selected or done.
-- Saturated colour only on plates (IWF colour code); amber and red only for warning and destructive state.
+- Colour only where it has one of its four meanings: plates (IWF colour code), the two numbers of the day, a done mark, the tint of an area; amber and red only for warning and destructive state.
 - Numbers lead: bold tabular numerals, the largest type on each screen.
 - Touch targets of at least 3rem (48 px at the default text size); all sizes are rem-based and scale with the text size setting (1, 1.15, 1.3).
 - System sans, no font download; authored line icons on a 24 px grid.
@@ -233,7 +239,7 @@ The system refuses the fitness-app default: gradient hero cards, progress rings,
 A neutral chalk-and-charcoal palette of roles, with five plate colours and two state families; components name roles only and `src/index.css` holds the light and the dark value of each.
 
 ### Primary
-- **Coal** (`coal` #1d1f22, pressed `coal-press` #3a3d42, text on it `on-coal` #ffffff): the main button, the selected chip, the on state of a switch, the done mark of a set, a done day in the week strip, the pill of the current tab, the fill of progress bars and the snackbar. In the dark theme the role inverts to a chalk fill (#f1f2ef) with charcoal text.
+- **Coal** (`coal` #1d1f22, pressed `coal-press` #3a3d42, text on it `on-coal` #ffffff): the main button, the selected chip, the on state of a switch, the pill of the current tab, the position marks of a wizard and the snackbar. In the dark theme the role inverts to a chalk fill (#f1f2ef) with charcoal text. On the screens of an area the role takes the tint of the area (see Areas below); done marks are not coal any more, they have their own role (Done).
 - **Band** (`band` #1d1f22, `on-band` #ffffff, `on-band-muted` #c4c7ca): the top bar of every screen. In the dark theme it is #08090a, darker than the page, so it stays a bar. Inside it the class `.on-band` repoints ink, muted, well, line, edge, coal and the focus ring at light values, so the shared buttons work there unchanged.
 
 ### Neutral
@@ -250,6 +256,9 @@ A neutral chalk-and-charcoal palette of roles, with five plate colours and two s
 - **Plate Yellow** (`plate-yellow` #f2c318): 15 kg and 1,5 kg.
 - **Plate Green** (`plate-green` #2f9a4b): 10 kg and 1 kg.
 - **Plate White** (`plate-white` #f7f7f5): 5 kg and 0,5 kg.
+- **Calories** (`kcal` #d9661f; #ff9d57 on the band and in the dark theme) and **Protein** (`protein` #168f8a; #4fd6cb on the band and in the dark theme): the two numbers of the day. The colour sits on the bar of the gauge and on a small dot at the label or at the value in a meal row, never on the text of the number.
+- **Done** (`done` #16845a with `on-done` #ffffff; #3fbf8a with dark text in the dark theme, #5fd6a0 on the band): a done mark. A logged set in the set table, a day with a workout or with food in the week strip, the filled part of the progress segments of a workout, a finished step of the first steps. White on it is above 4.5:1, so the date in a done day stays readable.
+- **Areas** (`area-training` #18244a, `area-food` #12332a; in the dark theme #0b1230 and #081f18): on the Tréning screens (proposal, workout, summary) and on the Strava screens (day, setup, weight) the band and the coal fill take a dark tint of the area, so the top bar, the main button and the current tab share one colour. Dnes, História and Viac stay charcoal: Dnes is an overview of both areas. A sheet of the food area keeps its tint when it opens from Dnes. In the dark theme the coal fill is light, so only the band is tinted. The status bar of the phone follows the band. Code: `src/app/area.ts`, classes `area-training` and `area-food` in `src/index.css`.
 - **Steel** (`steel` #aab0b6): the bar and any plate outside the code (for example 1,25 kg).
 
 The mapping lives in `src/core/plates.ts` and follows the IWF table of discs (https://iwf.sport/weightlifting_/equipment/). Plate colours are the same in both themes.
@@ -259,9 +268,9 @@ The mapping lives in `src/core/plates.ts` and follows the IWF table of discs (ht
 - **Destructive red** (`danger` #b3261e, pressed `danger-press` #941f18, `danger-soft` #fbe7e4, `danger-ink` #96190f, `danger-line` #e8b4ad): the full red button appears only in the confirm step of a destructive action; the first step is quiet red text.
 
 ### Named Rules
-**The Load Rule.** In the interface saturated colour appears only on a drawn plate. If a part of the interface is red, blue, yellow or green and is not a plate, it is a defect. Photos of exercises are content, not interface, and keep their own colours.
+**The Four Meanings Rule.** Colour in the interface means one of four things and nothing else: a drawn plate is load (IWF code), orange and teal are calories and protein, green is done, and the dark tint of the band and of the coal fill is the area (navy Tréning, dark green Strava). A coloured part that says none of these is a defect. One meaning has one colour everywhere. Photos of exercises are content, not interface, and keep their own colours. The user chose this from picture proposals (variant 8b); before it, colour was kept for plates alone.
 
-**The One Fill Rule.** Main action, selected option and done mark share the coal fill. A screen has one filled action; everything next to it is a well or an underlined text action.
+**The One Fill Rule.** Main action and selected option share the coal fill (charcoal, or the tint of the area on its screens). A screen has one filled action; everything next to it is a well or an underlined text action. A done mark is green, so it is never mistaken for something to press.
 
 **The Role Rule.** Components use role names only. The light and dark values live in `src/index.css`; there are no theme variants for colour in components.
 
@@ -336,6 +345,7 @@ A 3.5rem by 2rem track. Off: surface with a 2 px edge ring and a small edge-colo
 
 ### Navigation
 - **Band:** the charcoal top bar with the page title (title style), a 3rem back button and optional actions; sticky in a workout, where it also carries one progress segment per exercise (0.375rem bars; the current one is ringed).
+- **Board:** on Dnes and Strava the band grows and carries what leads the screen: on Dnes the next workout (or the one in progress, or the one done today) with its main button, on Strava the day switcher and the two numbers of the day with their gauges. It is the same band (class `on-band`), so buttons, gauges and notices are the shared components in the colours of the bar; the main button is the white fill there. The first block under a board starts without a hairline: the edge of the board is the divider. Other screens keep the plain band.
 - **Tab bar:** five tabs on the surface with a hairline above (Dnes, Tréning, Strava, História, Viac; "Viac" carries a neutral menu mark because it holds the library, the settings and the data). The current tab has its icon in a coal pill (3.5rem by 2rem) and a bold ink label; the others are muted. A small ink dot on the icon marks a workout in progress.
 - **List row:** a 3.5rem row with an optional icon, a medium-weight label, a muted value under it and a chevron; pressed well. Lists (history, exercises, weigh-ins, the hub) are rows with hairlines, not feeds of cards.
 - **Chevrons:** a right chevron means the row goes somewhere else (another screen or a sheet); a down chevron, turning up when open, means the row expands in place.
@@ -362,14 +372,15 @@ One authored moment: the mark of a just-logged set settles in (scale 0.6 to 1 wi
 
 ### Do:
 - **Do** use role names (`bg-coal`, `text-muted`, `ring-edge`) and keep every light and dark value in `src/index.css`.
-- **Do** keep saturated colour for plates, following the IWF code in `src/core/plates.ts`; draw anything outside the code in steel.
+- **Do** keep each colour for its one meaning: plates by the IWF code in `src/core/plates.ts` (anything outside the code in steel), orange and teal for calories and protein, green for done, the area tints for the band and the coal fill. Use the role names (`bg-kcal`, `bg-protein`, `bg-done`), never a new hue.
+- **Do not** colour the text of a number or a label: colour sits on bars, dots, marks and fills, the text stays ink or muted.
 - **Do** give a screen one coal-filled action and make the rest secondary (well) or an underlined text action.
 - **Do** keep every touch target at least 3rem (48 px at the default text size) and every size in rem, so it follows the text size setting up to 1.3.
 - **Do** set numbers bold with tabular numerals and always with their unit.
 - **Do** show state without relying on colour: a fill against an outline, a larger knob, a check, a bold label.
 - **Do** draw new icons as a single path on the 24 px grid with a 2 px stroke and round ends, and give the control a text or an accessible name.
 - **Do** show disabled controls as a muted label on a flat well, and say next to a disabled confirm button what is missing.
-- **Do** show exercise photos in their own colours, everywhere. The Load Rule limits the colours of the interface, not of the content; a monochrome treatment of the pictures was tried and rejected by the user.
+- **Do** show exercise photos in their own colours, everywhere. The Four Meanings Rule limits the colours of the interface, not of the content; a monochrome treatment of the pictures was tried and rejected by the user.
 - **Do** word texts so they do not depend on the reader's gender, and keep one word for one thing ("Vrátiť" for undo, "Prestávka" for rest, "Dnes" for the home tab, "(voliteľné)" for optional).
 - **Do** let the app speak about itself in the third person ("aplikácia navrhne", "Načítava sa…", "Návrh: +200 kcal"), never in the first.
 - **Do** give every screen a heading structure and name its fixed panels as regions; the workout screen starts with a skip link to the logging panel.

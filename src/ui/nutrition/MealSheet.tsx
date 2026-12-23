@@ -289,7 +289,7 @@ function MealBody({ mealId, startSave, onClose, onLogged }: MealSheetProps & { m
   return (
     <>
       {/* an open edit of an item: the back gesture and Escape return to the items instead of closing the sheet */}
-      <Sheet open onClose={close} onBack={edit ? () => setEdit(null) : undefined} title={title}>
+      <Sheet open area="food" onClose={close} onBack={edit ? () => setEdit(null) : undefined} title={title}>
         <div className={BODY}>
           {/* above a dock the view ends with the usual 1rem, so the button that deletes the meal is not right at "Hotovo" */}
           <div className={cx(SCROLL, docked ? 'pb-4' : 'pb-1')}>{body}</div>

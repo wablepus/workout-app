@@ -16,7 +16,7 @@ import { WeightQuickAdd } from './WeightQuickAdd'
 
 function Check({ done }: { done: boolean }) {
   return done
-    ? <span className="grid h-6 w-6 shrink-0 place-items-center rounded-full bg-coal text-on-coal"><Icon name="check" className="h-4 w-4" /></span>
+    ? <span className="grid h-6 w-6 shrink-0 place-items-center rounded-full bg-done text-on-done"><Icon name="check" className="h-4 w-4" /></span>
     : <span aria-hidden="true" className="h-6 w-6 shrink-0 rounded-full ring-2 ring-inset ring-edge" />
 }
 

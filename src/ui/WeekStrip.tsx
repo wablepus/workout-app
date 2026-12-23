@@ -5,7 +5,7 @@ import type { WeekCell, WeekWords } from '../core/weekCells'
 import { cx } from './kit'
 
 const DOT = 'h-1.5 w-1.5 shrink-0 rounded-full bg-ink'
-const FILLED = 'bg-coal text-on-coal'
+const FILLED = 'bg-done text-on-done' // a done day is green, like every done mark (DESIGN.md)
 
 function Day({ cell }: { cell: WeekCell }) {
   return (

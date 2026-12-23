@@ -142,5 +142,5 @@ function CheckinBody({ today, onClose, onSaved, onFailed }: CheckinSheetProps) {
     )
   }
 
-  return <Sheet open onClose={dismiss} title="Týždenné hodnotenie">{content}</Sheet>
+  return <Sheet open area="food" onClose={dismiss} title="Týždenné hodnotenie">{content}</Sheet>
 }

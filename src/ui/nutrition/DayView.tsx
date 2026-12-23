@@ -28,9 +28,11 @@ const TrainingBadge = ({ label }: { label: 'pre' | 'post' }) => (
 /**
  * The text of a meal row (the day, and its sample in the walkthrough). On the left the time, the name and the label, which wrap when
  * they must, and under them the items in one line; on the right `values` (`energyProteinParts`) one under the other, never wrapped
- * and aligned to the right edge. The first lines of both sides share a baseline. Spans only, so it can sit inside a button.
+ * and aligned to the right edge, each with the dot of its number (calories orange, protein teal; with hidden calories protein
+ * alone). The first lines of both sides share a baseline. Spans only, so it can sit inside a button.
  */
 export function MealRowText({ time, name, training, items, values }: { time: string; name: string; training?: 'pre' | 'post' | null; items: string; values: string[] }) {
+  const dots = values.length > 1 ? ['bg-kcal', 'bg-protein'] : ['bg-protein']
   return (
     <span className="flex items-baseline gap-x-3">
       <span className="block min-w-0 flex-1">
@@ -42,7 +44,7 @@ export function MealRowText({ time, name, training, items, values }: { time: str
         <span className="block truncate text-sm text-muted">{items}</span>
       </span>
       <span className="block shrink-0 text-right text-sm font-medium tabular-nums">
-        {values.map((v) => <span key={v} className="block whitespace-nowrap">{v}</span>)}
+        {values.map((v, k) => <span key={v} className="block whitespace-nowrap"><span aria-hidden="true" className={`mr-1.5 inline-block h-1.5 w-1.5 rounded-full align-middle ${dots[k]}`} />{v}</span>)}
       </span>
     </span>
   )

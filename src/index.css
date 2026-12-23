@@ -2,7 +2,9 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 /*
- * Colour roles (DESIGN.md). Every control is charcoal on chalk; saturated colour is kept for the plates, so colour always means load.
+ * Colour roles (DESIGN.md). Controls are charcoal on chalk. Colour is kept for four meanings and each has its own role: a plate is
+ * load, orange and teal are the two numbers of the day (calories, protein), green is a done mark, and a dark tint of the top bar
+ * and of the coal fill says which area the screen belongs to (Tréning navy, Strava dark green).
  * Components use the role names only: the light and the dark values live here, so there are no dark: variants for colour.
  */
 :root {
@@ -38,6 +40,10 @@
   --plate-green: #2f9a4b;
   --plate-white: #f7f7f5;
   --steel: #aab0b6;       /* the bar and plates outside the colour code */
+  --kcal: #d9661f;        /* calories: the bar of the gauge and the dot at the number */
+  --protein: #168f8a;     /* protein: the same */
+  --done: #16845a;        /* a done mark: a logged set, a day with a workout or with food (white on it is above 4.5:1) */
+  --on-done: #ffffff;
   --card-shadow: 0 1px 2px rgb(20 23 28 / 0.06), 0 4px 14px rgb(20 23 28 / 0.05);
   --float-shadow: 0 2px 6px rgb(20 23 28 / 0.12), 0 8px 24px rgb(20 23 28 / 0.18); /* what hovers over the page: a snackbar */
 }
@@ -65,9 +71,23 @@
   --danger-line: #6f2720;
   --danger: #c9342a;
   --danger-press: #b02a21;
+  --kcal: #ff9d57;
+  --protein: #4fd6cb;
+  --done: #3fbf8a;
+  --on-done: #0e1512;
   --card-shadow: none;
   --float-shadow: 0 2px 6px rgb(0 0 0 / 0.4), 0 8px 24px rgb(0 0 0 / 0.5);
 }
+
+/*
+ * Areas (src/app/area.ts): on the Tréning and Strava screens the top bar and the coal fill (the main button, a selected option, the
+ * current tab) take a dark tint of the area; Dnes, História and Viac stay charcoal. In the dark theme the coal fill is light, so there
+ * only the bar is tinted.
+ */
+.area-training { --band: #18244a; --coal: #18244a; --coal-press: #2b3a6e; }
+.area-food { --band: #12332a; --coal: #12332a; --coal-press: #1f4d40; }
+.dark.area-training, .dark .area-training { --band: #0b1230; --coal: #f1f2ef; --coal-press: #d9dbd6; }
+.dark.area-food, .dark .area-food { --band: #081f18; --coal: #f1f2ef; --coal-press: #d9dbd6; }
 
 @theme inline {
   /* the palette of the app is these roles and nothing else */
@@ -106,6 +126,10 @@
   --color-plate-green: var(--plate-green);
   --color-plate-white: var(--plate-white);
   --color-steel: var(--steel);
+  --color-kcal: var(--kcal);
+  --color-protein: var(--protein);
+  --color-done: var(--done);
+  --color-on-done: var(--on-done);
   --shadow-card: var(--card-shadow);
   --shadow-float: var(--float-shadow);
   --font-sans: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
@@ -148,6 +172,21 @@ input[type='checkbox'] { @apply h-5 min-h-0 w-5 rounded; }
   --on-coal: #1d1f22;
   --ground: var(--band);
   --surface: var(--band);
+  /* the bar is dark in both themes, so the colours on it use their dark values */
+  --kcal: #ff9d57;
+  --protein: #4fd6cb;
+  --done: #5fd6a0;
+  --on-done: #0e1512;
+  --warn-soft: #33290a;
+  --warn-ink: #f3dc8c;
+  --warn-line: #6b5714;
+  --warn-solid: #f2c318;
+  --on-warn: #1d1f22;
+  --danger-soft: #3a1512;
+  --danger-ink: #f6aca5;
+  --danger-line: #6f2720;
+  --danger: #c9342a;
+  --danger-press: #b02a21;
 }
 /* search fields have their own clear button */
 input[type='search']::-webkit-search-cancel-button { -webkit-appearance: none; appearance: none; display: none; }

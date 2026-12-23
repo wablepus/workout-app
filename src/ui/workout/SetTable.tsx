@@ -61,7 +61,7 @@ const stepClass = (off?: boolean) => cx('min-h-12 ring-1 ring-inset', off ? 'bg-
 export const Mark = ({ done, fresh, current }: { done?: boolean; fresh?: boolean; current?: boolean }) => (
   <span className="grid shrink-0 justify-items-end" aria-hidden="true">
     {done
-      ? <span className={cx('grid h-8 w-8 place-items-center rounded-full bg-coal text-on-coal', fresh && 'animate-mark-in')}><Icon name="check" className="h-5 w-5" /></span>
+      ? <span className={cx('grid h-8 w-8 place-items-center rounded-full bg-done text-on-done', fresh && 'animate-mark-in')}><Icon name="check" className="h-5 w-5" /></span>
       : <span className={cx('h-8 w-8 rounded-full ring-2 ring-inset', current ? 'ring-edge/45' : 'ring-line')} />}
   </span>
 )

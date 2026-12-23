@@ -3,6 +3,7 @@
 // filled with coal, warnings are amber and destructive actions red. Saturated colour is kept for the plates.
 import { type ButtonHTMLAttributes, type ReactNode, type RefObject, useEffect, useId, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
+import { AREA_CLASS, type Area } from '../app/area'
 import { back } from '../app/router'
 import { cx } from './cx'
 import { Icon } from './icons'
@@ -199,7 +200,8 @@ export function useModalLayer(ref: RefObject<HTMLElement | null>, open: boolean)
  * Bottom sheet. Escape closes only the topmost sheet. `onBack`: set while an inner step of the sheet is open (an amount, a form);
  * the back gesture and Escape then return to the list of the sheet instead of closing it (the header "Zavrieť" still closes).
  */
-export function Sheet({ open, onClose, onBack, title, children }: { open: boolean; onClose: () => void; onBack?: () => void; title?: ReactNode; children: ReactNode }) {
+/** `area`: a sheet of one area that also opens outside it (a meal added from Dnes) keeps the tint of its area. */
+export function Sheet({ open, onClose, onBack, title, children, area }: { open: boolean; onClose: () => void; onBack?: () => void; title?: ReactNode; children: ReactNode; area?: Area }) {
   const titleId = useId()
   const ref = useRef<HTMLDivElement>(null)
   const layer = useRef<HTMLDivElement>(null)
@@ -220,7 +222,7 @@ export function Sheet({ open, onClose, onBack, title, children }: { open: boolea
   // rendered at the end of the body: a sheet opened from the dark top bar must not inherit the colours of the bar, and no
   // ancestor (sticky, blurred) can clip it. React events still bubble to the component that opened it.
   return createPortal(
-    <div ref={layer} className="fixed inset-0 z-50 flex items-end bg-black/50" onClick={onClose}>
+    <div ref={layer} className={cx('fixed inset-0 z-50 flex items-end bg-black/50', area && AREA_CLASS[area])} onClick={onClose}>
       <div ref={ref} tabIndex={-1} className="mx-auto max-h-[88vh] w-full max-w-xl animate-sheet-in overflow-y-auto rounded-t-2xl bg-surface p-4 pb-[calc(1rem+env(safe-area-inset-bottom))] text-ink outline-none" onClick={(e) => e.stopPropagation()} role="dialog" aria-modal="true" aria-labelledby={titleId}>
         <div className="mb-3 flex items-center justify-between gap-2">
           <h2 id={titleId} className="min-w-0 break-words text-lg font-semibold leading-tight">{title}</h2>
@@ -246,7 +248,11 @@ export function IconBtn({ icon, label, onClick, className }: { icon: Parameters<
   return <button type="button" aria-label={label} onClick={onClick} className={cx('grid h-12 w-12 shrink-0 place-items-center rounded-xl text-ink active:bg-well-press', className)}><Icon name={icon} /></button>
 }
 
-export function Page({ title, onBack, right, children, wide }: { title: string; onBack?: boolean | (() => void); right?: ReactNode; children: ReactNode; wide?: boolean }) {
+/**
+ * `board`: what leads the screen, shown on the dark top bar under the title (the next workout on Dnes, the numbers of the day on
+ * Strava). Everything in it takes the colours of the bar (class on-band), so the shared components are used there as they are.
+ */
+export function Page({ title, onBack, right, children, wide, board }: { title: string; onBack?: boolean | (() => void); right?: ReactNode; children: ReactNode; wide?: boolean; board?: ReactNode }) {
   const width = wide ? 'max-w-3xl' : 'max-w-xl'
   return (
     <div className="pb-28">
@@ -257,8 +263,10 @@ export function Page({ title, onBack, right, children, wide }: { title: string; 
           <h1 className="min-w-0 flex-1 break-words text-xl font-semibold leading-tight">{title}</h1>
           {right}
         </div>
+        {board && <div className={cx('mx-auto w-full px-4 pb-4', width)}>{board}</div>}
       </Band>
-      <div className={cx('mx-auto w-full space-y-3 px-4 pt-3', width)}>{children}</div>
+      {/* under a board the first block starts right away: the edge of the board is the divider, so a section loses its own hairline */}
+      <div className={cx('mx-auto w-full space-y-3 px-4', board ? 'pt-4 [&>:first-child]:mt-0 [&>section:first-child]:border-t-0 [&>section:first-child]:pt-0' : 'pt-3', width)}>{children}</div>
     </div>
   )
 }

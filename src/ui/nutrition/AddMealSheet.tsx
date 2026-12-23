@@ -235,7 +235,7 @@ function AddMealBody({ date: shownDate, mealId, initialTime, initialLabel, onClo
 
   return (
     // an open amount or own-food form: the back gesture and Escape return to the list instead of closing the sheet
-    <Sheet open onClose={close} onBack={step ? () => setStep(null) : undefined} title={title}>
+    <Sheet open area="food" onClose={close} onBack={step ? () => setStep(null) : undefined} title={title}>
       <div className={BODY}>
         {!mealId && (
           <label className="-mt-3 mb-2 flex min-h-12 w-fit shrink-0 items-center gap-2 text-sm text-muted">

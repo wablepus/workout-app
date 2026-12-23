@@ -3,6 +3,7 @@ import { createContext, useContext, useEffect, useState, type ReactNode } from '
 import { useLiveQuery } from 'dexie-react-hooks'
 import { db, SETTINGS_DEFAULT, type Settings } from '../db/db'
 import { loadStatic } from '../data'
+import { syncStatusBar } from './area'
 import type { Exercise, ExercisePref, Limitation, Location, Profile, Rules, WorkoutSession } from '../core/types'
 
 export interface AppCtx {
@@ -17,9 +18,6 @@ export interface AppCtx {
   activeSession: WorkoutSession | null
 }
 const Ctx = createContext<AppCtx | null>(null)
-// the status bar of the phone continues the dark top bar of the app (--band in index.css)
-const THEME_LIGHT = '#1d1f22'
-const THEME_DARK = '#08090a'
 export const useApp = (): AppCtx => {
   const c = useContext(Ctx)
   if (!c) throw new Error('useApp mimo AppProvider')
@@ -51,7 +49,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
       const dark = theme === 'dark' || (theme === 'system' && mq.matches)
       root.classList.toggle('dark', dark); root.style.colorScheme = dark ? 'dark' : 'light'
       // status bar colour follows the chosen theme, not only the system one (index.html has a light and a dark tag)
-      document.querySelectorAll('meta[name="theme-color"]').forEach((m) => m.setAttribute('content', dark ? THEME_DARK : THEME_LIGHT))
+      syncStatusBar()
     }
     apply()
     root.style.fontSize = `${16 * scale}px`

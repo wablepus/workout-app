@@ -1,5 +1,6 @@
-import { Component, type ErrorInfo, lazy, type ReactNode, Suspense } from 'react'
+import { Component, type ErrorInfo, lazy, type ReactNode, Suspense, useLayoutEffect } from 'react'
 import { useRegisterSW } from 'virtual:pwa-register/react'
+import { applyArea, areaOf } from './area'
 import { useApp } from './context'
 import { match, nav, usePath, useScrollMemory } from './router'
 import { Btn, cx, Muted, Page } from '../ui/kit'
@@ -67,6 +68,9 @@ function Shell() {
   const { settings, activeSession } = useApp()
   const path = usePath()
   useScrollMemory(path)
+  // before paint, so the bar never shows one frame in the colour of the screen that was left
+  const area = areaOf(path)
+  useLayoutEffect(() => applyArea(area), [area])
   const { needRefresh: [needRefresh], updateServiceWorker } = useRegisterSW()
 
   if (!settings.onboardingDone) return <Onboarding />

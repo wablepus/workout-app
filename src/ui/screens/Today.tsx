@@ -135,79 +135,85 @@ export function Today() {
     action: <Btn size="sm" variant="secondary" onClick={() => nav('/settings/zaloha')}>Zálohovať dáta</Btn>,
   })
 
+  // what leads the screen sits on the dark top bar: the workout in progress, the one done today, or the next one
+  const lead = (
+    <>
+    {activeSession && (
+      <section aria-labelledby="today-workout">
+        <h2 id="today-workout" className="text-2xl font-bold leading-tight">Rozpracovaný tréning</h2>
+        <Muted>{locations.find((l) => l.id === activeSession.locationId)?.name} · začatý {fmtDate(activeSession.startedAt)}</Muted>
+        <Btn size="lg" className="mt-3 w-full" onClick={() => nav(`/workout/${activeSession.id}`)}>Pokračovať v tréningu</Btn>
+        {stale && (
+          <>
+            <Muted className="mt-2">Posledná séria bola pred viac ako {STALE_HOURS} hodinami. Ak už necvičíš, ukonči tréning k času poslednej série, aby sedelo jeho trvanie.</Muted>
+            {closeArmed ? (
+              // on the surface, so the well of "Ukončiť" reads as a button; the one coal fill of the screen stays on "Pokračovať v tréningu"
+              <div className="mt-2 space-y-2 rounded-xl bg-surface p-3 ring-1 ring-line">
+                {/* a workout that ends today can be continued until the end of the day (reopenSession in db/repo.ts) */}
+                <p className="text-sm">Tréning sa uloží s časom poslednej série. {lastSet && todayStr(new Date(lastSet)) === todayStr(now) ? 'Do konca dňa sa v ňom dá pokračovať z jeho detailu v Histórii.' : 'Vrátiť sa to nedá.'}</p>
+                <div className="flex gap-2">
+                  <Btn variant="ghost" className="flex-1" onClick={() => setCloseArmed(false)}>Nechať</Btn>
+                  <Btn variant="secondary" className="flex-1" onClick={async () => {
+                    setCloseError(''); setCloseArmed(false)
+                    try { await closeStaleSession(activeSession.id, { byId, rules, locations }) } catch (e) { setCloseError(errorText(e)) }
+                  }}>Ukončiť</Btn>
+                </div>
+              </div>
+            ) : (
+              <Btn variant="secondary" className="mt-2 w-full" onClick={() => { if (!lastSet) nav(`/workout/${activeSession.id}`); else setCloseArmed(true) }}>Ukončiť k času poslednej série</Btn>
+            )}
+            {closeError && <Notice tone="danger">{closeError}</Notice>}
+          </>
+        )}
+      </section>
+    )}
+    {!activeSession && (
+      <section aria-labelledby="today-workout">
+        {doneToday ? (
+          <>
+            <h2 id="today-workout" className="text-2xl font-bold leading-tight">Dnešný tréning je hotový</h2>
+            {/* the sets come once they are counted, so the line never says "0 sérií" while they load */}
+            <p className="mt-1 text-lg font-semibold tabular-nums"><NoWrapParts text={[doneTodaySets != null ? count(doneTodaySets, 'séria', 'série', 'sérií') : '', doneToday.summary ? `${doneToday.summary.durationMin} min` : ''].filter(Boolean).join(' · ')} /></p>
+            <Muted>{focusLabel(doneToday.focus)} · {locations.find((l) => l.id === doneToday.locationId)?.name ?? 'archivované miesto'}</Muted>
+            <div className="-mx-4 mt-3 border-y border-line"><ListRow label="Súhrn tréningu" onClick={() => nav(`/summary/${doneToday.id}`)} /></div>
+            {/* another workout today stays possible, but it is not what the screen asks for: a secondary button, not the filled one */}
+            <Btn variant="secondary" className="mt-3 w-full" disabled={!suggestion || !suggestLoc || suggestBusy} onClick={() => void suggestNow()}>{suggestBusy ? 'Skladá sa…' : 'Navrhnúť ďalší tréning'}</Btn>
+          </>
+        ) : (
+          <>
+            {suggestion && suggestLoc ? (
+              <>
+                <h2 id="today-workout" className="text-2xl font-bold leading-tight"><span className="sr-only">Tréning na teraz: </span><NoWrapParts text={`${FOCUS_LABEL[suggestion.focus]} · ${suggestion.budgetMin ? `${suggestion.budgetMin} min` : 'bez časového limitu'}`} /></h2>
+                <p className="mt-1 font-medium">{suggestLoc.name}</p>
+                <Muted>{suggestion.reason}</Muted>
+              </>
+            ) : (
+              <>
+                <h2 id="today-workout" className="text-2xl font-bold leading-tight">Tréning na teraz</h2>
+                <Muted className="mt-1">Vyber miesto, partiu a čas. Aplikácia zloží tréning z cvikov, ktoré tam môžeš urobiť.</Muted>
+              </>
+            )}
+            <Btn size="lg" className="mt-3 w-full" disabled={!suggestion || !suggestLoc || suggestBusy} onClick={() => void suggestNow()}>{suggestBusy ? 'Skladá sa…' : 'Navrhni mi tréning'}</Btn>
+          </>
+        )}
+        <div className="mt-1 flex flex-wrap gap-x-2">
+          <Btn variant="ghost" className="flex-1 whitespace-nowrap" onClick={() => nav('/generate')}>Vybrať ručne</Btn>
+          {pelvisActive && <Btn variant="ghost" className="flex-1 whitespace-nowrap" disabled={!suggestLoc} onClick={correctiveNow}>Len korekčný blok</Btn>}
+        </div>
+        {suggestError && <Notice tone="danger">{suggestError}</Notice>}
+      </section>
+    )}
+    </>
+  )
+
   return (
-    <Page title="Dnes">
+    <Page title="Dnes" right={<span className="pr-2 text-sm text-muted">{fmtDate(now.toISOString())}</span>} board={lead}>
       {settings.welcomePending && (
         <Card>
           <CardTitle>Všetko je nastavené</CardTitle>
           <Muted>{settings.persistGranted ? 'Prehliadač chráni dáta aplikácie pred automatickým zmazaním.' : 'Prehliadač zatiaľ nepotvrdil, že dáta ochráni pred automatickým zmazaním. Po prvom tréningu ti aplikácia ukáže, ako ich ochrániť.'} Údaje z nastavenia kedykoľvek zmeníš v časti Viac.</Muted>
           <Btn size="sm" variant="secondary" className="mt-2" onClick={() => void setSetting('welcomePending', false)}>Rozumiem</Btn>
         </Card>
-      )}
-      {activeSession && (
-        <section aria-labelledby="today-workout">
-          <h2 id="today-workout" className="text-2xl font-bold leading-tight">Rozpracovaný tréning</h2>
-          <Muted>{locations.find((l) => l.id === activeSession.locationId)?.name} · začatý {fmtDate(activeSession.startedAt)}</Muted>
-          <Btn size="lg" className="mt-3 w-full" onClick={() => nav(`/workout/${activeSession.id}`)}>Pokračovať v tréningu</Btn>
-          {stale && (
-            <>
-              <Muted className="mt-2">Posledná séria bola pred viac ako {STALE_HOURS} hodinami. Ak už necvičíš, ukonči tréning k času poslednej série, aby sedelo jeho trvanie.</Muted>
-              {closeArmed ? (
-                // on the surface, so the well of "Ukončiť" reads as a button; the one coal fill of the screen stays on "Pokračovať v tréningu"
-                <div className="mt-2 space-y-2 rounded-xl bg-surface p-3 ring-1 ring-line">
-                  {/* a workout that ends today can be continued until the end of the day (reopenSession in db/repo.ts) */}
-                  <p className="text-sm">Tréning sa uloží s časom poslednej série. {lastSet && todayStr(new Date(lastSet)) === todayStr(now) ? 'Do konca dňa sa v ňom dá pokračovať z jeho detailu v Histórii.' : 'Vrátiť sa to nedá.'}</p>
-                  <div className="flex gap-2">
-                    <Btn variant="ghost" className="flex-1" onClick={() => setCloseArmed(false)}>Nechať</Btn>
-                    <Btn variant="secondary" className="flex-1" onClick={async () => {
-                      setCloseError(''); setCloseArmed(false)
-                      try { await closeStaleSession(activeSession.id, { byId, rules, locations }) } catch (e) { setCloseError(errorText(e)) }
-                    }}>Ukončiť</Btn>
-                  </div>
-                </div>
-              ) : (
-                <Btn variant="secondary" className="mt-2 w-full" onClick={() => { if (!lastSet) nav(`/workout/${activeSession.id}`); else setCloseArmed(true) }}>Ukončiť k času poslednej série</Btn>
-              )}
-              {closeError && <Notice tone="danger">{closeError}</Notice>}
-            </>
-          )}
-        </section>
-      )}
-      {!activeSession && (
-        <section aria-labelledby="today-workout">
-          {doneToday ? (
-            <>
-              <h2 id="today-workout" className="text-2xl font-bold leading-tight">Dnešný tréning je hotový</h2>
-              {/* the sets come once they are counted, so the line never says "0 sérií" while they load */}
-              <p className="mt-1 text-lg font-semibold tabular-nums"><NoWrapParts text={[doneTodaySets != null ? count(doneTodaySets, 'séria', 'série', 'sérií') : '', doneToday.summary ? `${doneToday.summary.durationMin} min` : ''].filter(Boolean).join(' · ')} /></p>
-              <Muted>{focusLabel(doneToday.focus)} · {locations.find((l) => l.id === doneToday.locationId)?.name ?? 'archivované miesto'}</Muted>
-              <div className="-mx-4 mt-3 border-y border-line"><ListRow label="Súhrn tréningu" onClick={() => nav(`/summary/${doneToday.id}`)} /></div>
-              {/* another workout today stays possible, but it is not what the screen asks for: a secondary button, not the filled one */}
-              <Btn variant="secondary" className="mt-3 w-full" disabled={!suggestion || !suggestLoc || suggestBusy} onClick={() => void suggestNow()}>{suggestBusy ? 'Skladá sa…' : 'Navrhnúť ďalší tréning'}</Btn>
-            </>
-          ) : (
-            <>
-              {suggestion && suggestLoc ? (
-                <>
-                  <h2 id="today-workout" className="text-2xl font-bold leading-tight"><span className="sr-only">Tréning na teraz: </span><NoWrapParts text={`${FOCUS_LABEL[suggestion.focus]} · ${suggestion.budgetMin ? `${suggestion.budgetMin} min` : 'bez časového limitu'}`} /></h2>
-                  <p className="mt-1 font-medium">{suggestLoc.name}</p>
-                  <Muted>{suggestion.reason}</Muted>
-                </>
-              ) : (
-                <>
-                  <h2 id="today-workout" className="text-2xl font-bold leading-tight">Tréning na teraz</h2>
-                  <Muted className="mt-1">Vyber miesto, partiu a čas. Aplikácia zloží tréning z cvikov, ktoré tam môžeš urobiť.</Muted>
-                </>
-              )}
-              <Btn size="lg" className="mt-3 w-full" disabled={!suggestion || !suggestLoc || suggestBusy} onClick={() => void suggestNow()}>{suggestBusy ? 'Skladá sa…' : 'Navrhni mi tréning'}</Btn>
-            </>
-          )}
-          <div className="mt-1 flex flex-wrap gap-x-2">
-            <Btn variant="ghost" className="flex-1 whitespace-nowrap" onClick={() => nav('/generate')}>Vybrať ručne</Btn>
-            {pelvisActive && <Btn variant="ghost" className="flex-1 whitespace-nowrap" disabled={!suggestLoc} onClick={correctiveNow}>Len korekčný blok</Btn>}
-          </div>
-          {suggestError && <Notice tone="danger">{suggestError}</Notice>}
-        </section>
       )}
       <NutritionTodayCard n={nutrition} onAddMeal={() => setAddMeal(true)} onLogged={mealUndo.show} />
       {checkin.card && <div className="mt-6">{checkin.card}</div>}

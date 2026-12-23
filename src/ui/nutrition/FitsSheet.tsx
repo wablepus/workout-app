@@ -107,7 +107,7 @@ function FitsBody({ target, totals, onClose, onLogged, onAddMeal }: FitsSheetPro
   }
 
   return (
-    <Sheet open onClose={onClose} title="Čo sa ešte zmestí">
+    <Sheet open area="food" onClose={onClose} title="Čo sa ešte zmestí">
       <div className="space-y-3">
         {/* what the choice is based on: the same sentence as under the bars */}
         <p className="text-sm text-muted">{remainingText(rem, hide)}</p>

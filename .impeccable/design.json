@@ -33,7 +33,12 @@
       "plate-yellow": { "role": "tertiary", "displayName": "Plate Yellow (15 and 1,5 kg)", "canonical": "#f2c318", "tonalRamp": ["oklch(15% 0.03 90)", "oklch(28% 0.06 90)", "oklch(42% 0.09 90)", "oklch(56% 0.12 90)", "oklch(70% 0.15 90)", "oklch(84% 0.16 92)", "oklch(91% 0.1 95)", "oklch(96% 0.04 98)"] },
       "plate-green": { "role": "tertiary", "displayName": "Plate Green (10 and 1 kg)", "canonical": "#2f9a4b", "tonalRamp": ["oklch(15% 0.04 150)", "oklch(27% 0.08 150)", "oklch(39% 0.11 150)", "oklch(51% 0.14 150)", "oklch(61% 0.15 150)", "oklch(74% 0.11 150)", "oklch(86% 0.06 150)", "oklch(95% 0.02 150)"] },
       "plate-white": { "role": "tertiary", "displayName": "Plate White (5 and 0,5 kg)", "canonical": "#f7f7f5" },
-      "steel": { "role": "tertiary", "displayName": "Steel (bar and plates outside the code)", "canonical": "#aab0b6" }
+      "steel": { "role": "tertiary", "displayName": "Steel (bar and plates outside the code)", "canonical": "#aab0b6" },
+      "kcal": { "role": "tertiary", "displayName": "Calories (gauge and dot)", "canonical": "#d9661f", "dark": "#ff9d57" },
+      "protein": { "role": "tertiary", "displayName": "Protein (gauge and dot)", "canonical": "#168f8a", "dark": "#4fd6cb" },
+      "done": { "role": "tertiary", "displayName": "Done mark", "canonical": "#16845a", "dark": "#3fbf8a" },
+      "area-training": { "role": "primary", "displayName": "Area: Tréning (band and coal fill)", "canonical": "#18244a", "dark": "#0b1230" },
+      "area-food": { "role": "primary", "displayName": "Area: Strava (band and coal fill)", "canonical": "#12332a", "dark": "#081f18" }
     },
     "colorNotes": {
       "source": "src/index.css; light values under :root, dark values under .dark. tonalRamp entries are synthesized in OKLCH for the panel and are not tokens of the app.",
@@ -158,7 +163,7 @@
       "name": "Plate Code",
       "kind": "custom",
       "refersTo": "done-mark",
-      "description": "The only saturated colours of the app: plates by the IWF colour code, steel outside the code.",
+      "description": "Plates by the IWF colour code, steel outside the code. One of the four meanings of colour: load.",
       "html": "<div class=\"ds-code\"><i class=\"ds-p\" style=\"background:var(--plate-red,#d6362b)\"></i><i class=\"ds-p\" style=\"background:var(--plate-blue,#1f5fbf)\"></i><i class=\"ds-p\" style=\"background:var(--plate-yellow,#f2c318)\"></i><i class=\"ds-p\" style=\"background:var(--plate-green,#2f9a4b)\"></i><i class=\"ds-p\" style=\"background:var(--plate-white,#f7f7f5)\"></i><i class=\"ds-p\" style=\"background:var(--steel,#aab0b6)\"></i></div>",
       "css": ".ds-code { display: flex; align-items: center; gap: 3px; } .ds-p { display: block; height: 46px; width: 16px; border-radius: 3px; box-shadow: inset 0 0 0 1px rgb(29 31 34 / 0.25); }"
     },
@@ -198,7 +203,7 @@
     ],
     "dos": [
       "Do use role names (`bg-coal`, `text-muted`, `ring-edge`) and keep every light and dark value in `src/index.css`.",
-      "Do keep saturated colour for plates, following the IWF code in `src/core/plates.ts`; draw anything outside the code in steel.",
+      "Do keep each colour for its one meaning: plates by the IWF code (anything outside the code in steel), orange and teal for calories and protein, green for done, the area tints for the band and the coal fill.",
       "Do give a screen one coal-filled action and make the rest secondary (well) or an underlined text action.",
       "Do keep every touch target at least 3rem (48 px at the default text size) and every size in rem, so it follows the text size setting up to 1.3.",
       "Do set numbers bold with tabular numerals and always with their unit.",

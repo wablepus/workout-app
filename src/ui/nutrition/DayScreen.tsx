@@ -186,13 +186,19 @@ export function DayScreen({ n, target, news, overlay }: { n: NutritionState; tar
   const [firstNotice, ...laterNotices] = notices
 
   return (
-    <Page title="Strava">
-      <DayHeader date={date} today={today} onPick={pick} />
+    // the day and its numbers lead the screen from the dark top bar
+    <Page title="Strava" board={
+      <>
+        <DayHeader date={date} today={today} onPick={pick} />
+        <div className="mt-1">
+          <Numbers view={intakeNumbers(day.totals, dayTarget, hide)} loading={day.loading} />
+          {/* a day before the first target: the intake alone, nothing to compare with */}
+          {!dayTarget && !latestTarget(n.targets, date) && <Muted className="mt-1">V tento deň ešte nebol nastavený cieľ.</Muted>}
+        </div>
+      </>
+    }>
       <div>
-        <Numbers view={intakeNumbers(day.totals, dayTarget, hide)} loading={day.loading} />
-        {/* a day before the first target: the intake alone, nothing to compare with */}
-        {!dayTarget && !latestTarget(n.targets, date) && <Muted className="mt-1">V tento deň ešte nebol nastavený cieľ.</Muted>}
-        <div className="mt-2">
+        <div>
           {date === today && !day.loading && (fitsOffered
             ? <RemainingButton text={remainingText(rest, hide)} onClick={() => setFitsOpen(true)} />
             : <p className="py-2 font-medium">{remainingText(rest, hide)}</p>)}

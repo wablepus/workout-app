@@ -174,7 +174,7 @@ export function ProgressSegments({ list, activeId }: { list: ExerciseProgress[];
     <div className="mt-2.5 flex gap-1.5" aria-hidden="true">
       {list.map((p) => (
         <div key={p.item.id} className={cx('h-1.5 flex-1 overflow-hidden rounded-full bg-well-press', p.item.id === activeId && 'ring-2 ring-coal ring-offset-2 ring-offset-ground')}>
-          <div className="h-full bg-coal" style={{ width: `${Math.min(100, (p.done / Math.max(1, p.total)) * 100)}%` }} />
+          <div className="h-full bg-done" style={{ width: `${Math.min(100, (p.done / Math.max(1, p.total)) * 100)}%` }} />
         </div>
       ))}
     </div>
