@@ -259,7 +259,7 @@ The mapping lives in `src/core/plates.ts` and follows the IWF table of discs (ht
 - **Destructive red** (`danger` #b3261e, pressed `danger-press` #941f18, `danger-soft` #fbe7e4, `danger-ink` #96190f, `danger-line` #e8b4ad): the full red button appears only in the confirm step of a destructive action; the first step is quiet red text.
 
 ### Named Rules
-**The Load Rule.** Saturated colour appears only on a drawn plate. If something is red, blue, yellow or green and is not a plate, it is a defect.
+**The Load Rule.** In the interface saturated colour appears only on a drawn plate. If a part of the interface is red, blue, yellow or green and is not a plate, it is a defect. Photos of exercises are content, not interface, and keep their own colours.
 
 **The One Fill Rule.** Main action, selected option and done mark share the coal fill. A screen has one filled action; everything next to it is a well or an underlined text action.
 
@@ -369,7 +369,7 @@ One authored moment: the mark of a just-logged set settles in (scale 0.6 to 1 wi
 - **Do** show state without relying on colour: a fill against an outline, a larger knob, a check, a bold label.
 - **Do** draw new icons as a single path on the 24 px grid with a 2 px stroke and round ends, and give the control a text or an accessible name.
 - **Do** show disabled controls as a muted label on a flat well, and say next to a disabled confirm button what is missing.
-- **Do** show exercise photos in greyscale inside pages; colour appears only in the full-screen picture viewer.
+- **Do** show exercise photos in their own colours, everywhere. The Load Rule limits the colours of the interface, not of the content; a monochrome treatment of the pictures was tried and rejected by the user.
 - **Do** word texts so they do not depend on the reader's gender, and keep one word for one thing ("Vrátiť" for undo, "Prestávka" for rest, "Dnes" for the home tab, "(voliteľné)" for optional).
 - **Do** let the app speak about itself in the third person ("aplikácia navrhne", "Načítava sa…", "Návrh: +200 kcal"), never in the first.
 - **Do** give every screen a heading structure and name its fixed panels as regions; the workout screen starts with a skip link to the logging panel.

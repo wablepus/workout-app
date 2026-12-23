@@ -37,7 +37,7 @@ The app tells the person what to train today and how much to eat, and records wh
 - Numbers always carry a unit; decimal comma; thousands separated by a space.
 - Undecided: the product name ("Workout App" is a working title).
 - Undecided: public release. The exercise images and data (free-exercise-db) and the food data (USDA SR Legacy, Open Food Facts) were accepted for private use; their licences must be reviewed before the app is opened to the public.
-- Open before a public release: the exercise pictures are borrowed gym photography, which the brand commitments below reject. Inside pages they are shown in greyscale as a stopgap; they need to be replaced by own drawings or photos. Their size stays as it is (large pictures were asked for by the user).
+- Open before a public release: the exercise pictures are borrowed gym photography, which the brand commitments below reject. They need to be replaced by own drawings or photos. Until then they stay as they are: in colour (the user rejected a greyscale treatment) and large (large pictures were asked for by the user).
 
 ## Brand Commitments
 

@@ -1,7 +1,6 @@
 // Exercise images: a large picture with the start and end positions alternating, a small thumbnail and a full-screen viewer.
 // Images are links to free-exercise-db; the service worker caches them (CacheFirst), prefetchImages makes them available offline in advance.
-// The photos are borrowed and often saturated (red gyms), so inside a page they are shown in greyscale: saturated colour in the
-// interface means load (DESIGN.md, the Load Rule). Only the full-screen viewer, where the photo is the whole content, keeps the colour.
+// The photos keep their own colours everywhere (the user's decision): the Load Rule of DESIGN.md is about the interface, a photo is content.
 import { useEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { useApp } from '../app/context'
@@ -77,7 +76,7 @@ function Frames({ ex, urls, frame, markBroken, fit }: { ex: Exercise; urls: stri
     <>
       {urls.map((u, i) => (
         <img key={u} src={u} alt={i === frame ? `${ex.nameSk}: ${FRAME_LABEL[i]?.toLowerCase() ?? 'ukážka'}` : ''} aria-hidden={i !== frame} crossOrigin="anonymous" decoding="async"
-          className={cx('absolute inset-0 h-full w-full grayscale transition-opacity duration-300', fit === 'contain' ? 'object-contain' : 'object-cover', i === frame ? 'opacity-100' : 'opacity-0')}
+          className={cx('absolute inset-0 h-full w-full transition-opacity duration-300', fit === 'contain' ? 'object-contain' : 'object-cover', i === frame ? 'opacity-100' : 'opacity-0')}
           onError={() => markBroken(u)} />
       ))}
     </>
@@ -93,7 +92,7 @@ function DumbbellIcon({ className }: { className?: string }) {
 }
 
 /**
- * Large image (full width, 3:2; `compact` caps the height so controls below stay on screen), in greyscale. Tap opens the full-screen
+ * Large image (full width, 3:2; `compact` caps the height so controls below stay on screen). Tap opens the full-screen
  * viewer, which shows the photo in colour. Without an image it offers a video search.
  */
 export function ExerciseHero({ ex, className, compact }: { ex: Exercise; className?: string; compact?: boolean }) {
@@ -139,7 +138,7 @@ export function ExerciseHero({ ex, className, compact }: { ex: Exercise; classNa
 }
 
 /**
- * Small thumbnail (first frame), in greyscale. One square frame and a centred crop for every photo: the picture lies over the frame
+ * Small thumbnail (first frame). One square frame and a centred crop for every photo: the picture lies over the frame
  * (absolute), so its own proportions never move the crop. The icon on the neutral ground shows while it loads and when it fails.
  */
 export function ExerciseThumb({ ex, size = 'md', onClick }: { ex: Exercise; size?: 'sm' | 'md'; onClick?: () => void }) {
@@ -148,7 +147,7 @@ export function ExerciseThumb({ ex, size = 'md', onClick }: { ex: Exercise; size
   const inner = (
     <>
       <DumbbellIcon className="h-7 w-7 text-muted" />
-      {urls.length > 0 && <img src={urls[0]} alt="" crossOrigin="anonymous" decoding="async" loading="lazy" className="absolute inset-0 h-full w-full object-cover object-center grayscale" onError={() => markBroken(urls[0])} />}
+      {urls.length > 0 && <img src={urls[0]} alt="" crossOrigin="anonymous" decoding="async" loading="lazy" className="absolute inset-0 h-full w-full object-cover object-center" onError={() => markBroken(urls[0])} />}
     </>
   )
   const cls = cx(box, 'relative grid shrink-0 place-items-center overflow-hidden rounded-lg bg-well ring-1 ring-line')
