@@ -1,6 +1,7 @@
 // Database operations of the daily targets and of the settings of the module that the screens write as actions: the safety answers,
 // the intro cards and one-time hints already seen and the answer to the lighter mode offer.
 import { UserError } from '../core/errors'
+import { tr } from '../core/i18n'
 import { byValidity } from '../core/nutrition/targets'
 import type { NutritionTarget } from '../core/nutrition/types'
 import { todayStr, uid } from '../core/text'
@@ -29,7 +30,7 @@ export interface TargetUndo { written: NutritionTarget; previous: NutritionTarge
 export async function undoTarget(u: TargetUndo): Promise<void> {
   await db.transaction('rw', db.nutritionTargets, async () => {
     const now = await db.nutritionTargets.get(u.written.id)
-    if (now?.updatedAt !== u.written.updatedAt) throw new UserError('Cieľ sa medzitým znova zmenil, preto ostáva.')
+    if (now?.updatedAt !== u.written.updatedAt) throw new UserError(tr('Cieľ sa medzitým znova zmenil, preto ostáva.', 'The target has changed again in the meantime, so it stays.'))
     if (u.previous) await db.nutritionTargets.put({ ...u.previous, updatedAt: nowIso() })
     else await db.nutritionTargets.delete(u.written.id)
   })

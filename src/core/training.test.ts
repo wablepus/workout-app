@@ -1,13 +1,14 @@
 // Phase B1 training features: wrist (hidden exercises, sensitive wrist, pain substitutes), warm-up, plates, supersets at home,
 // bands at the gym, "Iný návrh", "Navrhni mi tréning" and the standalone corrective block.
-import { describe, expect, it } from 'vitest'
+import { afterEach, beforeEach, describe, expect, it } from 'vitest'
 import exercisesJson from '../../data/exercises.json'
 import rulesJson from '../../data/rules.json'
+import { setLang } from './i18n'
 import type { Exercise, ExercisePref, Limitation, Location, PlanItem, Rules } from './types'
 import { defaultGym, defaultHome, defaultLimitations } from '../db/defaults'
 import {
   CORRECTIVE_TEMPLATE, buildCorrective, buildPool, correctiveOnly, correctiveSec, estimateSec, focusLabel, generate, prescribe, replates,
-  sensitiveWristOk, supersetPartner, wristAlternatives, wristLoad, wristPainAdvice, type Focus, type GenInput, type HistorySession,
+  alternativesFor, sensitiveWristOk, supersetPartner, swapOptions, wristAlternatives, wristLoad, wristPainAdvice, type Focus, type GenInput, type HistorySession,
 } from './generator'
 import { loadOptions, loadingFor, locationTokens, platesPerSide, warmupLoads } from './weights'
 import { loadingParts, loadingShort, loadingText, warmupText } from './text'
@@ -235,6 +236,46 @@ describe('wrist: load levels, sensitive wrist, pain substitutes (F-3, U-1, U-11)
   })
 })
 
+describe('what "Vymeniť cvik" offers: the variants first, then the other substitutes', () => {
+  const inp = (prefs: Record<string, ExercisePref> = noPrefs) => ({ exercises, location: home, limitations: limits, prefs, history: [], rules })
+  const CUR = 'drep-v-strihu', EASIER = 'drep-s-vlastnou-vahou', HARDER = 'bulharsky-drep-s-jednoruckami'
+  it('the easier and the harder variant lead the list and are not repeated among the substitutes', () => {
+    const { options, unavailable } = swapOptions(CUR, inp(), [CUR], NOW)
+    expect(options.slice(0, 2).map((o) => [o.ex.id, o.variant])).toEqual([[EASIER, 'easier'], [HARDER, 'harder']])
+    expect(unavailable).toEqual([])
+    const rest = options.slice(2)
+    expect(rest.length).toBeGreaterThan(0)
+    expect(rest.every((o) => o.variant === undefined)).toBe(true)
+    expect(rest.map((o) => o.ex.id)).toEqual(alternativesFor(CUR, inp(), [CUR], NOW).map((a) => a.ex.id).filter((id) => id !== EASIER && id !== HARDER))
+  })
+  it('a variant is offered also when it is already in the workout, a substitute is not', () => {
+    const other = alternativesFor(CUR, inp(), [CUR], NOW).map((a) => a.ex.id).find((id) => id !== EASIER && id !== HARDER) as string
+    const ids = swapOptions(CUR, inp(), [CUR, EASIER, other], NOW).options.map((o) => o.ex.id)
+    expect(ids).toContain(EASIER)
+    expect(ids).not.toContain(other)
+  })
+  it('a variant ruled out by a ban is named as unavailable and not offered', () => {
+    const banned = { [HARDER]: { exerciseId: HARDER, favorite: false, banned: true, updatedAt: '' } }
+    const { options, unavailable } = swapOptions(CUR, inp(banned), [CUR], NOW)
+    expect(options[0]).toMatchObject({ variant: 'easier' })
+    expect(options.filter((o) => o.variant).length).toBe(1)
+    expect(options.map((o) => o.ex.id)).not.toContain(HARDER)
+    expect(unavailable.map((u) => [u.kind, u.ex.id])).toEqual([['harder', HARDER]])
+  })
+  it('a variant the place has no equipment for is unavailable too', () => {
+    const bare: Location = { ...home, id: 'bare', equipment: home.equipment.filter((e) => e.token === 'bodyweight') }
+    const { options, unavailable } = swapOptions(CUR, { ...inp(), location: bare }, [CUR], NOW)
+    expect(options.map((o) => o.ex.id)).not.toContain(HARDER)
+    expect(unavailable.map((u) => u.ex.id)).toEqual([HARDER])
+  })
+  it('an exercise without variants gets the substitutes alone', () => {
+    const plain = buildPool(exercises, home, limits, noPrefs, rules).map((p) => p.ex).find((e) => !e.progression.easier && !e.progression.harder) as Exercise
+    const { options, unavailable } = swapOptions(plain.id, inp(), [plain.id], NOW)
+    expect(unavailable).toEqual([])
+    expect(options.map((o) => [o.ex.id, o.variant])).toEqual(alternativesFor(plain.id, inp(), [plain.id], NOW).map((a) => [a.ex.id, undefined]))
+  })
+})
+
 describe('standalone corrective block ("Len korekčný blok", F-7)', () => {
   it('the corrective block of the rules on its own, with its time', () => {
     const w = correctiveOnly({ exercises, rules, location: home, limitations: limits, prefs: noPrefs })
@@ -303,3 +344,32 @@ describe('"Navrhni mi tréning": the body part by the recovery rule (F-4)', () =
   })
 })
 
+describe('the suggestion and the wrist advice in English', () => {
+  beforeEach(() => setLang('en'))
+  afterEach(() => setLang('sk'))
+  const session = (hoursAgo: number, muscleSets: Record<string, number>): HistorySession => ({ endedAt: new Date(NOW.getTime() - hoursAgo * 36e5).toISOString(), locationId: 'home', templateId: 'X', muscleSets, items: [] })
+  const reason = (...history: HistorySession[]) => suggestWorkout({ history, locations: [home, gym], last: {}, defaultBudgetMin: 45, now: NOW, rules }).reason
+  const upper = { chest: 3, lats: 3 }, lower = { quadriceps: 3, glutes: 2 }
+  it('without a workout to go by', () => {
+    expect(reason()).toBe('There are no workouts yet, start with the full body.')
+    expect(reason(session(10, { chest: 1 }))).toBe('Neither the upper body nor the legs have been trained yet, start with the full body.')
+  })
+  it('the part that is recovered', () => {
+    expect(reason(session(20, upper), session(98, lower))).toBe('The legs have gone 4 days without a workout, the upper body was trained 20 hours ago. So today is lower body.')
+    expect(reason(session(30, lower))).toBe('The upper body has not been trained yet, the legs were trained 30 hours ago. So today is upper body.')
+    expect(reason(session(72, upper), session(96, lower))).toBe('The upper body has gone 3 days without a workout and the legs have gone 4 days without a workout. Both are rested, so today is full body.')
+  })
+  it('neither is recovered: a larger reserve', () => {
+    expect(reason(session(1, { ...upper, ...lower }))).toBe('The full body was trained an hour ago. Today with a larger reserve, not to failure.')
+    expect(reason(session(0.2, upper), session(26, lower))).toBe('The legs were trained 26 hours ago, the upper body was trained a moment ago. Today is lower body with a larger reserve, not to failure.')
+    expect(reason(session(40, upper), session(20, lower))).toBe('The upper body was trained 40 hours ago, the legs were trained 20 hours ago. Today is upper body with a larger reserve, not to failure.')
+  })
+  it('the advice when the wrist hurts', () => {
+    const noHandles: Location = { ...home, id: 'x', equipment: home.equipment.filter((e) => e.token !== 'pushup_handles') }
+    const end = ' If the pain lasts or comes back, see a physiotherapist or a doctor.'
+    expect(wristPainAdvice(ex('pushups'), home)).toBe(`If it hurts even on handles, end the exercise and choose a substitute without hand support. Such exercises are at the top of the list.${end}`)
+    expect(wristPainAdvice(ex('dips-chest-version'), gym)).toMatch(/^If it hurts even on dip bars, /)
+    expect(wristPainAdvice(ex('pushups'), noHandles)).toBe(`End the exercise and choose a substitute without palm support. Such exercises are at the top of the list.${end}`)
+    expect(wristPainAdvice(ex('dumbbell-floor-press'), home)).toBe(`End the exercise and choose a substitute. Exercises without hand support are at the top of the list.${end}`)
+  })
+})

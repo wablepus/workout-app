@@ -1,6 +1,7 @@
 // Default meal name by the time of day, labels of meals around a workout and the advice before and after it (design doc 13, section 6.6).
-import { describe, expect, it } from 'vitest'
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import rulesJson from '../../../data/rules.json'
+import { setLang } from '../i18n'
 import type { Rules } from '../types'
 import { afterEnd, hourOf, manualLabel, mealDateTime, mealDisplayName, mealName, nowTime, postWorkoutAdvice, preWorkoutHint, TRAINING_LABEL, trainingLabel, type SessionTimes } from './mealContext'
 
@@ -177,5 +178,32 @@ describe('preWorkoutHint', () => {
   it('no meal logged, or only weight is tracked: not shown', () => {
     expect(hint({ lastMealAt: null })).toBe(false)
     expect(hint({ mode: 'weight_only' })).toBe(false)
+  })
+})
+
+describe('meal names in English', () => {
+  const ctx = { bounds: b }
+  beforeEach(() => setLang('en'))
+  afterEach(() => setLang('sk'))
+  it.each([
+    ['07:40', 'Breakfast'], ['10:00', 'Morning snack'], ['12:15', b[2].nameEn], ['16:00', b[3].nameEn], ['19:40', b[4].nameEn], ['02:30', b[5].nameEn],
+  ])('%s is %s', (time, name) => {
+    expect(name).toBeTruthy()
+    expect(mealName(time, b)).toBe(name)
+  })
+  it('the own name of a meal stays as it was written; a bound without an English name keeps its Slovak one', () => {
+    expect(mealDisplayName({ time: '07:40', label: 'Kura s ryžou' }, ctx)).toBe('Kura s ryžou')
+    expect(mealDisplayName({ time: '07:40' }, ctx)).toBe('Breakfast')
+    expect(mealName('12:00', [{ from: '04:00', name: 'Obed' }])).toBe('Obed')
+  })
+  it('manualLabel: the English name by the time clears the manual label', () => {
+    expect(manualLabel(' Breakfast ', '07:40', ctx)).toBeNull()
+    expect(manualLabel('Breakfast', '19:40', ctx)).toBe('Breakfast')
+  })
+  it('the labels around a workout (a module started in English)', async () => {
+    vi.resetModules()
+    ;(await import('../i18n')).setLang('en')
+    expect((await import('./mealContext')).TRAINING_LABEL).toEqual({ pre: 'before workout', post: 'after workout' })
+    vi.resetModules()
   })
 })

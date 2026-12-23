@@ -1,6 +1,7 @@
 // Weight chart in plain SVG: dots are the weigh-ins (muted), the line is the trend (ink). Axis labels are HTML,
 // so they follow the text size and the dark mode. One weigh-in or equal values never divide by zero.
-import { addDays, daysBetween, fmtDec } from '../../core/text'
+import { tr } from '../../core/i18n'
+import { addDays, daysBetween, fmtDec, countEn } from '../../core/text'
 import { useToday } from '../../hooks/today'
 import { trendLine, type WeighIn } from '../../core/nutrition/trend'
 import { Muted } from '../kit'
@@ -19,7 +20,7 @@ export function WeightChart({ entries, alpha, days }: { entries: WeighIn[]; alph
   // the trend runs over the whole history, so the line in a short window starts at the right level
   const points = trendLine(entries, alpha).filter((p) => from == null || p.date >= from)
   if (!entries.length) return null
-  if (!points.length) return <Muted>V tomto období nie je žiadne váženie.</Muted>
+  if (!points.length) return <Muted>{tr('V tomto období nie je žiadne váženie.', 'There is no weigh-in in this period.')}</Muted>
 
   const first = points[0], last = points[points.length - 1]
   const values = points.flatMap((p) => [p.kg, p.trend])
@@ -29,10 +30,11 @@ export function WeightChart({ entries, alpha, days }: { entries: WeighIn[]; alph
   const y = (kg: number) => PAD + ((hi - kg) / (hi - lo)) * (H - 2 * PAD)
   const line = points.map((p, i) => `${i ? 'L' : 'M'}${x(p.date).toFixed(1)} ${y(p.trend).toFixed(1)}`).join(' ')
   const diff = last.trend - first.trend
-  const direction = points.length < 2 ? '' : diff > 0.1 ? ' Čiara trendu stúpa.' : diff < -0.1 ? ' Čiara trendu klesá.' : ' Čiara trendu je vyrovnaná.'
+  const direction = points.length < 2 ? '' : diff > 0.1 ? tr(' Čiara trendu stúpa.', ' The trend line is rising.') : diff < -0.1 ? tr(' Čiara trendu klesá.', ' The trend line is falling.') : tr(' Čiara trendu je vyrovnaná.', ' The trend line is level.')
   const label = points.length < 2
-    ? `Graf hmotnosti: zatiaľ jedno váženie, ${fmtWeight(last.kg)} (${fmtDayMonth(last.date)}).`
-    : `Graf hmotnosti: ${points.length} vážení, posledné ${fmtWeight(last.kg)} (${fmtDayMonth(last.date)}).${direction}`
+    ? tr(`Graf hmotnosti: zatiaľ jedno váženie, ${fmtWeight(last.kg)} (${fmtDayMonth(last.date)}).`, `Weight chart: one weigh-in so far, ${fmtWeight(last.kg)} (${fmtDayMonth(last.date)}).`)
+    : tr(`Graf hmotnosti: ${points.length} vážení, posledné ${fmtWeight(last.kg)} (${fmtDayMonth(last.date)}).${direction}`,
+      `Weight chart: ${countEn(points.length, 'weigh-in', 'weigh-ins')}, the last one ${fmtWeight(last.kg)} (${fmtDayMonth(last.date)}).${direction}`)
 
   const minKg = Math.min(...points.map((p) => p.kg)), maxKg = Math.max(...points.map((p) => p.kg))
   const ticks = y(minKg) - y(maxKg) < MIN_TICK_GAP ? [maxKg] : [maxKg, minKg] // two labels that would overlap become one

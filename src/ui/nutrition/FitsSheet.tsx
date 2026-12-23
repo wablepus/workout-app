@@ -5,6 +5,7 @@
 import { useState } from 'react'
 import { useApp } from '../../app/context'
 import { addEntries, logSavedMeal, undoLog, type NewEntry } from '../../db/foodLogRepo'
+import { tr } from '../../core/i18n'
 import { remaining, remainingText, type DayTotals } from '../../core/nutrition/intake'
 import { nowTime } from '../../core/nutrition/mealContext'
 import { whatFits, type Suggestion } from '../../core/nutrition/suggest'
@@ -24,7 +25,7 @@ export function RemainingButton({ text, onClick }: { text: string; onClick: () =
     <button type="button" onClick={onClick} className="-mx-4 flex min-h-12 w-[calc(100%+2rem)] items-center gap-2 px-4 py-2 text-left focus-visible:-outline-offset-2 active:bg-well-press">
       <span className="min-w-0 flex-1">
         <span className="block font-medium">{text}</span>
-        <span className="block text-sm font-medium text-ink">Čo sa ešte zmestí?</span>
+        <span className="block text-sm font-medium text-ink">{tr('Čo sa ešte zmestí?', 'What still fits?')}</span>
       </span>
       <Icon name="chevron-right" className="h-5 w-5 text-muted" />
     </button>
@@ -70,27 +71,27 @@ function FitsBody({ target, totals, onClose, onLogged, onAddMeal }: FitsSheetPro
     const time = nowTime()
     if (s.kind === 'saved') {
       const res = await logSavedMeal(s.meal.id, today, time, 1)
-      onLogged(`Zapísané: ${s.meal.name}`, () => undoLog(res.undo), undoneText(s.meal.name))
+      onLogged(`${tr('Zapísané:', 'Logged:')} ${s.meal.name}`, () => undoLog(res.undo), undoneText(s.meal.name))
     } else {
       const item: NewEntry = s.kind === 'food' ? { kind: 'food', ref: s.ref, amount: s.amount, snapshot: s.snapshot, estimated: false } : { kind: 'quick', snapshot: s.snapshot, estimated: true }
       const res = await addEntries({ date: today, time, items: [item] })
-      onLogged(`Zapísané: ${s.snapshot.name}`, () => undoLog({ entryIds: res.entryIds, mealIds: [res.mealId] }), undoneText(s.snapshot.name))
+      onLogged(`${tr('Zapísané:', 'Logged:')} ${s.snapshot.name}`, () => undoLog({ entryIds: res.entryIds, mealIds: [res.mealId] }), undoneText(s.snapshot.name))
     }
     onClose()
   }, (e) => setError(errorText(e)))
 
   let content
-  if (!state) content = <Muted>Načítava sa…</Muted>
+  if (!state) content = <Muted>{tr('Načítava sa…', 'Loading…')}</Muted>
   else if (state === 'list') {
     content = (
       <div className="space-y-2">
-        <Muted>Ťukni a položka sa hneď zapíše.</Muted>
-        <List label="Čo sa ešte zmestí">
+        <Muted>{tr('Ťukni a položka sa hneď zapíše.', 'Tap an item to log it straight away.')}</Muted>
+        <List label={tr('Čo sa ešte zmestí', 'What still fits')}>
           {fits.map((s) => (
             <li key={s.key}>
               {s.kind === 'saved'
-                ? <Row title={s.meal.name} sub="moje jedlo" value={listValueText(sumSnapshots(s.meal.items.map((i) => i.snapshot)), hide)} disabled={busy} onClick={() => log(s)} />
-                : <Row title={s.snapshot.name} sub={s.kind === 'food' ? entryAmountText(s.amount) : 'rýchly odhad'} value={listValueText(s.snapshot, hide)} disabled={busy} onClick={() => log(s)} />}
+                ? <Row title={s.meal.name} sub={tr('moje jedlo', 'my meal')} value={listValueText(sumSnapshots(s.meal.items.map((i) => i.snapshot)), hide)} disabled={busy} onClick={() => log(s)} />
+                : <Row title={s.snapshot.name} sub={s.kind === 'food' ? entryAmountText(s.amount) : tr('rýchly odhad', 'quick estimate')} value={listValueText(s.snapshot, hide)} disabled={busy} onClick={() => log(s)} />}
             </li>
           ))}
         </List>
@@ -101,13 +102,13 @@ function FitsBody({ target, totals, onClose, onLogged, onAddMeal }: FitsSheetPro
     content = (
       <div className="space-y-3">
         <p>{FITS_TEXT[state]}</p>
-        {canAdd && <Btn variant="secondary" className="w-full" onClick={onAddMeal}>Zapísať jedlo</Btn>}
+        {canAdd && <Btn variant="secondary" className="w-full" onClick={onAddMeal}>{tr('Zapísať jedlo', 'Log a meal')}</Btn>}
       </div>
     )
   }
 
   return (
-    <Sheet open area="food" onClose={onClose} title="Čo sa ešte zmestí">
+    <Sheet open area="food" onClose={onClose} title={tr('Čo sa ešte zmestí', 'What still fits')}>
       <div className="space-y-3">
         {/* what the choice is based on: the same sentence as under the bars */}
         <p className="text-sm text-muted">{remainingText(rem, hide)}</p>

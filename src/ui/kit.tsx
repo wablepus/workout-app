@@ -5,6 +5,7 @@ import { type ButtonHTMLAttributes, type ReactNode, type RefObject, useEffect, u
 import { createPortal } from 'react-dom'
 import { AREA_CLASS, type Area } from '../app/area'
 import { back } from '../app/router'
+import { tr } from '../core/i18n'
 import { cx } from './cx'
 import { Icon } from './icons'
 
@@ -107,7 +108,7 @@ export function HelpButton({ title, label, children }: { title: string; label?: 
   const [open, setOpen] = useState(false)
   return (
     <>
-      <button type="button" onClick={() => setOpen(true)} aria-label={label ?? `Vysvetlenie: ${title}`}
+      <button type="button" onClick={() => setOpen(true)} aria-label={label ?? tr(`Vysvetlenie: ${title}`, `Explanation: ${title}`)}
         className="inline-flex h-12 min-w-12 shrink-0 items-center justify-center rounded-full align-middle text-ink active:bg-well-press">
         <Icon name="help" className="h-7 w-7" />
       </button>
@@ -226,7 +227,7 @@ export function Sheet({ open, onClose, onBack, title, children, area }: { open: 
       <div ref={ref} tabIndex={-1} className="mx-auto max-h-[88vh] w-full max-w-xl animate-sheet-in overflow-y-auto rounded-t-2xl bg-surface p-4 pb-[calc(1rem+env(safe-area-inset-bottom))] text-ink outline-none" onClick={(e) => e.stopPropagation()} role="dialog" aria-modal="true" aria-labelledby={titleId}>
         <div className="mb-3 flex items-center justify-between gap-2">
           <h2 id={titleId} className="min-w-0 break-words text-lg font-semibold leading-tight">{title}</h2>
-          <Btn variant="ghost" size="sm" className="-mr-2 shrink-0" onClick={onClose}>Zavrieť</Btn>
+          <Btn variant="ghost" size="sm" className="-mr-2 shrink-0" onClick={onClose}>{tr('Zavrieť', 'Close')}</Btn>
         </div>
         {children}
       </div>
@@ -258,7 +259,7 @@ export function Page({ title, onBack, right, children, wide, board }: { title: s
     <div className="pb-28">
       <Band>
         <div className={cx('mx-auto flex min-h-14 w-full items-center gap-1 py-1', width, onBack ? 'pl-1 pr-2' : 'pl-4 pr-2')}>
-          {onBack && <IconBtn icon="chevron-left" label="Späť" onClick={typeof onBack === 'function' ? onBack : () => back()} />}
+          {onBack && <IconBtn icon="chevron-left" label={tr('Späť', 'Back')} onClick={typeof onBack === 'function' ? onBack : () => back()} />}
           {/* the title wraps instead of being cut ("Tréning n…") next to the back button and the header actions */}
           <h1 className="min-w-0 flex-1 break-words text-xl font-semibold leading-tight">{title}</h1>
           {right}
@@ -277,10 +278,10 @@ export function Stepper({ value, onChange, step = 1, min = 0, max = 999, format,
   const b = (off: boolean) => cx(big ? 'h-16 w-16' : 'h-12 w-12', 'grid place-items-center rounded-xl', off ? 'bg-well text-muted ring-1 ring-inset ring-line' : 'bg-well active:bg-well-press')
   return (
     <div className="flex items-center gap-2" role="group" aria-label={label}>
-      <button type="button" aria-label="Menej" aria-disabled={value <= min || undefined} className={b(value <= min)} onClick={() => set(value - step)}><Icon name="minus" className={big ? 'h-7 w-7' : 'h-6 w-6'} /></button>
+      <button type="button" aria-label={tr('Menej', 'Less')} aria-disabled={value <= min || undefined} className={b(value <= min)} onClick={() => set(value - step)}><Icon name="minus" className={big ? 'h-7 w-7' : 'h-6 w-6'} /></button>
       {/* the group carries the name; the value is read as it is (no second label that would hide it) */}
       <div className={cx('min-w-16 flex-1 text-center font-semibold tabular-nums', big ? 'text-3xl' : 'text-xl')} aria-live="polite">{format ? format(value) : value}</div>
-      <button type="button" aria-label="Viac" aria-disabled={value >= max || undefined} className={b(value >= max)} onClick={() => set(value + step)}><Icon name="plus" className={big ? 'h-7 w-7' : 'h-6 w-6'} /></button>
+      <button type="button" aria-label={tr('Viac', 'More')} aria-disabled={value >= max || undefined} className={b(value >= max)} onClick={() => set(value + step)}><Icon name="plus" className={big ? 'h-7 w-7' : 'h-6 w-6'} /></button>
     </div>
   )
 }
@@ -303,11 +304,14 @@ export function Redirect({ to }: { to: string }) {
   return null
 }
 
-/** An end of the range the way the field writes numbers: decimal comma, thousands separated by a non-breaking space. */
-const fmtRangeEnd = (n: number): string => { const [int, dec] = String(n).split('.'); return int.replace(/\B(?=(\d{3})+(?!\d))/g, '\u00a0') + (dec ? `,${dec}` : '') }
+/**
+ * An end of the range the way the language writes numbers: decimal comma and thousands separated by a non-breaking space in
+ * Slovak, decimal point and a comma between thousands in English.
+ */
+const fmtRangeEnd = (n: number): string => { const [int, dec] = String(n).split('.'); return int.replace(/\B(?=(\d{3})+(?!\d))/g, tr('\u00a0', ',')) + (dec ? `${tr(',', '.')}${dec}` : '') }
 
 /**
- * Number field that can be cleared while typing (the value is committed once the number is valid). Supports a decimal comma.
+ * Number field that can be cleared while typing (the value is committed once the number is valid). Accepts a decimal comma or point.
  * A typed text outside min..max (or not a number at all) is never silently replaced by the last valid value: it stays in the field.
  * By default the field says so itself: the parent gets null, as for an empty field, and a note under the field names the range
  * ("Zadaj 100 až 250 cm.", `unit` is the unit in it). The note comes once the field is left, or at once for a number above the
@@ -316,7 +320,7 @@ const fmtRangeEnd = (n: number): string => { const [int, dec] = String(n).split(
  * last valid value and the field renders no note, so the parent can say so and block its confirm.
  */
 export function NumInput({ value, onChange, className, step, min, max, placeholder, ariaLabel, onOutOfRange, describedBy, unit }: { value: number | null; onChange: (v: number | null) => void; className?: string; step?: number; min?: number; max?: number; placeholder?: string; ariaLabel?: string; onOutOfRange?: (out: boolean) => void; describedBy?: string; unit?: string }) {
-  const shown = (v: number | null): string => (v == null || v === 0 ? '' : String(v).replace('.', ','))
+  const shown = (v: number | null): string => (v == null || v === 0 ? '' : String(v).replace('.', tr(',', '.')))
   const num = (t: string): number => Number(t.replace(',', '.'))
   const inRange = (t: string): boolean => { const n = num(t); return Number.isFinite(n) && (min == null || n >= min) && (max == null || n <= max) }
   const [text, setText] = useState(shown(value))
@@ -327,11 +331,15 @@ export function NumInput({ value, onChange, className, step, min, max, placehold
   // the text follows the value, except a text out of range that the parent holds as null: that one stays in the field
   useEffect(() => { if (own && out && value == null) return; if (value !== (text === '' ? null : num(text))) setText(shown(value)) }, [value]) // eslint-disable-line react-hooks/exhaustive-deps
   const note = own && out && (left || (max != null && num(text) > max))
-  const range = min != null && max != null ? `${fmtRangeEnd(min)} až ${fmtRangeEnd(max)}` : min != null ? `aspoň ${fmtRangeEnd(min)}` : max != null ? `najviac ${fmtRangeEnd(max)}` : null
+  const range = min != null && max != null ? tr(`${fmtRangeEnd(min)} až ${fmtRangeEnd(max)}`, `${fmtRangeEnd(min)} to ${fmtRangeEnd(max)}`)
+    : min != null ? tr(`aspoň ${fmtRangeEnd(min)}`, `at least ${fmtRangeEnd(min)}`)
+    : max != null ? tr(`najviac ${fmtRangeEnd(max)}`, `at most ${fmtRangeEnd(max)}`) : null
   return (
     <>
       <input inputMode={step && step < 1 ? 'decimal' : 'numeric'} className={className} placeholder={placeholder} aria-label={ariaLabel} aria-describedby={note ? cx(describedBy, noteId) : describedBy} value={text}
         aria-invalid={(own ? note : out) ? true : undefined}
+        // a prefilled number is replaced by typing: without this "80" typed into "100" becomes "10080"
+        onFocus={(e) => e.currentTarget.select()}
         onBlur={() => { if (out) { setLeft(true); return } setText(shown(value)) }}
         onChange={(e) => {
           const t = e.target.value.replace(/[^0-9.,]/g, '')
@@ -341,7 +349,7 @@ export function NumInput({ value, onChange, className, step, min, max, placehold
           onOutOfRange?.(!ok)
           if (ok) { setLeft(false); onChange(num(t)) } else if (own) onChange(null)
         }} />
-      {note && <span id={noteId} role="alert" className="mt-1 block text-sm font-medium text-warn-ink">{range ? `Zadaj ${range}${unit ? ` ${unit}` : ''}.` : 'Zadaj číslo.'}</span>}
+      {note && <span id={noteId} role="alert" className="mt-1 block text-sm font-medium text-warn-ink">{range ? tr(`Zadaj ${range}${unit ? ` ${unit}` : ''}.`, `Enter ${range}${unit ? ` ${unit}` : ''}.`) : tr('Zadaj číslo.', 'Enter a number.')}</span>}
     </>
   )
 }
@@ -384,7 +392,7 @@ export function DangerAction({ label, question, confirm, onConfirm, disabled, di
         <div className="space-y-2">
           <p className="text-sm font-medium">{question}</p>
           <div className="flex gap-2">
-            <Btn variant="secondary" size="lg" className="flex-1" onClick={() => setArmed(false)}>Nechať</Btn>
+            <Btn variant="secondary" size="lg" className="flex-1" onClick={() => setArmed(false)}>{tr('Nechať', 'Keep')}</Btn>
             <Btn variant="danger" size="lg" className="flex-1" disabled={disabled} onClick={onConfirm}>{confirm}</Btn>
           </div>
         </div>

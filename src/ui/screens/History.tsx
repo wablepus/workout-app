@@ -10,7 +10,8 @@ import { useLiveQuery } from 'dexie-react-hooks'
 import { useApp } from '../../app/context'
 import { nav } from '../../app/router'
 import { CORRECTIVE_FOCUS, focusLabel } from '../../core/generator'
-import { count, fmtDate, fmtDateTime, fmtNum, fmtRir, setSummary } from '../../core/text'
+import { count, countEn, exName, fmtDate, fmtDateTime, fmtNum, fmtRir, setSummary } from '../../core/text'
+import { tr } from '../../core/i18n'
 import { loadOptions } from '../../core/weights'
 import type { SessionExercise, SetLog } from '../../core/types'
 import { db } from '../../db/db'
@@ -29,8 +30,8 @@ import { EditSetSheet } from '../workout/EditSetSheet'
  */
 export function VolumeHelp() {
   return (
-    <HelpButton title="Objem" label="Čo je objem">
-      <p>Objem je váha × opakovania, sčítané za všetky pracovné série tréningu. Pri dvoch jednoručkách sa počítajú obe činky.</p>
+    <HelpButton title={tr('Objem', 'Volume')} label={tr('Čo je objem', 'What is volume')}>
+      <p>{tr('Objem je váha × opakovania, sčítané za všetky pracovné série tréningu. Pri dvoch jednoručkách sa počítajú obe činky.', 'Volume is weight × reps, added up over all work sets of the workout. With two dumbbells, both are counted.')}</p>
     </HelpButton>
   )
 }
@@ -52,9 +53,9 @@ export function History() {
   const loading = sessions === undefined || counts === undefined
   return (
     // a row is one button, so the explanation of "objem" cannot sit inside it: it is in the top bar of the list
-    <Page title="História" right={sessions?.some((s) => volumeOf(s) > 0) ? <VolumeHelp /> : undefined}>
-      {loading && <Muted>Načítava sa…</Muted>}
-      {!loading && sessions.length === 0 && <Muted>Zatiaľ žiadny tréning. Vytvor prvý v záložke Tréning.</Muted>}
+    <Page title={tr('História', 'History')} right={sessions?.some((s) => volumeOf(s) > 0) ? <VolumeHelp /> : undefined}>
+      {loading && <Muted>{tr('Načítava sa…', 'Loading…')}</Muted>}
+      {!loading && sessions.length === 0 && <Muted>{tr('Zatiaľ žiadny tréning. Vytvor prvý v záložke Tréning.', 'No workouts yet. Create your first one in the Workout tab.')}</Muted>}
       {!loading && sessions.length > 0 && (
         // flush under the top bar: the bar is the upper edge of the list
         <ul className="-mx-4 -mt-3 divide-y divide-line border-b border-line">
@@ -68,13 +69,13 @@ export function History() {
                   <span className="min-w-0 flex-1">
                     <span className="flex flex-wrap items-baseline justify-between gap-x-2">
                       <b>{fmtDate(s.startedAt)} · {fmtClock(s.startedAt)}</b>
-                      <span className="text-sm text-muted">{s.status === 'in_progress' ? 'rozpracovaný' : s.summary ? `${s.summary.durationMin} min` : ''}</span>
+                      <span className="text-sm text-muted">{s.status === 'in_progress' ? tr('rozpracovaný', 'in progress') : s.summary ? `${s.summary.durationMin} min` : ''}</span>
                     </span>
-                    <span className="block break-words text-sm">{focusLabel(s.focus)} · {locations.find((l) => l.id === s.locationId)?.name ?? 'archivované miesto'}</span>
+                    <span className="block break-words text-sm">{focusLabel(s.focus)} · {locations.find((l) => l.id === s.locationId)?.name ?? tr('archivované miesto', 'archived place')}</span>
                     <span className="block text-sm text-muted">
                       {corrective
-                        ? count(c?.exercises.size ?? 0, 'cvik', 'cviky', 'cvikov')
-                        : `${count(c?.sets ?? 0, 'séria', 'série', 'sérií')}${volumeKg ? ` · objem ${fmtNum(volumeKg)} kg` : ''}${s.summary?.prs.length ? ` · ${count(s.summary.prs.length, 'rekord', 'rekordy', 'rekordov')}` : ''}`}
+                        ? tr(count(c?.exercises.size ?? 0, 'cvik', 'cviky', 'cvikov'), countEn(c?.exercises.size ?? 0, 'exercise', 'exercises'))
+                        : `${tr(count(c?.sets ?? 0, 'séria', 'série', 'sérií'), countEn(c?.sets ?? 0, 'set', 'sets'))}${volumeKg ? tr(` · objem ${fmtNum(volumeKg)} kg`, ` · volume ${fmtNum(volumeKg)} kg`) : ''}${s.summary?.prs.length ? ` · ${tr(count(s.summary.prs.length, 'rekord', 'rekordy', 'rekordov'), countEn(s.summary.prs.length, 'record', 'records'))}` : ''}`}
                     </span>
                   </span>
                   <Icon name="chevron-right" className="h-5 w-5 text-muted" />
@@ -89,7 +90,7 @@ export function History() {
 }
 
 /** One logged set as it is shown on a chip, e.g. "1. 20 kg × 8 · rezerva 2", "2. 12 opak.", "rozcvička 1. 8 kg × 6". */
-const setLabel = (s: SetLog) => `${s.kind === 'warmup' ? 'rozcvička ' : ''}${s.setIndex}. ${setSummary({ ...s, rir: null }) || '-'}`
+const setLabel = (s: SetLog) => `${s.kind === 'warmup' ? tr('rozcvička ', 'warm-up ') : ''}${s.setIndex}. ${setSummary({ ...s, rir: null }) || '-'}`
 
 export function HistoryDetail({ id }: { id: string }) {
   const app = useApp()
@@ -107,12 +108,12 @@ export function HistoryDetail({ id }: { id: string }) {
   const [msg, setMsg] = useState('')
   const today = useToday()
   // the page with its top bar while the workout loads (an empty screen looks broken)
-  if (session === undefined) return <Page title="Tréning" onBack><Muted>Načítava sa…</Muted></Page>
+  if (session === undefined) return <Page title={tr('Tréning', 'Workout')} onBack><Muted>{tr('Načítava sa…', 'Loading…')}</Muted></Page>
   if (!session) {
     return (
-      <Page title="Tréning" onBack>
-        <p>Tréning sa nenašiel.</p>
-        <Btn className="w-full" onClick={() => nav('/history', true)}>Prejsť na Históriu</Btn>
+      <Page title={tr('Tréning', 'Workout')} onBack>
+        <p>{tr('Tréning sa nenašiel.', 'The workout was not found.')}</p>
+        <Btn className="w-full" onClick={() => nav('/history', true)}>{tr('Prejsť na Históriu', 'Go to History')}</Btn>
       </Page>
     )
   }
@@ -125,6 +126,8 @@ export function HistoryDetail({ id }: { id: string }) {
     try { await fn(); if (done) setMsg(done) } catch (e) { setError(errorText(e)) } finally { setBusy(false) }
   }
   const corrective = session.focus === CORRECTIVE_FOCUS
+  // the name stored with the workout stays in Slovak; in English it is read from the exercise by its id
+  const itemName = (it: SessionExercise): string => { const ex = byId.get(it.exerciseId); return tr(it.exerciseNameSk, ex ? exName(ex) : it.exerciseNameSk) }
   const setsOf = (it: SessionExercise) => sets.filter((s) => s.sessionExerciseId === it.id)
   const performed = items.filter((i) => setsOf(i).length > 0)
   const skipped = items.filter((i) => !setsOf(i).length && i.status !== 'swapped')
@@ -144,11 +147,11 @@ export function HistoryDetail({ id }: { id: string }) {
     <Page title={fmtDateTime(session.startedAt)} onBack>
       {error && <Notice tone="danger">{error}</Notice>}
       <Card>
-        <div className="font-medium">{focusLabel(session.focus)} · {loc?.name ?? 'archivované miesto'}</div>
+        <div className="font-medium">{focusLabel(session.focus)} · {loc?.name ?? tr('archivované miesto', 'archived place')}</div>
         {session.summary && (volumeKg ? (
           // the help button is 3rem high: the negative margin keeps the line where a plain line of text would be
           <div className="-my-2 flex items-center gap-1">
-            <Muted>{session.summary.durationMin} min · objem {fmtNum(volumeKg)} kg</Muted>
+            <Muted>{session.summary.durationMin} min · {tr('objem', 'volume')} {fmtNum(volumeKg)} kg</Muted>
             <VolumeHelp />
           </div>
         ) : <Muted>{session.summary.durationMin} min</Muted>)}
@@ -156,58 +159,58 @@ export function HistoryDetail({ id }: { id: string }) {
         {canReopen && (
           <>
             {/* the workout screen replaces this one: Back from it leads to the list */}
-            <Btn variant="secondary" className="mt-3 w-full" disabled={busy} onClick={() => void run(async () => { await reopenSession(id, ctx); nav(`/workout/${id}`, true) })}>{corrective ? 'Pokračovať v korekčnom bloku' : 'Pokračovať v tréningu'}</Btn>
-            <Muted className="mt-1">Ukončenie sa dá do konca dňa vrátiť, zapísané série ostanú.</Muted>
+            <Btn variant="secondary" className="mt-3 w-full" disabled={busy} onClick={() => void run(async () => { await reopenSession(id, ctx); nav(`/workout/${id}`, true) })}>{corrective ? tr('Pokračovať v korekčnom bloku', 'Continue corrective block') : tr('Pokračovať v tréningu', 'Continue workout')}</Btn>
+            <Muted className="mt-1">{tr('Ukončenie sa dá do konca dňa vrátiť, zapísané série ostanú.', 'You can undo finishing until the end of the day; logged sets stay.')}</Muted>
           </>
         )}
-        {canRepeat && <Btn variant="secondary" className="mt-3 w-full" disabled={busy} onClick={() => void run(() => repeatWorkout(id, app))}>{corrective ? 'Zopakovať korekčný blok' : 'Zopakovať tréning'}</Btn>}
+        {canRepeat && <Btn variant="secondary" className="mt-3 w-full" disabled={busy} onClick={() => void run(() => repeatWorkout(id, app))}>{corrective ? tr('Zopakovať korekčný blok', 'Repeat corrective block') : tr('Zopakovať tréning', 'Repeat workout')}</Btn>}
       </Card>
 
       <Card>
-        {performed.length === 0 && <Muted>Bez zapísaných sérií.</Muted>}
+        {performed.length === 0 && <Muted>{tr('Bez zapísaných sérií.', 'No logged sets.')}</Muted>}
         <ul className="divide-y divide-line">
           {performed.map((i) => (
             <li key={i.id} className="py-2 first:pt-0 last:pb-0">
               <div className="flex flex-wrap items-baseline gap-x-2">
                 <button type="button" className="-mx-1 min-h-12 rounded-lg px-1 text-left font-semibold active:bg-well" onClick={() => setDetail(i.exerciseId)}>
-                  {i.exerciseNameSk}<Icon name="chevron-right" className="ml-1 h-4 w-4 align-[-0.15em] text-muted" />
+                  {itemName(i)}<Icon name="chevron-right" className="ml-1 h-4 w-4 align-[-0.15em] text-muted" />
                 </button>
-                {i.isCorrective && <span className="text-sm font-medium text-ink">korekčný blok</span>}
-                {i.status === 'swapped' && <span className="text-sm text-muted">vymenené za iný cvik</span>}
-                {i.status === 'skipped' && <span className="text-sm text-muted">ukončené predčasne</span>}
+                {i.isCorrective && <span className="text-sm font-medium text-ink">{tr('korekčný blok', 'corrective block')}</span>}
+                {i.status === 'swapped' && <span className="text-sm text-muted">{tr('vymenené za iný cvik', 'swapped for another exercise')}</span>}
+                {i.status === 'skipped' && <span className="text-sm text-muted">{tr('ukončené predčasne', 'finished early')}</span>}
               </div>
               <div className="mt-1 flex flex-wrap gap-2">
                 {setsOf(i).map((s) => i.isCorrective ? (
-                  <span key={s.id} className="flex min-h-12 items-center whitespace-nowrap rounded-xl bg-well px-3 text-sm">{s.setIndex}. hotovo</span>
+                  <span key={s.id} className="flex min-h-12 items-center whitespace-nowrap rounded-xl bg-well px-3 text-sm">{s.setIndex}. {tr('hotovo', 'done')}</span>
                 ) : (
                   <button key={s.id} type="button" disabled={busy} className={cx('min-h-12 whitespace-nowrap rounded-xl bg-well px-3 text-sm tabular-nums active:bg-well-press', s.kind === 'warmup' && 'text-muted')}
-                    onClick={() => setEditing(s)} aria-label={`Upraviť sériu ${s.setIndex}: ${setSummary(s)}`}>
-                    {setLabel(s)}{s.rir != null && <span className="text-muted"> · rezerva {fmtRir(s.rir)}</span>}
+                    onClick={() => setEditing(s)} aria-label={tr(`Upraviť sériu ${s.setIndex}: ${setSummary(s)}`, `Edit set ${s.setIndex}: ${setSummary(s)}`)}>
+                    {setLabel(s)}{s.rir != null && <span className="text-muted"> · {tr('rezerva', 'reserve')} {fmtRir(s.rir)}</span>}
                   </button>
                 ))}
               </div>
             </li>
           ))}
         </ul>
-        {skipped.length > 0 && <p className="mt-2 border-t border-line pt-2 text-sm text-muted">Preskočené: {skipped.map((i) => i.exerciseNameSk).join(', ')}</p>}
-        {performed.some((i) => !i.isCorrective) && <Muted className="mt-2">Ťuknutím na sériu ju opravíš.</Muted>}
+        {skipped.length > 0 && <p className="mt-2 border-t border-line pt-2 text-sm text-muted">{tr('Preskočené:', 'Skipped:')} {skipped.map(itemName).join(', ')}</p>}
+        {performed.some((i) => !i.isCorrective) && <Muted className="mt-2">{tr('Ťuknutím na sériu ju opravíš.', 'Tap a set to correct it.')}</Muted>}
       </Card>
 
       <Card>
-        <label htmlFor="session-note" className="mb-1 block text-base font-semibold">Poznámka k tréningu</label>
+        <label htmlFor="session-note" className="mb-1 block text-base font-semibold">{tr('Poznámka k tréningu', 'Workout note')}</label>
         <textarea id="session-note" className="w-full" rows={3} value={note ?? session.note ?? ''} onChange={(e) => setNote(e.target.value)}
-          onBlur={() => { if (note != null && note !== (session.note ?? '')) void run(() => db.workoutSessions.update(id, { note, updatedAt: new Date().toISOString() }).then(() => undefined), 'Poznámka uložená') }} />
+          onBlur={() => { if (note != null && note !== (session.note ?? '')) void run(() => db.workoutSessions.update(id, { note, updatedAt: new Date().toISOString() }).then(() => undefined), tr('Poznámka uložená', 'Note saved')) }} />
       </Card>
 
-      <DangerAction label="Zmazať tréning" question="Tréning a jeho série sa trvalo zmažú. Návrhy váh a rekordy sa prepočítajú zo zvyšnej histórie." confirm="Zmazať" disabled={busy}
+      <DangerAction label={tr('Zmazať tréning', 'Delete workout')} question={tr('Tréning a jeho série sa trvalo zmažú. Návrhy váh a rekordy sa prepočítajú zo zvyšnej histórie.', 'The workout and its sets are deleted for good. Weight suggestions and records are recalculated from the remaining history.')} confirm={tr('Zmazať', 'Delete')} disabled={busy}
         onConfirm={() => void run(async () => { await deleteSession(id, ctx); nav('/history', true) })} />
 
-      <EditSetSheet set={editing} onClose={() => setEditing(null)} options={options} weightLabel={editRow?.prescription.implementsCount === 2 ? 'Váha na činku' : 'Váha'} busy={busy}
-        hint="Po uložení sa návrhy váh, rekordy a súhrn prepočítajú z celej histórie."
-        onSave={(v) => { const s = editing; if (s) void run(async () => { await updateFinishedSet(s.id, v, ctx); setEditing(null) }, 'Séria opravená, história prepočítaná') }}
-        onDelete={() => { const s = editing; if (s) void run(async () => { await deleteFinishedSet(s.id, ctx); setEditing(null) }, 'Séria zmazaná, história prepočítaná') }} />
+      <EditSetSheet set={editing} onClose={() => setEditing(null)} options={options} weightLabel={editRow?.prescription.implementsCount === 2 ? tr('Váha na činku', 'Weight per dumbbell') : tr('Váha', 'Weight')} busy={busy}
+        hint={tr('Po uložení sa návrhy váh, rekordy a súhrn prepočítajú z celej histórie.', 'After saving, weight suggestions, records and the summary are recalculated from the whole history.')}
+        onSave={(v) => { const s = editing; if (s) void run(async () => { await updateFinishedSet(s.id, v, ctx); setEditing(null) }, tr('Séria opravená, história prepočítaná', 'Set corrected, history recalculated')) }}
+        onDelete={() => { const s = editing; if (s) void run(async () => { await deleteFinishedSet(s.id, ctx); setEditing(null) }, tr('Séria zmazaná, história prepočítaná', 'Set deleted, history recalculated')) }} />
 
-      <Sheet open={!!detailEx} onClose={() => setDetail(null)} title={detailEx?.nameSk ?? 'Cvik'}>
+      <Sheet open={!!detailEx} onClose={() => setDetail(null)} title={detailEx ? exName(detailEx) : tr('Cvik', 'Exercise')}>
         {detailEx && <ExerciseView ex={detailEx} showName={false} showHistory onOpen={(x) => setDetail(x)} />}
       </Sheet>
       {msg && <Snackbar text={msg} ms={4000} onDone={() => setMsg('')} />}

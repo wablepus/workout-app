@@ -1,16 +1,21 @@
 // The default name of a meal from the time of day (the person can overwrite it), its label around a workout and the advice
 // before and after a workout (design doc 13, section 6.6). The windows are practice: the labels give an overview and are never scored.
+import { tr } from '../i18n'
 import type { NutritionRules } from './types'
 
+/** A bound of the default names; the Slovak name stands in for a missing English one. */
+type MealNameBound = NutritionRules['mealNames']['bounds'][number]
+const boundName = (b: MealNameBound): string => tr(b.name, b.nameEn ?? b.name)
+
 /** `time` is "HH:MM"; the bounds ascend; a time before the first bound (after midnight) belongs to the last meal of the day. */
-export function mealName(time: string, bounds: { from: string; name: string }[]): string {
-  let name = bounds[bounds.length - 1]?.name ?? ''
-  for (const b of bounds) if (b.from <= time) name = b.name
-  return name
+export function mealName(time: string, bounds: MealNameBound[]): string {
+  let bound = bounds.at(-1)
+  for (const b of bounds) if (b.from <= time) bound = b
+  return bound ? boundName(bound) : ''
 }
 
 /** What the shown name of a meal depends on besides the meal itself: the bounds of the default names (the label around a workout is separate, `trainingLabel`). */
-export interface MealNameContext { bounds: { from: string; name: string }[] }
+export interface MealNameContext { bounds: MealNameBound[] }
 
 /** The name a meal is shown with: its manual label, else the name by its time. */
 export const mealDisplayName = (meal: { time: string; label?: string }, ctx: MealNameContext): string => meal.label || mealName(meal.time, ctx.bounds)
@@ -49,7 +54,7 @@ export const mealDateTime = (date: string, time: string): Date => {
   return new Date(y, m - 1, d, hh || 0, mm || 0)
 }
 
-export const TRAINING_LABEL = { pre: 'pred tréningom', post: 'po tréningu' } as const
+export const TRAINING_LABEL = tr({ pre: 'pred tréningom', post: 'po tréningu' }, { pre: 'before workout', post: 'after workout' })
 
 /** True when `t` lies in [start - hours, start) by minutes: the window before a workout (shared by the label and the advice after it). */
 const beforeStart = (t: number, s: SessionTimes, hours: number): boolean => { const start = minuteOf(s.startedAt); return t >= start - hours * HOUR_MS && t < start }

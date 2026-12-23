@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest'
+import { describe, expect, it, vi } from 'vitest'
 import { weekCells } from './weekCells'
 
 const base = { monday: '2026-12-21', today: '2026-12-22', words: { done: 'tréning', open: 'bez tréningu', mark: 'korekčný blok' } }
@@ -24,5 +24,18 @@ describe('the cells of the shared week strip', () => {
     const food = weekCells({ ...base, words: { done: 'zapísané jedlo', open: 'nič nezapísané', mark: 'tréning' }, done: new Set(['2026-12-21']), marked: new Set(['2026-12-21']) })
     expect(food[0].label).toBe('pondelok 21. 12.: zapísané jedlo, tréning')
     expect(food[1].label).toBe('utorok 22. 12. (dnes): nič nezapísané')
+  })
+})
+
+describe('the week strip in English', () => {
+  it('names the days and the month', async () => {
+    vi.resetModules()
+    ;(await import('./i18n')).setLang('en') // the names of the days are built when the module loads
+    const en = await import('./weekCells')
+    const cells = en.weekCells({ monday: '2026-12-21', today: '2026-12-22', words: { done: 'workout', open: 'no workout', mark: 'corrective block' }, done: new Set(['2026-12-22']), marked: new Set(['2026-12-21']) })
+    expect(cells.map((c) => c.weekday)).toEqual(['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'])
+    expect(cells[0].label).toBe('Monday 21 Dec: no workout, corrective block')
+    expect(cells[1].label).toBe('Tuesday 22 Dec (today): workout')
+    expect(cells[2].label).toBe('Wednesday 23 Dec: future day')
   })
 })

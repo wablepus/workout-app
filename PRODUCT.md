@@ -27,7 +27,7 @@ The app tells the person what to train today and how much to eat, and records wh
 
 - Gym floor and home; the phone in one hand, at arm's length, in bright gym light or in the evening at home.
 - Very short interactions: a set is logged with one tap, a repeated meal with two or three, the weekly check-in takes about a minute.
-- Installed as a PWA on the Android home screen. The interface language is Slovak, informal.
+- Installed as a PWA on the Android home screen. The interface has two languages: Slovak (the default, informal) and English. The language is a choice of the device, switched in Viac > Vzhľad and on the first screen of the first run.
 
 ## Capabilities and Constraints
 
@@ -50,7 +50,7 @@ The app tells the person what to train today and how much to eat, and records wh
 
 ## Evidence on Hand
 
-- Exercise library with images linked from free-exercise-db; 556 foods with Slovak names (`data/foods.usda.json`, `data/foods.off.json`); rules with sources in `data/rules.json`.
+- Exercise library with images linked from free-exercise-db; 556 foods with Slovak names (`data/foods.usda.json`, `data/foods.off.json`); the English texts of the exercises and the English names of the foods are separate files (`data/i18n/`); rules with sources in `data/rules.json`.
 - The research and design documents live in `docs/`, which is not published because it contains personal data.
 - There are no testimonials, user numbers, press or benchmarks. Do not fabricate any.
 

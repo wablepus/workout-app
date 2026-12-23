@@ -1,7 +1,8 @@
 // "Zopakovať tréning" (F-2): the same exercises in the same order and supersets as a finished workout, with today's
 // prescriptions (the stored suggestions, as the generator does). Pure, tested; the result opens in the preview as a draft.
 import { buildCorrective, buildPool, canPair, correctiveOnly, CORRECTIVE_FOCUS, estimateSec, inheritTimeCut, isAfterBreak, prescribeToday, warmupSetsFor, type HistorySession } from './generator'
-import { fmtDate } from './text'
+import { tr } from './i18n'
+import { exName, fmtDate } from './text'
 import type { Exercise, ExercisePref, ExerciseState, Limitation, Location, PlanBlock, PlanItem, Rules, SessionExercise, SetLog, Workout, WorkoutSession } from './types'
 
 export interface RepeatInput {
@@ -47,7 +48,7 @@ export function repeatPlan(inp: RepeatInput): Workout {
     const ex = byId.get(it.exerciseId)
     if (!ex || seen.has(ex.id)) continue
     seen.add(ex.id)
-    if (!available.has(ex.id)) { moved.push(`${ex.nameSk} teraz nie je k dispozícii (vybavenie, obmedzenie alebo skrytý cvik), v tréningu chýba.`); prevGroup = undefined; continue }
+    if (!available.has(ex.id)) { moved.push(tr(`${exName(ex)} teraz nie je k dispozícii (vybavenie, obmedzenie alebo skrytý cvik), v tréningu chýba.`, `${exName(ex)} is not available now (equipment, limitation or hidden exercise), so it is missing from the workout.`)); prevGroup = undefined; continue }
     const today = prescribeToday(ex, location, inp.states[ex.id], rules, inp.history, now, afterBreak)
     const old = it.prescription
     // a time-cut exercise keeps the cut (the same time budget), otherwise today's sets and rest
@@ -73,4 +74,4 @@ export function repeatPlan(inp: RepeatInput): Workout {
 }
 
 /** e.g. "Rovnaký tréning ako št 10. 12. Váhy a opakovania podľa návrhu na nabudúce." (the date already ends with a period) */
-const reasonFor = (s: Pick<WorkoutSession, 'startedAt'>) => { const d = fmtDate(s.startedAt); return `Rovnaký tréning ako ${d}${d.endsWith('.') ? '' : '.'} Váhy a opakovania podľa návrhu na nabudúce.` }
+const reasonFor = (s: Pick<WorkoutSession, 'startedAt'>) => { const d = fmtDate(s.startedAt); return tr(`Rovnaký tréning ako ${d}${d.endsWith('.') ? '' : '.'} Váhy a opakovania podľa návrhu na nabudúce.`, `The same workout as ${d}. Weights and reps follow the suggestion for next time.`) }

@@ -2,15 +2,16 @@
 // Pure functions without database access: everything they need comes in the input.
 import type { CorrectiveItem, Exercise, ExercisePref, ExerciseState, Limitation, Location, PlanBlock, PlanItem, Rules, Rx, Workout } from './types'
 import { STACK_TOKENS, loadOptions, locationTokens, nearestAvailable, satisfiedSet } from './weights'
-import { PATTERN_SK, cap } from './text'
+import { tr } from './i18n'
+import { PATTERN_SK, cap, exName } from './text'
 
 export type Focus = 'full' | 'upper' | 'lower' | 'push' | 'pull' | 'legs' | 'muscles'
-export const FOCUS_LABEL: Record<Focus, string> = { full: 'Celé telo', upper: 'Horná časť', lower: 'Dolná časť', push: 'Tlak (push)', pull: 'Ťah (pull)', legs: 'Nohy', muscles: 'Vybrané svaly' }
+export const FOCUS_LABEL: Record<Focus, string> = tr({ full: 'Celé telo', upper: 'Horná časť', lower: 'Dolná časť', push: 'Tlak (push)', pull: 'Ťah (pull)', legs: 'Nohy', muscles: 'Vybrané svaly' }, { full: 'Full body', upper: 'Upper body', lower: 'Lower body', push: 'Push', pull: 'Pull', legs: 'Legs', muscles: 'Selected muscles' })
 /** Template id and focus of a standalone corrective block ("Len korekčný blok"). */
 export const CORRECTIVE_TEMPLATE = 'CORR'
 export const CORRECTIVE_FOCUS = 'corrective'
 /** Name of a workout's focus, also for a standalone corrective block. */
-export const focusLabel = (f: string): string => (f === CORRECTIVE_FOCUS ? 'Korekčný blok' : FOCUS_LABEL[f as Focus] ?? f)
+export const focusLabel = (f: string): string => (f === CORRECTIVE_FOCUS ? tr('Korekčný blok', 'Corrective block') : FOCUS_LABEL[f as Focus] ?? f)
 
 export interface HistorySession {
   endedAt: string
@@ -93,10 +94,10 @@ export function wristOverlay(ex: Exercise, limitations: Limitation[]): string | 
   if (!wristActive(limitations)) return null
   const w = ex.wrist
   if (w.palmsOnFloor) {
-    const on = [w.handlesOk && 'podpery', w.forearmsOk && 'predlaktia', w.fistsOk && 'päste'].filter((x): x is string => !!x)
+    const on = [w.handlesOk && tr('podpery', 'handles'), w.forearmsOk && tr('predlaktia', 'forearms'), w.fistsOk && tr('päste', 'fists')].filter((x): x is string => !!x)
     if (!on.length) return null
-    const list = on.length > 1 ? `${on.slice(0, -1).join(', ')} alebo ${on[on.length - 1]}` : on[0]
-    return `Opieraj sa o ${list}, nie o dlane`
+    const list = on.length > 1 ? `${on.slice(0, -1).join(', ')} ${tr('alebo', 'or')} ${on[on.length - 1]}` : on[0]
+    return tr(`Opieraj sa o ${list}, nie o dlane`, `Support yourself on ${list}, not on your palms`)
   }
   return ex.restrictions.find((x) => x.limitation === 'wrist_extension_load' && x.effect === 'modify')?.note ?? null
 }
@@ -117,7 +118,10 @@ export function wristLoad(ex: Exercise): WristLoad {
   return w.forearmsOk ? 1 : 0
 }
 /** Short label of the wrist load for a list of substitutes (none where the wrist note says more). */
-export const WRIST_LOAD_LABEL: Record<WristLoad, string | null> = { 0: 'Bez opory o ruky', 1: 'Opora na predlaktiach', 2: null, 3: 'Opora o ruky' }
+export const WRIST_LOAD_LABEL: Record<WristLoad, string | null> = tr(
+  { 0: 'Bez opory o ruky', 1: 'Opora na predlaktiach', 2: null, 3: 'Opora o ruky' },
+  { 0: 'No hand support', 1: 'Forearm support', 2: null, 3: 'Hand support' },
+)
 /** Allowed with "Dnes citlivé zápästie": no palms on the floor, no support on the hands, no wrist work or grip warning. */
 export const sensitiveWristOk = (ex: Exercise): boolean => !ex.wrist.palmsOnFloor && wristLoad(ex) <= 1
 
@@ -230,7 +234,11 @@ export function prescribeToday(ex: Exercise, location: Location, state: Exercise
   const rirBonus = (afterBreak ? rules.recovery.returnRirBonus : 0) + (rec < 48 ? 1 : 0)
   const rx = prescribe(ex, location, state, rules, rirBonus)
   // the wrist note is not added here: screens compute it from the exercise (wristNote) so it is not lost
-  const note = [rec < 48 ? 'Sval bol trénovaný pred menej ako 48 h: dnes bez zlyhania, rezerva o 1 opakovanie väčšia.' : '', afterBreak ? 'Prvý tréning po pauze: nechaj väčšiu rezervu.' : ''].filter(Boolean).join(' ')
+  // (each note is one sentence that ends with a period and names the reserve: the preview splits and tags them by that)
+  const note = [
+    rec < 48 ? tr('Sval bol trénovaný pred menej ako 48 h: dnes bez zlyhania, rezerva o 1 opakovanie väčšia.', 'This muscle was trained less than 48 h ago: not to failure today, the reserve is larger by 1 rep.') : '',
+    afterBreak ? tr('Prvý tréning po pauze: nechaj väčšiu rezervu.', 'The first workout after a break: keep a larger reserve.') : '',
+  ].filter(Boolean).join(' ')
   return { rx, note: note || undefined, recoveryHours: rec }
 }
 
@@ -273,11 +281,11 @@ export function canPair(a: PlanItem, b: PlanItem, ex: (id: string) => Exercise, 
   if (ea.primaryMuscles.some((m) => eb.primaryMuscles.includes(m))) return false
   const heavyFree = (e: Exercise) => e.repProfile === 'compound_main' && (e.equipment.required.includes('barbell') || e.equipment.required.includes('trap_bar'))
   if (heavyFree(ea) && heavyFree(eb)) return false
-  if (rules.supersets.antagonistPairs.some(([x, y]) => (ea.pattern === x && eb.pattern === y) || (ea.pattern === y && eb.pattern === x))) return `Protiľahlé pohyby: ${patternLabel(ea.pattern)} a ${patternLabel(eb.pattern)}.`
+  if (rules.supersets.antagonistPairs.some(([x, y]) => (ea.pattern === x && eb.pattern === y) || (ea.pattern === y && eb.pattern === x))) return tr(`Protiľahlé pohyby: ${patternLabel(ea.pattern)} a ${patternLabel(eb.pattern)}.`, `Opposite movements: ${patternLabel(ea.pattern)} and ${patternLabel(eb.pattern)}.`)
   const upper = (e: Exercise) => !LOWER.has(e.pattern) && !CORE.has(e.pattern)
-  const region = (e: Exercise) => (LOWER.has(e.pattern) ? 'dolná časť' : CORE.has(e.pattern) ? 'brucho' : 'horná časť')
+  const region = (e: Exercise) => (LOWER.has(e.pattern) ? tr('dolná časť', 'lower body') : CORE.has(e.pattern) ? tr('brucho', 'core') : tr('horná časť', 'upper body'))
   // the reason names the parts in the order of the exercises (A1 first)
-  if (rules.supersets.allowUpperLower && upper(ea) !== upper(eb) && a.priority > 1 && b.priority > 1) return `${cap(region(ea))} a ${region(eb)}: každý cvik na iné svaly.`
+  if (rules.supersets.allowUpperLower && upper(ea) !== upper(eb) && a.priority > 1 && b.priority > 1) return tr(`${cap(region(ea))} a ${region(eb)}: každý cvik na iné svaly.`, `${cap(region(ea))} and ${region(eb)}: each exercise works different muscles.`)
   return false
 }
 
@@ -318,10 +326,10 @@ function supersetPass(w: Draft, onlyNonMain: boolean, ex: (id: string) => Exerci
 
 const minPriority = (b: PlanBlock) => Math.min(...b.items.map((it) => it.priority))
 
-const WARMUP_CUT = 'bez všeobecnej rozcvičky'
+const WARMUP_CUT = tr('bez všeobecnej rozcvičky', 'no general warm-up')
 
 function fit(w: Draft, budgetMin: number | null, ex: (id: string) => Exercise, rules: Rules, location: Location): Draft {
-  const names = (b: PlanBlock) => b.items.map((it) => ex(it.exerciseId).nameSk)
+  const names = (b: PlanBlock) => b.items.map((it) => exName(ex(it.exerciseId)))
   if (budgetMin == null || budgetMin >= 90) extendLong(w, budgetMin, rules)
   if (budgetMin == null) return w
   const limit = budgetMin * 60
@@ -334,13 +342,13 @@ function fit(w: Draft, budgetMin: number | null, ex: (id: string) => Exercise, r
   // labels say the outcome, not the procedure; the drop steps have none: what was left out is listed by name in dropped
   const steps: [string | null, () => void][] = [
     [WARMUP_CUT, () => { w.warmupGeneral = false }],
-    ['doplnkové cviky v supersériách', () => supersetPass(w, true, ex, rules, location)],
-    ['doplnkové cviky po 2 sériách', () => { w.blocks.forEach((b) => b.items.forEach((it) => { if (it.priority > 1) it.rx.sets = Math.min(it.rx.sets, 2) })) }],
+    [tr('doplnkové cviky v supersériách', 'accessory exercises in supersets'), () => supersetPass(w, true, ex, rules, location)],
+    [tr('doplnkové cviky po 2 sériách', 'accessory exercises with 2 sets'), () => { w.blocks.forEach((b) => b.items.forEach((it) => { if (it.priority > 1) it.rx.sets = Math.min(it.rx.sets, 2) })) }],
     [null, dropAtLeast(3)],
-    ['aj hlavné cviky po 2 sériách', () => { w.blocks.forEach((b) => b.items.forEach((it) => { it.rx.sets = Math.min(it.rx.sets, 2) })) }],
+    [tr('aj hlavné cviky po 2 sériách', 'main exercises with 2 sets too'), () => { w.blocks.forEach((b) => b.items.forEach((it) => { it.rx.sets = Math.min(it.rx.sets, 2) })) }],
     [null, dropAtLeast(2)],
-    ['prestávky najviac 90 s', () => { w.blocks.forEach((b) => b.items.forEach((it) => { it.rx.restSec = Math.min(it.rx.restSec, 90) })) }],
-    ['aj hlavné cviky v supersériách', () => supersetPass(w, false, ex, rules, location)],
+    [tr('prestávky najviac 90 s', 'rest of at most 90 s'), () => { w.blocks.forEach((b) => b.items.forEach((it) => { it.rx.restSec = Math.min(it.rx.restSec, 90) })) }],
+    [tr('aj hlavné cviky v supersériách', 'main exercises in supersets too'), () => supersetPass(w, false, ex, rules, location)],
   ]
   for (const [label, run] of steps) {
     if (!over()) break
@@ -356,8 +364,8 @@ function fit(w: Draft, budgetMin: number | null, ex: (id: string) => Exercise, r
     if (over()) { w.blocks.splice(at, 1); w.dropped.push(...names(r.block)) }
   }
   // outcomes only: a superset step whose pairs were all dropped later is not reported
-  if (!w.blocks.some((b) => b.items.length > 1)) w.applied = w.applied.filter((l) => !l.includes('supersér'))
-  if (over()) w.warning = 'Ani po skrátení sa tréning nezmestí do zadaného času.'
+  if (!w.blocks.some((b) => b.items.length > 1)) w.applied = w.applied.filter((l) => !l.includes(tr('supersér', 'superset')))
+  if (over()) w.warning = tr('Ani po skrátení sa tréning nezmestí do zadaného času.', 'Even after the cuts the workout does not fit into the given time.')
   return w
 }
 
@@ -450,21 +458,21 @@ export function generate(inp: GenInput): Workout {
   const moved: string[] = []
   const movedPatterns: string[] = []
   const seenGroup = new Set<string>()
-  const labels = (ps: string[]) => ps.map(patternLabel).join(' alebo ')
+  const labels = (ps: string[]) => ps.map(patternLabel).join(tr(' alebo ', ' or '))
 
   for (const slot of slots) {
     let cands = slotCandidates(slot, pool, chosen)
     let fallbackUsed = false
     if (!cands.length && slot.fallback) { cands = slotCandidates({ ...slot, patterns: slot.fallback }, pool, chosen); fallbackUsed = cands.length > 0 }
     // messages are full sentences that say the outcome (shown as they are)
-    const later = inp.location.kind === 'gym' ? '' : ' Doplní sa pri tréningu v posilňovni.' // finishing a workout outside the gym carries the pattern over
-    if (!cands.length) { if (slot.patterns) { moved.push(`Na ${labels(slot.patterns)} tu nie je vhodný cvik, v tréningu chýba.${later}`); movedPatterns.push(...slot.patterns) } continue }
+    const later = inp.location.kind === 'gym' ? '' : tr(' Doplní sa pri tréningu v posilňovni.', ' It will be added to a workout at the gym.') // finishing a workout outside the gym carries the pattern over
+    if (!cands.length) { if (slot.patterns) { moved.push(tr(`Na ${labels(slot.patterns)} tu nie je vhodný cvik, v tréningu chýba.${later}`, `There is no suitable exercise here for ${labels(slot.patterns)}, so it is missing from the workout.${later}`)); movedPatterns.push(...slot.patterns) } continue }
     const scored = cands.map((c) => ({ c, s: scoreEx(c.ex, slot, inp, lastBySlot.get(slot.key), now, tokens) }))
     // "Znova": exercises of the previous drafts go behind the others, so the slot takes its next-best candidate
     const avoided = (id: string) => (avoid.has(id) ? 1 : 0)
     scored.sort((a, b) => avoided(a.c.ex.id) - avoided(b.c.ex.id) || b.s - a.s || a.c.ex.id.localeCompare(b.c.ex.id))
     const pick = scored[0].c.ex
-    if (fallbackUsed && slot.patterns) { moved.push(`${cap(labels(slot.patterns))} sa tu nedá urobiť, v pláne je náhrada: ${patternLabel(pick.pattern)}.${later}`); movedPatterns.push(...slot.patterns) }
+    if (fallbackUsed && slot.patterns) { moved.push(tr(`${cap(labels(slot.patterns))} sa tu nedá urobiť, v pláne je náhrada: ${patternLabel(pick.pattern)}.${later}`, `${cap(labels(slot.patterns))} cannot be done here, the plan has a substitute: ${patternLabel(pick.pattern)}.${later}`)); movedPatterns.push(...slot.patterns) }
     chosen.add(pick.id)
     const { rx, note, recoveryHours: rec } = prescribeToday(pick, inp.location, inp.states[pick.id], inp.rules, inp.history, now, afterBreak)
     const warmupSets = warmupSetsFor(pick, inp.location, seenGroup)
@@ -504,6 +512,32 @@ export function alternativesFor(exerciseId: string, inp: Pick<GenInput, 'exercis
     .map((x) => x.p)
 }
 
+export type VariantKind = 'easier' | 'harder'
+export interface SwapOption extends PoolEntry { variant?: VariantKind }
+
+/**
+ * What "Vymeniť cvik" offers: the easier and the harder variant of the exercise first, then the other substitutes. A variant is
+ * offered when the place and the limitations allow it, also when it is already in the workout (the person asks for it by name);
+ * one that they rule out is returned in `unavailable`, so the screen can say why it is missing.
+ */
+export function swapOptions(exerciseId: string, inp: Parameters<typeof alternativesFor>[1], excludeIds: string[], now = new Date()): { options: SwapOption[]; unavailable: { kind: VariantKind; ex: Exercise }[] } {
+  const cur = inp.exercises.find((e) => e.id === exerciseId)
+  if (!cur) return { options: [], unavailable: [] }
+  const pool = buildPool(inp.exercises, inp.location, inp.limitations, inp.prefs, inp.rules, { sensitiveWrist: inp.sensitiveWrist })
+  const variants: SwapOption[] = []
+  const unavailable: { kind: VariantKind; ex: Exercise }[] = []
+  for (const kind of ['easier', 'harder'] as const) {
+    const id = cur.progression[kind]
+    if (!id || id === exerciseId || variants.some((v) => v.ex.id === id)) continue
+    const entry = pool.find((p) => p.ex.id === id)
+    const ex = entry?.ex ?? inp.exercises.find((e) => e.id === id)
+    if (entry) variants.push({ ...entry, variant: kind })
+    else if (ex) unavailable.push({ kind, ex })
+  }
+  const rest = alternativesFor(exerciseId, inp, excludeIds, now).filter((a) => !variants.some((v) => v.ex.id === a.ex.id))
+  return { options: [...variants, ...rest], unavailable }
+}
+
 const DIFFICULTY_ORDER: Record<Exercise['difficulty'], number> = { beginner: 0, intermediate: 1, expert: 2 }
 
 /**
@@ -525,10 +559,10 @@ export function wristAlternatives(exerciseId: string, inp: Parameters<typeof alt
 export function wristPainAdvice(ex: Exercise, location: Location): string {
   const req = ex.equipment.required
   const onHandles = req.includes('pushup_handles') || (ex.wrist.palmsOnFloor && ex.wrist.handlesOk && locationTokens(location).has('pushup_handles'))
-  const where = req.includes('dip_bars') ? 'na bradlách' : req.includes('suspension') ? 'v popruhoch' : onHandles ? 'na podperách' : null
+  const where = req.includes('dip_bars') ? tr('na bradlách', 'on dip bars') : req.includes('suspension') ? tr('v popruhoch', 'in straps') : onHandles ? tr('na podperách', 'on handles') : null
   const first = wristLoad(ex) !== 3
-    ? 'Cvik ukonči a vyber náhradu. Cviky bez opory o ruky sú v zozname navrchu.'
-    : where ? `Ak bolí aj ${where}, cvik ukonči a vyber náhradu bez opory o ruky. Takéto cviky sú v zozname navrchu.`
-      : 'Cvik ukonči a vyber náhradu bez opory o dlane. Takéto cviky sú v zozname navrchu.'
-  return `${first} Ak bolesť pretrváva alebo sa vracia, obráť sa na fyzioterapeuta alebo lekára.`
+    ? tr('Cvik ukonči a vyber náhradu. Cviky bez opory o ruky sú v zozname navrchu.', 'End the exercise and choose a substitute. Exercises without hand support are at the top of the list.')
+    : where ? tr(`Ak bolí aj ${where}, cvik ukonči a vyber náhradu bez opory o ruky. Takéto cviky sú v zozname navrchu.`, `If it hurts even ${where}, end the exercise and choose a substitute without hand support. Such exercises are at the top of the list.`)
+      : tr('Cvik ukonči a vyber náhradu bez opory o dlane. Takéto cviky sú v zozname navrchu.', 'End the exercise and choose a substitute without palm support. Such exercises are at the top of the list.')
+  return `${first} ${tr('Ak bolesť pretrváva alebo sa vracia, obráť sa na fyzioterapeuta alebo lekára.', 'If the pain lasts or comes back, see a physiotherapist or a doctor.')}`
 }

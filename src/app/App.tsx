@@ -1,10 +1,12 @@
-import { Component, type ErrorInfo, lazy, type ReactNode, Suspense, useLayoutEffect } from 'react'
+import { lazy, Suspense, useLayoutEffect } from 'react'
 import { useRegisterSW } from 'virtual:pwa-register/react'
 import { applyArea, areaOf } from './area'
 import { useApp } from './context'
+import { ErrorBoundary } from './ErrorBoundary'
 import { match, nav, usePath, useScrollMemory } from './router'
+import { checkForUpdateOnReturn } from './updates'
+import { tr } from '../core/i18n'
 import { Btn, cx, Muted, Page } from '../ui/kit'
-import { Disclosure } from '../ui/Section'
 import { Onboarding } from '../ui/screens/Onboarding'
 import { Today } from '../ui/screens/Today'
 import { Generate } from '../ui/screens/Generate'
@@ -30,37 +32,15 @@ const ICON: Record<string, string> = {
 }
 // the exercise library lives under Viac (design doc 13, section 7); a tab is highlighted for every path it owns
 const NAV = [
-  { to: '/', label: 'Dnes', icon: 'home', owns: ['/'] },
-  { to: '/generate', label: 'Tréning', icon: 'play', owns: ['/generate'] },
-  { to: '/strava', label: 'Strava', icon: 'food', owns: ['/strava', '/hmotnost'] },
-  { to: '/history', label: 'História', icon: 'clock', owns: ['/history'] },
-  { to: '/settings', label: 'Viac', icon: 'menu', owns: ['/settings', '/exercises'] },
+  { to: '/', label: tr('Dnes', 'Today'), icon: 'home', owns: ['/'] },
+  { to: '/generate', label: tr('Tréning', 'Workout'), icon: 'play', owns: ['/generate'] },
+  { to: '/strava', label: tr('Strava', 'Food'), icon: 'food', owns: ['/strava', '/hmotnost'] },
+  { to: '/history', label: tr('História', 'History'), icon: 'clock', owns: ['/history'] },
+  { to: '/settings', label: tr('Viac', 'More'), icon: 'menu', owns: ['/settings', '/exercises'] },
 ]
 
-/**
- * On an unexpected error, offers a reload instead of a white screen. Data in the database is kept. The screen says it in a plain
- * sentence with the two ways on; the technical message is for whoever looks into the error, so it waits under "Podrobnosti".
- */
-class ErrorBoundary extends Component<{ children: ReactNode }, { error: Error | null }> {
-  state = { error: null as Error | null }
-  static getDerivedStateFromError(error: Error) { return { error } }
-  componentDidCatch(error: Error, info: ErrorInfo) { console.error(error, info.componentStack) }
-  render() {
-    if (!this.state.error) return this.props.children
-    return (
-      <div className="mx-auto max-w-xl space-y-3 p-6">
-        <h1 className="text-xl font-bold">Niečo sa pokazilo</h1>
-        <p>Tvoje dáta ostali uložené. Obnov obrazovku alebo prejdi na Dnes.</p>
-        <div className="flex flex-wrap gap-2"><Btn onClick={() => location.reload()}>Obnoviť</Btn><Btn variant="secondary" onClick={() => { this.setState({ error: null }); nav('/') }}>Prejsť na Dnes</Btn></div>
-        <Disclosure label="Podrobnosti">
-          <p className="whitespace-pre-wrap break-words rounded-xl bg-well p-3 text-sm">{this.state.error.message || 'Chyba nemá popis.'}</p>
-        </Disclosure>
-      </div>
-    )
-  }
-}
-
 export function App() {
+  // an error of a screen stops here, so the app data stay loaded; main.tsx has a second boundary around the provider itself
   return <ErrorBoundary><Shell /></ErrorBoundary>
 }
 
@@ -71,7 +51,8 @@ function Shell() {
   // before paint, so the bar never shows one frame in the colour of the screen that was left
   const area = areaOf(path)
   useLayoutEffect(() => applyArea(area), [area])
-  const { needRefresh: [needRefresh], updateServiceWorker } = useRegisterSW()
+  // an installed app mostly comes back from the background, where the browser does not look for a new version on its own
+  const { needRefresh: [needRefresh], updateServiceWorker } = useRegisterSW({ onRegisteredSW: (_url, registration) => { if (registration) checkForUpdateOnReturn(registration) } })
 
   if (!settings.onboardingDone) return <Onboarding />
 
@@ -99,21 +80,21 @@ function Shell() {
     <>
       {needRefresh && !inWorkout && (
         <div className="sticky top-0 z-40 flex items-center justify-between gap-2 bg-warn-soft px-4 py-2 text-sm text-warn-ink">
-          <span>Je dostupná nová verzia aplikácie.</span>
-          <Btn size="sm" onClick={() => updateServiceWorker(true)}>Obnoviť</Btn>
+          <span>{tr('Je dostupná nová verzia aplikácie.', 'A new version of the app is available.')}</span>
+          <Btn size="sm" onClick={() => updateServiceWorker(true)}>{tr('Obnoviť', 'Reload')}</Btn>
         </div>
       )}
-      <Suspense fallback={<Page title=""><Muted>Načítava sa…</Muted></Page>}>{screen}</Suspense>
+      <Suspense fallback={<Page title=""><Muted>{tr('Načítava sa…', 'Loading…')}</Muted></Page>}>{screen}</Suspense>
       {!hideNav && (
-        <nav className="fixed inset-x-0 bottom-0 z-30 border-t border-line bg-surface pb-[env(safe-area-inset-bottom)]" aria-label="Hlavná navigácia">
+        <nav className="fixed inset-x-0 bottom-0 z-30 border-t border-line bg-surface pb-[env(safe-area-inset-bottom)]" aria-label={tr('Hlavná navigácia', 'Main navigation')}>
           <ul className="mx-auto grid max-w-xl grid-cols-5">
             {NAV.map((n) => {
               const on = n.owns.some((o) => (o === '/' ? path === '/' : path === o || path.startsWith(o + '/')))
-              // a workout in progress: "Tréning" goes straight to it (a dot on the icon says so)
+              // a workout in progress: the workout tab goes straight to it (a dot on the icon says so)
               const running = n.to === '/generate' && activeSession
               return (
                 <li key={n.to}>
-                  <button type="button" onClick={() => nav(running ? `/workout/${running.id}` : n.to)} className={cx('flex h-16 w-full flex-col items-center justify-center gap-0.5 text-xs', on ? 'font-bold text-ink' : 'text-muted')} aria-current={on ? 'page' : undefined} aria-label={running ? `${n.label}, rozpracovaný` : undefined}>
+                  <button type="button" onClick={() => nav(running ? `/workout/${running.id}` : n.to)} className={cx('flex h-16 w-full flex-col items-center justify-center gap-0.5 text-xs', on ? 'font-bold text-ink' : 'text-muted')} aria-current={on ? 'page' : undefined} aria-label={running ? tr(`${n.label}, rozpracovaný`, `${n.label}, in progress`) : undefined}>
                     {/* the current tab: its icon sits in a coal pill, the same sign as a selected option anywhere else */}
                     <span className={cx('relative grid h-8 w-14 place-items-center rounded-full', on && 'bg-coal text-on-coal')}>
                       <svg viewBox="0 0 24 24" className="h-6 w-6" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden><path d={ICON[n.icon]} /></svg>

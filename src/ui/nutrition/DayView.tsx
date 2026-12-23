@@ -6,6 +6,7 @@
 // The figures of a meal are a column at the right edge of its row (the calories on the first line, the protein under them), so they
 // stand in the same place in every row, whatever wraps on the left.
 import { useApp } from '../../app/context'
+import { tr } from '../../core/i18n'
 import { TRAINING_LABEL } from '../../core/nutrition/mealContext'
 import { useToday } from '../../hooks/today'
 import { Btn, Muted } from '../kit'
@@ -53,9 +54,9 @@ export function MealRowText({ time, name, training, items, values }: { time: str
 function PostWorkoutRow({ hint }: { hint: PostWorkoutHint }) {
   return (
     <div className="flex items-center gap-2 py-1 pl-4 pr-1">
-      <span className="text-sm tabular-nums text-muted"><span className="sr-only">Tréning skončil o </span>{hint.endTime}</span>
-      <span className="min-w-0 flex-1 text-sm font-semibold text-ink">Po tréningu</span>
-      <Btn variant="ghost" size="sm" onClick={hint.onLog}>Zapísať</Btn>
+      <span className="text-sm tabular-nums text-muted"><span className="sr-only">{tr('Tréning skončil o ', 'Workout ended at ')}</span>{hint.endTime}</span>
+      <span className="min-w-0 flex-1 text-sm font-semibold text-ink">{tr('Po tréningu', 'After workout')}</span>
+      <Btn variant="ghost" size="sm" onClick={hint.onLog}>{tr('Zapísať', 'Log')}</Btn>
     </div>
   )
 }
@@ -65,19 +66,21 @@ export function DayView({ date, day, onAdd, onOpenMeal, hint, postWorkout }: { d
   const today = useToday()
   const hide = settings.hideCalories
 
-  if (day.loading) return <Section title="Jedlá"><Muted>Načítava sa…</Muted></Section>
+  if (day.loading) return <Section title={tr('Jedlá', 'Meals')}><Muted>{tr('Načítava sa…', 'Loading…')}</Muted></Section>
   if (day.meals.length === 0) {
     return (
-      <Section title="Jedlá">
+      <Section title={tr('Jedlá', 'Meals')}>
         <p className="text-base text-muted">
-          {date === today ? 'Dnes zatiaľ nič zapísané. Ťukni na + Jedlo. Ak nevieš presne, stačí rýchly odhad.' : 'V tento deň nie je nič zapísané. Doplniť ho môžeš cez + Jedlo.'}
+          {date === today
+            ? tr('Dnes zatiaľ nič zapísané. Ťukni na + Jedlo. Ak nevieš presne, stačí rýchly odhad.', 'Nothing logged today yet. Tap + Meal. If you are not sure of the numbers, a quick estimate is enough.')
+            : tr('V tento deň nie je nič zapísané. Doplniť ho môžeš cez + Jedlo.', 'Nothing is logged on this day. You can fill it in with + Meal.')}
         </p>
         {postWorkout && <div className={`-mx-4 mt-2 ${HAIRLINE}`}><PostWorkoutRow hint={postWorkout} /></div>}
       </Section>
     )
   }
   return (
-    <Section title="Jedlá">
+    <Section title={tr('Jedlá', 'Meals')}>
       <ul className="-mx-4 divide-y divide-line">
         {day.meals.map(({ meal, entries, name, totals, training }) => (
           <li key={meal.id}>
@@ -86,14 +89,14 @@ export function DayView({ date, day, onAdd, onOpenMeal, hint, postWorkout }: { d
                 <MealRowText time={meal.time} name={name} training={training} items={itemsLine(entries)}
                   values={energyProteinParts({ kcal: totals.kcalUnknown ? null : totals.kcal, protein: totals.protein }, hide)} />
               </button>
-              <button type="button" aria-label={`Pridať do: ${name}`} onClick={() => onAdd(meal.id)}
+              <button type="button" aria-label={`${tr('Pridať do:', 'Add to:')} ${name}`} onClick={() => onAdd(meal.id)}
                 className="grid w-12 shrink-0 place-items-center text-ink focus-visible:-outline-offset-2 active:bg-well-press"><Icon name="plus" /></button>
             </div>
             {hint?.mealId === meal.id && (
               <div className="mx-4 mb-3 flex items-center gap-1 rounded-xl bg-well py-1 pl-3 pr-1 ring-1 ring-line">
-                <span className="min-w-0 flex-1 text-sm font-medium text-ink">Ješ to často? Ulož si to ako moje jedlo.</span>
-                <Btn variant="ghost" size="sm" onClick={hint.onSave}>Uložiť</Btn>
-                <button type="button" aria-label="Zavrieť radu" onClick={hint.onDismiss}
+                <span className="min-w-0 flex-1 text-sm font-medium text-ink">{tr('Ješ to často? Ulož si to ako moje jedlo.', 'Do you eat this often? Save it as my meal.')}</span>
+                <Btn variant="ghost" size="sm" onClick={hint.onSave}>{tr('Uložiť', 'Save')}</Btn>
+                <button type="button" aria-label={tr('Zavrieť radu', 'Close the tip')} onClick={hint.onDismiss}
                   className="grid h-12 w-12 shrink-0 place-items-center rounded-xl text-ink active:bg-well"><Icon name="close" className="h-5 w-5" /></button>
               </div>
             )}

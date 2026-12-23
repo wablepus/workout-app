@@ -15,3 +15,7 @@ describe('visibleSuggestions', () => {
     expect(visibleSuggestions([food, quick('Obed v jedálni')], true).map((s) => s.kind)).toEqual(['quick'])
   })
 })
+
+it('leaves out an estimate without a name whichever language it was logged in', () => {
+  expect(visibleSuggestions([quick('Rýchly odhad'), quick('Quick estimate'), quick('Lunch')], false).map((s) => s.key)).toEqual(['quick:Lunch'])
+})

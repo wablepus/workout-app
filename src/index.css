@@ -75,7 +75,7 @@
   --protein: #4fd6cb;
   --done: #3fbf8a;
   --on-done: #0e1512;
-  --card-shadow: none;
+  --card-shadow: 0 0 #0000; /* no shadow on a dark page, written as a shadow: the word "none" inside the composed box-shadow would drop the outline of the card with it */
   --float-shadow: 0 2px 6px rgb(0 0 0 / 0.4), 0 8px 24px rgb(0 0 0 / 0.5);
 }
 

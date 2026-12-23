@@ -1,20 +1,23 @@
 // The weekly check-in on the screens (design doc 13, section 6.8). Pure: the rows of the sheet, its one main button, the maintenance
 // offer, the message after a save, the line of the history and the day of the first check-in. No kcal with hidden calories, no
 // kilograms of the body with hidden weight.
+import { tr } from '../../core/i18n'
 import { checkinDue, type CheckinResult } from '../../core/nutrition/checkin'
 import type { Checkin, Goal, NutritionRules, NutritionTarget } from '../../core/nutrition/types'
-import { addDays, cap, count, fmtInt, fmtNum, fmtSigned, fromCount, parseDay, plural, WEEK_DAYS } from '../../core/text'
+import { addDays, cap, count, countEn, fmtInt, fmtNum, fmtSigned, fromCount, parseDay, plural, WEEK_DAYS } from '../../core/text'
 import { fmtAvgWeight, fmtDayMonth, fmtDayMonthYear, perDayText } from './texts'
 
 /** `note`: the quiet second line under the label (the days a value is made of, the target rate), so the value stays on one line. */
 export interface CheckinRow { label: string; value: string; note?: string }
 
-const days = (n: number): string => count(n, 'deň', 'dni', 'dní')
-/** "za 7 dní, 6 zapísaných dní", "za 14 dní, 1 zapísaný deň"; without a logged day only the period. */
-const periodNote = (period: number, n: number): string =>
-  `za ${days(period)}${n > 0 ? `, ${n} ${plural(n, 'zapísaný', 'zapísané', 'zapísaných')} ${plural(n, 'deň', 'dni', 'dní')}` : ''}`
+const days = (n: number): string => tr(count(n, 'deň', 'dni', 'dní'), countEn(n, 'day', 'days'))
+/** "za 7 dní, 6 zapísaných dní", "za 14 dní, 1 zapísaný deň" ("over 7 days, 6 days logged"); without a logged day only the period. */
+const periodNote = (period: number, n: number): string => tr(
+  `za ${days(period)}${n > 0 ? `, ${n} ${plural(n, 'zapísaný', 'zapísané', 'zapísaných')} ${plural(n, 'deň', 'dni', 'dní')}` : ''}`,
+  `over ${days(period)}${n > 0 ? `, ${days(n)} logged` : ''}`,
+)
 /** "3 420 z 3 500", "3 zo 4". */
-const of = (value: number, total: number): string => `${fmtInt(value)} ${fromCount(Math.round(total))} ${fmtInt(total)}`
+const of = (value: number, total: number): string => `${fmtInt(value)} ${tr(fromCount(Math.round(total)), 'of')} ${fmtInt(total)}`
 
 /**
  * Label on the left with its days as a note, value on the right: the 7-day average weight, the rate against the target rate (kg with one decimal), the
@@ -27,25 +30,28 @@ export function checkinRows(i: { result: CheckinResult; target: NutritionTarget;
   const { result: res, target: t } = i
   const rows: CheckinRow[] = []
   if (!i.hideWeight) {
-    rows.push({ label: 'Hmotnosť', ...(res.avgWeight ? { value: fmtAvgWeight(res.avgWeight.kg), note: `priemer za ${days(i.rules.trend.averageDays)}` } : { value: 'málo vážení' }) })
-    const pace = t.ratePctPerWeek === 0 ? 'cieľ bez zmeny' : `cieľ asi ${fmtSigned((t.ratePctPerWeek / 100) * (res.rate?.to.kg ?? 0), 1)} kg`
-    rows.push({ label: 'Tempo', ...(res.rate ? { value: `${fmtSigned(res.rate.kgPerWeek, 1)} kg týždenne`, note: pace } : { value: 'zatiaľ sa nedá určiť' }) })
+    rows.push({ label: tr('Hmotnosť', 'Weight'), ...(res.avgWeight ? { value: fmtAvgWeight(res.avgWeight.kg), note: tr(`priemer za ${days(i.rules.trend.averageDays)}`, `${i.rules.trend.averageDays}-day average`) } : { value: tr('málo vážení', 'too few weigh-ins') }) })
+    const paceKg = fmtSigned((t.ratePctPerWeek / 100) * (res.rate?.to.kg ?? 0), 1)
+    const pace = t.ratePctPerWeek === 0 ? tr('cieľ bez zmeny', 'target: no change') : tr(`cieľ asi ${paceKg} kg`, `target about ${paceKg} kg`)
+    rows.push({ label: tr('Tempo', 'Pace'), ...(res.rate ? { value: `${fmtSigned(res.rate.kgPerWeek, 1)} ${tr('kg týždenne', 'kg a week')}`, note: pace } : { value: tr('zatiaľ sa nedá určiť', 'not known yet') }) })
   }
   if (i.mode !== 'weight_only') {
+    const fewLogs = tr('málo zápisov', 'too few logs')
     const w = res.week
     const decision = res.outcome === 'proposal' || res.outcome === 'hold_adherence'
     const intakeShown = !i.hideCalories
     if (intakeShown) {
       const [avg, n, period] = decision ? [res.intakeAvgKcal, res.intakeDays, i.rules.checkin.intakeWindowDays] : [w.avgKcal, w.kcalDays, WEEK_DAYS]
-      rows.push({ label: 'Príjem', value: avg != null ? `${of(avg, t.kcal)} kcal` : 'málo zápisov', note: periodNote(period, avg != null ? n : 0) })
+      rows.push({ label: tr('Príjem', 'Intake'), value: avg != null ? `${of(avg, t.kcal)} kcal` : fewLogs, note: periodNote(period, avg != null ? n : 0) })
     }
-    const protein = w.avgProtein != null ? `${of(w.avgProtein, t.proteinG)} g` : 'málo zápisov'
+    const protein = w.avgProtein != null ? `${of(w.avgProtein, t.proteinG)} g` : fewLogs
+    const label = tr('Bielkoviny', 'Protein')
     // the protein row names its days itself unless the intake row above it names the same 7 days
     rows.push(intakeShown && !decision
-      ? { label: 'Bielkoviny', value: protein }
-      : { label: 'Bielkoviny', value: protein, note: periodNote(WEEK_DAYS, w.avgProtein != null ? w.proteinDays : 0) })
+      ? { label, value: protein }
+      : { label, value: protein, note: periodNote(WEEK_DAYS, w.avgProtein != null ? w.proteinDays : 0) })
   }
-  rows.push({ label: 'Tréningy', value: `${res.workouts} ${fromCount(i.planned)} ${i.planned}` })
+  rows.push({ label: tr('Tréningy', 'Workouts'), value: `${res.workouts} ${tr(fromCount(i.planned), 'of')} ${i.planned}` })
   return rows
 }
 
@@ -58,12 +64,12 @@ export const PROTEIN_RECALC_DEFAULT = false
 export const checkinApplied = (b: CheckinButton, proteinOn: boolean, res: CheckinResult): { decision: CheckinButton['decision']; acceptProtein: boolean } =>
   ({ decision: b.decision, acceptProtein: proteinOn && !!res.proteinRecalc })
 
-const CHANGE_LATER = 'Cieľ môžeš kedykoľvek upraviť vo Viac > Strava a cieľ.'
+const changeLater = (): string => tr('Cieľ môžeš kedykoľvek upraviť vo Viac > Strava a cieľ.', 'You can change the target at any time in More > Food and goal.')
 /** The quiet line above the buttons of a proposal: why the step is small, or why it is larger (a target raised to the safety floor). */
 export const proposalNote = (res: CheckinResult, t: NutritionTarget, r: NutritionRules): string =>
   res.proposalKcal != null && Math.abs(res.proposalKcal - t.kcal) > r.checkin.stepKcal[1]
-    ? `Súčasný cieľ je pod bezpečnou hranicou, preto je krok väčší. ${CHANGE_LATER}`
-    : `Prepočet je orientačný, preto je krok malý. ${CHANGE_LATER}`
+    ? `${tr('Súčasný cieľ je pod bezpečnou hranicou, preto je krok väčší.', 'The current target is below the safe limit, so the step is larger.')} ${changeLater()}`
+    : `${tr('Prepočet je orientačný, preto je krok malý.', 'The calculation is approximate, so the step is small.')} ${changeLater()}`
 
 /**
  * One main button per state (design doc 13, section 6.10): a proposal (also the safety one) is accepted with the main button or
@@ -71,10 +77,10 @@ export const proposalNote = (res: CheckinResult, t: NutritionTarget, r: Nutritio
  */
 export function checkinActions(res: CheckinResult, t: NutritionTarget, hideCalories: boolean): { primary: CheckinButton; secondary?: CheckinButton; proposal: boolean } {
   if ((res.outcome === 'proposal' || res.outcome === 'safety') && res.proposalKcal != null) {
-    if (hideCalories) return { primary: { label: res.proposalKcal > t.kcal ? 'Zvýšiť cieľ' : 'Znížiť cieľ', decision: 'accepted' }, secondary: { label: 'Nechať', decision: 'declined' }, proposal: true }
-    return { primary: { label: `Prijať ${fmtInt(res.proposalKcal)} kcal`, decision: 'accepted' }, secondary: { label: `Nechať ${fmtInt(t.kcal)} kcal`, decision: 'declined' }, proposal: true }
+    if (hideCalories) return { primary: { label: res.proposalKcal > t.kcal ? tr('Zvýšiť cieľ', 'Raise target') : tr('Znížiť cieľ', 'Lower target'), decision: 'accepted' }, secondary: { label: tr('Nechať', 'Keep'), decision: 'declined' }, proposal: true }
+    return { primary: { label: `${tr('Prijať', 'Accept')} ${fmtInt(res.proposalKcal)} kcal`, decision: 'accepted' }, secondary: { label: `${tr('Nechať', 'Keep')} ${fmtInt(t.kcal)} kcal`, decision: 'declined' }, proposal: true }
   }
-  return { primary: { label: 'Rozumiem' }, proposal: false }
+  return { primary: { label: tr('Rozumiem', 'Got it') }, proposal: false }
 }
 
 /**
@@ -89,8 +95,11 @@ export function maintenanceChoice(res: CheckinResult, goal: Goal): 'offer' | 'fl
 /** The block about the protein for the new weight, or null when it is not offered; no kilograms of the body with hidden weight. */
 export function proteinRecalcText(res: CheckinResult, t: NutritionTarget, r: NutritionRules, hideWeight: boolean): string | null {
   if (!res.proteinRecalc) return null
-  const grams = `${fmtInt(res.proteinRecalc.proteinG)} g (teraz ${fmtInt(t.proteinG)} g).`
-  return hideWeight ? `Bielkoviny podľa aktuálnej hmotnosti: ${grams}` : `Hmotnosť sa ti zmenila o ${fmtNum(r.proteinRecalcKg)} kg alebo viac. Bielkoviny podľa novej hmotnosti: ${grams}`
+  const grams = `${fmtInt(res.proteinRecalc.proteinG)} g (${tr('teraz', 'now')} ${fmtInt(t.proteinG)} g).`
+  const kg = fmtNum(r.proteinRecalcKg)
+  return hideWeight
+    ? tr(`Bielkoviny podľa aktuálnej hmotnosti: ${grams}`, `Protein for your current weight: ${grams}`)
+    : tr(`Hmotnosť sa ti zmenila o ${kg} kg alebo viac. Bielkoviny podľa novej hmotnosti: ${grams}`, `Your weight has changed by ${kg} kg or more. Protein for the new weight: ${grams}`)
 }
 
 /** The message after a save that changed the target (an accepted energy and/or the new protein), else null. */
@@ -98,23 +107,28 @@ export function checkinSavedText(i: { result: CheckinResult; target: NutritionTa
   const kcal = i.decision === 'accepted' && i.result.proposalKcal != null ? i.result.proposalKcal : null
   const protein = i.acceptProtein && i.result.proteinRecalc ? i.result.proteinRecalc.proteinG : null
   if (kcal == null && protein == null) return null
-  if (i.hideCalories) return protein != null ? `Cieľ zmenený: ${fmtInt(protein)} g bielkovín` : 'Cieľ zmenený'
-  return `Cieľ zmenený: ${perDayText({ kcal: kcal ?? i.target.kcal, proteinG: protein ?? i.target.proteinG }, false)}`
+  const changed = tr('Cieľ zmenený', 'Target changed')
+  if (i.hideCalories) return protein != null ? `${changed}: ${fmtInt(protein)} ${tr('g bielkovín', 'g protein')}` : changed
+  return `${changed}: ${perDayText({ kcal: kcal ?? i.target.kcal, proteinG: protein ?? i.target.proteinG }, false)}`
 }
 
-const OUTCOME_PHRASE: Record<Exclude<Checkin['outcome'], 'proposal'>, string> = {
+const outcomePhrases = (): Record<Exclude<Checkin['outcome'], 'proposal'>, string> => tr({
   safety: 'Rýchly úbytok hmotnosti', hidden: 'Bez návrhu kalórií', hold_data: 'Málo dát na úpravu', on_track: 'Tempo sedí',
   hold_adherence: 'Príjem sa líšil od cieľa', floor: 'Cieľ na hranici rozsahu',
-}
+}, {
+  safety: 'Fast weight loss', hidden: 'No calorie proposal', hold_data: 'Too little data for a change', on_track: 'Pace is right',
+  hold_adherence: 'Intake differed from the target', floor: 'Target at the edge of the range',
+})
 
 /** "21. 12. 2026 · Návrh 3 700 kcal · prijaté" (the history in the settings, in the format of the history of targets). */
 export function checkinHistoryLine(c: Pick<Checkin, 'date' | 'outcome' | 'proposalKcal' | 'decision' | 'targetId'>, hideCalories: boolean): string {
-  const proposal = c.proposalKcal != null ? (hideCalories ? 'návrh úpravy cieľa' : `návrh ${fmtInt(c.proposalKcal)} kcal`) : null
-  const parts = [fmtDayMonthYear(c.date), c.outcome === 'proposal' ? cap(proposal ?? 'návrh úpravy cieľa') : OUTCOME_PHRASE[c.outcome]]
+  const change = tr('návrh úpravy cieľa', 'proposed change of the target')
+  const proposal = c.proposalKcal != null ? (hideCalories ? change : `${tr('návrh', 'proposal')} ${fmtInt(c.proposalKcal)} kcal`) : null
+  const parts = [fmtDayMonthYear(c.date), c.outcome === 'proposal' ? cap(proposal ?? change) : outcomePhrases()[c.outcome]]
   if (c.outcome !== 'proposal' && proposal) parts.push(proposal)
-  if (proposal && c.decision) parts.push(c.decision === 'accepted' ? 'prijaté' : 'ponechané')
+  if (proposal && c.decision) parts.push(c.decision === 'accepted' ? tr('prijaté', 'accepted') : tr('ponechané', 'kept'))
   // a target changed without an accepted energy: the protein for the new weight
-  if (c.targetId && c.decision !== 'accepted') parts.push('bielkoviny upravené')
+  if (c.targetId && c.decision !== 'accepted') parts.push(tr('bielkoviny upravené', 'protein changed'))
   return parts.join(' · ')
 }
 
@@ -128,9 +142,12 @@ export function nextCheckinDate(i: { today: string; weekday: number; firstTarget
   return null
 }
 
-const ON_WEEKDAY = ['v pondelok', 'v utorok', 'v stredu', 'vo štvrtok', 'v piatok', 'v sobotu', 'v nedeľu']
-/** "v pondelok", "vo štvrtok" (1 = Monday ... 7 = Sunday). */
-export const weekdayOn = (isoDay: number): string => ON_WEEKDAY[isoDay - 1] ?? ''
+const onWeekdays = (): string[] => tr(
+  ['v pondelok', 'v utorok', 'v stredu', 'vo štvrtok', 'v piatok', 'v sobotu', 'v nedeľu'],
+  ['on Monday', 'on Tuesday', 'on Wednesday', 'on Thursday', 'on Friday', 'on Saturday', 'on Sunday'],
+)
+/** "v pondelok", "vo štvrtok", "on Monday" (1 = Monday ... 7 = Sunday). */
+export const weekdayOn = (isoDay: number): string => onWeekdays()[isoDay - 1] ?? ''
 
 /** "Príde v pondelok 28. 12." (the open step of the first steps; the date already ends with its period). */
-export const firstCheckinText = (date: string): string => `Príde ${weekdayOn(((parseDay(date).getDay() + 6) % 7) + 1)} ${fmtDayMonth(date)}`
+export const firstCheckinText = (date: string): string => `${tr('Príde', 'Comes')} ${weekdayOn(((parseDay(date).getDay() + 6) % 7) + 1)} ${fmtDayMonth(date)}`

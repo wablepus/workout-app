@@ -1,6 +1,7 @@
 // Export and import of all data to a single JSON file (spec 4.10). Data never leaves the phone except in this file.
 import type { Table } from 'dexie'
 import { db, NUTRITION_SCHEMA_VERSION, NUTRITION_SETTING_KEYS, SCHEMA_VERSION, setSetting, type SettingRow } from './db'
+import { pluralEn, tr } from '../core/i18n'
 import { fmtInt, plural, todayStr } from '../core/text'
 
 /** Tables intentionally left out of the backup (none so far). A new table is included in the backup automatically; a test checks this. */
@@ -43,12 +44,45 @@ export function migrateBackup(b: Backup): Backup {
   return cur
 }
 
-/** What to do after picking a wrong file: which file is the right one (the name exportData gives it). */
-const PICK_OWN_FILE = 'Vyber súbor, ktorý vytvorila táto aplikácia tlačidlom Zálohovať dáta. Jeho názov sa začína workout-app-zaloha.'
-const NOT_READABLE = `Súbor sa nedá prečítať. ${PICK_OWN_FILE}`
-const NOT_OURS = `Toto nie je záloha z tejto aplikácie. ${PICK_OWN_FILE}`
-const DAMAGED = 'Súbor zálohy je poškodený alebo neúplný, preto sa z neho nedá obnoviť. Vyber inú zálohu.'
-const TOO_NEW = 'Záloha je z novšej verzie aplikácie, než je táto. Aktualizuj aplikáciu a potom súbor vyber znova.'
+/** What to do after picking a wrong file: which file is the right one (the name exportData gives it, the same in both languages). */
+const PICK_OWN_FILE = tr(
+  'Vyber súbor, ktorý vytvorila táto aplikácia tlačidlom Zálohovať dáta. Jeho názov sa začína workout-app-zaloha.',
+  'Choose a file that this app created with the button Back up data. Its name starts with workout-app-zaloha.',
+)
+const NOT_READABLE = `${tr('Súbor sa nedá prečítať.', 'The file cannot be read.')} ${PICK_OWN_FILE}`
+const NOT_OURS = `${tr('Toto nie je záloha z tejto aplikácie.', 'This is not a backup from this app.')} ${PICK_OWN_FILE}`
+const DAMAGED = tr('Súbor zálohy je poškodený alebo neúplný, preto sa z neho nedá obnoviť. Vyber inú zálohu.', 'The backup file is damaged or incomplete, so it cannot be restored. Choose another backup.')
+const TOO_NEW = tr(
+  'Záloha je z novšej verzie aplikácie, než je táto. Aktualizuj aplikáciu a potom súbor vyber znova.',
+  'The backup is from a newer version of the app than this one. Update the app and then choose the file again.',
+)
+
+type FieldCheck = (v: unknown) => boolean
+const text: FieldCheck = (v) => typeof v === 'string' && v !== ''
+const number: FieldCheck = (v) => typeof v === 'number' && Number.isFinite(v)
+const time: FieldCheck = (v) => typeof v === 'string' && !Number.isNaN(Date.parse(v))
+const day: FieldCheck = (v) => typeof v === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(v)
+const oneOf = (...values: string[]): FieldCheck => (v) => values.includes(v as string)
+/**
+ * Fields the screens sort, group and count by in the rows of a workout: a row without one of them would import and then break
+ * História or the workout screen. ONLY fields that every version of the app has written since the first one belong here (optional
+ * ones and those added later never do), otherwise a real older backup would be refused.
+ */
+const REQUIRED: Record<string, readonly (readonly [field: string, ok: FieldCheck])[]> = {
+  workoutSessions: [['date', day], ['startedAt', time], ['status', oneOf('in_progress', 'done', 'abandoned')]],
+  sessionExercises: [
+    ['sessionId', text], ['exerciseId', text], ['order', number], ['status', oneOf('planned', 'done', 'skipped', 'swapped')],
+    ['prescription', (v) => !!v && typeof v === 'object' && number((v as { sets?: unknown }).sets)],
+  ],
+  setLogs: [['sessionId', text], ['sessionExerciseId', text], ['exerciseId', text], ['setIndex', number], ['kind', oneOf('warmup', 'work')], ['completedAt', time]],
+}
+/** The first row of a table that lacks a required field, with that field. */
+function brokenRow(table: string, rows: Record<string, unknown>[], key: string): { id: string; field: string } | null {
+  const checks = REQUIRED[table]
+  if (!checks) return null
+  for (const r of rows) for (const [field, ok] of checks) if (!ok(r[field])) return { id: String(r[key]), field }
+  return null
+}
 
 /**
  * Reads and checks a backup file. A failure has two parts: `error` is the plain sentence for the person with the next step,
@@ -56,22 +90,36 @@ const TOO_NEW = 'Záloha je z novšej verzie aplikácie, než je táto. Aktualiz
  */
 export function parseBackup(text: string): { ok: true; backup: Backup; counts: Record<string, number> } | { ok: false; error: string; detail: string } {
   let raw: unknown
-  try { raw = JSON.parse(text) } catch { return { ok: false, error: NOT_READABLE, detail: 'Obsah súboru nie je JSON.' } }
+  try { raw = JSON.parse(text) } catch { return { ok: false, error: NOT_READABLE, detail: tr('Obsah súboru nie je JSON.', 'The content of the file is not JSON.') } }
   const x = raw as Partial<Backup>
-  if (!x || x.app !== 'workout-app') return { ok: false, error: NOT_OURS, detail: 'V súbore chýba označenie aplikácie (app).' }
-  if (typeof x.schemaVersion !== 'number') return { ok: false, error: DAMAGED, detail: 'Chýba číslo schémy (schemaVersion).' }
-  if (x.schemaVersion > SCHEMA_VERSION) return { ok: false, error: TOO_NEW, detail: `Schéma zálohy je ${x.schemaVersion}, táto verzia pozná najviac ${SCHEMA_VERSION}.` }
-  if (!x.tables || typeof x.tables !== 'object') return { ok: false, error: DAMAGED, detail: 'Chýbajú tabuľky (tables).' }
+  if (!x || x.app !== 'workout-app') return { ok: false, error: NOT_OURS, detail: tr('V súbore chýba označenie aplikácie (app).', 'The file has no mark of the app (app).') }
+  if (typeof x.schemaVersion !== 'number') return { ok: false, error: DAMAGED, detail: tr('Chýba číslo schémy (schemaVersion).', 'The schema number is missing (schemaVersion).') }
+  if (x.schemaVersion > SCHEMA_VERSION) return { ok: false, error: TOO_NEW, detail: tr(`Schéma zálohy je ${x.schemaVersion}, táto verzia pozná najviac ${SCHEMA_VERSION}.`, `The schema of the backup is ${x.schemaVersion}, this version knows at most ${SCHEMA_VERSION}.`) }
+  if (!x.tables || typeof x.tables !== 'object') return { ok: false, error: DAMAGED, detail: tr('Chýbajú tabuľky (tables).', 'The tables are missing (tables).') }
   const known = new Set(backupTables())
   const counts: Record<string, number> = {}
   for (const [t, rows] of Object.entries(x.tables)) {
     if (!known.has(t)) continue // unknown tables from future versions are ignored
-    if (!Array.isArray(rows)) return { ok: false, error: DAMAGED, detail: `Tabuľka ${t} nie je zoznam.` }
+    if (!Array.isArray(rows)) return { ok: false, error: DAMAGED, detail: tr(`Tabuľka ${t} nie je zoznam.`, `The table ${t} is not a list.`) }
     const key = keyPathOf(t)
-    if (rows.some((r) => !r || typeof r !== 'object' || (r as Record<string, unknown>)[key] == null)) return { ok: false, error: DAMAGED, detail: `Tabuľka ${t} obsahuje záznam bez kľúča ${key}.` }
+    if (rows.some((r) => !r || typeof r !== 'object' || (r as Record<string, unknown>)[key] == null)) return { ok: false, error: DAMAGED, detail: tr(`Tabuľka ${t} obsahuje záznam bez kľúča ${key}.`, `The table ${t} contains a record without the key ${key}.`) }
+    const broken = brokenRow(t, rows as Record<string, unknown>[], key)
+    if (broken) return { ok: false, error: DAMAGED, detail: tr(`Tabuľka ${t}: záznam ${broken.id} nemá platné pole ${broken.field}.`, `The table ${t}: the record ${broken.id} has no valid field ${broken.field}.`) }
     counts[t] = rows.length
   }
   return { ok: true, backup: migrateBackup({ ...(x as Backup), fromSchemaVersion: x.schemaVersion }), counts }
+}
+
+/**
+ * A backup the app made itself and kept (the copy taken before a replace, db/safetyCopy.ts): parsed and brought to the current
+ * schema, not checked row by row. It is the app's own state and must come back exactly as it was. Null when it cannot be read.
+ */
+export function readOwnBackup(json: string): Backup | null {
+  try {
+    const x = JSON.parse(json) as Partial<Backup> | null
+    if (!x || x.app !== 'workout-app' || typeof x.schemaVersion !== 'number' || !x.tables || typeof x.tables !== 'object') return null
+    return migrateBackup({ ...(x as Backup), fromSchemaVersion: x.schemaVersion })
+  } catch { return null }
 }
 
 /** How many rows the app holds now in the tables a backup contains: what a replace import would delete. */
@@ -81,30 +129,48 @@ export async function currentCounts(b: Backup): Promise<Record<string, number>> 
   return Object.fromEntries(present.map((t, i) => [t, n[i]]))
 }
 
-/** The tables a person recognises by their rows, with the forms of the noun for a count. */
-const COUNTED: readonly (readonly [table: string, one: string, few: string, many: string])[] = [
+/** The tables a person recognises by their rows, with the forms of the noun for a count (English has two: `few` is not used). */
+const COUNTED: readonly (readonly [table: string, one: string, few: string, many: string])[] = tr([
   ['workoutSessions', 'tréning', 'tréningy', 'tréningov'],
   ['setLogs', 'séria', 'série', 'sérií'],
   ['weightEntries', 'váženie', 'váženia', 'vážení'],
   ['meals', 'jedlo', 'jedlá', 'jedál'],
-]
+], [
+  ['workoutSessions', 'workout', 'workouts', 'workouts'],
+  ['setLogs', 'set', 'sets', 'sets'],
+  ['weightEntries', 'weigh-in', 'weigh-ins', 'weigh-ins'],
+  ['meals', 'meal', 'meals', 'meals'],
+])
 
 /** "12 tréningov, 1 240 sérií a 30 vážení" from the counts of tables; a table without rows is left out, '' when there is nothing to name. */
 export function countsText(counts: Record<string, number>): string {
-  const parts = COUNTED.filter(([t]) => (counts[t] ?? 0) > 0).map(([t, one, few, many]) => `${fmtInt(counts[t])} ${plural(counts[t], one, few, many)}`)
-  return parts.length > 1 ? `${parts.slice(0, -1).join(', ')} a ${parts[parts.length - 1]}` : parts[0] ?? ''
+  const parts = COUNTED.filter(([t]) => (counts[t] ?? 0) > 0).map(([t, one, few, many]) => `${fmtInt(counts[t])} ${tr(plural(counts[t], one, few, many), pluralEn(counts[t], one, many))}`)
+  return parts.length > 1 ? `${parts.slice(0, -1).join(', ')} ${tr('a', 'and')} ${parts[parts.length - 1]}` : parts[0] ?? ''
 }
 
 /**
- * The question before a replace import: what the app holds now and would lose, and that it cannot be undone.
- * `current`: the result of currentCounts, so only the tables the file replaces are named (the others stay).
+ * The question before a replace import: what the app holds now and would lose, and that the app sets it aside on the phone first
+ * (db/safetyCopy.ts), so it can be put back. `current`: the result of currentCounts, so only the tables the file replaces are
+ * named (the others stay). `earlier`: the row counts of the copy the last replace set aside, when there is one. The app keeps a
+ * single copy, so this replace discards that one, and the question names what it holds.
  */
-export function replaceQuestion(current: Record<string, number>): string {
+export function replaceQuestion(current: Record<string, number>, earlier?: Record<string, number> | null): string {
   const rows = countsText(current)
-  const rest = ['profile', 'locations', 'settings'].every((t) => t in current) ? 'profil, miesta a nastavenia' : ''
-  const lost = rows && rest ? `${rows}, a tiež ${rest}` : rows || rest
-  return `Nahradiť všetko zálohou? ${lost ? `Zmaže sa, čo je teraz v aplikácii: ${lost}.` : 'Zmaže sa, čo je teraz v aplikácii.'} Nedá sa to vrátiť.`
+  const rest = ['profile', 'locations', 'settings'].every((t) => t in current) ? tr('profil, miesta a nastavenia', 'the profile, places and settings') : ''
+  const lost = rows && rest ? tr(`${rows}, a tiež ${rest}`, `${rows}, and also ${rest}`) : rows || rest
+  const question = tr(
+    `Nahradiť všetko zálohou? ${lost ? `Zmaže sa, čo je teraz v aplikácii: ${lost}.` : 'Zmaže sa, čo je teraz v aplikácii.'} Odloží sa to v tomto telefóne a dá sa to vrátiť.`,
+    `Replace everything with the backup? This deletes what is in the app now${lost ? `: ${lost}` : ''}. It is set aside on this phone and can be put back.`,
+  )
+  const discarded = earlier ? countsText(earlier) : ''
+  return discarded ? `${question} ${tr(`Dáta odložené pri minulom nahradení (${discarded}) sa tým zahodia.`, `The data set aside at the last replace (${discarded}) is discarded by this.`)}` : question
 }
+
+/**
+ * Whether a replace needs its question. It does not on a fresh install, where there are no records to lose. An earlier copy with
+ * records counts too: a replace would discard it, and after a replace with a wrong file that copy is the only place the records are.
+ */
+export const replaceNeedsQuestion = (current: Record<string, number>, earlier?: Record<string, number> | null): boolean => !!countsText(current) || !!(earlier && countsText(earlier))
 
 const stamp = (o: Record<string, unknown>): string => String(o.updatedAt ?? o.lastPerformedAt ?? o.completedAt ?? '')
 

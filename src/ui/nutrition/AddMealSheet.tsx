@@ -14,6 +14,7 @@ import { useLiveQuery } from 'dexie-react-hooks'
 import { useApp } from '../../app/context'
 import { db } from '../../db/db'
 import { addEntries, addSavedMealToMeal, lastAmount, logSavedMeal, undoLog, updateMeal, type NewEntry } from '../../db/foodLogRepo'
+import { tr, locale } from '../../core/i18n'
 import { fromCustom, QUICK_NAME, refKey, type FoodItem } from '../../core/nutrition/foods'
 import { hourOf, mealDisplayName, nowTime } from '../../core/nutrition/mealContext'
 import type { Suggestion } from '../../core/nutrition/suggest'
@@ -43,7 +44,7 @@ const BODY = 'flex h-[calc(88vh_-_7rem_-_env(safe-area-inset-bottom))] flex-col'
 const SCROLL = '-mx-4 min-h-0 flex-1 overflow-y-auto overscroll-contain px-4 pb-3 pt-2'
 /** The dock under it: the "Vrátiť" bar and the buttons of the view. */
 const DOCK = '-mx-4 shrink-0 space-y-2 border-t border-line px-4 pt-2'
-const byLastUse = (a: SavedMeal, b: SavedMeal): number => (b.lastUsedAt ?? '').localeCompare(a.lastUsedAt ?? '') || a.name.localeCompare(b.name, 'sk')
+const byLastUse = (a: SavedMeal, b: SavedMeal): number => (b.lastUsedAt ?? '').localeCompare(a.lastUsedAt ?? '') || a.name.localeCompare(b.name, locale())
 
 export interface AddMealSheetProps {
   open: boolean
@@ -115,7 +116,7 @@ function AddMealBody({ date: shownDate, mealId, initialTime, initialLabel, onClo
   const addItem = (item: NewEntry) => guard(async () => {
     const res = await addEntries({ date, time: mealTime, mealId: current, items: [item], label: initialLabel })
     setCurrent(res.mealId)
-    inner.show(`Pridané: ${itemBarText(item)}`, async () => forgetRemoved(await undoLog({ entryIds: res.entryIds, mealIds: [] })), undoneText(item.snapshot.name))
+    inner.show(`${tr('Pridané:', 'Added:')} ${itemBarText(item)}`, async () => forgetRemoved(await undoLog({ entryIds: res.entryIds, mealIds: [] })), undoneText(item.snapshot.name))
   })
 
   /**
@@ -129,12 +130,12 @@ function AddMealBody({ date: shownDate, mealId, initialTime, initialLabel, onClo
       const into = current
       return guard(async () => {
         const res = await addSavedMealToMeal(s.id, into, n)
-        inner.show(`Pridané: ${label}`, async () => forgetRemoved(await undoLog(res.undo)), undoneText(s.name))
+        inner.show(`${tr('Pridané:', 'Added:')} ${label}`, async () => forgetRemoved(await undoLog(res.undo)), undoneText(s.name))
       })
     }
     return guard(async () => {
       const res = await logSavedMeal(s.id, date, mealTime, n, initialLabel)
-      onLogged(`Zapísané: ${label}`, () => undoLog(res.undo), undoneText(s.name))
+      onLogged(`${tr('Zapísané:', 'Logged:')} ${label}`, () => undoLog(res.undo), undoneText(s.name))
       onClose(res.mealId)
     })
   }
@@ -154,7 +155,7 @@ function AddMealBody({ date: shownDate, mealId, initialTime, initialLabel, onClo
     const name = v.name || QUICK_NAME
     const res = await addEntries({ date, time: mealTime, mealId: current, items: [{ kind: 'quick', snapshot: { name, kcal: v.kcal, protein: v.protein }, estimated: true }], label: initialLabel })
     // the host's bar shows this write (one offer at a time: the newest write is the one to undo)
-    onLogged(`Zapísané: ${name}`, () => undoLog({ entryIds: res.entryIds, mealIds: [] }), undoneText(name))
+    onLogged(`${tr('Zapísané:', 'Logged:')} ${name}`, () => undoLog({ entryIds: res.entryIds, mealIds: [] }), undoneText(name))
     onClose(res.mealId)
   })
 
@@ -173,8 +174,8 @@ function AddMealBody({ date: shownDate, mealId, initialTime, initialLabel, onClo
 
   // ---------- header: "Pridať jedlo" (another day: "Pridať jedlo · 19. 12.") with the time in a row under it, or "Pridať do: Obed"
   const title = mealId
-    ? `Pridať do: ${meal ? mealDisplayName(meal, { bounds: r.mealNames.bounds }) : 'jedlo'}`
-    : `${initialLabel ? `Pridať: ${initialLabel}` : 'Pridať jedlo'}${date !== today ? ` · ${fmtDayMonth(date)}` : ''}`
+    ? `${tr('Pridať do:', 'Add to:')} ${meal ? mealDisplayName(meal, { bounds: r.mealNames.bounds }) : tr('jedlo', 'meal')}`
+    : `${initialLabel ? `${tr('Pridať:', 'Add:')} ${initialLabel}` : tr('Pridať jedlo', 'Add meal')}${date !== today ? ` · ${fmtDayMonth(date)}` : ''}`
 
   const summary = mealEntries ? mealSummaryText(mealEntries.length, sumSnapshots(mealEntries.map((e) => e.snapshot)), hide) : ''
   // "Hotovo" is the filled button once the meal has an item, unless the content has its own (an estimate, a count of servings)
@@ -184,12 +185,12 @@ function AddMealBody({ date: shownDate, mealId, initialTime, initialLabel, onClo
   const notice = error ? <Notice tone="danger">{error}</Notice> : null
   // a new view starts at its top
   const view = step ? (step.kind === 'amount' ? `amount-${refKey(step.item.ref)}` : 'custom') : active
-  const tabs: [AddTab, string][] = [['suggested', 'Návrhy'], ['mine', 'Moje'], ...(light ? [] : [['search', 'Hľadať'] as [AddTab, string]]), ['quick', 'Odhad']]
+  const tabs: [AddTab, string][] = [['suggested', tr('Návrhy', 'Suggested')], ['mine', tr('Moje', 'Mine')], ...(light ? [] : [['search', tr('Hľadať', 'Search')] as [AddTab, string]]), ['quick', tr('Odhad', 'Estimate')]]
 
   const done = (
     <div className="flex items-center gap-2">
       <span className="min-w-0 flex-1 break-words text-sm font-medium">{summary}</span>
-      <Btn variant={donePrimary ? 'primary' : 'secondary'} className="shrink-0" onClick={close}>Hotovo</Btn>
+      <Btn variant={donePrimary ? 'primary' : 'secondary'} className="shrink-0" onClick={close}>{tr('Hotovo', 'Done')}</Btn>
     </div>
   )
   /**
@@ -212,7 +213,7 @@ function AddMealBody({ date: shownDate, mealId, initialTime, initialLabel, onClo
   let content: ReactNode
   if (step?.kind === 'amount') {
     content = (
-      <AmountStep key={refKey(step.item.ref)} item={step.item} initial={step.initial} confirmLabel="Pridať" onBack={() => setStep(null)} frame={lower}
+      <AmountStep key={refKey(step.item.ref)} item={step.item} initial={step.initial} confirmLabel={tr('Pridať', 'Add')} onBack={() => setStep(null)} frame={lower}
         onConfirm={(amount, snapshot) => addItem({ kind: 'food', ref: step.item.ref, amount, snapshot, estimated: false }).then((ok) => { if (ok) { setStep(null); setQuery('') } })} />
     )
   } else {
@@ -228,7 +229,7 @@ function AddMealBody({ date: shownDate, mealId, initialTime, initialLabel, onClo
       const recents = suggestions.flatMap((s) => (s.kind === 'food' ? [byRef.get(refKey(s.ref))].filter((f): f is FoodItem => !!f) : []))
       body = <SearchTab foods={foods} query={query} onQuery={setQuery} recents={recents} hide={hide} onPickFood={(f) => void pickFood(f)} onAddOwn={(name) => setStep({ kind: 'custom', name })} onGo={go} />
     } else {
-      body = <QuickEstimate confirmLabel="Zapísať" onConfirm={logQuick} />
+      body = <QuickEstimate confirmLabel={tr('Zapísať', 'Log')} onConfirm={logQuick} />
     }
     content = lower(body, step == null ? done : null)
   }
@@ -239,14 +240,14 @@ function AddMealBody({ date: shownDate, mealId, initialTime, initialLabel, onClo
       <div className={BODY}>
         {!mealId && (
           <label className="-mt-3 mb-2 flex min-h-12 w-fit shrink-0 items-center gap-2 text-sm text-muted">
-            Čas
-            <input type="time" aria-label="Čas jedla" value={mealTime} onChange={(e) => changeTime(e.target.value)}
+            {tr('Čas', 'Time')}
+            <input type="time" aria-label={tr('Čas jedla', 'Meal time')} value={mealTime} onChange={(e) => changeTime(e.target.value)}
               className="min-h-12 w-auto rounded-lg border-0 bg-transparent px-1 py-0 text-base font-medium text-ink underline decoration-dotted underline-offset-4" />
           </label>
         )}
         {step == null && (
           // always one row: the labels share the width; if they ever do not fit, the row scrolls to the edge of the sheet
-          <div role="radiogroup" aria-label="Ako zapísať" className="-mx-4 flex shrink-0 gap-1.5 overflow-x-auto px-4 py-1">
+          <div role="radiogroup" aria-label={tr('Ako zapísať', 'How to log')} className="-mx-4 flex shrink-0 gap-1.5 overflow-x-auto px-4 py-1">
             {tabs.map(([t, label]) => <Chip key={t} radio dense className="min-h-12 flex-auto shrink-0" active={active === t} onClick={() => go(t)}>{label}</Chip>)}
           </div>
         )}

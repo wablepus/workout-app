@@ -4,6 +4,7 @@
 // fixed height (`frame`) gets them apart and docks them at its lower edge while the amount is a count of portions.
 import { type ReactNode, useId, useState } from 'react'
 import { useApp } from '../../app/context'
+import { tr } from '../../core/i18n'
 import { isVolumeLabel, portionLabel, portionText, snapshotOf, stateLabel, type FoodItem } from '../../core/nutrition/foods'
 import type { FoodAmount, FoodSnapshot } from '../../core/nutrition/types'
 import { fmtInt, fmtNum } from '../../core/text'
@@ -48,8 +49,8 @@ export function AmountStep({ item, initial, confirmLabel, onConfirm, onBack, fra
   const invalid = !portion && outOfRange
   const snapshot = !invalid && total != null && total > 0 ? snapshotOf(item, total) : null
   const state = stateLabel(item)
-  const choices: [Choice, string][] = [...item.portions.map((p, i): [Choice, string] => [i, portionText(p, unit)]), ['g', unit === 'ml' ? 'mililitre' : 'gramy']]
-  const range = `Zadaj ${fmtInt(MIN_AMOUNT)} až ${fmtInt(MAX_AMOUNT)} ${unit}.`
+  const choices: [Choice, string][] = [...item.portions.map((p, i): [Choice, string] => [i, portionText(p, unit)]), ['g', unit === 'ml' ? tr('mililitre', 'millilitres') : tr('gramy', 'grams')]]
+  const range = tr(`Zadaj ${fmtInt(MIN_AMOUNT)} až ${fmtInt(MAX_AMOUNT)} ${unit}.`, `Enter ${fmtInt(MIN_AMOUNT)} to ${fmtInt(MAX_AMOUNT)} ${unit}.`)
 
   const confirm = () => run(async () => {
     if (!snapshot || total == null) return
@@ -60,7 +61,7 @@ export function AmountStep({ item, initial, confirmLabel, onConfirm, onBack, fra
 
   const actions = (
     <div className="flex gap-2">
-      <Btn variant="secondary" size="lg" onClick={onBack}>Späť</Btn>
+      <Btn variant="secondary" size="lg" onClick={onBack}>{tr('Späť', 'Back')}</Btn>
       <Btn size="lg" className="flex-1" disabled={!snapshot || busy} onClick={() => void confirm()}>{confirmLabel}</Btn>
     </div>
   )
@@ -74,7 +75,7 @@ export function AmountStep({ item, initial, confirmLabel, onConfirm, onBack, fra
       </div>
       {item.portions.length > 0 && (
         <div>
-          <div id={`${id}-choice`} className="mb-1 text-sm font-medium text-muted">Množstvo</div>
+          <div id={`${id}-choice`} className="mb-1 text-sm font-medium text-muted">{tr('Množstvo', 'Amount')}</div>
           <div role="radiogroup" aria-labelledby={`${id}-choice`} className="flex flex-wrap gap-2">
             {/* a long measure wraps inside its chip instead of running out of the sheet at a large text size */}
             {choices.map(([c, label]) => (
@@ -87,13 +88,13 @@ export function AmountStep({ item, initial, confirmLabel, onConfirm, onBack, fra
       )}
       {portion ? (
         <div>
-          <div className="mb-1 text-sm font-medium text-muted">Počet porcií</div>
-          <Stepper label="Počet porcií" value={count} onChange={setCount} step={0.5} min={0.5} max={20} format={(v) => `${fmtNum(v)} × ${portion.label}`} />
+          <div className="mb-1 text-sm font-medium text-muted">{tr('Počet porcií', 'Number of servings')}</div>
+          <Stepper label={tr('Počet porcií', 'Number of servings')} value={count} onChange={setCount} step={0.5} min={0.5} max={20} format={(v) => `${fmtNum(v)} × ${portion.label}`} />
         </div>
       ) : (
         <label className="block">
-          <span className="mb-1 block text-sm font-medium text-muted">{`Množstvo v ${unit}`}</span>
-          <NumInput className="w-full" value={grams} onChange={setGrams} min={MIN_AMOUNT} max={MAX_AMOUNT} step={0.1} ariaLabel={`Množstvo v ${unit}`} placeholder="100"
+          <span className="mb-1 block text-sm font-medium text-muted">{tr(`Množstvo v ${unit}`, `Amount in ${unit}`)}</span>
+          <NumInput className="w-full" value={grams} onChange={setGrams} min={MIN_AMOUNT} max={MAX_AMOUNT} step={0.1} ariaLabel={tr(`Množstvo v ${unit}`, `Amount in ${unit}`)} placeholder="100"
             onOutOfRange={setOutOfRange} describedBy={invalid ? `${id}-range` : undefined} />
           {invalid && <span id={`${id}-range`} role="alert" className="mt-1 block text-sm font-medium text-warn-ink">{range}</span>}
         </label>

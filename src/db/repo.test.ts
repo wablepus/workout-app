@@ -1,7 +1,8 @@
 import 'fake-indexeddb/auto'
-import { beforeEach, describe, expect, it } from 'vitest'
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import exercisesJson from '../../data/exercises.json'
 import rulesJson from '../../data/rules.json'
+import { setLang } from '../core/i18n'
 import type { Exercise, Limitation, Rules, Workout } from '../core/types'
 import { db, getSetting } from './db'
 import { defaultGym, defaultHome, defaultLimitations } from './defaults'
@@ -432,7 +433,10 @@ describe('taking finishing back ("Pokračovať v tréningu")', () => {
     const session = (await db.workoutSessions.get(b))!
     expect('endedAt' in session).toBe(false)
     expect('summary' in session).toBe(false)
-    expect({ ...session, updatedAt: '' }).toEqual({ ...before.session, updatedAt: '' })
+    // the workout is what it was before finishing, plus the stretch it stayed closed (which its duration will leave out)
+    const { pauses, ...asBefore } = session
+    expect({ ...asBefore, updatedAt: '' }).toEqual({ ...before.session, updatedAt: '' })
+    expect(pauses).toEqual([{ from: done.endedAt, to: session.updatedAt }])
     const rows = await rowsOf(b)
     expect(rows).toEqual(before.rows)
     expect(rows.map((r) => r.status).slice(0, 3)).toEqual(['done', 'planned', 'skipped']) // the exercise skipped by hand stays skipped
@@ -490,5 +494,147 @@ describe('taking finishing back ("Pokračovať v tréningu")', () => {
     expect(endedToday({ status: 'abandoned', endedAt: lateEnd }, '2026-12-10')).toBe(false)
     expect(endedToday({ status: 'in_progress' }, '2026-12-10')).toBe(false)
     expect(endedToday({ status: 'done', endedAt: new Date().toISOString() })).toBe(true) // the default day is today
+  })
+})
+
+describe('set numbers after a set is deleted', () => {
+  const indexes = async (seId: string) => (await db.setLogs.where('sessionExerciseId').equals(seId).sortBy('completedAt')).map((s) => `${s.kind}${s.setIndex}`).sort()
+  it('deleting an earlier set renumbers the rest, so the next set gets a number of its own', async () => {
+    const id = await startSession(workout(), byId, 'manual')
+    const se = (await db.sessionExercises.where('sessionId').equals(id).first())!
+    const a = await logSet(se, { loadKg: 8, reps: 10, holdSec: null, rir: 2 })
+    const b = await logSet(se, { loadKg: 8, reps: 9, holdSec: null, rir: 1 })
+    await db.setLogs.update(a.id, { completedAt: '2026-12-10T10:00:00.000Z' })
+    await db.setLogs.update(b.id, { completedAt: '2026-12-10T10:03:00.000Z' })
+    await deleteSet(a.id)
+    expect((await db.setLogs.get(b.id))!.setIndex).toBe(1)
+    const c = await logSet(se, { loadKg: 8, reps: 8, holdSec: null, rir: 1 })
+    expect(c.setIndex).toBe(2)
+    expect(await indexes(se.id)).toEqual(['work1', 'work2'])
+  })
+  it('warm-up sets and work sets are numbered apart', async () => {
+    const id = await startSession(workout(), byId, 'manual')
+    const se = (await db.sessionExercises.where('sessionId').equals(id).first())!
+    const w = await logSet(se, { loadKg: 3, reps: 8, holdSec: null, rir: null, kind: 'warmup' })
+    const a = await logSet(se, { loadKg: 8, reps: 10, holdSec: null, rir: 2 })
+    const b = await logSet(se, { loadKg: 8, reps: 9, holdSec: null, rir: 1 })
+    await db.setLogs.update(w.id, { completedAt: '2026-12-10T09:58:00.000Z' })
+    await db.setLogs.update(a.id, { completedAt: '2026-12-10T10:00:00.000Z' })
+    await db.setLogs.update(b.id, { completedAt: '2026-12-10T10:03:00.000Z' })
+    await deleteSet(a.id)
+    expect(await indexes(se.id)).toEqual(['warmup1', 'work1'])
+  })
+  it('a set deleted from a finished workout renumbers the rest too', async () => {
+    const id = await startSession(workout(), byId, 'manual')
+    const se = (await db.sessionExercises.where('sessionId').equals(id).first())!
+    const a = await logSet(se, { loadKg: 8, reps: 10, holdSec: null, rir: 2 })
+    const b = await logSet(se, { loadKg: 8, reps: 9, holdSec: null, rir: 1 })
+    const c = await logSet(se, { loadKg: 8, reps: 8, holdSec: null, rir: 1 })
+    await db.setLogs.update(a.id, { completedAt: '2026-12-10T10:00:00.000Z' })
+    await db.setLogs.update(b.id, { completedAt: '2026-12-10T10:03:00.000Z' })
+    await db.setLogs.update(c.id, { completedAt: '2026-12-10T10:06:00.000Z' })
+    await finishSession(id, ctx)
+    await deleteFinishedSet(a.id, ctx)
+    expect((await db.setLogs.get(b.id))!.setIndex).toBe(1)
+    expect((await db.setLogs.get(c.id))!.setIndex).toBe(2)
+  })
+})
+
+describe('the duration of a workout that was opened again', () => {
+  afterEach(() => { vi.useRealTimers() })
+  const set = { loadKg: 8, reps: 10, holdSec: null, rir: 2 }
+  /** A workout started at 09:00 with one set at 09:50, finished at 10:00 (local time of the test zone). */
+  async function finishedAtTen(): Promise<string> {
+    vi.useFakeTimers({ toFake: ['Date'] })
+    vi.setSystemTime(new Date('2026-12-10T09:00:00'))
+    const id = await startSession(workout(), byId, 'manual')
+    const se = (await db.sessionExercises.where('sessionId').equals(id).first())!
+    vi.setSystemTime(new Date('2026-12-10T09:50:00'))
+    await logSet(se, set)
+    vi.setSystemTime(new Date('2026-12-10T10:00:00'))
+    expect((await finishSession(id, ctx)).summary?.durationMin).toBe(60)
+    return id
+  }
+  it('the hours it stayed closed do not count: 60 minutes and 10 more nine hours later are 70 minutes', async () => {
+    const id = await finishedAtTen()
+    vi.setSystemTime(new Date('2026-12-10T19:00:00'))
+    await reopenSession(id, ctx)
+    const se = (await db.sessionExercises.where('sessionId').equals(id).first())!
+    await logSet(se, set)
+    vi.setSystemTime(new Date('2026-12-10T19:10:00'))
+    expect((await finishSession(id, ctx)).summary?.durationMin).toBe(70)
+  })
+  it('opened again and closed at the time of its last set, which is before the pause, it keeps the time up to that set', async () => {
+    const id = await finishedAtTen()
+    vi.setSystemTime(new Date('2026-12-10T19:00:00'))
+    await reopenSession(id, ctx)
+    vi.setSystemTime(new Date('2026-12-10T22:30:00'))
+    expect(await closeStaleSession(id, ctx)).toBe('finished')
+    expect((await db.workoutSessions.get(id))!.summary?.durationMin).toBe(50)
+  })
+  it('a second pause adds to the first', async () => {
+    const id = await finishedAtTen()
+    vi.setSystemTime(new Date('2026-12-10T12:00:00'))
+    await reopenSession(id, ctx)
+    vi.setSystemTime(new Date('2026-12-10T12:05:00'))
+    await finishSession(id, ctx)
+    vi.setSystemTime(new Date('2026-12-10T19:00:00'))
+    await reopenSession(id, ctx)
+    vi.setSystemTime(new Date('2026-12-10T19:10:00'))
+    expect((await finishSession(id, ctx)).summary?.durationMin).toBe(75) // 60 + 5 + 10
+  })
+})
+
+describe('a workout in English', () => {
+  beforeEach(() => setLang('en'))
+  afterEach(() => setLang('sk'))
+  it('the rows keep the English names: started, added, swapped in place and after a set, corrective', async () => {
+    const id = await startSession({ ...workout(), corrective: [{ exerciseId: 'plank', sets: 1, holdSec: 30, restSec: 15 }] }, byId, 'manual')
+    const names = async () => (await db.sessionExercises.where('sessionId').equals(id).sortBy('order')).map((r) => r.exerciseNameSk)
+    expect(await names()).toEqual([row.nameEn, byId.get('plank')!.nameEn])
+    const rx = prescribe(curl, home, undefined, rules)
+    const added = await addExerciseToSession(id, curl, rx)
+    expect((await db.sessionExercises.get(added))!.exerciseNameSk).toBe(curl.nameEn)
+    await swapExercise((await db.sessionExercises.get(added))!, row, rx)
+    expect((await db.sessionExercises.get(added))!.exerciseNameSk).toBe(row.nameEn)
+    await logSet((await db.sessionExercises.get(added))!, { loadKg: 8, reps: 10, holdSec: null, rir: 2 })
+    const next = await swapExercise((await db.sessionExercises.get(added))!, curl, rx)
+    expect((await db.sessionExercises.get(next))!.exerciseNameSk).toBe(curl.nameEn)
+  })
+  it('records of the summary', async () => {
+    for (const [i, load] of [8, 10.5].entries()) {
+      const id = await startSession(workout(), byId, 'manual')
+      const se = (await db.sessionExercises.where('sessionId').equals(id).first())!
+      await logSet(se, { loadKg: load, reps: 10, holdSec: null, rir: 1 })
+      const done = await finishSession(id, ctx)
+      if (i === 1) expect(done.summary!.prs).toEqual([`${row.nameEn}: new highest weight 10.5 kg`, `${row.nameEn}: new 1RM estimate 14 kg`])
+    }
+    const push = byId.get('pushups')!
+    for (const [i, reps] of [10, 12].entries()) {
+      const id = await startSession({ ...workout(), blocks: [{ items: [{ exerciseId: push.id, slotKey: 'hp', priority: 1, role: 'main', rx: prescribe(push, home, undefined, rules), alternatives: [] }], warmupSets: 0 }] }, byId, 'manual')
+      const se = (await db.sessionExercises.where('sessionId').equals(id).first())!
+      await logSet(se, { loadKg: null, reps, holdSec: null, rir: 1 })
+      const done = await finishSession(id, ctx)
+      if (i === 1) expect(done.summary!.prs).toEqual([`${push.nameEn}: new record of 12 reps`])
+    }
+  })
+  it('refusals say what to do', async () => {
+    const id = await startSession(workout(), byId, 'manual')
+    await expect(startSession(workout(), byId, 'manual')).rejects.toThrow('You already have a workout in progress. Finish it first.')
+    await expect(finishSession('not-there', ctx)).rejects.toThrow('The workout was not found.')
+    await expect(reopenSession('not-there', ctx)).rejects.toThrow('The workout was not found.')
+    await expect(closeStaleSession('not-there', ctx)).rejects.toThrow('The workout was not found.')
+    await abandonSession(id)
+    await expect(reopenSession(id, ctx)).rejects.toThrow('Only a workout finished today can be continued.')
+  })
+  it('the first places and limitations are created in English', () => {
+    expect([defaultHome(rules).name, defaultGym().name]).toEqual(['Home', 'Gym'])
+    expect(defaultHome(rules).equipment.find((e) => e.token === 'pushup_handles')).toMatchObject({ note: 'fixed, no rotation' })
+    const [wrist, pelvis] = defaultLimitations()
+    expect([wrist.bodyPart, pelvis.bodyPart]).toEqual(['wrist', 'pelvis'])
+    expect(wrist.cannot).toBe('Palm support on a flat floor (push-ups, plank on the palms, mountain climbers), the wrist is bent back under load.')
+    expect(wrist.can).toBe('Push-ups on fixed handles with a straight wrist, support on the forearms, dumbbells in a neutral grip.')
+    expect(pelvis.cannot).toBe('Nothing specific. A slight pelvic tilt.')
+    expect(pelvis.can).toBe('Corrective block: mobility and strengthening of the core and the glutes.')
   })
 })

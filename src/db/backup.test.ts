@@ -1,7 +1,7 @@
 import 'fake-indexeddb/auto'
-import { beforeEach, describe, expect, it } from 'vitest'
+import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { db, getSetting, NUTRITION_SETTING_KEYS, SETTINGS_DEFAULT, setSetting } from './db'
-import { EXCLUDED_TABLES, backupTables, countsText, currentCounts, exportData, importBackup, parseBackup, replaceQuestion } from './backup'
+import { EXCLUDED_TABLES, backupTables, countsText, currentCounts, exportData, importBackup, parseBackup, replaceNeedsQuestion, replaceQuestion } from './backup'
 import { defaultGym, defaultHome, defaultLimitations } from './defaults'
 import type { Rules } from '../core/types'
 import rulesJson from '../../data/rules.json'
@@ -162,6 +162,55 @@ describe('what a rejected backup file says', () => {
   })
 })
 
+describe('fields a backup file must have in its workouts and sets', () => {
+  const file = (tables: object) => JSON.stringify({ app: 'workout-app', schemaVersion: 2, exportedAt: t('09:00'), tables })
+  const s = { id: 's1', date: '2026-12-10', startedAt: t('10:00'), status: 'done' }
+  const e = { id: 'e1', sessionId: 's1', exerciseId: 'pushups', order: 0, status: 'done', prescription: { sets: 3 } }
+  const l = { id: 'l1', sessionId: 's1', sessionExerciseId: 'e1', exerciseId: 'pushups', setIndex: 1, kind: 'work', completedAt: t('10:10') }
+  const rejected = (tables: object) => { const p = parseBackup(file(tables)); if (p.ok) throw new Error('expected a rejected file'); return p }
+
+  it('a file with them passes, with or without the optional ones', () => {
+    expect(parseBackup(file({ workoutSessions: [s], sessionExercises: [e], setLogs: [l] })).ok).toBe(true)
+    expect(parseBackup(file({ workoutSessions: [{ ...s, endedAt: t('11:00'), note: 'ok', pauses: [] }], setLogs: [{ ...l, loadKg: null, reps: 12, holdSec: null, rir: 2 }] })).ok).toBe(true)
+  })
+
+  it('what the app itself exports passes', async () => {
+    await db.delete(); await db.open()
+    await seed()
+    expect(parseBackup((await exportData()).json).ok).toBe(true)
+  })
+
+  it('a workout without its date, its start or a known state is a damaged file', () => {
+    const cases: [string, unknown][] = [['startedAt', undefined], ['startedAt', 'yesterday'], ['startedAt', 0], ['date', '10. 12. 2026'], ['date', undefined], ['status', 'paused'], ['status', undefined]]
+    for (const [field, bad] of cases) {
+      const p = rejected({ workoutSessions: [s, { ...s, id: 's2', [field]: bad }] })
+      expect(p.error, field).toBe('Súbor zálohy je poškodený alebo neúplný, preto sa z neho nedá obnoviť. Vyber inú zálohu.')
+      expect(p.detail, field).toBe(`Tabuľka workoutSessions: záznam s2 nemá platné pole ${field}.`)
+    }
+  })
+
+  it('an exercise of a workout needs its workout, its exercise, its order, its state and the number of sets', () => {
+    const cases: [string, unknown][] = [['sessionId', undefined], ['exerciseId', ''], ['order', '1'], ['status', 'later'], ['prescription', undefined], ['prescription', { reps: [8, 12] }], ['prescription', 'x']]
+    for (const [field, bad] of cases) expect(rejected({ sessionExercises: [{ ...e, [field]: bad }] }).detail, field).toBe(`Tabuľka sessionExercises: záznam e1 nemá platné pole ${field}.`)
+  })
+
+  it('a set needs its workout, its row, its exercise, its number, its kind and its time', () => {
+    const cases: [string, unknown][] = [['sessionId', undefined], ['sessionExerciseId', 7], ['exerciseId', undefined], ['setIndex', undefined], ['setIndex', '2'], ['kind', 'rest'], ['completedAt', undefined], ['completedAt', 'soon']]
+    for (const [field, bad] of cases) expect(rejected({ setLogs: [{ ...l, [field]: bad }] }).detail, field).toBe(`Tabuľka setLogs: záznam l1 nemá platné pole ${field}.`)
+  })
+
+  it('the rows of the other tables are checked for their key only, as before', () => {
+    expect(parseBackup(file({ weightEntries: [{ id: 'w1' }], settings: [{ key: 'theme' }] })).ok).toBe(true)
+  })
+
+  it('a damaged file changes nothing: it never reaches the import', async () => {
+    await db.delete(); await db.open()
+    await seed()
+    expect(parseBackup(file({ workoutSessions: [{ id: 's9', date: '2026-12-10', status: 'done' }] })).ok).toBe(false)
+    expect(await db.workoutSessions.count()).toBe(1)
+  })
+})
+
 describe('what a replace import would delete', () => {
   beforeEach(async () => { await db.delete(); await db.open() })
 
@@ -188,15 +237,35 @@ describe('what a replace import would delete', () => {
     expect(countsText({ locations: 2, settings: 9 })).toBe('')
   })
 
-  it('the question names what is lost and that it cannot be undone', () => {
+  it('the question names what is lost, and that the app sets it aside on the phone', () => {
+    const aside = 'Odloží sa to v tomto telefóne a dá sa to vrátiť.'
     expect(replaceQuestion({ workoutSessions: 12, setLogs: 240, weightEntries: 30, meals: 0, profile: 1, locations: 2, settings: 9 }))
-      .toBe('Nahradiť všetko zálohou? Zmaže sa, čo je teraz v aplikácii: 12 tréningov, 240 sérií a 30 vážení, a tiež profil, miesta a nastavenia. Nedá sa to vrátiť.')
+      .toBe(`Nahradiť všetko zálohou? Zmaže sa, čo je teraz v aplikácii: 12 tréningov, 240 sérií a 30 vážení, a tiež profil, miesta a nastavenia. ${aside}`)
     // an app without workouts still loses its profile, places and settings
     expect(replaceQuestion({ workoutSessions: 0, setLogs: 0, profile: 1, locations: 2, settings: 9 }))
-      .toBe('Nahradiť všetko zálohou? Zmaže sa, čo je teraz v aplikácii: profil, miesta a nastavenia. Nedá sa to vrátiť.')
+      .toBe(`Nahradiť všetko zálohou? Zmaže sa, čo je teraz v aplikácii: profil, miesta a nastavenia. ${aside}`)
     // a file with the workout tables only keeps the profile, the places and the settings of the app, so it does not name them
-    expect(replaceQuestion({ workoutSessions: 2, setLogs: 0 })).toBe('Nahradiť všetko zálohou? Zmaže sa, čo je teraz v aplikácii: 2 tréningy. Nedá sa to vrátiť.')
-    expect(replaceQuestion({})).toBe('Nahradiť všetko zálohou? Zmaže sa, čo je teraz v aplikácii. Nedá sa to vrátiť.')
+    expect(replaceQuestion({ workoutSessions: 2, setLogs: 0 })).toBe(`Nahradiť všetko zálohou? Zmaže sa, čo je teraz v aplikácii: 2 tréningy. ${aside}`)
+    expect(replaceQuestion({})).toBe(`Nahradiť všetko zálohou? Zmaže sa, čo je teraz v aplikácii. ${aside}`)
+    // the copy is in the same browser storage, so the question must not promise more than that
+    expect(replaceQuestion({})).not.toMatch(/Nedá sa to vrátiť|záloh[ay] ostane/)
+  })
+
+  it('the app keeps one copy: the question names the earlier one that this replace would discard', () => {
+    const q = 'Nahradiť všetko zálohou? Zmaže sa, čo je teraz v aplikácii: 2 tréningy. Odloží sa to v tomto telefóne a dá sa to vrátiť.'
+    expect(replaceQuestion({ workoutSessions: 2 }, { workoutSessions: 12, setLogs: 240 })).toBe(`${q} Dáta odložené pri minulom nahradení (12 tréningov a 240 sérií) sa tým zahodia.`)
+    // also when the app itself holds nothing a person would miss: the earlier copy is then the only thing at stake
+    expect(replaceQuestion({}, { weightEntries: 3 })).toBe('Nahradiť všetko zálohou? Zmaže sa, čo je teraz v aplikácii. Odloží sa to v tomto telefóne a dá sa to vrátiť. Dáta odložené pri minulom nahradení (3 váženia) sa tým zahodia.')
+    // an earlier copy without workouts, weigh-ins or meals is not worth a sentence
+    expect(replaceQuestion({ workoutSessions: 2 }, { settings: 9 })).toBe(q)
+    expect(replaceQuestion({ workoutSessions: 2 }, null)).toBe(q)
+  })
+
+  it('a replace needs no question only when neither the app nor an earlier copy holds records', () => {
+    expect(replaceNeedsQuestion({}, null)).toBe(false)
+    expect(replaceNeedsQuestion({ settings: 9, profile: 1 }, { settings: 9 })).toBe(false)
+    expect(replaceNeedsQuestion({ workoutSessions: 1 }, null)).toBe(true)
+    expect(replaceNeedsQuestion({}, { workoutSessions: 1 })).toBe(true)
   })
 })
 
@@ -269,5 +338,40 @@ describe('weigh-ins in a merge import', () => {
     expect((await db.weightEntries.get('a'))?.kg).toBe(95)
     await importBackup(file([{ id: 'a', date: '2026-12-19', kg: 91, updatedAt: t('10:00') }]), 'merge')
     expect(await db.weightEntries.toArray()).toEqual([{ id: 'a', date: '2026-12-19', kg: 91, updatedAt: t('10:00') }])
+  })
+})
+
+describe('backup texts in English', () => {
+  // the sentences and the nouns are built when the module loads
+  const english = async () => {
+    vi.resetModules()
+    ;(await import('../core/i18n')).setLang('en')
+    return import('./backup')
+  }
+  it('a rejected file: the sentence for the person and the technical detail', async () => {
+    const en = await english()
+    const fail = (text: string) => { const p = en.parseBackup(text); if (p.ok) throw new Error('expected a rejected file'); return p }
+    const own = 'Choose a file that this app created with the button Back up data. Its name starts with workout-app-zaloha.'
+    expect(fail('nie json')).toMatchObject({ error: `The file cannot be read. ${own}`, detail: 'The content of the file is not JSON.' })
+    expect(fail('{"a":1}')).toMatchObject({ error: `This is not a backup from this app. ${own}`, detail: 'The file has no mark of the app (app).' })
+    expect(fail(JSON.stringify({ app: 'workout-app', schemaVersion: 99, tables: {} }))).toMatchObject({
+      error: 'The backup is from a newer version of the app than this one. Update the app and then choose the file again.', detail: 'The schema of the backup is 99, this version knows at most 2.',
+    })
+    const damaged = 'The backup file is damaged or incomplete, so it cannot be restored. Choose another backup.'
+    const file = (o: object) => fail(JSON.stringify({ app: 'workout-app', schemaVersion: 1, ...o }))
+    expect(fail(JSON.stringify({ app: 'workout-app' }))).toMatchObject({ error: damaged, detail: 'The schema number is missing (schemaVersion).' })
+    expect(file({})).toMatchObject({ error: damaged, detail: 'The tables are missing (tables).' })
+    expect(file({ tables: { setLogs: 'x' } })).toMatchObject({ error: damaged, detail: 'The table setLogs is not a list.' })
+    expect(file({ tables: { setLogs: [{ reps: 1 }] } })).toMatchObject({ error: damaged, detail: 'The table setLogs contains a record without the key id.' })
+    expect(file({ tables: { workoutSessions: [{ id: 's1', date: '2026-12-10', status: 'done' }] } })).toMatchObject({ error: damaged, detail: 'The table workoutSessions: the record s1 has no valid field startedAt.' })
+  })
+  it('the question before a replace import', async () => {
+    const en = await english()
+    expect(en.countsText({ workoutSessions: 1, setLogs: 1240, weightEntries: 1, meals: 2 })).toBe('1 workout, 1,240 sets, 1 weigh-in and 2 meals')
+    expect(en.replaceQuestion({ workoutSessions: 12, setLogs: 1, profile: 1, locations: 2, settings: 9 }))
+      .toBe('Replace everything with the backup? This deletes what is in the app now: 12 workouts and 1 set, and also the profile, places and settings. It is set aside on this phone and can be put back.')
+    expect(en.replaceQuestion({ workoutSessions: 0, profile: 1, locations: 2, settings: 9 })).toBe('Replace everything with the backup? This deletes what is in the app now: the profile, places and settings. It is set aside on this phone and can be put back.')
+    expect(en.replaceQuestion({})).toBe('Replace everything with the backup? This deletes what is in the app now. It is set aside on this phone and can be put back.')
+    expect(en.replaceQuestion({}, { workoutSessions: 12, setLogs: 1 })).toBe('Replace everything with the backup? This deletes what is in the app now. It is set aside on this phone and can be put back. The data set aside at the last replace (12 workouts and 1 set) is discarded by this.')
   })
 })

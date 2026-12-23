@@ -1,5 +1,6 @@
-import { describe, expect, it } from 'vitest'
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import rulesJson from '../../../data/rules.json'
+import { setLang } from '../../core/i18n'
 import { computeTarget } from '../../core/nutrition/targets'
 import type { BodyInput, NutritionRules } from '../../core/nutrition/types'
 import { NOT_FOUND_ERROR } from '../errors'
@@ -378,5 +379,139 @@ describe('the voice of the nutrition texts', () => {
     expect(profile).toMatch(/^Aplikácia počíta s týmito údajmi: /)
     expect(noRateText(21)).toContain('aplikácia ukáže')
     expect(FITS_TEXT.energy_unknown).toContain('aplikácia nevie')
+  })
+})
+
+describe('nutrition texts in English', () => {
+  beforeEach(() => setLang('en'))
+  afterEach(() => setLang('sk'))
+  const tm = r.trainingMeals
+  it('days, weights and percents', () => {
+    expect(fmtDayMonth('2026-12-20')).toBe('20 Dec')
+    expect(fmtDayMonthYear('2027-01-03')).toBe('3 Jan 2027')
+    expect(dayTitle('2026-12-20', '2026-12-20')).toBe('Today')
+    expect(dayTitle('2026-12-19', '2026-12-20')).toBe('Saturday 19 Dec')
+    expect(fmtWeight(81.8)).toBe('81.8 kg')
+    expect([0.25, 0.5, -0.75, 1, 0].map(fmtSignedPct)).toEqual(['+0.25', '+0.5', '-0.75', '+1', '0'])
+  })
+  it('the profile, the target and its calculation', () => {
+    const p = { ageYears: 26, heightCm: 198, weightKg: 95, activityLabel: 'Desk job, normal movement and 2 to 4 workouts' }
+    expect(profileSentence({ ...p, sex: 'male' })).toBe('The app calculates with this data: male, 26 years old, 198 cm, 95.0 kg, desk job, normal movement and 2 to 4 workouts.')
+    expect(profileSentence({ ...p, sex: 'female', hideWeight: true })).toContain('female, 26 years old, 198 cm, current weight, desk job')
+    const res = computeTarget(body, 'gain', r)
+    if (!res.ok) throw new Error('expected a target')
+    expect(perDayText(res.numbers, false)).toBe('3,500 kcal · 190 g protein')
+    expect(perDayText(res.numbers, true)).toBe('190 g protein')
+    expect(macroLine(res.numbers)).toBe('Fat about 97 g · carbs about 467 g · fibre at least 25 g')
+    expect(eatSentence(res.numbers, false)).toBe('Eat about 3,500 kcal and 190 g protein a day. There is no need to hit it exactly, the average over the week is what matters.')
+    expect(eatSentence(res.numbers, true)).toMatch(/^Eat about 190 g protein a day\./)
+    const b = { numbers: res.numbers, basis: res.basis, proteinGPerKg: res.proteinGPerKg, rules: r }
+    expect(breakdownLines(b)).toEqual([
+      'Resting expenditure (body at rest): 2,063 kcal', 'Daily expenditure with your activity (× 1.55): 3,197 kcal', 'Adjustment for the goal (× 1.10): 3,500 kcal after rounding',
+      'Protein: 2.0 g per kg × 95.0 kg = 190 g', 'Fat: 25% of calories, carbs: the rest',
+    ])
+    expect(breakdownLines({ ...b, hideWeight: true })[3]).toBe('Protein: 2.0 g per kg of body weight = 190 g')
+    expect(goalSummary({ goal: 'gain', ...res.numbers }, false)).toBe('Build muscle · 3,500 kcal · 190 g protein')
+    expect(goalRowLabel('maintain')).toBe('Goal: Maintain weight and firm up')
+  })
+  it('the goals and why one is not available', () => {
+    expect(goalSentence('gain', 0.285, false)).toBe('You eat slightly more than you burn. Your weight goes up slowly, by about 0.3 kg a week.')
+    expect(goalSentence('lose', -0.475, true)).toBe('You eat slightly less than you burn. Your weight goes down slowly. Higher protein helps to keep muscle.')
+    expect(goalSentence('maintain', 0, false)).toBe('You eat about as much as you burn. Your weight stays, you improve through training.')
+    expect(loseBlockedText('bmi', 18.5)).toBe('Not available: your weight is low for your height (BMI under 18.5). Talk to a doctor.')
+    expect(loseBlockedText('ed', 18.5)).toBe('Not available because of your answer in the first step.')
+    expect(blockedTargetText('bmi', 18.5)).toBe('Fat loss is no longer available as a goal. Your weight is already low for your height (BMI under 18.5). Talk to a doctor. Choose maintenance or muscle gain.')
+    expect(blockedTargetText('ed', 18.5)).toBe('Fat loss is no longer available as a goal. Choose maintenance or muscle gain.')
+    expect(belowFloorText('lose', 1500, false)).toBe('For fat loss the target would come out under 1,500 kcal. The app does not suggest such a target. Choose maintenance or talk to a nutrition professional.')
+    expect(belowFloorText('gain', 1500, true)).toBe('For this goal the target would come out too low. The app does not suggest such a target. Talk to a nutrition professional.')
+  })
+  it('the warnings and ranges of the target', () => {
+    expect(targetBelowFloorText(false)).toBe('The target is below the safe limit for your current expenditure. Recalculate it.')
+    expect(targetBelowFloorText(true)).toBe('The target needs to be recalculated for your current profile.')
+    expect(deficitWarningText(20)).toBe('The target is more than 20% below your daily expenditure. In a large deficit, muscle is harder to keep.')
+    expect(manualRangeText({ min: 3200, max: 3850 }, [1.6, 2.2], false)).toBe('You can set calories from 3,200 to 3,850 kcal.')
+    expect(manualRangeText({ min: 3200, max: 3850 }, [1.6, 2.2], true)).toBe('You can set protein from 1.6 to 2.2 g per kg of body weight.')
+    expect(hiddenWeightText(false)).toBe('Weight is hidden. You can show it in More > Food and goal.')
+    expect(hiddenWeightText(true)).toBe('Weight is hidden.')
+  })
+  it('the rate and the history of targets', () => {
+    expect(rateLine({ kgPerWeek: 0.2, pctPerWeek: 0.21, spanDays: 21 }, [0.25, 0.5], 95)).toBe('Pace over the last 3 weeks: +0.2 kg a week (+0.21%). The target is about +0.2 to +0.5 kg a week (+0.25 to +0.5%).')
+    expect(rateLine({ kgPerWeek: -0.3, pctPerWeek: -0.32, spanDays: 7 }, null, 95)).toBe('Pace over the last week: -0.3 kg a week (-0.32%).')
+    expect(noRateText(21)).toBe('The app will show the pace once your weigh-ins cover at least 3 weeks.')
+    const t = { validFrom: '2026-12-20', goal: 'gain' as const, kcal: 3500, proteinG: 190 }
+    expect(historyLine({ ...t, reason: 'initial' }, false)).toBe('20 Dec 2026 · Build muscle · 3,500 kcal · 190 g protein · calculation')
+    expect(historyLine({ ...t, reason: 'manual' }, true)).toBe('20 Dec 2026 · Build muscle · 190 g protein · manual change')
+    expect(historyLine({ ...t, goal: 'lose', reason: 'checkin' }, false, true)).toBe('20 Dec 2026 · Lose fat · weekly check-in')
+  })
+  it('meals and items', () => {
+    expect(energyProteinParts({ kcal: 1240, protein: 38.04 }, false)).toEqual(['1,240 kcal', '38 g protein'])
+    expect(energyProteinText({ kcal: null, protein: 24.2 }, false)).toBe('kcal unknown · 24.2 g protein')
+    expect(energyProteinText({ kcal: 520, protein: 38 }, true)).toBe('38 g protein')
+    expect(listValueText({ kcal: null, protein: 30.55 }, false)).toBe('kcal unknown · 30.6 g protein')
+    expect(undoneText('Banana')).toBe('Restored: Banana')
+    expect(deleteMealQuestion('Breakfast', 3)).toBe('Delete the meal Breakfast with 3 items?')
+    expect(deleteMealQuestion('Lunch', 1)).toBe('Delete the meal Lunch with 1 item?')
+    expect(deleteMealQuestion('Lunch', 0)).toBe('Delete the meal Lunch?')
+    expect(mealSummaryText(2, { kcal: 845, protein: 51 }, false)).toBe('In this meal: 2 items · 845 kcal · 51 g protein')
+    expect(mealSummaryText(1, { kcal: 845, protein: 51 }, true)).toBe('In this meal: 1 item · 51 g protein')
+    expect(mealSummaryText(0, { kcal: 0, protein: 0 }, false)).toBe('Nothing in this meal yet.')
+    expect(copiedMealsText(1)).toBe('Copied 1 meal')
+    expect(copiedMealsText(5)).toBe('Copied 5 meals')
+    expect([0, 1, 7].map(usedText)).toEqual(['not used yet', 'used once', 'used 7 times'])
+    expect(savedMealLine({ items: [{ snapshot: { name: 'a', kcal: 720, protein: 44 } }], useCount: 7 }, false)).toBe('720 kcal · 44 g protein · used 7 times')
+  })
+  it('foods and amounts', () => {
+    const omelette = { name: 'Omelette', unit: 'g' as const, state: 'cooked' as const, per100: { kcal: 130, protein: 2.69, carbs: null, fat: 0.28, fiber: null } }
+    expect(per100Text(omelette, false)).toBe('per 100 g: 130 kcal · 2.7 g protein')
+    expect(per100Text({ ...omelette, unit: 'ml' }, true)).toBe('per 100 ml: 2.7 g protein')
+    expect(per100Short(omelette, false)).toBe('per 100 g: 130 kcal · 2.7 g protein')
+    expect(foodDetailText(omelette, false)).toBe('cooked · per 100 g: 130 kcal · 2.7 g protein')
+    expect(amountPreview({ name: 'r', kcal: 325, protein: 6.7, carbs: 69.4, fat: 0.7 }, false, true)).toBe('325 kcal · 6.7 g protein · fat 0.7 g · carbs 69.4 g')
+    expect(dayMacroLine({ fat: 41.2, carbs: 150.4, fiber: 12 })).toBe('Fat 41 g · carbs 150 g · fibre 12 g')
+  })
+  it('the day and the averages', () => {
+    const day = { kcal: 1240.4, kcalUnknown: true, protein: 82.04 }
+    expect(dayIntakeText({ ...day, kcalUnknown: false }, false)).toBe('Logged: 1,240 kcal · 82 g protein')
+    expect(dayIntakeText(day, false)).toBe('Logged: 1,240 kcal · kcal missing · 82 g protein')
+    expect(dayIntakeText({ ...day, kcal: 0 }, false)).toBe('Logged: kcal unknown · 82 g protein')
+    const s = { loggedDays: 3, avgKcal: 3120.4, avgProtein: 171.6, kcalDays: 3, proteinDays: 3 }, t = { kcal: 3500, proteinG: 190 }
+    const empty = { loggedDays: 0, avgKcal: null, avgProtein: null, kcalDays: 0, proteinDays: 0 }
+    expect(weekAverageText(s, t, false)).toBe('Average over 7 days: 3,120 of 3,500 kcal · 172 of 190 g protein')
+    expect(weekAverageText({ ...s, avgKcal: null }, t, false)).toBe('Average over 7 days: kcal unknown · 172 of 190 g protein')
+    expect(weekAverageText(empty, t, false)).toBe('The app will show the 7-day average from tomorrow, today does not count towards it.')
+    expect(weekAverageText({ ...empty, loggedDays: 2 }, t, false)).toBe('The app will show the 7-day average after the first fully logged day, today does not count towards it.')
+    expect(loggedDaysText(s)).toBe('Logged 3 of 7 days')
+    expect(weekAverageNote(s, 4)).toBe('The goal is at least 4 logged days out of 7, not all 7.')
+  })
+  it('training, the first steps and a failed write', () => {
+    expect(postWorkoutText({ kind: 'eat', proteinG: 38 }, tm, 'male')).toBe('Ideally eat within 1 to 2 hours, for example a meal with about 38 g protein.')
+    for (const sex of ['male', 'female', null] as const) expect(postWorkoutText({ kind: 'no_rush' }, tm, sex)).toBe('There is no rush to eat, you had protein before the workout.')
+    expect(proteinSpreadText(3, 24)).toBe('Protein is easier to reach when you spread it over at least 3 meals, with at least 24 g in each.')
+    expect(firstStepLabel({ id: 'weigh_3_days', done: false, have: 1, need: 3 })).toBe('Weigh in on 3 days a week (1 of 3)')
+    expect((['target', 'weigh_today', 'first_meal', 'first_saved_meal', 'first_checkin'] as const).map((id) => firstStepLabel({ id, done: false }))).toEqual([
+      'Set a target', "Log today's weight", 'Log the first meal', 'Save a meal you eat often', 'See the first weekly check-in',
+    ])
+    expect(moreStepsText(2, 6)).toBe('More steps (2 of 6)')
+    expect(errorText('boom')).toBe('It could not be saved. Try again.')
+  })
+  it('the constants of a module started in English', async () => {
+    vi.resetModules()
+    ;(await import('../../core/i18n')).setLang('en')
+    const m = await import('./texts')
+    expect(m.GOAL_LABEL).toEqual({ gain: 'Build muscle', maintain: 'Maintain weight and firm up', lose: 'Lose fat' })
+    expect(m.GOAL_SHORT).toEqual({ gain: 'Muscle gain', maintain: 'Maintenance', lose: 'Fat loss' })
+    expect(m.REASON_LABEL).toEqual({ initial: 'calculation', manual: 'manual change', checkin: 'weekly check-in' })
+    expect(m.INCOMPLETE_DAY).toEqual({ label: 'Mark day as incomplete', hint: 'An incomplete day does not count towards the averages.' })
+    expect([m.KCAL_UNKNOWN, m.KCAL_MISSING, m.UNDONE]).toEqual(['kcal unknown', 'kcal missing', 'Restored.'])
+    expect([m.POST_WORKOUT_NOTE, m.POST_WORKOUT_LOGGED, m.PRE_WORKOUT_TEXT]).toEqual(['It is a usual serving, not an extra dose.', 'Meal after workout logged.', 'A meal with carbs 1 to 3 hours before can help performance.'])
+    expect(m.FITS_TEXT).toEqual({
+      met: "You have met today's target.",
+      protein_met: "You have met today's protein. Fill the rest of the calories with whatever you like.",
+      energy_met: "You have met today's calories.",
+      energy_unknown: 'At least one item today has no calories, so the app cannot tell what still fits.',
+      none_fit: 'None of the meals you log often fits in today any more.',
+      no_history: 'The app has nothing to choose from yet. Suggestions will appear once you have a few meals logged.',
+    })
+    vi.resetModules()
   })
 })

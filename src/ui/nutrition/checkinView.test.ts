@@ -1,7 +1,8 @@
 // The weekly check-in on the screens (design doc 13, section 6.8): its rows, its one main button, the maintenance offer, the
 // message after a save, the history line and when the first check-in comes.
-import { describe, expect, it } from 'vitest'
+import { afterEach, beforeEach, describe, expect, it } from 'vitest'
 import rulesJson from '../../../data/rules.json'
+import { setLang } from '../../core/i18n'
 import type { CheckinResult } from '../../core/nutrition/checkin'
 import type { WeekStats } from '../../core/nutrition/intake'
 import type { Avg7 } from '../../core/nutrition/trend'
@@ -207,5 +208,58 @@ describe('check-in view texts', () => {
       proposalNote(result({ proposalKcal: 3850 }), target(), r),
     ]
     for (const s of all) expect(s).not.toMatch(DASHES)
+  })
+})
+
+describe('the check-in in English', () => {
+  beforeEach(() => setLang('en'))
+  afterEach(() => setLang('sk'))
+  it('the rows', () => {
+    expect(checkinRows({ ...view, result: result({ outcome: 'on_track' }), target: target() })).toEqual([
+      { label: 'Weight', value: '95.4 kg', note: '7-day average' },
+      { label: 'Pace', value: '+0.1 kg a week', note: 'target about +0.3 kg' },
+      { label: 'Intake', value: '3,420 of 3,500 kcal', note: 'over 7 days, 6 days logged' },
+      { label: 'Protein', value: '181 of 190 g' },
+      { label: 'Workouts', value: '3 of 3' },
+    ])
+    const little = checkinRows({ ...view, result: result({ outcome: 'hold_data', avgWeight: null, rate: null, status: null, week: week({ avgKcal: null, avgProtein: null, kcalDays: 0, proteinDays: 0 }) }), target: target() })
+    expect(little.map((x) => x.value)).toEqual(['too few weigh-ins', 'not known yet', 'too few logs', 'too few logs', '3 of 3'])
+    expect(little[2].note).toBe('over 7 days')
+    const one = checkinRows({ ...view, result: result({ outcome: 'on_track', week: week({ kcalDays: 1 }) }), target: target({ goal: 'maintain', ratePctPerWeek: 0 }) })
+    expect([one[1].note, one[2].note]).toEqual(['target: no change', 'over 7 days, 1 day logged'])
+  })
+  it('the buttons', () => {
+    const a = checkinActions(result(), target(), false)
+    expect([a.primary.label, a.secondary?.label]).toEqual(['Accept 3,700 kcal', 'Keep 3,500 kcal'])
+    const up = checkinActions(result(), target(), true)
+    expect([up.primary.label, up.secondary?.label]).toEqual(['Raise target', 'Keep'])
+    expect(checkinActions(result({ proposalKcal: 3250 }), target(), true).primary.label).toBe('Lower target')
+    expect(checkinActions(result({ outcome: 'on_track', proposalKcal: undefined }), target(), false).primary.label).toBe('Got it')
+  })
+  it('the notes and the message after a save', () => {
+    const later = 'You can change the target at any time in More > Food and goal.'
+    expect(proposalNote(result(), target(), r)).toBe(`The calculation is approximate, so the step is small. ${later}`)
+    expect(proposalNote(result({ proposalKcal: 3850 }), target(), r)).toBe(`The current target is below the safe limit, so the step is larger. ${later}`)
+    const offer = result({ proteinRecalc: { proteinG: 194, weightKg: 97.3 } })
+    expect(proteinRecalcText(offer, target(), r, false)).toBe('Your weight has changed by 2 kg or more. Protein for the new weight: 194 g (now 190 g).')
+    expect(proteinRecalcText(offer, target(), r, true)).toBe('Protein for your current weight: 194 g (now 190 g).')
+    const saved = { result: offer, target: target(), decision: 'accepted' as const }
+    expect(checkinSavedText({ ...saved, acceptProtein: true, hideCalories: false })).toBe('Target changed: 3,700 kcal · 194 g protein')
+    expect(checkinSavedText({ ...saved, acceptProtein: true, hideCalories: true })).toBe('Target changed: 194 g protein')
+    expect(checkinSavedText({ ...saved, acceptProtein: false, hideCalories: true })).toBe('Target changed')
+  })
+  it('the history', () => {
+    const line = (o: { outcome: CheckinResult['outcome']; proposalKcal?: number; decision?: 'accepted' | 'declined'; targetId?: string }, hide = false) => checkinHistoryLine({ date: '2026-12-21', ...o }, hide)
+    expect(line({ outcome: 'proposal', proposalKcal: 3700, decision: 'accepted' })).toBe('21 Dec 2026 · Proposal 3,700 kcal · accepted')
+    expect(line({ outcome: 'proposal', proposalKcal: 3700, decision: 'declined', targetId: 't2' })).toBe('21 Dec 2026 · Proposal 3,700 kcal · kept · protein changed')
+    expect(line({ outcome: 'proposal', proposalKcal: 3700, decision: 'declined' }, true)).toBe('21 Dec 2026 · Proposed change of the target · kept')
+    expect(line({ outcome: 'safety', proposalKcal: 2950, decision: 'accepted' })).toBe('21 Dec 2026 · Fast weight loss · proposal 2,950 kcal · accepted')
+    expect((['hidden', 'hold_data', 'on_track', 'hold_adherence', 'floor'] as const).map((outcome) => line({ outcome }).slice(14))).toEqual([
+      'No calorie proposal', 'Too little data for a change', 'Pace is right', 'Intake differed from the target', 'Target at the edge of the range',
+    ])
+  })
+  it('when the first check-in comes', () => {
+    expect([1, 2, 3, 4, 5, 6, 7].map(weekdayOn)).toEqual(['on Monday', 'on Tuesday', 'on Wednesday', 'on Thursday', 'on Friday', 'on Saturday', 'on Sunday'])
+    expect(firstCheckinText('2026-12-28')).toBe('Comes on Monday 28 Dec')
   })
 })

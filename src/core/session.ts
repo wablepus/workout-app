@@ -1,5 +1,5 @@
 // Set order during a workout (pure functions, tested). A superset alternates exercises in rounds and the rest comes only after the last exercise of a round.
-import type { Exercise, Rx, SessionExercise, SetLog } from './types'
+import type { Exercise, Rx, SessionExercise, SetLog, WorkoutSession } from './types'
 
 export interface Target { item: SessionExercise; setNo: number; restSec: number }
 
@@ -104,6 +104,28 @@ export const STALE_HOURS = 3
 /** Nothing has been logged since `sinceIso` for STALE_HOURS or longer (`nowMs`: the current time in milliseconds). */
 export const isStale = (sinceIso: string, nowMs: number): boolean => (nowMs - new Date(sinceIso).getTime()) / 36e5 >= STALE_HOURS
 
+/**
+ * The time a workout was really open, in milliseconds: from its start to `untilMs`, without the stretches it stayed closed between
+ * its end and the moment it was opened again (WorkoutSession.pauses). A pause counts only where it lies before `untilMs`, so a
+ * workout closed at the time of a set logged before the pause keeps the time up to that set.
+ */
+export function activeMs(s: Pick<WorkoutSession, 'startedAt' | 'pauses'>, untilMs: number): number {
+  const start = new Date(s.startedAt).getTime()
+  let open = untilMs - start
+  for (const p of s.pauses ?? []) open -= Math.max(0, Math.min(new Date(p.to).getTime(), untilMs) - Math.max(new Date(p.from).getTime(), start))
+  return Math.max(0, open)
+}
+
+const DOUBLE_TAP_MS = 800
+const SET_LOCK_MS = 2000
+/**
+ * The main button ignores taps for a moment after it logged something (`sinceMs`). A slip of the thumb right after a tap is
+ * ignored everywhere (`brief`: the items of the corrective block, which are ticked off one after another, and the step to the
+ * next exercise). After a set of an exercise the lock is longer: no set is done within two seconds, and the screen may have moved
+ * to another exercise (a superset), where a second tap would log a set nobody did. The lengths are interface decisions.
+ */
+export const logLocked = (sinceMs: number, nowMs: number, brief: boolean): boolean => nowMs - sinceMs < (brief ? DOUBLE_TAP_MS : SET_LOCK_MS)
+
 /** Superset badge such as "A1": the letter and the place of the exercise in the superset (a swapped row is replaced by its new row). */
 export function supersetBadge(items: SessionExercise[], item: SessionExercise): string | null {
   if (!item.supersetGroup) return null
@@ -199,8 +221,10 @@ export function needsLoadChoice(ex: Pick<Exercise, 'loadType'>, p: PrefillInput)
 /**
  * Values the set inputs start with: the last set of this workout, else the suggestion for this location, else the previous workout, else the prescription.
  * Reps from the previous workout are reused only with the same load (after a load jump the bottom of the range is the honest start). RIR is never prefilled.
+ * `ex`: on the first use of an exercise the weight is the person's own choice by the rule of the first weight, which names the top
+ * of the rep range (firstLoadRule in core/text.ts); the reps then start at that top, so confirming the set logs what the rule asked for.
  */
-export function prefillFor(p: PrefillInput): { load: number | null; reps: number; hold: number } {
+export function prefillFor(p: PrefillInput, ex?: Pick<Exercise, 'loadType'>): { load: number | null; reps: number; hold: number } {
   const last = p.lastInSession
   const want = wantedLoad(p)
   const nums = p.options.filter((o): o is number => o != null)
@@ -211,7 +235,9 @@ export function prefillFor(p: PrefillInput): { load: number | null; reps: number
     else load = nums.length ? nums.reduce((b, w) => (Math.abs(w - want) < Math.abs(b - want) ? w : b), nums[0]) : null
   }
   const sameLoad = (p.lastLoadKg ?? null) === load
-  const reps = last?.reps ?? (sameLoad ? p.lastReps?.[p.setIndex] : undefined) ?? p.rx.reps?.[0] ?? 10
+  // would the weight have to be chosen if the person had not chosen yet: then it is (or will be) their choice by that rule
+  const byFirstLoadRule = !!ex && needsLoadChoice(ex, { ...p, chosenLoad: null, loadChosen: false })
+  const reps = last?.reps ?? (sameLoad ? p.lastReps?.[p.setIndex] : undefined) ?? p.rx.reps?.[byFirstLoadRule ? 1 : 0] ?? 10
   const hold = last?.holdSec ?? (p.rx.hold ? Math.round((p.rx.hold[0] + p.rx.hold[1]) / 2) : 30)
   return { load, reps, hold }
 }

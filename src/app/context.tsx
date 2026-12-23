@@ -3,6 +3,8 @@ import { createContext, useContext, useEffect, useState, type ReactNode } from '
 import { useLiveQuery } from 'dexie-react-hooks'
 import { db, SETTINGS_DEFAULT, type Settings } from '../db/db'
 import { loadStatic } from '../data'
+import { DatabaseUnreachable } from '../db/storageErrors'
+import { tr } from '../core/i18n'
 import { syncStatusBar } from './area'
 import type { Exercise, ExercisePref, Limitation, Location, Profile, Rules, WorkoutSession } from '../core/types'
 
@@ -20,7 +22,7 @@ export interface AppCtx {
 const Ctx = createContext<AppCtx | null>(null)
 export const useApp = (): AppCtx => {
   const c = useContext(Ctx)
-  if (!c) throw new Error('useApp mimo AppProvider')
+  if (!c) throw new Error(tr('useApp mimo AppProvider', 'useApp outside AppProvider'))
   return c
 }
 
@@ -28,6 +30,10 @@ export function AppProvider({ children }: { children: ReactNode }) {
   const [stat, setStat] = useState<Awaited<ReturnType<typeof loadStatic>> | null>(null)
   const [error, setError] = useState<string | null>(null)
   useEffect(() => { loadStatic().then(setStat).catch((e) => setError(String(e))) }, [])
+  // A database that does not open. The live queries below would only wait: Dexie takes a closed database for a passing state and
+  // gives them no error, so the app would stay on "Načítava sa…" for good. Opening it here as well tells the two apart.
+  const [dbDown, setDbDown] = useState<DatabaseUnreachable | null>(null)
+  useEffect(() => { db.open().catch((e: unknown) => setDbDown(new DatabaseUnreachable(e))) }, [])
 
   const settings = useLiveQuery(async () => {
     const s: Settings = { ...SETTINGS_DEFAULT }
@@ -57,8 +63,9 @@ export function AppProvider({ children }: { children: ReactNode }) {
     return () => mq.removeEventListener('change', apply)
   }, [theme, scale])
 
-  if (error) return <div className="p-6 text-danger-ink">Nepodarilo sa načítať dáta aplikácie: {error}</div>
-  if (!stat || !settings || profile === undefined || active === undefined || locations === undefined) return <div className="grid h-dvh place-items-center text-muted">Načítava sa…</div>
+  if (dbDown) throw dbDown // to the boundary around the app (main.tsx), which shows the screen for stored data that cannot be reached
+  if (error) return <div className="p-6 text-danger-ink">{tr('Nepodarilo sa načítať dáta aplikácie:', 'The app data could not be loaded:')} {error}</div>
+  if (!stat || !settings || profile === undefined || active === undefined || locations === undefined) return <div className="grid h-dvh place-items-center text-muted">{tr('Načítava sa…', 'Loading…')}</div>
 
   const prefs = Object.fromEntries(prefsArr.map((p) => [p.exerciseId, p]))
   return <Ctx.Provider value={{ ...stat, profile, locations, limitations, settings, prefs, activeSession: active }}>{children}</Ctx.Provider>

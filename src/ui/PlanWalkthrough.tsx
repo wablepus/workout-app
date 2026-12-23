@@ -6,7 +6,8 @@ import { type ReactNode, useEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { useApp } from '../app/context'
 import { wristNote } from '../core/generator'
-import { MUSCLE_SK, rirSentence, type RxFact } from '../core/text'
+import { tr } from '../core/i18n'
+import { MUSCLE_SK, exName, rirSentence, type RxFact } from '../core/text'
 import type { Exercise } from '../core/types'
 import { ExerciseHero } from './ExerciseImage'
 import { RirHelp } from './Help'
@@ -29,7 +30,7 @@ export interface WalkEntry {
   status?: string
 }
 
-export function PlanWalkthrough({ entries, start = 0, onClose, actions, finalAction, banner, title = 'Prehľad tréningu' }: {
+export function PlanWalkthrough({ entries, start = 0, onClose, actions, finalAction, banner, title = tr('Prehľad tréningu', 'Workout overview') }: {
   entries: WalkEntry[]
   start?: number
   onClose: () => void
@@ -79,7 +80,7 @@ export function PlanWalkthrough({ entries, start = 0, onClose, actions, finalAct
     <div ref={root} tabIndex={-1} className="fixed inset-0 z-50 flex flex-col bg-ground text-ink outline-none" role="dialog" aria-modal="true" aria-label={title}>
       <header className="mx-auto w-full max-w-xl px-4 pt-3">
         <div className="flex items-center justify-between gap-2">
-          <button type="button" aria-label="Späť" onClick={onClose} className="-ml-2 grid h-12 w-12 shrink-0 place-items-center rounded-xl active:bg-well-press"><Icon name="chevron-left" /></button>
+          <button type="button" aria-label={tr('Späť', 'Back')} onClick={onClose} className="-ml-2 grid h-12 w-12 shrink-0 place-items-center rounded-xl active:bg-well-press"><Icon name="chevron-left" /></button>
           <span className="font-semibold">{title}</span>
           <span className="min-w-12 text-right text-sm tabular-nums text-muted">{i + 1} / {entries.length}</span>
         </div>
@@ -100,28 +101,28 @@ export function PlanWalkthrough({ entries, start = 0, onClose, actions, finalAct
         <ExerciseHero key={e.key} ex={e.ex} />
         <div className="mt-3">
           {e.group && <div className="text-sm font-semibold text-ink">{e.group}</div>}
-          <h2 className="text-xl font-bold leading-tight">{e.ex.nameSk}</h2>
+          <h2 className="text-xl font-bold leading-tight">{exName(e.ex)}</h2>
           {e.facts && <RxFacts facts={e.facts} big className="mt-2" />}
           {e.rir && <div className="flex items-center gap-1 text-sm text-muted"><span className="min-w-0">{rirSentence(e.rir)}</span><RirHelp /></div>}
           {e.status && <div className="text-sm text-muted">{e.status}</div>}
         </div>
         <div className="mt-3 space-y-2 text-sm">
-          {wn && <p className="rounded-xl bg-warn-soft p-3 text-warn-ink ring-1 ring-warn-line"><b>Zápästie:</b> {wn}</p>}
+          {wn && <p className="rounded-xl bg-warn-soft p-3 text-warn-ink ring-1 ring-warn-line"><b>{tr('Zápästie:', 'Wrist:')}</b> {wn}</p>}
           {e.note && <p className="rounded-xl bg-warn-soft p-3 text-warn-ink ring-1 ring-warn-line">{e.note}</p>}
-          {e.ex.pelvisNote && <p className="rounded-xl bg-well p-3 text-ink ring-1 ring-line"><b>Panva a trup:</b> {e.ex.pelvisNote}</p>}
-          {own && <p className="rounded-xl bg-surface p-3 ring-1 ring-line"><b>Moja poznámka:</b> {own}</p>}
-          {muscles && <p className="text-muted"><b>Svaly:</b> {muscles}</p>}
+          {e.ex.pelvisNote && <p className="rounded-xl bg-well p-3 text-ink ring-1 ring-line"><b>{tr('Panva a trup:', 'Pelvis and core:')}</b> {e.ex.pelvisNote}</p>}
+          {own && <p className="rounded-xl bg-surface p-3 ring-1 ring-line"><b>{tr('Moja poznámka:', 'My note:')}</b> {own}</p>}
+          {muscles && <p className="text-muted"><b>{tr('Svaly:', 'Muscles:')}</b> {muscles}</p>}
         </div>
         {e.ex.technique.length > 0 && (
           <section className="mt-3">
-            <h3 className="mb-1 font-semibold">Technika</h3>
+            <h3 className="mb-1 font-semibold">{tr('Technika', 'Technique')}</h3>
             <ol className="list-decimal space-y-1 pl-5">{e.ex.technique.map((s, k) => <li key={k}>{s}</li>)}</ol>
           </section>
         )}
         {e.ex.commonMistakes.length > 0 && (
           // the shared row that opens in place (chevron down, up when open); once open it stays open for the next exercise too
           <div className="mt-3">
-            <Disclosure label="Časté chyby">
+            <Disclosure label={tr('Časté chyby', 'Common mistakes')}>
               <ul className="list-disc space-y-1 pl-5">{e.ex.commonMistakes.map((s, k) => <li key={k}>{s}</li>)}</ul>
             </Disclosure>
           </div>
@@ -132,8 +133,8 @@ export function PlanWalkthrough({ entries, start = 0, onClose, actions, finalAct
       <footer className="border-t border-line bg-surface/95 px-4 pb-[calc(0.75rem+env(safe-area-inset-bottom))] pt-3">
         {banner && <div className="mx-auto mb-2 max-w-xl">{banner}</div>}
         <div className="mx-auto flex max-w-xl gap-2">
-          <Btn size="lg" variant="secondary" className="w-16" disabled={i === 0} aria-label="Predošlý cvik" onClick={() => go(-1)}><Icon name="chevron-left" /></Btn>
-          {last ? (finalAction ?? <Btn size="lg" className="flex-1" onClick={onClose}>Hotovo</Btn>) : <Btn size="lg" className="flex-1" onClick={() => go(1)}>Ďalší cvik<Icon name="chevron-right" className="ml-1 h-5 w-5 align-[-0.2em]" /></Btn>}
+          <Btn size="lg" variant="secondary" className="w-16" disabled={i === 0} aria-label={tr('Predošlý cvik', 'Previous exercise')} onClick={() => go(-1)}><Icon name="chevron-left" /></Btn>
+          {last ? (finalAction ?? <Btn size="lg" className="flex-1" onClick={onClose}>{tr('Hotovo', 'Done')}</Btn>) : <Btn size="lg" className="flex-1" onClick={() => go(1)}>{tr('Ďalší cvik', 'Next exercise')}<Icon name="chevron-right" className="ml-1 h-5 w-5 align-[-0.2em]" /></Btn>}
         </div>
       </footer>
     </div>,

@@ -3,6 +3,7 @@
 import { scaleAmount, scaleSnapshot } from '../core/nutrition/foods'
 import { hourOf } from '../core/nutrition/mealContext'
 import type { CustomFood, FoodAmount, FoodEntry, FoodRef, FoodSnapshot, Meal, SavedMeal } from '../core/nutrition/types'
+import { tr } from '../core/i18n'
 import { addDays, norm, uid } from '../core/text'
 import { db } from './db'
 
@@ -256,7 +257,7 @@ export async function renameSavedMeal(id: string, name: string): Promise<void> {
   if (!clean) throw new Error('A saved meal needs a name')
   await db.transaction('rw', db.savedMeals, async () => {
     const s = await db.savedMeals.get(id)
-    if ((await db.savedMeals.toArray()).some((o) => o.id !== id && norm(o.name) === norm(clean))) throw new RepoError('duplicate_name', 'Jedlo s týmto názvom už máš.')
+    if ((await db.savedMeals.toArray()).some((o) => o.id !== id && norm(o.name) === norm(clean))) throw new RepoError('duplicate_name', tr('Jedlo s týmto názvom už máš.', 'You already have a meal with this name.'))
     if (s) await db.savedMeals.put({ ...s, name: clean, updatedAt: nowIso() })
   })
 }

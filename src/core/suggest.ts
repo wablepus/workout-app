@@ -5,7 +5,8 @@
 // Neither: the one trained longer ago, with the larger reserve the generator adds below 48 h.
 import type { HistorySession } from './generator'
 import type { Location, Rules } from './types'
-import { cap, count } from './text'
+import { tr } from './i18n'
+import { cap, count, countEn } from './text'
 
 export type SuggestFocus = 'full' | 'upper' | 'lower'
 export interface WorkoutSuggestion { locationId: string; budgetMin: number | null; focus: SuggestFocus; reason: string }
@@ -37,12 +38,24 @@ function hoursSince(history: HistorySession[], muscles: string[], now: Date): nu
  * on who is reading it. `form`: the grammatical form of the part ('f' horná časť, 'pl' nohy, 'n' celé telo).
  */
 function since(h: number, recoveredAfter: number, form: 'f' | 'pl' | 'n'): string {
+  return tr(sinceSk(h, recoveredAfter, form), sinceEn(h, recoveredAfter, form === 'pl'))
+}
+function sinceSk(h: number, recoveredAfter: number, form: 'f' | 'pl' | 'n'): string {
   const had = { f: 'mala', pl: 'mali', n: 'malo' }[form]
-  if (h === Infinity) return `ešte ne${had} tréning`
-  if (h >= recoveredAfter) return `${form === 'pl' ? 'sú' : 'je'} bez tréningu ${count(Math.floor(h / 24), 'deň', 'dni', 'dní')}`
-  if (h < 1) return `${had} tréning pred chvíľou` // minutes after a workout "pred hodinou" would be wrong
+  if (h === Infinity) return `ešte ne${had} tréning` // i18n-ok
+  if (h >= recoveredAfter) return `${form === 'pl' ? 'sú' : 'je'} bez tréningu ${count(Math.floor(h / 24), 'deň', 'dni', 'dní')}` // i18n-ok
+  if (h < 1) return `${had} tréning pred chvíľou` /* minutes after a workout "pred hodinou" would be wrong */ // i18n-ok
   const n = Math.round(h)
-  return `${had} tréning pred ${n === 1 ? 'hodinou' : `${n} hodinami`}`
+  return `${had} tréning pred ${n === 1 ? 'hodinou' : `${n} hodinami`}` // i18n-ok
+}
+/** "has gone 4 days without a workout", "was trained 20 hours ago", "was trained a moment ago", "has not been trained yet". */
+function sinceEn(h: number, recoveredAfter: number, many: boolean): string {
+  const has = many ? 'have' : 'has', was = many ? 'were' : 'was'
+  if (h === Infinity) return `${has} not been trained yet`
+  if (h >= recoveredAfter) return `${has} gone ${countEn(Math.floor(h / 24), 'day', 'days')} without a workout`
+  if (h < 1) return `${was} trained a moment ago`
+  const n = Math.round(h)
+  return `${was} trained ${n === 1 ? 'an hour' : `${n} hours`} ago`
 }
 
 export function suggestWorkout(inp: SuggestInput): WorkoutSuggestion {
@@ -56,28 +69,33 @@ export function suggestWorkout(inp: SuggestInput): WorkoutSuggestion {
   const hU = hoursSince(inp.history, UPPER, inp.now)
   const hL = hoursSince(inp.history, LOWER, inp.now)
   const min = inp.rules.recovery.minHoursSameMuscle
-  const upper = `horná časť ${since(hU, min, 'f')}`, lower = `nohy ${since(hL, min, 'pl')}`
+  const upper = `${tr('horná časť', 'the upper body')} ${since(hU, min, 'f')}`, lower = `${tr('nohy', 'the legs')} ${since(hL, min, 'pl')}`
   let focus: SuggestFocus
   let reason: string
   if (hU === Infinity && hL === Infinity) {
     focus = 'full'
     // workouts with fewer than 2 sets on every muscle (or only corrective blocks) do not count as training a part
-    reason = inp.history.length ? 'Horná časť ani nohy zatiaľ nemali tréning, začni celým telom.' : 'Zatiaľ nemáš odcvičený žiadny tréning, začni celým telom.'
+    reason = inp.history.length
+      ? tr('Horná časť ani nohy zatiaľ nemali tréning, začni celým telom.', 'Neither the upper body nor the legs have been trained yet, start with the full body.')
+      : tr('Zatiaľ nemáš odcvičený žiadny tréning, začni celým telom.', 'There are no workouts yet, start with the full body.')
   } else if (hU >= min && hL >= min) {
     focus = 'full'
-    reason = `${cap(upper)} a ${lower}. Obe partie sú oddýchnuté, preto celé telo.`
+    reason = tr(`${cap(upper)} a ${lower}. Obe partie sú oddýchnuté, preto celé telo.`, `${cap(upper)} and ${lower}. Both are rested, so today is full body.`)
   } else if (hU >= min) {
     focus = 'upper'
-    reason = `${cap(upper)}, ${lower}. Dnes preto horná časť.`
+    reason = tr(`${cap(upper)}, ${lower}. Dnes preto horná časť.`, `${cap(upper)}, ${lower}. So today is upper body.`)
   } else if (hL >= min) {
     focus = 'lower'
-    reason = `${cap(lower)}, ${upper}. Dnes preto dolná časť.`
+    reason = tr(`${cap(lower)}, ${upper}. Dnes preto dolná časť.`, `${cap(lower)}, ${upper}. So today is lower body.`)
   } else {
     // neither part is recovered: the one trained longer ago (a tie, e.g. after a full-body workout: the whole body again)
     focus = Math.abs(hU - hL) < 1 ? 'full' : hU > hL ? 'upper' : 'lower'
     reason = focus === 'full'
-      ? `Celé telo ${since(Math.min(hU, hL), min, 'n')}. Dnes s väčšou rezervou, bez zlyhania.`
-      : `${cap(focus === 'upper' ? upper : lower)}, ${focus === 'upper' ? lower : upper}. Dnes ${focus === 'upper' ? 'horná' : 'dolná'} časť s väčšou rezervou, bez zlyhania.`
+      ? tr(`Celé telo ${since(Math.min(hU, hL), min, 'n')}. Dnes s väčšou rezervou, bez zlyhania.`, `The full body ${since(Math.min(hU, hL), min, 'n')}. Today with a larger reserve, not to failure.`)
+      : tr(
+        `${cap(focus === 'upper' ? upper : lower)}, ${focus === 'upper' ? lower : upper}. Dnes ${focus === 'upper' ? 'horná' : 'dolná'} časť s väčšou rezervou, bez zlyhania.`,
+        `${cap(focus === 'upper' ? upper : lower)}, ${focus === 'upper' ? lower : upper}. Today is ${focus === 'upper' ? 'upper' : 'lower'} body with a larger reserve, not to failure.`,
+      )
   }
   return { locationId, budgetMin, focus, reason }
 }

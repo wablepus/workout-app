@@ -60,3 +60,20 @@ describe('restoring a deleted weigh-in', () => {
     expect(rows[0].kg).toBe(95)
   })
 })
+
+describe('a weigh-in that replaces the one of the same day', () => {
+  it('saving returns the entry it replaced, and nothing for the first entry of a day', async () => {
+    expect(await saveWeight(82, '2026-12-20')).toBeNull()
+    const replaced = await saveWeight(28.5, '2026-12-20')
+    expect(replaced).toMatchObject({ date: '2026-12-20', kg: 82 })
+    expect(await saveWeight(81.6, '2026-12-21')).toBeNull()
+  })
+  it('the replaced entry can be put back, so a typo does not cost the first value', async () => {
+    await saveWeight(82, '2026-12-20')
+    const replaced = await saveWeight(28.5, '2026-12-20')
+    await restoreWeight(replaced!)
+    const rows = await loadWeighIns()
+    expect(rows).toHaveLength(1)
+    expect(rows[0]).toMatchObject({ date: '2026-12-20', kg: 82 })
+  })
+})

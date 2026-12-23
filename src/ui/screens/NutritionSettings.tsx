@@ -5,13 +5,14 @@ import { lazy, Suspense, useId, useState } from 'react'
 import { useLiveQuery } from 'dexie-react-hooks'
 import { useApp } from '../../app/context'
 import { nav } from '../../app/router'
+import { tr } from '../../core/i18n'
 import { db, setSetting, type Settings } from '../../db/db'
 import { listCheckins } from '../../db/checkinRepo'
 import { saveSafetyAnswers, saveTarget } from '../../db/targetRepo'
 import { introCards } from '../../core/nutrition/intro'
 import { computeTarget, kcalRange, macros } from '../../core/nutrition/targets'
 import type { BodyInput, NutritionRules, NutritionTarget } from '../../core/nutrition/types'
-import { count, fmtDec, fmtInt } from '../../core/text'
+import { count, countEn, fmtDec, fmtInt } from '../../core/text'
 import { WEEKDAY_SHORT } from '../../core/week'
 import { Btn, Card, CardTitle, ChoiceChips, ListRow, Muted, Notice, Sheet, Stepper, Toggle, cx } from '../kit'
 import { Icon } from '../icons'
@@ -34,9 +35,9 @@ type Mode = Settings['nutritionMode']
 const WEEKDAYS = WEEKDAY_SHORT.map((label, i) => [i + 1, label] as const)
 
 const MODES: { id: Mode; label: string; hint: string }[] = [
-  { id: 'full', label: 'Všetko', hint: 'Jedlá s potravinami, kalórie, bielkoviny, v detaile tuky, sacharidy a vláknina.' },
-  { id: 'light', label: 'Bielkoviny a kalórie', hint: 'Len rýchly odhad a moje jedlá, bez hľadania potravín.' },
-  { id: 'weight_only', label: 'Len váženie', hint: 'Cieľ a trend hmotnosti, jedlo sa nezapisuje.' },
+  { id: 'full', label: tr('Všetko', 'Everything'), hint: tr('Jedlá s potravinami, kalórie, bielkoviny, v detaile tuky, sacharidy a vláknina.', 'Meals with foods, calories and protein, with fat, carbs and fibre in the detail.') },
+  { id: 'light', label: tr('Bielkoviny a kalórie', 'Protein and calories'), hint: tr('Len rýchly odhad a moje jedlá, bez hľadania potravín.', 'Only quick estimates and my meals, without food search.') },
+  { id: 'weight_only', label: tr('Len váženie', 'Weigh-ins only'), hint: tr('Cieľ a trend hmotnosti, jedlo sa nezapisuje.', 'Target and weight trend, food is not logged.') },
 ]
 
 /** "Čo chceš sledovať": three large choices (the pattern of the activity choice); a mode only changes what is shown. */
@@ -44,7 +45,7 @@ function ModeCard({ value, onChange }: { value: Mode; onChange: (v: Mode) => voi
   const id = useId()
   return (
     <Card>
-      <CardTitle id={id} className="mb-2">Čo chceš sledovať</CardTitle>
+      <CardTitle id={id} className="mb-2">{tr('Čo chceš sledovať', 'What you want to track')}</CardTitle>
       <div role="radiogroup" aria-labelledby={id} aria-describedby={`${id}-h`} className="space-y-1">
         {MODES.map((m) => {
           const on = value === m.id
@@ -60,7 +61,7 @@ function ModeCard({ value, onChange }: { value: Mode; onChange: (v: Mode) => voi
           )
         })}
       </div>
-      <p id={`${id}-h`} className="mt-2 text-sm text-muted">Režim zmeníš kedykoľvek. Zapísané jedlá ostanú.</p>
+      <p id={`${id}-h`} className="mt-2 text-sm text-muted">{tr('Režim zmeníš kedykoľvek. Zapísané jedlá ostanú.', 'You can change the mode at any time. Logged meals are kept.')}</p>
     </Card>
   )
 }
@@ -100,25 +101,25 @@ function ManualEdit({ target, body, rules, hide, onSaved }: { target: NutritionT
       <summary className="flex min-h-12 cursor-pointer list-none items-center gap-2 font-medium text-ink">
         {/* opens in place: the chevron points down and turns up when open (as Disclosure in src/ui/Section.tsx) */}
         <Icon name="chevron-down" className="h-4 w-4 align-[-0.15em] transition-transform group-open:rotate-180" />
-        Upraviť čísla ručne
+        {tr('Upraviť čísla ručne', 'Edit numbers manually')}
       </summary>
       <div className="space-y-3 pb-1">
         {!hide && (
           <div>
-            <div className="mb-1 text-sm font-medium text-muted">Kalórie</div>
-            <Stepper label="Kalórie" value={kcal} step={rules.manual.kcalStep} min={range.min} max={range.max} onChange={setKcal} format={(v) => `${fmtInt(v)} kcal`} />
+            <div className="mb-1 text-sm font-medium text-muted">{tr('Kalórie', 'Calories')}</div>
+            <Stepper label={tr('Kalórie', 'Calories')} value={kcal} step={rules.manual.kcalStep} min={range.min} max={range.max} onChange={setKcal} format={(v) => `${fmtInt(v)} kcal`} />
           </div>
         )}
         <div>
-          <div className="mb-1 text-sm font-medium text-muted">Bielkoviny</div>
-          <Stepper label="Bielkoviny" value={protein} step={rules.manual.proteinStepGPerKg} min={pLo} max={pHi} onChange={setProtein}
+          <div className="mb-1 text-sm font-medium text-muted">{tr('Bielkoviny', 'Protein')}</div>
+          <Stepper label={tr('Bielkoviny', 'Protein')} value={protein} step={rules.manual.proteinStepGPerKg} min={pLo} max={pHi} onChange={setProtein}
             format={(v) => `${fmtDec(v, 1)} g/kg · ${fmtInt(v * body.weightKg)} g`} />
         </div>
         {!hide && <p className="text-sm text-muted">{macroLine(res.numbers)}</p>}
         {!hide && res.deficitWarning && <Notice tone="warn">{deficitWarningText(rules.safety.warnDeficitPct)}</Notice>}
         <Muted>{manualRangeText(range, [pLo, pHi], hide)}</Muted>
         {error && <Notice tone="danger">{error}</Notice>}
-        <Btn size="lg" className="w-full" disabled={!changed || saving} onClick={() => void save()}>Uložiť úpravu</Btn>
+        <Btn size="lg" className="w-full" disabled={!changed || saving} onClick={() => void save()}>{tr('Uložiť úpravu', 'Save changes')}</Btn>
       </div>
     </details>
   )
@@ -132,7 +133,7 @@ export function NutritionSection() {
   const saved = useUndo()
   const library = useLiveQuery(async () => ({ saved: await db.savedMeals.count(), foods: await db.customFoods.count() }), [], null)
   const checkins = useLiveQuery(() => listCheckins(), [], null)
-  if (n.loading) return <Muted>Načítava sa…</Muted>
+  if (n.loading) return <Muted>{tr('Načítava sa…', 'Loading…')}</Muted>
 
   const r = rules.nutrition
   const hide = settings.hideCalories
@@ -157,61 +158,61 @@ export function NutritionSection() {
       {n.gates.module === 'profile_incomplete' && <ProfileIncompleteCard />}
       {!t && n.gates.module === 'ok' && (
         <Card className="space-y-2">
-          <CardTitle>Cieľ</CardTitle>
-          <p>Cieľ zatiaľ nemáš nastavený. Aplikácia ti vypočíta kalórie a bielkoviny na deň.</p>
-          <Btn size="lg" className="w-full" onClick={() => nav('/strava/nastavenie')}>Nastaviť cieľ</Btn>
+          <CardTitle>{tr('Cieľ', 'Target')}</CardTitle>
+          <p>{tr('Cieľ zatiaľ nemáš nastavený. Aplikácia ti vypočíta kalórie a bielkoviny na deň.', 'You have no target set yet. The app will calculate your calories and protein per day.')}</p>
+          <Btn size="lg" className="w-full" onClick={() => nav('/strava/nastavenie')}>{tr('Nastaviť cieľ', 'Set goal')}</Btn>
         </Card>
       )}
       {t && n.targetBlocked && (
         <Card className="space-y-2">
-          <CardTitle>Cieľ</CardTitle>
+          <CardTitle>{tr('Cieľ', 'Goal')}</CardTitle>
           <p>{blockedTargetText(n.gates.loseBlockedBy, r.safety.minBmi)}</p>
-          <Btn size="lg" className="w-full" onClick={() => nav('/strava/nastavenie')}>Vybrať cieľ</Btn>
+          <Btn size="lg" className="w-full" onClick={() => nav('/strava/nastavenie')}>{tr('Vybrať cieľ', 'Choose goal')}</Btn>
         </Card>
       )}
       {shown && (
         <Card className="space-y-3">
           <div>
-            <CardTitle>Cieľ</CardTitle>
-            <Muted>{GOAL_LABEL[shown.goal]} · platí od {fmtDayMonth(shown.validFrom)}</Muted>
+            <CardTitle>{tr('Cieľ', 'Target')}</CardTitle>
+            <Muted>{GOAL_LABEL[shown.goal]} · {tr(`platí od ${fmtDayMonth(shown.validFrom)}`, `from ${fmtDayMonth(shown.validFrom)}`)}</Muted>
           </div>
           <GoalNumbers target={shown} hideCalories={hide} />
           <TargetFloorNotice target={shown} body={n.body} />
           {n.gates.module === 'ok' && (
             <div>
-              <Btn variant="secondary" className="w-full" onClick={() => nav('/strava/nastavenie')}>Zmeniť cieľ alebo prepočítať</Btn>
-              <Muted className="mt-1">Prepočet použije aktuálnu hmotnosť a profil.</Muted>
+              <Btn variant="secondary" className="w-full" onClick={() => nav('/strava/nastavenie')}>{tr('Zmeniť cieľ alebo prepočítať', 'Change goal or recalculate')}</Btn>
+              <Muted className="mt-1">{tr('Prepočet použije aktuálnu hmotnosť a profil.', 'Recalculating uses your current weight and profile.')}</Muted>
             </div>
           )}
-          {n.body && <ManualEdit key={`${shown.id}-${shown.updatedAt}`} target={shown} body={n.body} rules={r} hide={hide} onSaved={() => saved.show('Cieľ je upravený.')} />}
+          {n.body && <ManualEdit key={`${shown.id}-${shown.updatedAt}`} target={shown} body={n.body} rules={r} hide={hide} onSaved={() => saved.show(tr('Cieľ je upravený.', 'The target is updated.'))} />}
         </Card>
       )}
       <ModeCard value={settings.nutritionMode} onChange={(v) => void setSetting('nutritionMode', v)} />
       {logging && (
         <Card className="divide-y divide-line overflow-hidden p-0">
-          <ListRow icon={SAVED_ICON} label="Moje jedlá" value={library ? (library.saved ? count(library.saved, 'jedlo', 'jedlá', 'jedál') : 'Zatiaľ žiadne') : ''} onClick={() => nav('/settings/strava/moje-jedla')} />
-          <ListRow icon={FOODS_ICON} label="Vlastné potraviny" value={library ? (library.foods ? count(library.foods, 'potravina', 'potraviny', 'potravín') : 'Zatiaľ žiadne') : ''} onClick={() => nav('/settings/strava/potraviny')} />
+          <ListRow icon={SAVED_ICON} label={tr('Moje jedlá', 'My meals')} value={library ? (library.saved ? tr(count(library.saved, 'jedlo', 'jedlá', 'jedál'), countEn(library.saved, 'meal', 'meals')) : tr('Zatiaľ žiadne', 'None yet')) : ''} onClick={() => nav('/settings/strava/moje-jedla')} />
+          <ListRow icon={FOODS_ICON} label={tr('Vlastné potraviny', 'My foods')} value={library ? (library.foods ? tr(count(library.foods, 'potravina', 'potraviny', 'potravín'), countEn(library.foods, 'food', 'foods')) : tr('Zatiaľ žiadne', 'None yet')) : ''} onClick={() => nav('/settings/strava/potraviny')} />
         </Card>
       )}
       <Card>
-        <CardTitle className="mb-1">Zobrazenie</CardTitle>
-        <Toggle label="Skryť kalórie" hint="Uvidíš len bielkoviny. Cieľ kalórií sa naďalej počíta, len sa neukazuje." checked={hide} onChange={setHideCalories} />
-        <Toggle label="Skryť hmotnosť" hint={HIDE_WEIGHT_HINT} checked={settings.hideWeight} onChange={(v) => void setSetting('hideWeight', v)} />
-        <Toggle label="Zobraziť prvé kroky" hint="Karta na obrazovke Strava, kým nie sú všetky kroky splnené." checked={!settings.nutritionFirstStepsHidden} onChange={(v) => void setSetting('nutritionFirstStepsHidden', !v)} />
+        <CardTitle className="mb-1">{tr('Zobrazenie', 'Display')}</CardTitle>
+        <Toggle label={tr('Skryť kalórie', 'Hide calories')} hint={tr('Uvidíš len bielkoviny. Cieľ kalórií sa naďalej počíta, len sa neukazuje.', 'You will see only protein. The calorie target is still calculated, it is just not shown.')} checked={hide} onChange={setHideCalories} />
+        <Toggle label={tr('Skryť hmotnosť', 'Hide weight')} hint={HIDE_WEIGHT_HINT} checked={settings.hideWeight} onChange={(v) => void setSetting('hideWeight', v)} />
+        <Toggle label={tr('Zobraziť prvé kroky', 'Show first steps')} hint={tr('Karta na obrazovke Strava, kým nie sú všetky kroky splnené.', 'A card on the Food screen until all the steps are done.')} checked={!settings.nutritionFirstStepsHidden} onChange={(v) => void setSetting('nutritionFirstStepsHidden', !v)} />
       </Card>
       {safety}
       <Card className="overflow-hidden p-0">
-        <ListRow icon={INFO_ICON} label="Ako funguje strava" value="Krátky prechod modulom" onClick={() => setIntroOpen(true)} />
+        <ListRow icon={INFO_ICON} label={tr('Ako funguje strava', 'How Food works')} value={tr('Krátky prechod modulom', 'A short tour of the module')} onClick={() => setIntroOpen(true)} />
       </Card>
       {n.gates.module === 'ok' && (
         <>
           <Card>
-            <ChoiceChips label="Deň týždenného hodnotenia" options={WEEKDAYS} value={settings.checkinWeekday} onChange={(v) => void setSetting('checkinWeekday', v)}
-              hint="V tento deň sa na obrazovke Dnes objaví karta hodnotenia." />
+            <ChoiceChips label={tr('Deň týždenného hodnotenia', 'Day of the weekly check-in')} options={WEEKDAYS} value={settings.checkinWeekday} onChange={(v) => void setSetting('checkinWeekday', v)}
+              hint={tr('V tento deň sa na obrazovke Dnes objaví karta hodnotenia.', 'On this day the check-in card appears on the Today screen.')} />
           </Card>
           <Card>
-            <CardTitle className="mb-1">História hodnotení</CardTitle>
-            {checkins == null ? <Muted>Načítava sa…</Muted> : checkins.length === 0 ? <Muted>Prvé hodnotenie príde týždeň po nastavení cieľa.</Muted> : (
+            <CardTitle className="mb-1">{tr('História hodnotení', 'Check-in history')}</CardTitle>
+            {checkins == null ? <Muted>{tr('Načítava sa…', 'Loading…')}</Muted> : checkins.length === 0 ? <Muted>{tr('Prvé hodnotenie príde týždeň po nastavení cieľa.', 'The first check-in comes a week after you set your goal.')}</Muted> : (
               <ul className="divide-y divide-line text-sm">
                 {/* a blocked lose target: no numbers of its proposals either */}
                 {checkins.map((c) => <li key={c.id} className="py-2">{checkinHistoryLine(c, hide || n.targetBlocked)}</li>)}
@@ -222,7 +223,7 @@ export function NutritionSection() {
       )}
       {n.targets.length > 0 && n.gates.module === 'ok' && (
         <Card>
-          <CardTitle className="mb-1">História cieľov</CardTitle>
+          <CardTitle className="mb-1">{tr('História cieľov', 'Target history')}</CardTitle>
           <ul className="divide-y divide-line text-sm">
             {/* while weight loss is blocked, lose targets keep only their day, goal and reason (numbers only through visibleTarget) */}
             {[...n.targets].reverse().map((x) => <li key={x.id} className="py-2">{historyLine(x, hide, !n.gates.loseAllowed && x.goal === 'lose')}</li>)}
@@ -230,15 +231,15 @@ export function NutritionSection() {
         </Card>
       )}
       <Card>
-        <Toggle label="Používať modul stravy" hint="Vypnutím zmizne strava z obrazovky Dnes. Dáta ostanú." checked={settings.nutritionEnabled} onChange={(v) => void setSetting('nutritionEnabled', v)} />
+        <Toggle label={tr('Používať modul stravy', 'Use the food module')} hint={tr('Vypnutím zmizne strava z obrazovky Dnes. Dáta ostanú.', 'Turning it off removes food from the Today screen. Your data is kept.')} checked={settings.nutritionEnabled} onChange={(v) => void setSetting('nutritionEnabled', v)} />
       </Card>
 
-      <Sheet open={confirmShow} onClose={() => setConfirmShow(false)} title="Zobraziť kalórie?">
+      <Sheet open={confirmShow} onClose={() => setConfirmShow(false)} title={tr('Zobraziť kalórie?', 'Show calories?')}>
         {/* worded without a verb form that would fix the gender */}
-        <p className="mb-3">V odpovediach máš uvedenú poruchu príjmu potravy. Čísla kalórií môžu byť pri nej zaťažujúce. Naozaj ich chceš zobraziť?</p>
+        <p className="mb-3">{tr('V odpovediach máš uvedenú poruchu príjmu potravy. Čísla kalórií môžu byť pri nej zaťažujúce. Naozaj ich chceš zobraziť?', 'Your answers mention an eating disorder. Calorie numbers can be distressing with it. Do you really want to show them?')}</p>
         <div className="space-y-2">
-          <Btn size="lg" className="w-full" onClick={() => setConfirmShow(false)}>Nechať skryté</Btn>
-          <Btn size="lg" variant="secondary" className="w-full" onClick={() => { setConfirmShow(false); void setSetting('hideCalories', false) }}>Zobraziť</Btn>
+          <Btn size="lg" className="w-full" onClick={() => setConfirmShow(false)}>{tr('Nechať skryté', 'Keep hidden')}</Btn>
+          <Btn size="lg" variant="secondary" className="w-full" onClick={() => { setConfirmShow(false); void setSetting('hideCalories', false) }}>{tr('Zobraziť', 'Show')}</Btn>
         </div>
       </Sheet>
       {introOpen && <Suspense fallback={null}><NutritionIntro cards={introCards(logging)} target={n.visibleTarget} onClose={() => setIntroOpen(false)} /></Suspense>}

@@ -1,6 +1,8 @@
-// The sets of the current exercise as one table: the sets already done (a tap corrects one), the current set with its inputs
-// in a tinted block, and the sets still to come. The loaded bar is drawn under the current set in the colours of its plates.
+// The sets of the current exercise as one table: the warm-up sets before the first set (shown, never logged), the sets already
+// done (a tap corrects one), the current set with its inputs in a tinted block, and the sets still to come. The loaded bar is
+// drawn under the current set in the colours of its plates.
 import type { ReactNode } from 'react'
+import { tr } from '../../core/i18n'
 import { mirrored, plateColour, type PlateColour } from '../../core/plates'
 import { cx } from '../cx'
 import { Icon } from '../icons'
@@ -20,6 +22,14 @@ export interface DoneSet {
   /** logged a moment ago: its mark settles in */
   fresh?: boolean
   onEdit: () => void
+}
+
+/** Warm-up sets before the first set of the exercise: the first rows of the table. They are an instruction, not a record. */
+export interface WarmupRows {
+  /** one row per set with a known weight: a text per column, and the row as a sentence for a screen reader */
+  rows: { cells: string[]; label: string }[]
+  /** under the rows: what they are; without rows: the whole instruction as a sentence */
+  note: string
 }
 
 export interface ActiveCell {
@@ -53,6 +63,9 @@ function fitSize(value: string, unit?: string): string {
   return `min(2rem, ${Math.floor(920 / Math.max(1, em)) / 10}cqw)`
 }
 
+// where a set has its number, a warm-up set has the first letter of its name ("rozcvička")
+const WARMUP_LETTER = tr('R', 'W')
+
 // - / + of the current set: the outline of a control on the surface; at a limit a muted sign on the flat tint of the row
 const stepClass = (off?: boolean) => cx('min-h-12 ring-1 ring-inset', off ? 'bg-well text-muted ring-line' : 'bg-surface ring-edge active:bg-well-press')
 
@@ -67,24 +80,42 @@ export const Mark = ({ done, fresh, current }: { done?: boolean; fresh?: boolean
 )
 
 /**
+ * `warmup`: the warm-up sets, shown until the first set is logged. Plain values without the box of a logged value and without
+ * a mark: they cannot be tapped and nothing is stored. The letter in the first column stands where a set has its number.
  * `active`: the cells of the current set (none when all sets are done or the exercise has no inputs).
  * `below`: what belongs to the current set under its inputs (the loaded bar, a stopwatch, a hint).
  * `belowWide`: `below` is a sentence, so it takes the whole width of the table and needs fewer lines.
  * `waiting`: how many sets come after the current one.
  * `hint`: one quiet line at the end of the table (how the values are changed), shown by the screen only until it is known.
  */
-export function SetTable({ cols, done, activeIndex, active, below, belowWide, waiting, hint }: { cols: SetCol[]; done: DoneSet[]; activeIndex: number; active: ActiveCell[] | null; below?: ReactNode; belowWide?: boolean; waiting: number; hint?: ReactNode }) {
+export function SetTable({ cols, warmup, done, activeIndex, active, below, belowWide, waiting, hint }: { cols: SetCol[]; warmup?: WarmupRows; done: DoneSet[]; activeIndex: number; active: ActiveCell[] | null; below?: ReactNode; belowWide?: boolean; waiting: number; hint?: ReactNode }) {
   const grid = GRID[cols.length === 1 ? 1 : 2]
   return (
     <div className="overflow-hidden rounded-2xl bg-surface shadow-card ring-1 ring-card-edge">
       {/* the heading of the table for a screen reader; the visible column heads below are a picture of it */}
-      <h2 className="sr-only">Série</h2>
+      <h2 className="sr-only">{tr('Série', 'Sets')}</h2>
       <div className={cx(grid, 'items-end pb-1.5 pt-2.5 text-sm font-semibold leading-tight text-muted')} aria-hidden="true">
-        <span>Séria</span>
+        <span>{tr('Séria', 'Set')}</span>
         {cols.map((c) => <span key={c.key} className="text-center">{c.label}</span>)}
         <span />
       </div>
       <ol>
+        {warmup?.rows.map((w, k) => (
+          <li key={`r${k}`} className={cx(grid, 'items-center border-t border-line pt-2')}>
+            <span className="sr-only">{w.label}</span>
+            <span className="text-lg font-semibold text-muted" aria-hidden="true">{WARMUP_LETTER}</span>
+            {w.cells.map((c, i) => <span key={cols[i]?.key ?? i} className="text-center text-lg font-semibold leading-tight" aria-hidden="true">{c}</span>)}
+            <span />
+          </li>
+        ))}
+        {warmup && (warmup.rows.length
+          ? <li className={cx(grid, 'pb-2 pt-0.5')}><span className="text-center text-xs text-muted" style={{ gridColumn: '2 / -2' }}>{warmup.note}</span></li>
+          : (
+            <li className={cx(grid, 'items-baseline border-t border-line py-2.5')}>
+              <span className="text-lg font-semibold text-muted" aria-hidden="true">{WARMUP_LETTER}</span>
+              <span className="text-sm" style={{ gridColumn: '2 / -1' }}>{warmup.note}</span>
+            </li>
+          ))}
         {done.map((s) => (
           <li key={s.id}>
             <button type="button" aria-label={s.label} onClick={s.onEdit} className={cx(grid, 'min-h-12 w-full items-center border-t border-line py-1.5 text-left focus-visible:-outline-offset-2 active:bg-well')}>
@@ -102,7 +133,7 @@ export function SetTable({ cols, done, activeIndex, active, below, belowWide, wa
         {active && (
           <li className="border-t border-line bg-well pb-2.5">
             <div className={cx(grid, 'items-center pt-2.5')}>
-              <span className="text-lg font-bold" aria-label={`Séria ${activeIndex}`}>{activeIndex}</span>
+              <span className="text-lg font-bold" aria-label={tr(`Séria ${activeIndex}`, `Set ${activeIndex}`)}>{activeIndex}</span>
               {active.map((c, i) => {
                 const text = c.value ?? '-'
                 const inner = (
@@ -113,7 +144,7 @@ export function SetTable({ cols, done, activeIndex, active, below, belowWide, wa
                 )
                 const box = '@container grid min-h-14 w-full place-items-center rounded-xl bg-surface px-1 ring-2 ring-inset ring-coal'
                 return c.onTap
-                  ? <button key={cols[i]?.key ?? i} type="button" onClick={c.onTap} aria-label={`${c.label}: ${c.value == null ? 'nevybraná' : `${text}${c.unit ? ` ${c.unit}` : ''}`}, ťuknutím vyberieš`} className={cx(box, 'active:bg-well-press')}>{inner}</button>
+                  ? <button key={cols[i]?.key ?? i} type="button" onClick={c.onTap} aria-label={`${c.label}: ${c.value == null ? tr('nevybraná', 'not chosen') : `${text}${c.unit ? ` ${c.unit}` : ''}`}${tr(', ťuknutím vyberieš', ', tap to choose')}`} className={cx(box, 'active:bg-well-press')}>{inner}</button>
                   : <span key={cols[i]?.key ?? i} role="status" aria-label={`${c.label}: ${text}${c.unit ? ` ${c.unit}` : ''}`} className={box}>{inner}</span>
               })}
               <Mark current />
@@ -135,7 +166,7 @@ export function SetTable({ cols, done, activeIndex, active, below, belowWide, wa
         {Array.from({ length: waiting }, (_, k) => (
           <li key={`w${k}`} className={cx(grid, 'min-h-12 items-center border-t border-line text-muted')}>
             <span className="text-lg">{activeIndex + k + 1}</span>
-            <span className="text-center text-sm" style={{ gridColumn: '2 / -2' }}>čaká</span>
+            <span className="text-center text-sm" style={{ gridColumn: '2 / -2' }}>{tr('čaká', 'to do')}</span>
             <Mark />
           </li>
         ))}

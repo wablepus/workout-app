@@ -1,7 +1,8 @@
 // The texts of the walkthrough "Ako funguje strava" (design doc 13, section 6.10): five cards and their variants for the modes,
 // hidden calories, hidden weight and the eating disorder answer.
-import { describe, expect, it } from 'vitest'
+import { afterEach, beforeEach, describe, expect, it } from 'vitest'
 import rulesJson from '../../../data/rules.json'
+import { setLang } from '../../core/i18n'
 import type { IntroCardId } from '../../core/nutrition/intro'
 import type { Rules } from '../../core/types'
 import { introCardCopy, introCheckinRows, type IntroContext } from './introView'
@@ -103,5 +104,56 @@ describe('every card in every variant', () => {
         if ('hideCalories' in o) expect(`${c.title} ${c.text}`).not.toMatch(/kcal|3.500/)
       }
     }
+  })
+})
+
+describe('the cards in English', () => {
+  beforeEach(() => setLang('en'))
+  afterEach(() => setLang('sk'))
+  it('the goal', () => {
+    expect(introCardCopy('goal', ctx())).toEqual({
+      title: 'Two numbers a day',
+      text: 'For your goal you need about 3,500 kcal and 190 g protein a day. There is no need to hit it exactly, the average over the week is what matters. It is an estimate, the app refines it from your weight and you always confirm the change.',
+    })
+    expect(introCardCopy('goal', ctx({ hideCalories: true }))).toEqual({
+      title: 'One number a day',
+      text: 'For your goal you need about 190 g protein a day. There is no need to hit it exactly, the average over the week is what matters. The calculation is an estimate. When your weight changes noticeably, the app suggests a new protein target. You always confirm the change.',
+    })
+    expect(introCardCopy('goal', ctx({ target: null })).text).toMatch(/^For your goal you need a certain amount of calories and protein a day\./)
+    expect(introCardCopy('goal', ctx({ target: null, hideCalories: true })).text).toMatch(/^For your goal you need a certain amount of protein a day\./)
+  })
+  it('logging', () => {
+    expect(introCardCopy('log', ctx())).toEqual({ title: 'Three ways to log a meal', text: 'Log one of your meals with one tap, search for a food, or use a quick estimate when you do not know exactly. A rough estimate is better than an empty day.' })
+    expect(introCardCopy('log', ctx({ mode: 'light' }))).toEqual({ title: 'Two ways to log a meal', text: 'Log one of your meals with one tap, or use a quick estimate when you do not know exactly. A rough estimate is better than an empty day.' })
+  })
+  it('the weight', () => {
+    expect(introCardCopy('weight', ctx())).toEqual({
+      title: 'Weigh yourself in the morning',
+      text: 'Ideally every day after using the toilet, but 3 times a week is enough. A swing of 0.5 to 1 kg from one day to the next is common and means neither fat nor muscle. That is why the app follows the 7-day average.',
+    })
+    expect(introCardCopy('weight', ctx({ edHistory: true })).text).toBe('If you want to weigh yourself, do it in the morning. The app does not judge single weigh-ins.')
+  })
+  it('the weekly check-in', () => {
+    expect(introCardCopy('checkin', ctx())).toEqual({
+      title: 'A check-in once a week',
+      text: 'The app compares your weight, intake and workouts. When it has enough data and the pace is off, it suggests a small change of the target. You always decide. The first proposal comes after 6 weeks at the earliest.',
+      buttons: ['Accept', 'Keep'],
+    })
+    const seen = (o: Partial<IntroContext>) => introCardCopy('checkin', ctx({ hideCalories: true, ...o }))
+    expect(seen({}).buttons).toEqual(['Got it'])
+    expect(seen({}).text).toBe('Once a week you see your protein and workouts for the week. The target does not change without your confirmation.')
+    expect(seen({ mode: 'weight_only' }).text).toContain('you see your weight and workouts for the week.')
+    expect(seen({ mode: 'weight_only', hideWeight: true }).text).toContain('you see your workouts for the week.')
+    expect(introCheckinRows(ctx())).toEqual([
+      { label: 'Weight', value: '95.4 kg', note: '7-day average' }, { label: 'Pace', value: '+0.1 kg a week', note: 'target about +0.3 kg' },
+      { label: 'Protein', value: '181 of 190 g' }, { label: 'Workouts', value: '3 of 3' },
+    ])
+  })
+  it('food and training', () => {
+    expect(introCardCopy('training', ctx())).toEqual({
+      title: 'Food and training',
+      text: 'The app labels the meals around a workout by itself. After a workout it reminds you of a meal with protein. Calories from training are not added to the target.',
+    })
+    expect(introCardCopy('training', ctx({ hideCalories: true })).text).not.toMatch(/Calories/)
   })
 })

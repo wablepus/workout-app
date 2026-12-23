@@ -1,7 +1,8 @@
 // The weekly check-in (design doc 13, section 6.8): compares the weight, the intake and the workouts and proposes a small change of
 // the target that the person confirms. Pure and tested; every number comes from rules.nutrition. A proposal is only a proposal:
 // nothing here changes a target, `checkinTargetChange` only describes what an accepted check-in would store.
-import { addDays, count, daysBetween, fmtInt, fmtNum, parseDay, plural, WEEK_DAYS } from '../text'
+import { tr } from '../i18n'
+import { addDays, count, countEn, daysBetween, fmtInt, fmtNum, parseDay, plural, WEEK_DAYS } from '../text'
 import { weekStats, type DaySummary, type WeekStats } from './intake'
 import { bmr, ceilTo, energyFloor, energyOrGoalChangedAt, kcalRange, macros, tdee } from './targets'
 import { avg7, currentWeight, rateSentence, rateStatus, weeklyRate, type Avg7, type Rate, type RateStatus, type WeighIn } from './trend'
@@ -186,13 +187,17 @@ export function checkinDue(i: { today: string; weekday: number; lastCheckinDate:
 export interface CheckinTextView { hideCalories: boolean; hideWeight: boolean; mode: CheckinInput['mode'] }
 
 /** With hidden calories: the target stays and what the check-in follows instead (it never promises a proposal it will not make). */
-const hiddenText = (mode: CheckinInput['mode']): string => `Cieľ ostáva rovnaký. Sledujem ${mode === 'weight_only' ? 'hmotnosť' : 'bielkoviny'} a tréningy.`
-const weeks = (n: number): string => count(n, 'týždeň', 'týždne', 'týždňov')
+const hiddenText = (mode: CheckinInput['mode']): string => tr(
+  `Cieľ ostáva rovnaký. Sledujem ${mode === 'weight_only' ? 'hmotnosť' : 'bielkoviny'} a tréningy.`,
+  `The target stays the same. The app follows your ${mode === 'weight_only' ? 'weight' : 'protein'} and workouts.`,
+)
+const weeks = (n: number): string => tr(count(n, 'týždeň', 'týždne', 'týždňov'), countEn(n, 'week', 'weeks'))
+const askProfessional = (): string => tr('Poraď sa s odborníkom na výživu.', 'Talk to a nutrition professional.')
 const signedKcal = (n: number): string => `${n > 0 ? '+' : ''}${fmtInt(n)}`
-/** "za posledné 2 týždne", "za posledný týždeň", "za posledných 10 dní" (whole weeks when the days make them). */
+/** "za posledné 2 týždne", "za posledný týždeň", "za posledných 10 dní" (whole weeks when the days make them); "over the last 2 weeks". */
 function lastPeriod(days: number): string {
-  const [n, unit] = days % WEEK_DAYS === 0 ? [days / WEEK_DAYS, weeks(days / WEEK_DAYS)] : [days, count(days, 'deň', 'dni', 'dní')]
-  return `za ${plural(n, 'posledný', 'posledné', 'posledných')} ${unit}`
+  const [n, unit] = days % WEEK_DAYS === 0 ? [days / WEEK_DAYS, weeks(days / WEEK_DAYS)] : [days, tr(count(days, 'deň', 'dni', 'dní'), countEn(days, 'day', 'days'))]
+  return tr(`za ${plural(n, 'posledný', 'posledné', 'posledných')} ${unit}`, `over the last ${n === 1 ? unit.replace(/^1 /, '') : unit}`)
 }
 
 /**
@@ -207,38 +212,54 @@ export function checkinText(res: CheckinResult, target: NutritionTarget, view: C
   switch (res.outcome) {
     case 'safety': {
       const plain = hideCalories || view.hideWeight
-      const head = plain ? 'Hmotnosť klesá rýchlejšie, než je pre telo dobré.' : `Hmotnosť klesá o viac než ${fmtNum(Math.abs(c.fastLoss.pctPerWeek))} % týždenne už ${weeks(c.fastLoss.weeks)}.`
-      if (res.proposalKcal == null) return `${head} Poraď sa s odborníkom na výživu.`
-      return plain ? `${head} Návrh: jesť o niečo viac. Zváž aj podporu odborníka.` : `${head} Návrh: zvýšiť príjem o ${fmtInt(res.proposalKcal - target.kcal)} kcal denne.`
+      const head = plain
+        ? tr('Hmotnosť klesá rýchlejšie, než je pre telo dobré.', 'Your weight is falling faster than is good for the body.')
+        : tr(`Hmotnosť klesá o viac než ${fmtNum(Math.abs(c.fastLoss.pctPerWeek))} % týždenne už ${weeks(c.fastLoss.weeks)}.`, `Your weight has been falling by more than ${fmtNum(Math.abs(c.fastLoss.pctPerWeek))}% a week for ${weeks(c.fastLoss.weeks)}.`)
+      if (res.proposalKcal == null) return `${head} ${askProfessional()}`
+      const more = fmtInt(res.proposalKcal - target.kcal)
+      return plain
+        ? `${head} ${tr('Návrh: jesť o niečo viac. Zváž aj podporu odborníka.', 'Proposal: eat slightly more. Consider support from a professional as well.')}`
+        : `${head} ${tr(`Návrh: zvýšiť príjem o ${more} kcal denne.`, `Proposal: raise your intake by ${more} kcal a day.`)}`
     }
     case 'hidden': return hiddenText(view.mode)
     case 'hold_data': {
-      if (res.reason === 'logs') return 'Cieľ ostáva. Zapísaných dní je málo, preto sa nedá povedať, koľko naozaj ješ.' // no verb form that fixes a gender
+      if (res.reason === 'logs') return tr('Cieľ ostáva. Zapísaných dní je málo, preto sa nedá povedať, koľko naozaj ješ.', 'The target stays. Too few days are logged to tell how much you really eat.') // no verb form that fixes a gender
       const first = firstProposalDays(r)
       if (res.daysSinceChange < first) {
-        const since = res.sinceSetup ? 'po nastavení cieľa' : 'po nastavení alebo zmene cieľa'
-        return `Cieľ ostáva. Spoľahlivé tempo potrebuje váženia z dlhšieho obdobia. Prvý návrh príde najskôr ${weeks(Math.round(first / WEEK_DAYS))} ${since}.`
+        const since = res.sinceSetup ? tr('po nastavení cieľa', 'after setting the target') : tr('po nastavení alebo zmene cieľa', 'after setting or changing the target')
+        const wait = weeks(Math.round(first / WEEK_DAYS))
+        return tr(
+          `Cieľ ostáva. Spoľahlivé tempo potrebuje váženia z dlhšieho obdobia. Prvý návrh príde najskôr ${wait} ${since}.`,
+          `The target stays. A reliable pace needs weigh-ins over a longer period. The first proposal will come ${wait} ${since} at the earliest.`,
+        )
       }
       if (res.reason === 'recent_change') {
         const n = Math.round(c.minDaysBetweenEnergyChanges / WEEK_DAYS)
-        return `Cieľ ostáva. Od poslednej zmeny ${plural(n, 'neprešiel', 'neprešli', 'neprešlo')} ${weeks(n)}.`
+        return tr(`Cieľ ostáva. Od poslednej zmeny ${plural(n, 'neprešiel', 'neprešli', 'neprešlo')} ${weeks(n)}.`, `The target stays. Less than ${weeks(n)} ${n === 1 ? 'has' : 'have'} passed since the last change.`)
       }
-      return `Cieľ ostáva. Na tempo chýbajú váženia, stačí sa vážiť aspoň ${count(r.trend.weighInsPerWeek, 'raz', 'razy', 'ráz')} týždenne.`
+      return tr(
+        `Cieľ ostáva. Na tempo chýbajú váženia, stačí sa vážiť aspoň ${count(r.trend.weighInsPerWeek, 'raz', 'razy', 'ráz')} týždenne.`,
+        `The target stays. There are too few weigh-ins to tell the pace, weighing in at least ${countEn(r.trend.weighInsPerWeek, 'time', 'times')} a week is enough.`,
+      )
     }
-    case 'on_track': return 'Tempo sedí, cieľ ostáva.'
+    case 'on_track': return tr('Tempo sedí, cieľ ostáva.', 'The pace is right, the target stays.')
     case 'hold_adherence':
-      return hideCalories || res.intakeAvgKcal == null ? hiddenText(view.mode) : `Priemerný príjem ${lastPeriod(c.intakeWindowDays)} bol ${fmtInt(res.intakeAvgKcal)} z ${fmtInt(target.kcal)} kcal. Cieľ ostáva, skús sa mu najprv priblížiť.`
+      return hideCalories || res.intakeAvgKcal == null ? hiddenText(view.mode) : tr(
+        `Priemerný príjem ${lastPeriod(c.intakeWindowDays)} bol ${fmtInt(res.intakeAvgKcal)} z ${fmtInt(target.kcal)} kcal. Cieľ ostáva, skús sa mu najprv priblížiť.`,
+        `Your average intake ${lastPeriod(c.intakeWindowDays)} was ${fmtInt(res.intakeAvgKcal)} of ${fmtInt(target.kcal)} kcal. The target stays, try to get closer to it first.`,
+      )
     case 'proposal': {
       if (hideCalories || res.proposalKcal == null) return hiddenText(view.mode)
       const pace = res.rate && res.status ? `${rateSentence(target.goal, res.status, res.rate.pctPerWeek)} ` : ''
-      const note = res.noIntakeNote ? ' Tvoj skutočný príjem aplikácia nepozná, ber to ako odhad.' : ''
-      return `${pace}Návrh: ${signedKcal(res.proposalKcal - target.kcal)} kcal denne (orientačne).${note}`
+      const note = res.noIntakeNote ? tr(' Tvoj skutočný príjem aplikácia nepozná, ber to ako odhad.', ' The app does not know your real intake, so take this as an estimate.') : ''
+      const change = signedKcal(res.proposalKcal - target.kcal)
+      return `${pace}${tr(`Návrh: ${change} kcal denne (orientačne).`, `Proposal: ${change} kcal a day (approximate).`)}${note}`
     }
     case 'floor':
       if (hideCalories) return hiddenText(view.mode)
-      if (res.floorSide === 'high') return 'Vyššie už cieľ nezvyšujem. Poraď sa s odborníkom na výživu.'
+      if (res.floorSide === 'high') return `${tr('Vyššie už cieľ nezvyšujem.', 'The app does not raise the target any further.')} ${askProfessional()}`
       // maintenance is offered only where it is a change of the goal (not to a person who already maintains)
-      return target.goal === 'maintain' ? 'Nižšie už cieľ neznižujem. Poraď sa s odborníkom na výživu.' : 'Nižšie už cieľ neznižujem. Zváž udržiavanie alebo sa poraď s odborníkom na výživu.'
+      return `${tr('Nižšie už cieľ neznižujem.', 'The app does not lower the target any further.')} ${target.goal === 'maintain' ? askProfessional() : tr('Zváž udržiavanie alebo sa poraď s odborníkom na výživu.', 'Consider maintenance or talk to a nutrition professional.')}`
   }
 }
 

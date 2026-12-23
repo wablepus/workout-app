@@ -4,6 +4,7 @@
 import { type ReactNode, useId, useState } from 'react'
 import { useApp } from '../../app/context'
 import { saveCustomFood } from '../../db/foodLogRepo'
+import { tr } from '../../core/i18n'
 import type { CustomFood } from '../../core/nutrition/types'
 import { fmtInt } from '../../core/text'
 import { Btn, Muted, Notice, NumInput } from '../kit'
@@ -13,7 +14,7 @@ import { useBusy } from './useBusy'
 const MAX_KCAL_100 = 900
 const MAX_G_100 = 100
 const MAX_PORTION_G = 5000
-const OPTIONAL = 'voliteľné'
+const OPTIONAL = tr('voliteľné', 'optional')
 
 function NumField({ label, unit, value, onChange, max, step, placeholder, onOutOfRange, out }: { label: string; unit: string; value: number | null; onChange: (v: number | null) => void; max: number; step?: number; placeholder?: string; onOutOfRange: (out: boolean) => void; out: boolean }) {
   const id = useId()
@@ -22,7 +23,7 @@ function NumField({ label, unit, value, onChange, max, step, placeholder, onOutO
       <span className="mb-1 block text-sm font-medium text-muted">{label}</span>
       <NumInput className="w-full" value={value} onChange={onChange} min={0} max={max} step={step} placeholder={placeholder} ariaLabel={placeholder === OPTIONAL ? `${label}, ${OPTIONAL}` : label}
         onOutOfRange={onOutOfRange} describedBy={out ? id : undefined} />
-      {out && <span id={id} role="alert" className="mt-1 block text-sm font-medium text-warn-ink">{`Zadaj 0 až ${fmtInt(max)} ${unit}.`}</span>}
+      {out && <span id={id} role="alert" className="mt-1 block text-sm font-medium text-warn-ink">{tr(`Zadaj 0 až ${fmtInt(max)} ${unit}.`, `Enter 0 to ${fmtInt(max)} ${unit}.`)}</span>}
     </label>
   )
 }
@@ -56,9 +57,9 @@ export function CustomFoodForm({ initial, initialName, onSaved, onCancel }: { in
 
   async function save() {
     if (busy || anyOut) return
-    if (!name.trim()) return setError('Zadaj názov potraviny.')
-    if (protein == null || carbs == null || fat == null || (!hide && kcal == null)) return setError(hide ? 'Vyplň bielkoviny, sacharidy a tuky na 100 g. Nájdeš ich na obale.' : 'Vyplň kalórie, bielkoviny, sacharidy a tuky na 100 g. Nájdeš ich na obale.')
-    if (!!portionLabel.trim() !== (portionG != null && portionG > 0)) return setError('Pri porcii vyplň názov aj gramy, alebo nechaj obe polia prázdne.')
+    if (!name.trim()) return setError(tr('Zadaj názov potraviny.', 'Enter the name of the food.'))
+    if (protein == null || carbs == null || fat == null || (!hide && kcal == null)) return setError(hide ? tr('Vyplň bielkoviny, sacharidy a tuky na 100 g. Nájdeš ich na obale.', 'Fill in protein, carbs and fat per 100 g. You will find them on the packaging.') : tr('Vyplň kalórie, bielkoviny, sacharidy a tuky na 100 g. Nájdeš ich na obale.', 'Fill in calories, protein, carbs and fat per 100 g. You will find them on the packaging.'))
+    if (!!portionLabel.trim() !== (portionG != null && portionG > 0)) return setError(tr('Pri porcii vyplň názov aj gramy, alebo nechaj obe polia prázdne.', 'For a serving, fill in both the name and the grams, or leave both fields empty.'))
     const k = rules.nutrition.kcalPerG
     // an own food edited with hidden calories keeps its energy from the label while the macros stay the same
     const sameMacros = p != null && p.protein === protein && p.carbs === carbs && p.fat === fat
@@ -78,28 +79,28 @@ export function CustomFoodForm({ initial, initialName, onSaved, onCancel }: { in
   return (
     <form className="space-y-4" onSubmit={(e) => { e.preventDefault(); void save() }}>
       <label className="block" htmlFor={`${id}-name`}>
-        <span className="mb-1 block text-sm font-medium text-muted">Názov</span>
-        <input id={`${id}-name`} className="w-full" value={name} maxLength={80} placeholder="napríklad Ryža basmati z Lidla" onChange={(e) => { setName(e.target.value); setError('') }} />
+        <span className="mb-1 block text-sm font-medium text-muted">{tr('Názov', 'Name')}</span>
+        <input id={`${id}-name`} className="w-full" value={name} maxLength={80} placeholder={tr('napríklad Ryža basmati z Lidla', 'for example Basmati rice from Lidl')} onChange={(e) => { setName(e.target.value); setError('') }} />
       </label>
-      <Group title="Na 100 g (z obalu)">
-        {!hide && <NumField label="Kalórie (kcal)" unit="kcal" {...num('kcal', kcal, setKcal)} max={MAX_KCAL_100} />}
-        <NumField label="Bielkoviny (g)" unit="g" {...num('protein', protein, setProtein)} max={MAX_G_100} step={0.1} />
-        <NumField label="Sacharidy (g)" unit="g" {...num('carbs', carbs, setCarbs)} max={MAX_G_100} step={0.1} />
-        <NumField label="Tuky (g)" unit="g" {...num('fat', fat, setFat)} max={MAX_G_100} step={0.1} />
-        <NumField label="Vláknina (g)" unit="g" {...num('fiber', fiber, setFiber)} max={MAX_G_100} step={0.1} placeholder={OPTIONAL} />
+      <Group title={tr('Na 100 g (z obalu)', 'Per 100 g (from the packaging)')}>
+        {!hide && <NumField label={tr('Kalórie (kcal)', 'Calories (kcal)')} unit="kcal" {...num('kcal', kcal, setKcal)} max={MAX_KCAL_100} />}
+        <NumField label={tr('Bielkoviny (g)', 'Protein (g)')} unit="g" {...num('protein', protein, setProtein)} max={MAX_G_100} step={0.1} />
+        <NumField label={tr('Sacharidy (g)', 'Carbs (g)')} unit="g" {...num('carbs', carbs, setCarbs)} max={MAX_G_100} step={0.1} />
+        <NumField label={tr('Tuky (g)', 'Fat (g)')} unit="g" {...num('fat', fat, setFat)} max={MAX_G_100} step={0.1} />
+        <NumField label={tr('Vláknina (g)', 'Fibre (g)')} unit="g" {...num('fiber', fiber, setFiber)} max={MAX_G_100} step={0.1} placeholder={OPTIONAL} />
       </Group>
-      <Group title={`Porcia (${OPTIONAL})`}>
+      <Group title={tr(`Porcia (${OPTIONAL})`, `Serving (${OPTIONAL})`)}>
         <label className="min-w-36 flex-[2]" htmlFor={`${id}-portion`}>
-          <span className="mb-1 block text-sm font-medium text-muted">Názov porcie</span>
-          <input id={`${id}-portion`} className="w-full" value={portionLabel} maxLength={40} placeholder="1 ks" onChange={(e) => setPortionLabel(e.target.value)} />
+          <span className="mb-1 block text-sm font-medium text-muted">{tr('Názov porcie', 'Serving name')}</span>
+          <input id={`${id}-portion`} className="w-full" value={portionLabel} maxLength={40} placeholder={tr('1 ks', '1 pc')} onChange={(e) => setPortionLabel(e.target.value)} />
         </label>
-        <NumField label="Gramy" unit="g" {...num('portion', portionG, setPortionG)} max={MAX_PORTION_G} placeholder="120" />
+        <NumField label={tr('Gramy', 'Grams')} unit="g" {...num('portion', portionG, setPortionG)} max={MAX_PORTION_G} placeholder="120" />
       </Group>
-      {hide && <Muted>Kalórie aplikácia dopočíta z bielkovín, sacharidov a tukov.</Muted>}
+      {hide && <Muted>{tr('Kalórie aplikácia dopočíta z bielkovín, sacharidov a tukov.', 'The app works out the calories from protein, carbs and fat.')}</Muted>}
       {error && <Notice tone="danger">{error}</Notice>}
       <div className="flex gap-2">
-        <Btn variant="secondary" size="lg" onClick={onCancel}>Späť</Btn>
-        <Btn type="submit" size="lg" className="flex-1" disabled={busy || anyOut}>Uložiť</Btn>
+        <Btn variant="secondary" size="lg" onClick={onCancel}>{tr('Späť', 'Back')}</Btn>
+        <Btn type="submit" size="lg" className="flex-1" disabled={busy || anyOut}>{tr('Uložiť', 'Save')}</Btn>
       </div>
     </form>
   )

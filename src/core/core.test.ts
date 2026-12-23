@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest'
+import { describe, expect, it, vi } from 'vitest'
 import exercisesJson from '../../data/exercises.json'
 import rulesJson from '../../data/rules.json'
 import type { Exercise, ExercisePref, ExerciseState, Limitation, Rules, Rx } from './types'
@@ -426,5 +426,84 @@ describe('time cuts reported as outcomes', () => {
       const w = generate(input({ location: loc, focus, budgetMin: budget }))
       if (w.applied.some((a) => a.includes('supersér'))) expect(w.blocks.some((b) => b.items.length > 1), `${loc.id}/${focus}/${budget}`).toBe(true)
     }
+  })
+})
+
+describe('messages of the generator and of the progression in English', () => {
+  // the label maps are built when a module loads, so the modules are loaded again as the app started in English loads them
+  const english = async () => {
+    vi.resetModules()
+    ;(await import('./i18n')).setLang('en')
+    return { ...(await import('./generator')), ...(await import('./progression')) }
+  }
+  const SLOVAK = /[áäčďéíĺľňóôŕšťúýž]/i
+  const hist = (endedAt: string, templateId: string, muscleSets: Record<string, number> = {}) => ({ endedAt, locationId: 'home', templateId, muscleSets, items: [] })
+
+  it('names of the focus', async () => {
+    const en = await english()
+    expect(en.FOCUS_LABEL).toEqual({ full: 'Full body', upper: 'Upper body', lower: 'Lower body', push: 'Push', pull: 'Pull', legs: 'Legs', muscles: 'Selected muscles' })
+    expect(en.focusLabel('corrective')).toBe('Corrective block')
+    expect(en.WRIST_LOAD_LABEL).toEqual({ 0: 'No hand support', 1: 'Forearm support', 2: null, 3: 'Hand support' })
+  })
+  it('a pattern that cannot be done at home', async () => {
+    const en = await english()
+    const w = en.generate(input({ focus: 'full', budgetMin: null, history: [hist('2026-12-08T10:00:00Z', 'FB-A')] }))
+    expect(w.moved.length).toBeGreaterThan(0)
+    expect(w.moved[0]).toMatch(/^Vertical pull cannot be done here, the plan has a substitute: [a-z ]+\. It will be added to a workout at the gym\.$/)
+    const bare = en.generate(input({ location: { ...home, equipment: [] }, focus: 'pull', budgetMin: null }))
+    expect(bare.moved.some((m) => /^There is no suitable exercise here for .+, so it is missing from the workout\. It will be added to a workout at the gym\.$/.test(m))).toBe(true)
+  })
+  it('notes are sentences divided by ". " and each names the reserve', async () => {
+    const en = await english()
+    const both = en.prescribeToday(byId.get('pushups')!, home, undefined, rules, [hist('2026-12-10T06:00:00Z', 'UP-A', { chest: 6 })], new Date('2026-12-10T12:00:00Z'), true)
+    expect(both.note).toBe('This muscle was trained less than 48 h ago: not to failure today, the reserve is larger by 1 rep. The first workout after a break: keep a larger reserve.')
+    expect(both.note!.split('. ')).toHaveLength(2)
+    for (const s of both.note!.split('. ')) expect(s).toMatch(/reserve/)
+  })
+  it('time cuts, the warning and the reason of a superset', async () => {
+    const en = await english()
+    const applied = new Set<string>(), whys = new Set<string>(), warnings = new Set<string>()
+    for (const loc of [home, gym]) for (const focus of ['full', 'upper', 'lower', 'push', 'pull', 'legs'] as Focus[]) for (const budget of [3, 20, 30, 45]) {
+      const w = en.generate(input({ location: loc, focus, budgetMin: budget }))
+      w.applied.forEach((a) => applied.add(a))
+      w.blocks.forEach((b) => { if (b.why) whys.add(b.why) })
+      if (w.warning) warnings.add(w.warning)
+      if (w.applied.some((a) => a.includes('superset'))) expect(w.blocks.some((b) => b.items.length > 1), `${loc.id}/${focus}/${budget}`).toBe(true)
+    }
+    const known = ['no general warm-up', 'accessory exercises in supersets', 'accessory exercises with 2 sets', 'main exercises with 2 sets too', 'rest of at most 90 s', 'main exercises in supersets too']
+    for (const a of applied) expect(known).toContain(a)
+    expect(applied.has('no general warm-up')).toBe(true)
+    expect([...warnings]).toEqual(['Even after the cuts the workout does not fit into the given time.'])
+    expect([...whys].some((w) => /^(Upper body|Lower body|Core) and (upper body|lower body|core): each exercise works different muscles\.$/.test(w))).toBe(true)
+    expect([...whys].some((w) => /^Opposite movements: .+ and .+\.$/.test(w))).toBe(true)
+    for (const t of whys) expect(t).not.toMatch(SLOVAK)
+  })
+  it('the overlay for the wrist', async () => {
+    const en = await english()
+    expect(en.wristOverlay(byId.get('pushups')!, limits)).toBe('Support yourself on handles, not on your palms')
+    expect(en.wristOverlay(byId.get('bird-dog')!, limits)).toBe('Support yourself on handles or forearms, not on your palms')
+    expect(en.wristOverlay(byId.get('one-arm-dumbbell-row')!, limits)).toBe('Support yourself on forearms or fists, not on your palms')
+  })
+  it('notes of the progression', async () => {
+    const en = await english()
+    const ex = byId.get('one-arm-dumbbell-row')!
+    const max = Math.max(...loadOptions(ex, home).weights!)
+    const run = (state: ExerciseState | undefined, load: number, reps: number, target: UpdateArgs['target'], exercise = ex, isAvailable = false) => en.updateState({ exercise, state, workSets: [1, 2, 3].map(() => ({ loadKg: load, reps, holdSec: null, rir: 1 })), location: home, rules, target, nowIso: '2026-12-10T10:00:00Z', isAvailable: () => isAvailable }).state
+    const base = { repMin: 6, repMax: 12, rirHigh: 3, sets: 3 }
+    expect(run(run(undefined, 10.5, 4, base), 10.5, 4, base).nextSuggestion?.note).toBe('Two weaker workouts in a row: one step less weight.')
+    const top = { ...base, repMax: 30 }
+    const notes: (string | undefined)[] = []
+    let st = run(undefined, max, 30, top)
+    for (let i = 0; i < 4; i++) { notes.push(st.nextSuggestion?.note); st = run(st, max, 30, top) }
+    expect(notes).toEqual([
+      'Try a larger range of motion or a longer muscle length (for example a deficit on handles).',
+      'Try a drop set: after failure go straight to an easier variant.',
+      'Try slow lowering (3 to 4 s).',
+      'Try rest-pause: a short break and then more reps.',
+    ])
+    const harder = exercises.find((e) => e.progression.harder && e.implements === 1 && e.tier === 'home')!
+    expect(run(undefined, Math.max(...loadOptions(harder, home).weights!), 30, top, harder, true).nextSuggestion?.note).toBe('You have reached the ceiling of this exercise. Try a harder variant.')
+    // 3 -> 5.5 kg is a big jump that more reps and sets do not reach
+    expect(run(undefined, 3, 30, { ...base, repMin: 30, repMax: 30, sets: rules.progression.maxSets, todaySets: 3 }).nextSuggestion?.note).toBe('A jump to the next weight: start with fewer reps.')
   })
 })

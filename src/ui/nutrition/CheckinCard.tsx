@@ -8,6 +8,7 @@ import { useLiveQuery } from 'dexie-react-hooks'
 import { useApp } from '../../app/context'
 import { db } from '../../db/db'
 import { lastCheckin } from '../../db/checkinRepo'
+import { tr } from '../../core/i18n'
 import { checkinDue } from '../../core/nutrition/checkin'
 import { Btn, Card, CardTitle, Muted } from '../kit'
 import { CheckinSheet } from './CheckinSheet'
@@ -21,10 +22,10 @@ export function CheckinCard({ onOpen }: { onOpen: () => void }) {
     <Card>
       <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
         <div className="min-w-0 flex-1">
-          <CardTitle>Týždenné hodnotenie je pripravené</CardTitle>
-          <Muted>Zaberie asi minútu.</Muted>
+          <CardTitle>{tr('Týždenné hodnotenie je pripravené', 'Your weekly check-in is ready')}</CardTitle>
+          <Muted>{tr('Zaberie asi minútu.', 'It takes about a minute.')}</Muted>
         </div>
-        <Btn variant="secondary" onClick={onOpen}>Pozrieť</Btn>
+        <Btn variant="secondary" onClick={onOpen}>{tr('Pozrieť', 'View')}</Btn>
       </div>
     </Card>
   )

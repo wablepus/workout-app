@@ -2,10 +2,10 @@
 // "Navrhované" of the add sheet and the sheet "Čo sa ešte zmestí" use the same items.
 import { useLiveQuery } from 'dexie-react-hooks'
 import { db } from '../../db/db'
-import { QUICK_NAME } from '../../core/nutrition/foods'
+import { isQuickName } from '../../core/nutrition/foods'
 import { suggestForNow, type Suggestion } from '../../core/nutrition/suggest'
 import type { FoodEntry, Meal, SavedMeal, SuggestRules } from '../../core/nutrition/types'
-import { addDays, norm } from '../../core/text'
+import { addDays } from '../../core/text'
 
 export interface RecentLogs { entries: FoodEntry[]; meals: Meal[]; savedMeals: SavedMeal[] }
 
@@ -27,7 +27,7 @@ export function useRecentLogs(today: string, recentDays: number): RecentLogs | u
  * the lighter mode logs without the food database, so it gets no foods.
  */
 export const visibleSuggestions = (list: Suggestion[], light: boolean): Suggestion[] =>
-  list.filter((s) => !(s.kind === 'quick' && norm(s.snapshot.name) === norm(QUICK_NAME)) && !(light && s.kind === 'food'))
+  list.filter((s) => !(s.kind === 'quick' && isQuickName(s.snapshot.name)) && !(light && s.kind === 'food'))
 
 /** The suggestions for an hour of the day (`rules.limit`: Infinity for "Čo sa ešte zmestí", which picks from all of them). */
 export const suggestionsFor = (recent: RecentLogs, i: { hour: number; today: string; rules: SuggestRules; light: boolean }): Suggestion[] =>

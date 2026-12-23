@@ -2,6 +2,7 @@
 // a filled circle = done, an empty circle = not (yet), a date without a circle = a day in the future, a ring around the circle and a
 // bold weekday = today, a dot under a day = the second fact. The legend under the strip names both facts of the screen.
 import type { WeekCell, WeekWords } from '../core/weekCells'
+import { tr } from '../core/i18n'
 import { cx } from './kit'
 
 const DOT = 'h-1.5 w-1.5 shrink-0 rounded-full bg-ink'
@@ -27,7 +28,7 @@ export function WeekStrip({ cells, words, picked, onPick }: { cells: WeekCell[];
   const box = 'flex min-h-12 w-full min-w-0 flex-col items-center gap-1 rounded-xl px-0.5 py-1.5'
   return (
     <div>
-      <ol className="-mx-1 grid grid-cols-7" aria-label="Dni týždňa">
+      <ol className="-mx-1 grid grid-cols-7" aria-label={tr('Dni týždňa', 'Days of the week')}>
         {cells.map((c) => (
           <li key={c.date} className="flex justify-center">
             {onPick ? (

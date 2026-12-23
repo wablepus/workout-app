@@ -4,10 +4,11 @@
 import { useEffect, useId, useState } from 'react'
 import { useApp } from '../../app/context'
 import { back, nav } from '../../app/router'
+import { tr } from '../../core/i18n'
 import { saveSafetyAnswers, saveTarget } from '../../db/targetRepo'
 import { computeTarget, paceKgPerWeek } from '../../core/nutrition/targets'
 import type { Goal } from '../../core/nutrition/types'
-import { count, daysBetween } from '../../core/text'
+import { count, countEn, daysBetween } from '../../core/text'
 import { ACTIVITY } from '../ActivityPicker'
 import { Btn, Card, Muted, Notice, Page, Redirect, cx } from '../kit'
 import { MEDICAL_NOTICE, SafetyQuestions, type SafetyValue } from '../nutrition/SafetyQuestions'
@@ -17,7 +18,7 @@ import { WeightQuickAdd } from '../nutrition/WeightQuickAdd'
 import { StepBar, StepProgress } from '../Wizard'
 import { belowFloorText, deficitWarningText, eatSentence, errorText, fmtDayMonth, goalSentence, loseBlockedText, macroLine, profileSentence } from '../nutrition/texts'
 
-const STEPS = ['Najprv pár otázok', 'Čo chceš dosiahnuť?', 'Tvoj denný cieľ']
+const STEPS = tr(['Najprv pár otázok', 'Čo chceš dosiahnuť?', 'Tvoj denný cieľ'], ['First, a few questions', 'What do you want to achieve?', 'Your daily target'])
 const GOALS: Goal[] = ['gain', 'maintain', 'lose']
 
 /** The goal chosen in advance by the address "#/strava/nastavenie?cil=maintain" (anything else: none). */
@@ -39,7 +40,7 @@ export function NutritionSetup() {
   const groupId = useId()
   useEffect(() => { window.scrollTo(0, 0); setError('') }, [step]) // each step starts at its title, without the error of another step
 
-  if (n.loading) return <Page title="Strava"><Muted>Načítava sa…</Muted></Page>
+  if (n.loading) return <Page title={tr('Strava', 'Food')}><Muted>{tr('Načítava sa…', 'Loading…')}</Muted></Page>
   const b = n.body
   if (n.gates.module === 'profile_incomplete' || n.gates.module === 'under18' || !b || !n.weight) return <Redirect to="/strava" />
 
@@ -77,27 +78,29 @@ export function NutritionSetup() {
       <>
         <Card className="space-y-2">
           <p className="text-base">{profileSentence({ sex: b.sex, ageYears: b.ageYears, heightCm: b.heightCm, weightKg: b.weightKg, activityLabel: activity, hideWeight: settings.hideWeight, weightIsAverage: n.weight.source === 'avg7' })}</p>
-          <Muted>{n.weight.source === 'avg7' ? `Hmotnosť je priemer za posledných ${r.trend.averageDays} dní.` : `Hmotnosť je z váženia ${fmtDayMonth(n.weight.date)}`}</Muted>
+          <Muted>{n.weight.source === 'avg7'
+            ? tr(`Hmotnosť je priemer za posledných ${r.trend.averageDays} dní.`, `The weight is the average of the last ${countEn(r.trend.averageDays, 'day', 'days')}.`)
+            : tr(`Hmotnosť je z váženia ${fmtDayMonth(n.weight.date)}`, `The weight is from the weigh-in of ${fmtDayMonth(n.weight.date)}.`)}</Muted>
           {staleDays > r.trend.staleWeighInDays && (
             <div className="space-y-2">
-              <Notice>Posledné váženie je staré {count(staleDays, 'deň', 'dni', 'dní')}. Ak sa ti hmotnosť zmenila, zapíš novú.</Notice>
-              <WeightQuickAdd label="Dnešná hmotnosť v kg" />
+              <Notice>{tr(`Posledné váženie je staré ${count(staleDays, 'deň', 'dni', 'dní')}. Ak sa ti hmotnosť zmenila, zapíš novú.`, `The last weigh-in is ${countEn(staleDays, 'day', 'days')} old. If your weight has changed, log a new one.`)}</Notice>
+              <WeightQuickAdd label={tr('Dnešná hmotnosť v kg', "Today's weight in kg")} />
             </div>
           )}
-          <Btn variant="ghost" className="-ml-4" onClick={() => nav('/settings/profil')}>Upraviť v profile</Btn>
+          <Btn variant="ghost" className="-ml-4" onClick={() => nav('/settings/profil')}>{tr('Upraviť v profile', 'Edit in profile')}</Btn>
         </Card>
         <SafetyQuestions sex={b.sex} value={safety} onChange={setSafety} hideWeightOffer={{ checked: hideWeightToo, onChange: setHideWeightToo }} />
         <Notice>{MEDICAL_NOTICE}</Notice>
         {error && <Notice tone="danger">{error}</Notice>}
-        <StepBar><Btn size="lg" className="flex-1" onClick={() => void continueSafety()}>Pokračovať</Btn></StepBar>
+        <StepBar><Btn size="lg" className="flex-1" onClick={() => void continueSafety()}>{tr('Pokračovať', 'Continue')}</Btn></StepBar>
       </>
     )
   } else if (current === 1) {
     content = (
       <>
-        {answered?.edHistory && <Notice>Kalórie budú skryté, uvidíš len bielkoviny. Zváž aj podporu odborníka.</Notice>}
+        {answered?.edHistory && <Notice>{tr('Kalórie budú skryté, uvidíš len bielkoviny. Zváž aj podporu odborníka.', 'Calories will be hidden, you will see only protein. Also consider support from a professional.')}</Notice>}
         <div role="radiogroup" aria-labelledby={groupId} className="space-y-2">
-          <span id={groupId} className="sr-only">Cieľ</span>
+          <span id={groupId} className="sr-only">{tr('Cieľ', 'Goal')}</span>
           {GOALS.map((g) => {
             const blocked = g === 'lose' && !n.gates.loseAllowed
             const on = chosen === g && !blocked
@@ -115,10 +118,10 @@ export function NutritionSetup() {
             )
           })}
         </div>
-        <Muted>Cieľ kedykoľvek zmeníš vo Viac &gt; Strava a cieľ.</Muted>
+        <Muted>{tr('Cieľ kedykoľvek zmeníš vo Viac > Strava a cieľ.', 'You can change your goal at any time in More > Food and goal.')}</Muted>
         <StepBar>
-          <Btn variant="secondary" size="lg" onClick={() => setStep(0)}>Späť</Btn>
-          <Btn size="lg" className="flex-1" disabled={!chosen} onClick={() => setStep(2)}>Pokračovať</Btn>
+          <Btn variant="secondary" size="lg" onClick={() => setStep(0)}>{tr('Späť', 'Back')}</Btn>
+          <Btn size="lg" className="flex-1" disabled={!chosen} onClick={() => setStep(2)}>{tr('Pokračovať', 'Continue')}</Btn>
         </StepBar>
       </>
     )
@@ -128,8 +131,8 @@ export function NutritionSetup() {
     if (!g || !res) {
       content = (
         <Card className="space-y-3">
-          <p>Najprv vyber, čo chceš dosiahnuť.</p>
-          <Btn size="lg" className="w-full" onClick={() => setStep(1)}>Späť na výber cieľa</Btn>
+          <p>{tr('Najprv vyber, čo chceš dosiahnuť.', 'First choose what you want to achieve.')}</p>
+          <Btn size="lg" className="w-full" onClick={() => setStep(1)}>{tr('Späť na výber cieľa', 'Back to choosing a goal')}</Btn>
         </Card>
       )
     }
@@ -137,7 +140,7 @@ export function NutritionSetup() {
       content = (
         <Card className="space-y-3">
           <p>{belowFloorText(g, r.safety.minKcal[b.sex], hide)}</p>
-          <Btn size="lg" className="w-full" onClick={() => setStep(1)}>Späť na výber cieľa</Btn>
+          <Btn size="lg" className="w-full" onClick={() => setStep(1)}>{tr('Späť na výber cieľa', 'Back to choosing a goal')}</Btn>
         </Card>
       )
     } else {
@@ -150,17 +153,17 @@ export function NutritionSetup() {
             {!hide && (
               <div>
                 <p className="text-sm text-muted">{macroLine(res.numbers)}</p>
-                <Muted>Tuky a sacharidy si rozdeľ, ako ti vyhovuje.</Muted>
+                <Muted>{tr('Tuky a sacharidy si rozdeľ, ako ti vyhovuje.', 'Split fat and carbs as it suits you.')}</Muted>
               </div>
             )}
             {!hide && <Breakdown numbers={res.numbers} basis={res.basis} proteinGPerKg={res.proteinGPerKg} goal={g} rules={r} hideWeight={settings.hideWeight} />}
           </Card>
-          <Muted>Odhad výdaja sa bežne mýli asi o {r.tdeeErrorPct} %. Podľa vývoja hmotnosti si cieľ neskôr spresníš.</Muted>
+          <Muted>{tr(`Odhad výdaja sa bežne mýli asi o ${r.tdeeErrorPct} %. Podľa vývoja hmotnosti si cieľ neskôr spresníš.`, `An estimate of energy expenditure is commonly off by about ${r.tdeeErrorPct}%. You will refine your target later based on how your weight changes.`)}</Muted>
           {res.deficitWarning && <Notice tone="warn">{deficitWarningText(r.safety.warnDeficitPct)}</Notice>}
           {error && <Notice tone="danger">{error}</Notice>}
           <StepBar>
-            <Btn variant="secondary" size="lg" onClick={() => setStep(1)}>Späť</Btn>
-            <Btn size="lg" className="flex-1" disabled={saving} onClick={() => void save(res, g)}>Uložiť cieľ</Btn>
+            <Btn variant="secondary" size="lg" onClick={() => setStep(1)}>{tr('Späť', 'Back')}</Btn>
+            <Btn size="lg" className="flex-1" disabled={saving} onClick={() => void save(res, g)}>{tr('Uložiť cieľ', 'Save target')}</Btn>
           </StepBar>
         </>
       )
@@ -169,8 +172,8 @@ export function NutritionSetup() {
 
   return (
     // the header offers "Zrušiť" (leave the setup); "Späť" in the step buttons goes one step back, so the two never share a name
-    <Page title={STEPS[current]} right={<Btn variant="ghost" size="sm" onClick={cancel}>Zrušiť</Btn>}>
-      <StepProgress step={current} total={STEPS.length} label="Postup nastavenia cieľa" />
+    <Page title={STEPS[current]} right={<Btn variant="ghost" size="sm" onClick={cancel}>{tr('Zrušiť', 'Cancel')}</Btn>}>
+      <StepProgress step={current} total={STEPS.length} label={tr('Postup nastavenia cieľa', 'Goal setup progress')} />
       {content}
     </Page>
   )

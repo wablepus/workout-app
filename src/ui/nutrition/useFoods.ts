@@ -1,6 +1,7 @@
 // All foods for the search: the built-in ones (loaded lazily the first time `enabled` is true) and the person's own foods (live).
 import { useEffect, useMemo, useState } from 'react'
 import { useLiveQuery } from 'dexie-react-hooks'
+import { tr } from '../../core/i18n'
 import { db } from '../../db/db'
 import { loadFoods } from '../../data/foods'
 import { fromCustom, type FoodItem } from '../../core/nutrition/foods'
@@ -17,7 +18,7 @@ export function useFoods(enabled: boolean): { items: FoodItem[]; loading: boolea
     if (!enabled || built) return
     let live = true
     setError(null)
-    loadFoods().then((f) => { if (live) setBuilt(f) }).catch(() => { if (live) setError('Potraviny sa nepodarilo načítať.') })
+    loadFoods().then((f) => { if (live) setBuilt(f) }).catch(() => { if (live) setError(tr('Potraviny sa nepodarilo načítať.', 'The foods could not be loaded.')) })
     return () => { live = false }
   }, [enabled, built, attempt])
   const items = useMemo(() => [...(custom ?? NO_CUSTOM).map(fromCustom), ...(built ?? [])], [custom, built])

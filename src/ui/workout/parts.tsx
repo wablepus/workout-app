@@ -2,18 +2,20 @@
 // superset badge, the "Neponúkať tento cvik" action (also used in the preview's swap sheet).
 import { type ReactNode, type RefObject, useEffect, useId, useRef, useState } from 'react'
 import { useApp } from '../../app/context'
-import { HOLD_IDLE, cancelHold, startHold, tickHold, type ExerciseProgress, type HoldRun } from '../../core/session'
-import { count, fmtDuration } from '../../core/text'
-import type { BanReason, Exercise, ExercisePref } from '../../core/types'
+import { HOLD_IDLE, activeMs, cancelHold, startHold, tickHold, type ExerciseProgress, type HoldRun } from '../../core/session'
+import { tr } from '../../core/i18n'
+import { count, countEn, exName, fmtDuration } from '../../core/text'
+import type { BanReason, Exercise, ExercisePref, WorkoutSession } from '../../core/types'
 import { hideExercise, restorePref } from '../../db/repo'
 import { beep, vibrate } from '../../hooks/device'
 import { Icon } from '../icons'
 import { Btn, cx } from '../kit'
 
-export function Clock({ since }: { since: string }) {
+/** The time the workout has been open: one that was finished and opened again does not count the hours it stayed closed. */
+export function Clock({ session }: { session: Pick<WorkoutSession, 'startedAt' | 'pauses'> }) {
   const [now, setNow] = useState(Date.now())
   useEffect(() => { const t = setInterval(() => setNow(Date.now()), 1000); return () => clearInterval(t) }, [])
-  return <>{fmtDuration(Math.max(0, Math.floor((now - new Date(since).getTime()) / 1000)))}</>
+  return <>{fmtDuration(Math.floor(activeMs(session, now) / 1000))}</>
 }
 
 /** Alert at the end of a countdown (sound needs an AudioContext unlocked by an earlier tap). */
@@ -66,25 +68,25 @@ export function RestStrip({ restEnd, setRestEnd, onSkip, sound, vibration, audio
         {/* two lines at most, as in the snackbar: they fit the height of the undo button, so a long name of the next exercise
             (shown in full on the screen itself) never makes the panel taller */}
         {status && <span className="line-clamp-2 min-w-0 break-words">{status}</span>}
-        {status && onUndo && <button type="button" className="min-h-12 shrink-0 select-none rounded-xl px-3 text-base font-semibold underline decoration-edge decoration-1 underline-offset-4 active:bg-well-press" onClick={onUndo}>Vrátiť</button>}
+        {status && onUndo && <button type="button" className="min-h-12 shrink-0 select-none rounded-xl px-3 text-base font-semibold underline decoration-edge decoration-1 underline-offset-4 active:bg-well-press" onClick={onUndo}>{tr('Vrátiť', 'Undo')}</button>}
       </div>
       {running ? (
         <>
           <div className="mr-auto flex shrink-0 items-baseline gap-2">
-            <span className="text-sm font-medium text-muted">Prestávka</span>
-            <span className="text-3xl font-bold leading-none" aria-label="Zostávajúca prestávka">{fmtDuration(remaining)}</span>
+            <span className="text-sm font-medium text-muted">{tr('Prestávka', 'Rest')}</span>
+            <span className="text-3xl font-bold leading-none" aria-label={tr('Zostávajúca prestávka', 'Rest left')}>{fmtDuration(remaining)}</span>
           </div>
           <div className="ml-auto flex gap-2">
             {/* the two time buttons are narrower, so the row with the unit still fits on one line of a 390 px phone */}
-            <button type="button" className={cx(btn, 'whitespace-nowrap px-2')} aria-label="Skrátiť o 15 sekúnd" onClick={() => setRestEnd(restEnd - 15000)}>-15 s</button>
-            <button type="button" className={cx(btn, 'whitespace-nowrap px-2')} aria-label="Predĺžiť o 15 sekúnd" onClick={() => setRestEnd(Math.max(restEnd, Date.now()) + 15000)}>+15 s</button>
-            <button type="button" className={cx(btn, 'px-3')} onClick={onSkip}>Preskočiť</button>
+            <button type="button" className={cx(btn, 'whitespace-nowrap px-2')} aria-label={tr('Skrátiť o 15 sekúnd', 'Shorten by 15 seconds')} onClick={() => setRestEnd(restEnd - 15000)}>-15 s</button>
+            <button type="button" className={cx(btn, 'whitespace-nowrap px-2')} aria-label={tr('Predĺžiť o 15 sekúnd', 'Extend by 15 seconds')} onClick={() => setRestEnd(Math.max(restEnd, Date.now()) + 15000)}>+15 s</button>
+            <button type="button" className={cx(btn, 'px-3')} onClick={onSkip}>{tr('Preskočiť', 'Skip')}</button>
           </div>
         </>
       ) : (
         // the running count is not read out every second: a screen reader hears only that the rest is over
         <div className="flex-1 text-base font-semibold" aria-live="polite">
-          Prestávka skončila{showOver && <span className="text-sm font-normal text-muted" aria-hidden="true"> · navyše {fmtDuration(overSec)}</span>}
+          {tr('Prestávka skončila', 'Rest is over')}{showOver && <span className="text-sm font-normal text-muted" aria-hidden="true">{tr(` · navyše ${fmtDuration(overSec)}`, ` · ${fmtDuration(overSec)} over`)}</span>}
         </div>
       )}
     </div>
@@ -96,9 +98,9 @@ export function HoldTimer({ onStop }: { onStop: (sec: number) => void }) {
   const [start, setStart] = useState<number | null>(null)
   const [now, setNow] = useState(Date.now())
   useEffect(() => { if (!start) return; const t = setInterval(() => setNow(Date.now()), 200); return () => clearInterval(t) }, [start])
-  if (!start) return <Btn variant="secondary" className="w-full bg-surface ring-1 ring-inset ring-line" onClick={() => { setStart(Date.now()); setNow(Date.now()) }}>Spustiť stopky</Btn>
+  if (!start) return <Btn variant="secondary" className="w-full bg-surface ring-1 ring-inset ring-line" onClick={() => { setStart(Date.now()); setNow(Date.now()) }}>{tr('Spustiť stopky', 'Start stopwatch')}</Btn>
   const sec = Math.floor((now - start) / 1000)
-  return <Btn className="w-full" onClick={() => { onStop(Math.max(1, sec)); setStart(null) }}>Stop · {sec} s</Btn>
+  return <Btn className="w-full" onClick={() => { onStop(Math.max(1, sec)); setStart(null) }}>Stop · {sec} s</Btn> // i18n-ok
 }
 
 /** Countdown for fixed holds (corrective block): alerts at the end. */
@@ -107,8 +109,8 @@ export function Countdown({ sec, sound, vibration, audio }: { sec: number; sound
   const [now, setNow] = useState(Date.now())
   useEffect(() => { if (!end) return; const t = setInterval(() => setNow(Date.now()), 200); return () => clearInterval(t) }, [end])
   useEffect(() => { if (end && now >= end) { alertEnd(sound, vibration, audio); setEnd(null) } }, [now, end, sound, vibration, audio])
-  if (!end) return <Btn variant="secondary" className="mt-2 w-full" onClick={() => { setEnd(Date.now() + sec * 1000); setNow(Date.now()) }}>Odpočítať {sec} s</Btn>
-  return <Btn variant="secondary" className="mt-2 w-full text-2xl" onClick={() => setEnd(null)}>{Math.max(0, Math.ceil((end - now) / 1000))} s · zrušiť</Btn>
+  if (!end) return <Btn variant="secondary" className="mt-2 w-full" onClick={() => { setEnd(Date.now() + sec * 1000); setNow(Date.now()) }}>{tr(`Odpočítať ${sec} s`, `Count down ${sec} s`)}</Btn>
+  return <Btn variant="secondary" className="mt-2 w-full text-2xl" onClick={() => setEnd(null)}>{Math.max(0, Math.ceil((end - now) / 1000))} s · {tr('zrušiť', 'cancel')}</Btn>
 }
 
 /**
@@ -133,16 +135,16 @@ export function HoldIntervals({ total, holdSec, sound, vibration, audio }: { tot
         <span className="text-5xl font-bold">{Math.min(run.done + (running ? 1 : 0), total)}</span>
         <span className="text-2xl text-muted">/ {total}</span>
       </div>
-      <div className="mb-2 text-center text-sm text-muted">{running ? 'výdrž práve beží' : all ? 'všetky výdrže sú hotové' : `${count(run.done, 'výdrž hotová', 'výdrže hotové', 'výdrží hotových')}`}</div>
+      <div className="mb-2 text-center text-sm text-muted">{running ? tr('výdrž práve beží', 'hold in progress') : all ? tr('všetky výdrže sú hotové', 'all holds are done') : tr(count(run.done, 'výdrž hotová', 'výdrže hotové', 'výdrží hotových'), countEn(run.done, 'hold done', 'holds done'))}</div>
       {running ? (
-        <Btn variant="secondary" className="w-full text-2xl" onClick={() => setRun(cancelHold)}>{Math.max(0, Math.ceil(((run.endAt ?? now) - now) / 1000))} s · zrušiť</Btn>
+        <Btn variant="secondary" className="w-full text-2xl" onClick={() => setRun(cancelHold)}>{Math.max(0, Math.ceil(((run.endAt ?? now) - now) / 1000))} s · {tr('zrušiť', 'cancel')}</Btn>
       ) : all ? (
         <>
-          <p className="rounded-xl bg-well p-3 text-center font-semibold">Hotovo. Zapíš to tlačidlom Hotovo dole.</p>
-          <Btn variant="ghost" size="sm" className="mt-1 w-full" onClick={() => setRun(HOLD_IDLE)}>Začať odznova</Btn>
+          <p className="rounded-xl bg-well p-3 text-center font-semibold">{tr('Hotovo. Zapíš to tlačidlom Hotovo dole.', 'Done. Log it with the Done button below.')}</p>
+          <Btn variant="ghost" size="sm" className="mt-1 w-full" onClick={() => setRun(HOLD_IDLE)}>{tr('Začať odznova', 'Start again')}</Btn>
         </>
       ) : (
-        <Btn size="lg" className="w-full" onClick={start}>{run.done ? `Ďalšia výdrž (${run.done + 1}. z ${total})` : `Spustiť 1. výdrž (${holdSec} s)`}</Btn>
+        <Btn size="lg" className="w-full" onClick={start}>{run.done ? tr(`Ďalšia výdrž (${run.done + 1}. z ${total})`, `Next hold (${run.done + 1} of ${total})`) : tr(`Spustiť 1. výdrž (${holdSec} s)`, `Start hold 1 (${holdSec} s)`)}</Btn>
       )}
     </div>
   )
@@ -160,8 +162,8 @@ export function HideExercise({ ex, reason, label }: { ex: Exercise; reason: BanR
   if (prefs[ex.id]?.banned) {
     return (
       <div className="flex items-center gap-2 rounded-xl bg-well py-1 pl-3 pr-1 text-sm" role="status">
-        <span className="min-w-0 flex-1">Cvik {ex.nameSk} sa ti už neponúkne. Zrušíš to v nastaveniach, časť Obmedzenia.</span>
-        {undo && <Btn size="sm" variant="ghost" disabled={busy} onClick={() => void act(async () => { await restorePref(ex.id, undo.prev); setUndo(null) })}>Vrátiť</Btn>}
+        <span className="min-w-0 flex-1">{tr(`Cvik ${ex.nameSk} sa ti už neponúkne. Zrušíš to v nastaveniach, časť Obmedzenia.`, `${exName(ex)} will not be offered any more. You can undo this in the settings, under Limitations.`)}</span>
+        {undo && <Btn size="sm" variant="ghost" disabled={busy} onClick={() => void act(async () => { await restorePref(ex.id, undo.prev); setUndo(null) })}>{tr('Vrátiť', 'Undo')}</Btn>}
       </div>
     )
   }

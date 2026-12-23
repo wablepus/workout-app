@@ -6,6 +6,7 @@
 import { type ReactNode, lazy, Suspense, useState } from 'react'
 import { useApp } from '../../app/context'
 import { nav } from '../../app/router'
+import { tr } from '../../core/i18n'
 import { setSetting } from '../../db/db'
 import { markIntroSeen } from '../../db/targetRepo'
 import { introCards, unseenIntro, type IntroCardId } from '../../core/nutrition/intro'
@@ -43,9 +44,9 @@ function WeightOnlyBody({ n, target: t, news, intro }: { n: NutritionState; targ
       <Section lead title={goalRowLabel(t.goal)}>
         <GoalNumbers target={t} hideCalories={hide} />
         <div className="mt-2">
-          {!hide && <Disclosure label="Tuky, sacharidy a vláknina"><p className="text-base">{macroLine(t)}</p></Disclosure>}
+          {!hide && <Disclosure label={tr('Tuky, sacharidy a vláknina', 'Fat, carbs and fibre')}><p className="text-base">{macroLine(t)}</p></Disclosure>}
           {!hide && <Breakdown numbers={t} basis={t.basis} proteinGPerKg={t.proteinGPerKg} goal={t.goal} rules={rules.nutrition} hideWeight={settings.hideWeight} />}
-          <Btn variant="ghost" className="-ml-4" onClick={() => nav('/settings/strava')}>Upraviť cieľ</Btn>
+          <Btn variant="ghost" className="-ml-4" onClick={() => nav('/settings/strava')}>{tr('Upraviť cieľ', 'Edit goal')}</Btn>
         </div>
         <TargetFloorNotice target={t} body={n.body} />
       </Section>
@@ -60,11 +61,15 @@ function WeightOnlyBody({ n, target: t, news, intro }: { n: NutritionState; targ
   )
 }
 
-const BULLETS = [
+const BULLETS = tr([
   'Zistíš, koľko kalórií a bielkovín denne potrebuješ pre svoj cieľ.',
   'Jedlo zapíšeš rýchlo, stačí aj hrubý odhad.',
   'Uvidíš, či sa hmotnosť hýbe želaným tempom.',
-]
+], [
+  'You will find out how many calories and how much protein you need each day for your goal.',
+  'You log a meal quickly, even a rough estimate is enough.',
+  'You will see whether your weight is moving at the pace you want.',
+])
 
 export function Nutrition() {
   const { settings, rules } = useApp()
@@ -72,7 +77,7 @@ export function Nutrition() {
   const [introOpen, setIntroOpen] = useState<IntroCardId[] | null>(null)
   const [autoDone, setAutoDone] = useState(false) // the automatic intro was closed (the stored list may not be updated yet)
 
-  if (n.loading) return <Page title="Strava"><Muted>Načítava sa…</Muted></Page>
+  if (n.loading) return <Page title={tr('Strava', 'Food')}><Muted>{tr('Načítava sa…', 'Loading…')}</Muted></Page>
 
   const g = n.gates
   let body
@@ -82,7 +87,7 @@ export function Nutrition() {
       <Card className="space-y-2">
         <p>{UNDER18_TEXT}</p>
         {/* a way out when the age in the profile is a typo */}
-        <Btn variant="ghost" onClick={() => nav('/settings/profil')}>Upraviť profil</Btn>
+        <Btn variant="ghost" onClick={() => nav('/settings/profil')}>{tr('Upraviť profil', 'Edit profile')}</Btn>
       </Card>
     )
   }
@@ -90,14 +95,14 @@ export function Nutrition() {
     body = (
       <Card className="space-y-2">
         <p>{PREGNANCY_TEXT}</p>
-        <Btn variant="ghost" onClick={() => nav('/settings/strava')}>Zmeniť odpoveď</Btn>
+        <Btn variant="ghost" onClick={() => nav('/settings/strava')}>{tr('Zmeniť odpoveď', 'Change answer')}</Btn>
       </Card>
     )
   } else if (!settings.nutritionEnabled) {
     body = (
       <Card className="space-y-2">
-        <p>Strava je vypnutá. Po zapnutí uvidíš cieľ, zápis jedla a trend hmotnosti.</p>
-        <Btn size="lg" className="w-full" onClick={() => void setSetting('nutritionEnabled', true)}>Zapnúť</Btn>
+        <p>{tr('Strava je vypnutá. Po zapnutí uvidíš cieľ, zápis jedla a trend hmotnosti.', 'Food is turned off. Once you turn it on, you will see your target, food logging and the weight trend.')}</p>
+        <Btn size="lg" className="w-full" onClick={() => void setSetting('nutritionEnabled', true)}>{tr('Zapnúť', 'Turn on')}</Btn>
       </Card>
     )
   } else if (!n.target) {
@@ -112,17 +117,17 @@ export function Nutrition() {
             </li>
           ))}
         </ul>
-        <Muted>Všetko ostáva len v tomto telefóne.</Muted>
-        <Btn size="lg" className="w-full" onClick={() => nav('/strava/nastavenie')}>Nastaviť cieľ (asi minúta)</Btn>
+        <Muted>{tr('Všetko ostáva len v tomto telefóne.', 'Everything stays only on this phone.')}</Muted>
+        <Btn size="lg" className="w-full" onClick={() => nav('/strava/nastavenie')}>{tr('Nastaviť cieľ (asi minúta)', 'Set goal (about a minute)')}</Btn>
       </Card>
     )
   } else if (n.targetBlocked) {
     body = (
       <>
         <Card className="space-y-2">
-          <CardTitle>Cieľ</CardTitle>
+          <CardTitle>{tr('Cieľ', 'Goal')}</CardTitle>
           <p>{blockedTargetText(g.loseBlockedBy, rules.nutrition.safety.minBmi)}</p>
-          <Btn size="lg" className="w-full" onClick={() => nav('/strava/nastavenie')}>Vybrať cieľ</Btn>
+          <Btn size="lg" className="w-full" onClick={() => nav('/strava/nastavenie')}>{tr('Vybrať cieľ', 'Choose goal')}</Btn>
         </Card>
         <WeightTrendCard n={n} quickAdd={settings.hideWeight ? 'secondary' : null} />
       </>
@@ -137,9 +142,9 @@ export function Nutrition() {
     const intro = introOpen ?? (auto ? introCards(logging) : null)
     const news = seen.length > 0 && fresh.length > 0 && (
       <div className="flex items-center gap-2 rounded-2xl bg-well py-1 pl-4 pr-1 ring-1 ring-line">
-        <span className="min-w-0 flex-1 text-sm font-medium text-ink">Pribudli nové funkcie.</span>
-        <Btn variant="ghost" size="sm" onClick={() => setIntroOpen(fresh)}>Pozrieť</Btn>
-        <button type="button" aria-label="Zavrieť, novinky už nezobrazovať" className="grid h-12 w-12 shrink-0 place-items-center rounded-xl text-ink active:bg-well" onClick={() => void markIntroSeen(fresh)}><Icon name="close" className="h-5 w-5" /></button>
+        <span className="min-w-0 flex-1 text-sm font-medium text-ink">{tr('Pribudli nové funkcie.', 'New features have been added.')}</span>
+        <Btn variant="ghost" size="sm" onClick={() => setIntroOpen(fresh)}>{tr('Pozrieť', 'View')}</Btn>
+        <button type="button" aria-label={tr('Zavrieť, novinky už nezobrazovať', "Close and don't show this news again")} className="grid h-12 w-12 shrink-0 place-items-center rounded-xl text-ink active:bg-well" onClick={() => void markIntroSeen(fresh)}><Icon name="close" className="h-5 w-5" /></button>
       </div>
     )
     const introEl = intro && <Suspense fallback={null}><NutritionIntro cards={intro} target={t} onClose={() => { setIntroOpen(null); setAutoDone(true) }} /></Suspense>
@@ -147,5 +152,5 @@ export function Nutrition() {
     body = <WeightOnlyBody n={n} target={t} news={news} intro={introEl} />
   }
 
-  return <Page title="Strava">{body}</Page>
+  return <Page title={tr('Strava', 'Food')}>{body}</Page>
 }

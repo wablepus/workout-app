@@ -1,13 +1,14 @@
 // This week on Today (F-8): Monday to Sunday with the days of a workout, and the streak of weeks that met the planned count
 // (pure, tested). A standalone corrective block is shown on its day but does not count as a workout (as in B1).
 import { CORRECTIVE_FOCUS } from './generator'
+import { tr } from './i18n'
 import { parseDay, todayStr, weekStart } from './text'
 import type { WorkoutSession } from './types'
 
 type SessionLike = Pick<WorkoutSession, 'date' | 'status' | 'focus'>
 
-export const WEEKDAY_SHORT = ['Po', 'Ut', 'St', 'Št', 'Pi', 'So', 'Ne']
-export const WEEKDAY_NAME = ['pondelok', 'utorok', 'streda', 'štvrtok', 'piatok', 'sobota', 'nedeľa']
+export const WEEKDAY_SHORT = tr(['Po', 'Ut', 'St', 'Št', 'Pi', 'So', 'Ne'], ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'])
+export const WEEKDAY_NAME = tr(['pondelok', 'utorok', 'streda', 'štvrtok', 'piatok', 'sobota', 'nedeľa'], ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'])
 
 export interface WeekDay { date: string; workout: boolean; corrective: boolean; today: boolean; future: boolean }
 

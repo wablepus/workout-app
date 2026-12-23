@@ -1,6 +1,7 @@
 // The three list tabs of the add sheet (design doc 13, section 6.5): "Návrhy" (one tap logs), "Moje" (one tap logs, or
 // "Viac porcií") and "Hľadať" (a food, then its amount). The sheet keeps the state and the writes; the tabs only show and report taps.
 // Each tab is the content of the scrolling part of the sheet (AddMealSheet), whose height is fixed.
+import { tr } from '../../core/i18n'
 import type { FoodItem } from '../../core/nutrition/foods'
 import { refKey, searchFoods } from '../../core/nutrition/foods'
 import type { Suggestion } from '../../core/nutrition/suggest'
@@ -21,27 +22,29 @@ const savedValue = (s: SavedMeal, hide: boolean): string => listValueText(sumSna
 export function SuggestedTab({ loaded, suggestions, light, hide, onPick, onGo }: {
   loaded: boolean; suggestions: Suggestion[]; light: boolean; hide: boolean; onPick: (s: Suggestion) => void; onGo: (t: AddTab) => void
 }) {
-  if (!loaded) return <Muted>Načítava sa…</Muted>
+  if (!loaded) return <Muted>{tr('Načítava sa…', 'Loading…')}</Muted>
   if (suggestions.length === 0) {
     return (
       <div className="space-y-3">
-        <p>{light ? 'Tu sa objavia jedlá, ktoré zapisuješ často. Začni cez Rýchly odhad.' : 'Tu sa objavia jedlá a potraviny, ktoré zapisuješ často. Začni cez Hľadať alebo Rýchly odhad.'}</p>
+        <p>{light
+          ? tr('Tu sa objavia jedlá, ktoré zapisuješ často. Začni cez Rýchly odhad.', 'Meals you log often will appear here. Start with Quick estimate.')
+          : tr('Tu sa objavia jedlá a potraviny, ktoré zapisuješ často. Začni cez Hľadať alebo Rýchly odhad.', 'Meals and foods you log often will appear here. Start with Search or Quick estimate.')}</p>
         <div className="flex flex-wrap gap-2">
-          {!light && <Btn variant="secondary" className="flex-1" onClick={() => onGo('search')}>Hľadať</Btn>}
-          <Btn variant="secondary" className="flex-1" onClick={() => onGo('quick')}>Rýchly odhad</Btn>
+          {!light && <Btn variant="secondary" className="flex-1" onClick={() => onGo('search')}>{tr('Hľadať', 'Search')}</Btn>}
+          <Btn variant="secondary" className="flex-1" onClick={() => onGo('quick')}>{tr('Rýchly odhad', 'Quick estimate')}</Btn>
         </div>
       </div>
     )
   }
   return (
     <div className="space-y-2">
-      <Muted>Ťukni a položka sa hneď zapíše.</Muted>
-      <List label="Návrhy">
+      <Muted>{tr('Ťukni a položka sa hneď zapíše.', 'Tap an item to log it straight away.')}</Muted>
+      <List label={tr('Návrhy', 'Suggested')}>
         {suggestions.map((s) => (
           <li key={s.key}>
             {s.kind === 'saved'
-              ? <Row title={s.meal.name} sub="moje jedlo" value={savedValue(s.meal, hide)} onClick={() => onPick(s)} />
-              : <Row title={s.snapshot.name} sub={s.kind === 'food' ? entryAmountText(s.amount) : 'rýchly odhad'} value={listValueText(s.snapshot, hide)} onClick={() => onPick(s)} />}
+              ? <Row title={s.meal.name} sub={tr('moje jedlo', 'my meal')} value={savedValue(s.meal, hide)} onClick={() => onPick(s)} />
+              : <Row title={s.snapshot.name} sub={s.kind === 'food' ? entryAmountText(s.amount) : tr('rýchly odhad', 'quick estimate')} value={listValueText(s.snapshot, hide)} onClick={() => onPick(s)} />}
           </li>
         ))}
       </List>
@@ -54,32 +57,32 @@ export function MineTab({ loaded, savedMeals, light, hide, servingsFor, servings
   loaded: boolean; savedMeals: SavedMeal[]; light: boolean; hide: boolean; servingsFor: string | null; servings: number
   onServingsFor: (id: string | null) => void; onServings: (n: number) => void; onLog: (s: SavedMeal, n: number) => void; onGo: (t: AddTab) => void
 }) {
-  if (!loaded) return <Muted>Načítava sa…</Muted>
+  if (!loaded) return <Muted>{tr('Načítava sa…', 'Loading…')}</Muted>
   if (savedMeals.length === 0) {
     return (
       <div className="space-y-3">
-        <p>Zatiaľ žiadne. Zapíš jedlo, otvor ho a ťukni na Uložiť ako moje jedlo.</p>
-        <Btn variant="secondary" className="w-full" onClick={() => onGo(light ? 'quick' : 'search')}>{light ? 'Rýchly odhad' : 'Hľadať potravinu'}</Btn>
+        <p>{tr('Zatiaľ žiadne. Zapíš jedlo, otvor ho a ťukni na Uložiť ako moje jedlo.', 'None yet. Log a meal, open it and tap Save as my meal.')}</p>
+        <Btn variant="secondary" className="w-full" onClick={() => onGo(light ? 'quick' : 'search')}>{light ? tr('Rýchly odhad', 'Quick estimate') : tr('Hľadať potravinu', 'Search for a food')}</Btn>
       </div>
     )
   }
   return (
     <div className="space-y-2">
-      <Muted>Ťukni a jedlo sa hneď zapíše. Počet porcií zvolíš cez Viac porcií.</Muted>
-      <List label="Moje jedlá">
+      <Muted>{tr('Ťukni a jedlo sa hneď zapíše. Počet porcií zvolíš cez Viac porcií.', 'Tap a meal to log it straight away. Choose the number of servings with More servings.')}</Muted>
+      <List label={tr('Moje jedlá', 'My meals')}>
         {savedMeals.map((s) => (
           <li key={s.id}>
             <div className="flex items-center">
               <div className="min-w-0 flex-1"><Row title={s.name} value={savedValue(s, hide)} onClick={() => onLog(s, 1)} /></div>
               {/* a text action next to the row (underlined, as every text action), not a second bold label */}
-              <Btn variant="ghost" size="sm" aria-label={`Zapísať viac porcií: ${s.name}`} aria-expanded={servingsFor === s.id}
+              <Btn variant="ghost" size="sm" aria-label={`${tr('Zapísať viac porcií:', 'Log more servings:')} ${s.name}`} aria-expanded={servingsFor === s.id}
                 onClick={() => { onServingsFor(servingsFor === s.id ? null : s.id); onServings(2) }}
-                className={cx('mr-1 shrink-0 whitespace-nowrap', servingsFor === s.id && 'bg-well')}>Viac porcií</Btn>
+                className={cx('mr-1 shrink-0 whitespace-nowrap', servingsFor === s.id && 'bg-well')}>{tr('Viac porcií', 'More servings')}</Btn>
             </div>
             {servingsFor === s.id && (
               <div className="space-y-2 bg-ground px-4 py-3">
-                <Stepper label="Počet porcií" value={servings} onChange={onServings} step={0.5} min={0.5} max={5} format={(v) => `${fmtNum(v)} ×`} />
-                <Btn className="w-full" onClick={() => onLog(s, servings)}>Zapísať</Btn>
+                <Stepper label={tr('Počet porcií', 'Number of servings')} value={servings} onChange={onServings} step={0.5} min={0.5} max={5} format={(v) => `${fmtNum(v)} ×`} />
+                <Btn className="w-full" onClick={() => onLog(s, servings)}>{tr('Zapísať', 'Log')}</Btn>
               </div>
             )}
           </li>
@@ -99,36 +102,36 @@ export function SearchTab({ foods, query, onQuery, recents, hide, onPickFood, on
   if (foods.error) {
     list = (
       <div className="space-y-2">
-        <Notice tone="warn">{foods.error} Skontroluj pripojenie a skús to znova, alebo zapíš rýchly odhad.</Notice>
+        <Notice tone="warn">{foods.error} {tr('Skontroluj pripojenie a skús to znova, alebo zapíš rýchly odhad.', 'Check your connection and try again, or log a quick estimate.')}</Notice>
         <div className="flex flex-wrap gap-2">
-          <Btn variant="secondary" className="flex-1" onClick={foods.retry}>Skúsiť znova</Btn>
-          <Btn variant="secondary" className="flex-1" onClick={() => onGo('quick')}>Rýchly odhad</Btn>
+          <Btn variant="secondary" className="flex-1" onClick={foods.retry}>{tr('Skúsiť znova', 'Try again')}</Btn>
+          <Btn variant="secondary" className="flex-1" onClick={() => onGo('quick')}>{tr('Rýchly odhad', 'Quick estimate')}</Btn>
         </div>
       </div>
     )
-  } else if (foods.loading) list = <Muted>Načítavam potraviny…</Muted>
+  } else if (foods.loading) list = <Muted>{tr('Načítavam potraviny…', 'Loading foods…')}</Muted>
   else if (!query.trim()) {
     list = recents.length ? (
       <div className="space-y-1">
-        <h3 className="text-sm font-medium text-muted">Nedávne</h3>
-        <List label="Nedávne">{recents.map((f) => <li key={refKey(f.ref)}><Row title={f.name} sub={foodDetailText(f, hide)} onClick={() => onPickFood(f)} /></li>)}</List>
+        <h3 className="text-sm font-medium text-muted">{tr('Nedávne', 'Recent')}</h3>
+        <List label={tr('Nedávne', 'Recent')}>{recents.map((f) => <li key={refKey(f.ref)}><Row title={f.name} sub={foodDetailText(f, hide)} onClick={() => onPickFood(f)} /></li>)}</List>
       </div>
-    ) : <Muted>Hľadá sa aj bez diakritiky a podľa viacerých slov, napríklad „kurac prsia“.</Muted>
+    ) : <Muted>{tr('Hľadá sa aj bez diakritiky a podľa viacerých slov, napríklad „kurac prsia“.', 'Search works without accents and with several words, for example "chicken breast".')}</Muted>
   } else if (results.length === 0) {
     list = (
       <div className="space-y-2">
-        <p>Nič sa nenašlo. Skús iné slovo, alebo:</p>
+        <p>{tr('Nič sa nenašlo. Skús iné slovo, alebo:', 'Nothing found. Try another word, or:')}</p>
         <div className="flex flex-wrap gap-2">
-          <Btn variant="secondary" className="flex-1" onClick={() => onAddOwn(query.trim())}>Pridať vlastnú potravinu</Btn>
-          <Btn variant="secondary" className="flex-1" onClick={() => onGo('quick')}>Rýchly odhad</Btn>
+          <Btn variant="secondary" className="flex-1" onClick={() => onAddOwn(query.trim())}>{tr('Pridať vlastnú potravinu', 'Add your own food')}</Btn>
+          <Btn variant="secondary" className="flex-1" onClick={() => onGo('quick')}>{tr('Rýchly odhad', 'Quick estimate')}</Btn>
         </div>
       </div>
     )
   } else {
     list = (
-      <List label="Výsledky hľadania">
+      <List label={tr('Výsledky hľadania', 'Search results')}>
         {results.map((f) => <li key={refKey(f.ref)}><Row title={f.name} sub={foodDetailText(f, hide)} onClick={() => onPickFood(f)} /></li>)}
-        <li><Btn variant="ghost" className="w-full rounded-none px-4 text-left" onClick={() => onAddOwn(query.trim())}>Chýba potravina? Pridaj vlastnú</Btn></li>
+        <li><Btn variant="ghost" className="w-full rounded-none px-4 text-left" onClick={() => onAddOwn(query.trim())}>{tr('Chýba potravina? Pridaj vlastnú', 'Missing a food? Add your own')}</Btn></li>
       </List>
     )
   }
@@ -141,9 +144,9 @@ export function SearchTab({ foods, query, onQuery, recents, hide, onPickFood, on
       <div className="sticky -top-2 z-10 -mx-4 -mt-2 bg-surface px-4 pb-3 pt-2">
         <div className="relative">
           {/* autofocus: the search tab exists to type, the keyboard opens right away */}
-          <input type="search" autoFocus enterKeyHint="search" className="w-full pr-12" aria-label="Hľadať potravinu" placeholder="Napríklad ryža, tvaroh, banán"
+          <input type="search" autoFocus enterKeyHint="search" className="w-full pr-12" aria-label={tr('Hľadať potravinu', 'Search for a food')} placeholder={tr('Napríklad ryža, tvaroh, banán', 'For example rice, quark, banana')}
             value={query} onChange={(e) => onQuery(e.target.value)} />
-          {query && <button type="button" aria-label="Vymazať hľadanie" className="absolute right-0 top-1/2 grid h-12 w-12 -translate-y-1/2 place-items-center rounded-xl text-muted active:bg-well-press" onClick={() => onQuery('')}><Icon name="close" className="h-5 w-5" /></button>}
+          {query && <button type="button" aria-label={tr('Vymazať hľadanie', 'Clear search')} className="absolute right-0 top-1/2 grid h-12 w-12 -translate-y-1/2 place-items-center rounded-xl text-muted active:bg-well-press" onClick={() => onQuery('')}><Icon name="close" className="h-5 w-5" /></button>}
         </div>
       </div>
       {list}

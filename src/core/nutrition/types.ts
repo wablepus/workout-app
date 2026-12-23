@@ -33,7 +33,7 @@ export interface NutritionRules {
   manual: { kcalStep: number; proteinStepGPerKg: number }
   proteinRecalcKg: number
   tdeeErrorPct: number
-  mealNames: { bounds: { from: string; name: string }[] }
+  mealNames: { bounds: { from: string; name: string; nameEn?: string }[] }
   /** `lastAmountDays`: how far back the last amount of a food is looked up */
   logging: { loggedDaysGoalPerWeek: number; lighterModeAfterDays: number; lastAmountDays: number }
   suggest: SuggestRules

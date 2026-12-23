@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { HOLD_IDLE, STALE_HOURS, cancelHold, chainedNext, exerciseAfterSet, exerciseStep, isStale, needsLoadChoice, nextInBlock, nextTarget, planPosition, prefillFor, progressOf, restAfter, roundRestSec, showsLastTime, startHold, supersetBadge, supersetLetters, tickHold } from './session'
+import { HOLD_IDLE, STALE_HOURS, activeMs, cancelHold, logLocked, chainedNext, exerciseAfterSet, exerciseStep, isStale, needsLoadChoice, nextInBlock, nextTarget, planPosition, prefillFor, progressOf, restAfter, roundRestSec, showsLastTime, startHold, supersetBadge, supersetLetters, tickHold } from './session'
 import { fmtRir, setSummary } from './text'
 import { nearbyOptions } from './weights'
 import type { SessionExercise, SetLog } from './types'
@@ -302,5 +302,65 @@ describe('a forgotten workout', () => {
     expect(isStale('2026-12-10T10:00:00Z', at('2026-12-10T12:59:59Z'))).toBe(false)
     expect(isStale('2026-12-10T10:00:00Z', at('2026-12-10T13:00:00Z'))).toBe(true)
     expect(isStale('2026-12-10T10:00:00Z', at('2026-12-11T08:00:00Z'))).toBe(true)
+  })
+})
+
+describe('the time a workout was really open', () => {
+  const at = (hm: string) => new Date(`2026-12-10T${hm}:00Z`).getTime()
+  const MIN = 60000
+  it('is the time since the start for a workout that was never closed', () => {
+    expect(activeMs({ startedAt: '2026-12-10T09:00:00Z' }, at('10:00'))).toBe(60 * MIN)
+  })
+  it('leaves out the hours a finished workout stayed closed before it was opened again', () => {
+    const s = { startedAt: '2026-12-10T09:00:00Z', pauses: [{ from: '2026-12-10T10:00:00Z', to: '2026-12-10T19:00:00Z' }] }
+    expect(activeMs(s, at('19:10'))).toBe(70 * MIN)
+  })
+  it('counts a pause only up to the moment asked about (closing at a set logged before the pause)', () => {
+    const s = { startedAt: '2026-12-10T09:00:00Z', pauses: [{ from: '2026-12-10T10:00:00Z', to: '2026-12-10T19:00:00Z' }] }
+    expect(activeMs(s, at('09:50'))).toBe(50 * MIN)
+    expect(activeMs(s, at('12:00'))).toBe(60 * MIN) // a moment inside the pause: the clock stood still at the first end
+  })
+  it('adds up several pauses and never goes below zero', () => {
+    const s = { startedAt: '2026-12-10T09:00:00Z', pauses: [{ from: '2026-12-10T09:30:00Z', to: '2026-12-10T10:00:00Z' }, { from: '2026-12-10T10:20:00Z', to: '2026-12-10T11:00:00Z' }] }
+    expect(activeMs(s, at('11:15'))).toBe(65 * MIN) // 30 + 20 + 15
+    expect(activeMs(s, at('08:00'))).toBe(0)
+  })
+})
+
+describe('the first weight of an exercise is chosen by the rule that names the top of the rep range', () => {
+  const rx = { sets: 3, reps: [8, 12] as [number, number], rir: [1, 2] as [number, number], restSec: 90, loadKg: null, implementsCount: 2 as const }
+  const base = { rx, lastInSession: null, setIndex: 0, options: [3, 5.5, 8, 10.5], includeBodyweight: false }
+  const external = { loadType: 'external' as const }
+  it('the reps start at that top, before the weight is chosen and after it', () => {
+    expect(prefillFor(base, external).reps).toBe(12)
+    expect(prefillFor({ ...base, chosenLoad: 8, loadChosen: true }, external).reps).toBe(12)
+  })
+  it('a weight the app knows (a suggestion, the previous workout, a set of this workout) keeps the reps it had', () => {
+    expect(prefillFor({ ...base, suggestedLoad: 10.5, lastLoadKg: 8, lastReps: [12, 12, 12] }, external).reps).toBe(8) // a heavier weight: the bottom of the range
+    expect(prefillFor({ ...base, suggestedLoad: 8, lastLoadKg: 8, lastReps: [11, 10, 9] }, external).reps).toBe(11)
+    expect(prefillFor({ ...base, lastInSession: { loadKg: 8, reps: 9, holdSec: null }, setIndex: 1, chosenLoad: 8, loadChosen: true }, external).reps).toBe(9)
+  })
+  it('an exercise without a first-weight rule (bodyweight, no weights at the location) keeps the bottom of the range', () => {
+    expect(prefillFor({ ...base, options: [null, 5], includeBodyweight: true }, { loadType: 'bodyweight' }).reps).toBe(8)
+    expect(prefillFor({ ...base, options: [] }, external).reps).toBe(8)
+  })
+  it('an exercise that can be done with a weight or without one follows the same rule on its first use', () => {
+    const optional = { loadType: 'bodyweight_plus_external' as const }
+    const input = { ...base, options: [null, 5, 7.5], includeBodyweight: true }
+    expect(prefillFor({ ...input, chosenLoad: null, loadChosen: true }, optional).reps).toBe(12)
+    expect(prefillFor({ ...input, lastLoadKg: null, lastReps: [10, 9] }, optional).reps).toBe(10) // done before without a load: its own reps
+  })
+})
+
+describe('taps on the main button right after it logged something', () => {
+  const t = 1_000_000
+  it('a second tap one second after a logged set is ignored (the screen may have moved to another exercise), three seconds after it it logs', () => {
+    expect(logLocked(t, t + 300, false)).toBe(true)
+    expect(logLocked(t, t + 1000, false)).toBe(true)
+    expect(logLocked(t, t + 3000, false)).toBe(false)
+  })
+  it('the items of the corrective block can be ticked off one per second; only a double tap is ignored', () => {
+    expect(logLocked(t, t + 300, true)).toBe(true)
+    expect(logLocked(t, t + 1000, true)).toBe(false)
   })
 })

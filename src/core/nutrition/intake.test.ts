@@ -1,8 +1,9 @@
 // Intake of a day and a week: totals, what remains against the target, the sentence for it, weekly averages.
-import { describe, expect, it } from 'vitest'
+import { afterEach, beforeEach, describe, expect, it } from 'vitest'
 import rulesJson from '../../../data/rules.json'
+import { setLang } from '../i18n'
 import type { Rules } from '../types'
-import { proteinSpreadHint, remaining, remainingText, summarizeDays, totals, weekStats, type DaySummary } from './intake'
+import { proteinSpreadHint, remaining, remainingText, spreadHintFrom, summarizeDays, totals, weekStats, type DaySummary } from './intake'
 import type { FoodEntry, FoodSnapshot } from './types'
 
 let n = 0
@@ -118,5 +119,29 @@ describe('proteinSpreadHint (95 kg)', () => {
   })
   it('no meal yet: not shown', () => {
     expect(hint([], 190).show).toBe(false)
+  })
+})
+
+describe('remainingText in English', () => {
+  beforeEach(() => setLang('en'))
+  afterEach(() => setLang('sk'))
+  it('what is left of the protein and the calories', () => {
+    expect(remainingText({ protein: 108, kcal: 2260 }, false)).toBe('108 g protein and 2,260 kcal left.')
+    expect(remainingText({ protein: 20, kcal: -150 }, false)).toBe('20 g protein left. Calories are 150 kcal over the target.')
+    expect(remainingText({ protein: -5, kcal: 400 }, false)).toBe('Protein target met. 400 kcal left.')
+    expect(remainingText({ protein: 0, kcal: 0 }, false)).toBe('Protein target met. Calories are exactly on target.')
+    expect(remainingText({ protein: 20, kcal: null }, false)).toBe('20 g protein left. At least one item has no calories, so the calories left are not known.')
+  })
+  it('hidden calories give only the protein sentence', () => {
+    expect(remainingText({ protein: 108, kcal: 2260 }, true)).toBe('108 g protein left.')
+    expect(remainingText({ protein: -1, kcal: -150 }, true)).toBe('Protein target met.')
+  })
+})
+
+describe('the start of the protein hint', () => {
+  beforeEach(() => setLang('en'))
+  afterEach(() => setLang('sk'))
+  it('does not depend on the language', () => {
+    expect(spreadHintFrom((rulesJson as unknown as Rules).nutrition)).toBe('14:30')
   })
 })

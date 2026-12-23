@@ -4,6 +4,7 @@
 import { type ReactNode, useEffect, useRef, useState } from 'react'
 import { useApp } from '../../app/context'
 import { markIntroSeen } from '../../db/targetRepo'
+import { tr } from '../../core/i18n'
 import type { IntroCardId } from '../../core/nutrition/intro'
 import type { NutritionTarget } from '../../core/nutrition/types'
 import { fromCount } from '../../core/text'
@@ -69,9 +70,9 @@ export function NutritionIntro({ cards, target, onClose }: { cards: IntroCardId[
     preview = (
       <Preview>
         <div className="divide-y divide-line">
-          <SampleRow title="Raňajky: vločky s tvarohom" sub="moje jedlo" value={listValueText({ kcal: 720, protein: 44 }, hide)} />
-          {search && <SampleRow title="Ovsené vločky" sub="80 g" value={listValueText({ kcal: 300, protein: 10.6 }, hide)} />}
-          <SampleRow title="Obed v jedálni" sub="rýchly odhad" value={listValueText({ kcal: 650, protein: 35 }, hide)} />
+          <SampleRow title={tr('Raňajky: vločky s tvarohom', 'Breakfast: oats with quark')} sub={tr('moje jedlo', 'my meal')} value={listValueText({ kcal: 720, protein: 44 }, hide)} />
+          {search && <SampleRow title={tr('Ovsené vločky', 'Rolled oats')} sub="80 g" value={listValueText({ kcal: 300, protein: 10.6 }, hide)} />}
+          <SampleRow title={tr('Obed v jedálni', 'Canteen lunch')} sub={tr('rýchly odhad', 'quick estimate')} value={listValueText({ kcal: 650, protein: 35 }, hide)} />
         </div>
         {/* the real switch of the day view, only to look at (inert: no tap, not read twice) */}
         <div inert aria-hidden="true" className="mt-2 border-t border-line pt-1">
@@ -97,7 +98,7 @@ export function NutritionIntro({ cards, target, onClose }: { cards: IntroCardId[
     preview = (
       <Preview>
         <div className="py-1">
-          <MealRowText time="19:40" name="Večera" training="post" items="Kuracie prsia 200 g · Ryža 250 g" values={energyProteinParts({ kcal: 650, protein: 42 }, hide)} />
+          <MealRowText time="19:40" name={tr('Večera', 'Dinner')} training="post" items={tr('Kuracie prsia 200 g · Ryža 250 g', 'Chicken breast 200 g · Rice 250 g')} values={energyProteinParts({ kcal: 650, protein: 42 }, hide)} />
         </div>
       </Preview>
     )
@@ -107,8 +108,8 @@ export function NutritionIntro({ cards, target, onClose }: { cards: IntroCardId[
     <div ref={dialog} tabIndex={-1} className="fixed inset-0 z-50 flex flex-col bg-ground outline-none" role="dialog" aria-modal="true" aria-labelledby="nutrition-intro-title">
       <header className="mx-auto w-full max-w-xl px-4 pt-3">
         <div className="flex items-center justify-between gap-2">
-          <span className="min-w-0 font-semibold">Ako funguje strava</span>
-          <Btn variant="ghost" size="sm" onClick={close}>Preskočiť</Btn>
+          <span className="min-w-0 font-semibold">{tr('Ako funguje strava', 'How Food works')}</span>
+          <Btn variant="ghost" size="sm" onClick={close}>{tr('Preskočiť', 'Skip')}</Btn>
         </div>
       </header>
       <div className="mx-auto flex w-full max-w-xl flex-1 flex-col overflow-y-auto px-4 py-4"
@@ -128,13 +129,13 @@ export function NutritionIntro({ cards, target, onClose }: { cards: IntroCardId[
       </div>
       <footer className="border-t border-line bg-surface/95 px-4 pb-[calc(0.75rem+env(safe-area-inset-bottom))] pt-3">
         {cards.length > 1 && (
-          <div className="mb-3 flex justify-center gap-2" role="img" aria-label={`Karta ${i + 1} ${fromCount(cards.length)} ${cards.length}`}>
+          <div className="mb-3 flex justify-center gap-2" role="img" aria-label={tr(`Karta ${i + 1} ${fromCount(cards.length)} ${cards.length}`, `Card ${i + 1} of ${cards.length}`)}>
             {cards.map((c, k) => <span key={c} className={cx('h-2.5 w-2.5 rounded-full', k === i ? 'bg-coal' : 'bg-well-press')} />)}
           </div>
         )}
         <div className="mx-auto flex max-w-xl gap-2">
-          {cards.length > 1 && <Btn size="lg" variant="secondary" disabled={i === 0} onClick={() => go(-1)}>Späť</Btn>}
-          {last ? <Btn size="lg" className="flex-1" onClick={close}>Rozumiem</Btn> : <Btn size="lg" className="flex-1" onClick={() => go(1)}>Ďalej</Btn>}
+          {cards.length > 1 && <Btn size="lg" variant="secondary" disabled={i === 0} onClick={() => go(-1)}>{tr('Späť', 'Back')}</Btn>}
+          {last ? <Btn size="lg" className="flex-1" onClick={close}>{tr('Rozumiem', 'Got it')}</Btn> : <Btn size="lg" className="flex-1" onClick={() => go(1)}>{tr('Ďalej', 'Next')}</Btn>}
         </div>
       </footer>
     </div>

@@ -5,6 +5,8 @@ import { useState } from 'react'
 import { useLiveQuery } from 'dexie-react-hooks'
 import { useApp } from '../../app/context'
 import { db, setSetting } from '../../db/db'
+import { countEn } from '../../core/text'
+import { tr } from '../../core/i18n'
 import { firstSteps, type FirstStep } from '../../core/nutrition/intro'
 import { Btn, Card, CardTitle, Muted, cx } from '../kit'
 import { Icon } from '../icons'
@@ -46,11 +48,11 @@ export function FirstStepsCard({ n, onAddMeal, savedMeals, checkin, weighField }
 
   /** The action of an open step. */
   const action = (s: FirstStep) => {
-    if (s.id === 'weigh_today') return weighField ? <div className="mt-2"><WeightQuickAdd primary={weighField === 'primary'} label="Dnešná hmotnosť v kg" /></div> : <Muted>Zapíšeš ju v časti Hmotnosť.</Muted>
-    if (s.id === 'weigh_3_days') return <Muted>Z {s.need} vážení už aplikácia vie počítať priemer.</Muted>
-    if (s.id === 'first_meal') return onAddMeal ? <Btn variant="secondary" size="sm" className="mt-2" onClick={onAddMeal}>Zapísať jedlo</Btn> : null
-    if (s.id === 'first_saved_meal') return <Muted>Otvor zapísané jedlo a ťukni na Uložiť ako moje jedlo.</Muted>
-    if (s.id === 'first_checkin') return checkin.due ? <Btn variant="secondary" size="sm" className="mt-2" onClick={checkin.open}>Pozrieť</Btn> : checkin.next ? <Muted>{firstCheckinText(checkin.next)}</Muted> : null
+    if (s.id === 'weigh_today') return weighField ? <div className="mt-2"><WeightQuickAdd primary={weighField === 'primary'} label={tr('Dnešná hmotnosť v kg', "Today's weight in kg")} /></div> : <Muted>{tr('Zapíšeš ju v časti Hmotnosť.', 'You can log it in the Weight section.')}</Muted>
+    if (s.id === 'weigh_3_days') return <Muted>{tr(`Z ${s.need} vážení už aplikácia vie počítať priemer.`, `From ${countEn(s.need ?? 0, 'weigh-in', 'weigh-ins')} the app can already work out an average.`)}</Muted>
+    if (s.id === 'first_meal') return onAddMeal ? <Btn variant="secondary" size="sm" className="mt-2" onClick={onAddMeal}>{tr('Zapísať jedlo', 'Log a meal')}</Btn> : null
+    if (s.id === 'first_saved_meal') return <Muted>{tr('Otvor zapísané jedlo a ťukni na Uložiť ako moje jedlo.', 'Open a logged meal and tap Save as my meal.')}</Muted>
+    if (s.id === 'first_checkin') return checkin.due ? <Btn variant="secondary" size="sm" className="mt-2" onClick={checkin.open}>{tr('Pozrieť', 'View')}</Btn> : checkin.next ? <Muted>{firstCheckinText(checkin.next)}</Muted> : null
     return null
   }
   const item = (s: FirstStep) => (
@@ -58,7 +60,7 @@ export function FirstStepsCard({ n, onAddMeal, savedMeals, checkin, weighField }
       <Check done={s.done} />
       <div className="min-w-0 flex-1">
         <span className={cx('block', s.done ? 'text-muted line-through decoration-edge' : 'font-medium')}>
-          {firstStepLabel(s)}<span className="sr-only">{s.done ? ', splnené' : ', zatiaľ nesplnené'}</span>
+          {firstStepLabel(s)}<span className="sr-only">{s.done ? tr(', splnené', ', done') : tr(', zatiaľ nesplnené', ', not done yet')}</span>
         </span>
         {!s.done && action(s)}
       </div>
@@ -67,13 +69,13 @@ export function FirstStepsCard({ n, onAddMeal, savedMeals, checkin, weighField }
 
   return (
     <Card className="mt-6">
-      <CardTitle>Prvé kroky</CardTitle>
+      <CardTitle>{tr('Prvé kroky', 'First steps')}</CardTitle>
       <ul className="mt-2 space-y-3">{expanded ? steps.map(item) : item(next)}</ul>
       <div className="mt-2 flex flex-wrap items-center justify-between gap-x-2">
         <Btn variant="ghost" size="sm" className="-ml-3" aria-expanded={expanded} onClick={() => setExpanded(!expanded)}>
           <Icon name="chevron-down" className={cx('mr-1 h-4 w-4 align-[-0.15em] transition-transform', expanded && 'rotate-180')} />{moreStepsText(doneCount, steps.length)}
         </Btn>
-        <Btn variant="ghost" size="sm" onClick={() => void setSetting('nutritionFirstStepsHidden', true)}>Skryť</Btn>
+        <Btn variant="ghost" size="sm" onClick={() => void setSetting('nutritionFirstStepsHidden', true)}>{tr('Skryť', 'Hide')}</Btn>
       </div>
     </Card>
   )

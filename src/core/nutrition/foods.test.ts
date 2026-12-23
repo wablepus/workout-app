@@ -1,8 +1,9 @@
 // Unified food view: conversion of the built-in and custom records, snapshots, amount texts and search.
-import { describe, expect, it } from 'vitest'
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import offJson from '../../../data/foods.off.json'
 import usdaJson from '../../../data/foods.usda.json'
-import { amountText, fromBuiltIn, fromCustom, isVolumeLabel, itemFromEntry, labelHasAmount, portionLabel, portionText, QUICK_NAME, refKey, scaleAmount, scaleSnapshot, searchFoods, snapshotOf, STATE_LABEL, stateLabel, type BuiltInFood, type FoodItem } from './foods'
+import { amountText, fromBuiltIn, fromCustom, isVolumeLabel, itemFromEntry, labelHasAmount, portionLabel, portionText, isQuickName, QUICK_NAME, refKey, scaleAmount, scaleSnapshot, searchFoods, snapshotOf, STATE_LABEL, stateLabel, type BuiltInFood, type FoodItem } from './foods'
+import { setLang } from '../i18n'
 import { fmtNum } from '../text'
 import type { CustomFood } from './types'
 
@@ -245,6 +246,17 @@ describe('searchFoods', () => {
   it('a word that matches nothing returns nothing', () => {
     expect(searchFoods(items, 'pizza')).toEqual([])
   })
+  it('among the forms of one food the cooked one comes before the raw or dry one, whatever the names sort like', () => {
+    const form = (name: string, state: FoodItem['state']): FoodItem => ({ ...mk(name, 'usda'), state })
+    const forms = [form('Ryža biela, surová', 'raw'), form('Ryža biela, varená', 'cooked'), form('Cestoviny, suché', 'dry'), form('Cestoviny, varené', 'cooked')]
+    expect(names(searchFoods(forms, 'ryza'))).toEqual(['Ryža biela, varená', 'Ryža biela, surová'])
+    expect(names(searchFoods(forms, 'cest'))).toEqual(['Cestoviny, varené', 'Cestoviny, suché']) // the dry name is the shorter one
+  })
+  it('the forms of one food stay together and another food keeps its place by the length of its name', () => {
+    const form = (name: string, state: FoodItem['state']): FoodItem => ({ ...mk(name, 'usda'), state })
+    const mixed = [form('Ryža basmati, surová', 'raw'), form('Ryžový nákyp s ovocím, pečený', 'cooked'), form('Ryža basmati, varená', 'cooked'), mk('Ryžové chlebíčky', 'usda')]
+    expect(names(searchFoods(mixed, 'ryz'))).toEqual(['Ryžové chlebíčky', 'Ryža basmati, varená', 'Ryža basmati, surová', 'Ryžový nákyp s ovocím, pečený'])
+  })
 })
 
 describe('scaleSnapshot and scaleAmount', () => {
@@ -257,5 +269,56 @@ describe('scaleSnapshot and scaleAmount', () => {
     expect(scaleAmount({ grams: 200, portionLabel: '1 šálka', portionCount: 1 }, 2)).toEqual({ grams: 400, portionLabel: '1 šálka', portionCount: 2 })
     expect(scaleAmount({ grams: 100 }, 1.5)).toEqual({ grams: 150 })
     expect(scaleAmount(undefined, 2)).toBeUndefined()
+  })
+})
+
+describe('foods in English', () => {
+  beforeEach(() => setLang('en'))
+  afterEach(() => setLang('sk'))
+  const mk = (name: string, state: FoodItem['state'], aliases: string[] = []): FoodItem => ({ ref: { source: 'usda', id: name }, name, state, aliases, unit: 'g', per100: { kcal: 100, protein: 5, carbs: 10, fat: 2, fiber: null }, portions: [] })
+  const names = (r: FoodItem[]) => r.map((x) => x.name)
+  it('the total of several portions and the decimal point', () => {
+    expect(amountText({ grams: 500, portionLabel: '1 pack (250 g)', portionCount: 2 }, 'g')).toBe('2 × 1 pack (250 g), 500 g in total')
+    expect(amountText({ grams: 60, portionLabel: '1 pc', portionCount: 0.5 }, 'g')).toBe('0.5 × 1 pc (60 g)')
+    expect(portionText({ label: '1 tbsp', grams: 12.5 }, 'g')).toBe('1 tbsp (12.5 g)')
+    expect(portionText({ label: '1 tbsp (12.5 g)', grams: 12.5 }, 'g')).toBe('1 tbsp (12.5 g)')
+  })
+  it('the state is left out when the English name says it', () => {
+    for (const [name, state] of [['Basmati rice, cooked', 'cooked'], ['Chicken breast, grilled', 'cooked'], ['Potatoes, baked', 'cooked'], ['Egg, fried', 'cooked'], ['Almonds, roasted', 'cooked'], ['Beef, stewed', 'cooked'], ['Pork, braised', 'cooked'], ['Egg, boiled', 'cooked'],
+      ['Potatoes, raw', 'raw'], ['Banana, fresh', 'raw'], ['Pasta, dry', 'dry'], ['Figs, dried', 'dry'], ['Desiccated coconut, unsweetened', 'dry'], ['Prunes, pitted', 'dry'],
+      ['Vanilla pudding, made with whole milk', 'prepared'], ['Porridge made with water, unsalted', 'cooked']] as const) expect(stateLabel({ name, state })).toBeNull()
+  })
+  it('the state is said when the name does not say it', () => {
+    expect(stateLabel({ name: 'Omelette', state: 'cooked' })).toBe('cooked')
+    expect(stateLabel({ name: 'Walnuts', state: 'raw' })).toBe('raw')
+    expect(stateLabel({ name: 'Strawberries', state: 'raw' })).toBe('raw') // "raw" inside a word is not the state
+    expect(stateLabel({ name: 'Chia seeds', state: 'dry' })).toBe('dry')
+    expect(stateLabel({ name: 'Lasagne with meat', state: 'prepared' })).toBe('ready meal')
+    expect(stateLabel({ name: 'Bread roll', state: 'as_sold' })).toBeNull()
+  })
+  it('the forms of one food stay together, the cooked one first; a Slovak alias still finds the food', () => {
+    const items = [mk('Rice, raw', 'raw'), mk('Rice pudding with fruit, baked', 'cooked'), mk('Rice, cooked', 'cooked', ['Ryža, varená']), mk('Rice cakes', 'as_sold')]
+    expect(names(searchFoods(items, 'rice'))).toEqual(['Rice, cooked', 'Rice, raw', 'Rice cakes', 'Rice pudding with fruit, baked'])
+    expect(names(searchFoods([mk('Pasta, dry', 'dry'), mk('Pasta, cooked', 'cooked')], 'pasta'))).toEqual(['Pasta, cooked', 'Pasta, dry'])
+    expect(names(searchFoods(items, 'ryza'))).toEqual(['Rice, cooked'])
+  })
+  it('the Slovak names keep working', () => {
+    expect(stateLabel({ name: 'Ryža biela, varená', state: 'cooked' })).toBeNull()
+    expect(names(searchFoods([mk('Cestoviny, suché', 'dry'), mk('Cestoviny, varené', 'cooked')], 'cest'))).toEqual(['Cestoviny, varené', 'Cestoviny, suché'])
+  })
+  it('a volume with an English "about" is not a piece', () => {
+    for (const l of ['240 ml', 'about 30 ml', 'approx. 30 ml']) expect(isVolumeLabel(l)).toBe(true)
+  })
+  it('the default name of an estimate is known in both languages (the log keeps the one it was written with)', () => {
+    for (const n of ['Rýchly odhad', 'rychly odhad', 'Quick estimate', 'QUICK ESTIMATE']) expect(isQuickName(n)).toBe(true)
+    expect(isQuickName('Obed v jedálni')).toBe(false)
+  })
+  it('the constants of a module started in English', async () => {
+    vi.resetModules()
+    ;(await import('../i18n')).setLang('en')
+    const m = await import('./foods')
+    expect(m.QUICK_NAME).toBe('Quick estimate')
+    expect(m.STATE_LABEL).toEqual({ raw: 'raw', cooked: 'cooked', dry: 'dry', prepared: 'ready meal', as_sold: null })
+    vi.resetModules()
   })
 })

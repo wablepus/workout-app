@@ -1,4 +1,5 @@
 // Foods as the app sees them: built-in records (USDA, Open Food Facts) and the person's own foods in one shape, search and snapshots.
+import { locale, tr } from '../i18n'
 import { fmtNum, matchesWords, norm } from '../text'
 import type { CustomFood, FoodAmount, FoodRef, FoodSnapshot } from './types'
 
@@ -23,7 +24,7 @@ const CUP = /^(?:(\S+) )?šálk[ay](.*?) \((?:1\/2 )?US cup, (?:cca )?(\d+) ml(?
 const CUP_ML = 240
 const PIECES = /^(cca )?(\d+(?:\/\d+)?) ks(?: ([^(]+?))?(?: \((.*)\))?$/
 const SPOONS = /^(\d+) (?:polievková )?(lyžica|lyžice|lyžička|lyžičky)(?:, ([^(]+)| \((.*)\))?$/
-const SPOON_NAME: Record<string, string> = { lyžica: 'PL (polievková lyžica', lyžice: 'PL (polievkové lyžice', lyžička: 'ČL (čajová lyžička', lyžičky: 'ČL (čajové lyžičky' }
+const SPOON_NAME: Record<string, string> = { lyžica: 'PL (polievková lyžica', lyžice: 'PL (polievkové lyžice', lyžička: 'ČL (čajová lyžička', lyžičky: 'ČL (čajové lyžičky' } // i18n-ok
 
 /**
  * The label of a portion of the built-in data as a Slovak household measure. Only words change, never a weight: an American cup is
@@ -43,13 +44,14 @@ export function portionLabel(label: string): string {
     .replace(/^1 fl oz \((.*)\)$/, '$1')
     .replace(/\d+(?:,\d+)? (?:fl )?oz, /, '')
     .replace(/\(US [a-z ]+, pribl\. /, '(pribl. ')
-    .replace('(US large)', '(pribl. veľkosť M)') // the size the data gives for the same egg elsewhere
-    .replace('(US small)', '(malé)')
+    // the size the data gives for the same egg elsewhere
+    .replace('(US large)', '(pribl. veľkosť M)') // i18n-ok
+    .replace('(US small)', '(malé)') // i18n-ok
     .replace(/\(americká(?: porcia)?, /, '(')
     .replace(/ \(zo? [^)]*surov[^)]*\)$/, '') // the raw weight it was made from would read as the weight of the portion
     .replace(' (3 unce)', '')
     .replace(' jigger', '')
-    .replace(' podľa OFF', '')
+    .replace(' podľa OFF', '') // i18n-ok
   const ks = PIECES.exec(l)
   if (ks) {
     const details = [ks[3], ks[4]].filter(Boolean).join(', ')
@@ -64,7 +66,7 @@ export function portionLabel(label: string): string {
 const shownLabel = (label: string): string => (/\bUS\b|\boz\b|americk/.test(label) ? portionLabel(label) : label)
 
 /** A plain volume of a food ("240 ml, kocky"): offered, but never chosen in advance, because nobody counts food in it. */
-export const isVolumeLabel = (label: string): boolean => /^(?:cca )?\d+ ml\b/.test(label)
+export const isVolumeLabel = (label: string): boolean => /^(?:(?:cca|about|approx\.) )?\d+ ml\b/.test(label)
 
 /** Shape of one record of data/foods.usda.json and data/foods.off.json (only the fields the app reads). */
 export interface BuiltInFood {
@@ -106,21 +108,35 @@ export function fromCustom(c: CustomFood): FoodItem {
   }
 }
 
-export const STATE_LABEL: Record<FoodState, string | null> = { raw: 'surové', cooked: 'tepelne upravené', dry: 'v suchom stave', prepared: 'hotové jedlo', as_sold: null }
+const stateLabels = (): Record<FoodState, string | null> => tr<Record<FoodState, string | null>>(
+  { raw: 'surové', cooked: 'tepelne upravené', dry: 'v suchom stave', prepared: 'hotové jedlo', as_sold: null },
+  { raw: 'raw', cooked: 'cooked', dry: 'dry', prepared: 'ready meal', as_sold: null },
+)
+export const STATE_LABEL = stateLabels()
 
-/** Words of a name (without diacritics) that already say the state. */
+/**
+ * Words of a name (without diacritics) that already say the state, Slovak and English together: a name is in the language it was
+ * logged or loaded in. The English ones are whole words ("raw" is also inside "strawberries").
+ */
 const STATE_IN_NAME: Record<FoodState, RegExp | null> = {
-  raw: /surov|cerstv|neprazen/, cooked: /varen|pecen|smazen|prazen|prazan|dusen|grilovan|upraven/, dry: /\bsuch|susen|prasok/, prepared: /hotov|varen|pripraven/, as_sold: null,
+  raw: /surov|cerstv|neprazen|\b(?:raw|fresh|unroasted)\b/,
+  cooked: /varen|pecen|smazen|prazen|prazan|dusen|grilovan|upraven|\b(?:cooked|baked|fried|grilled|roasted|stewed|braised|boiled|steamed|poached|scrambled|toasted|made with)\b/,
+  dry: /\bsuch|susen|prasok|\b(?:dry|dried|desiccated|prunes|powder|powdered)\b/,
+  prepared: /hotov|varen|pripraven|\b(?:cooked|prepared|ready|made with)\b/,
+  as_sold: null,
 }
 
 /** The state of a food for the line under its name, or null when there is none or the name already says it ("Ryža, varená"). */
 export const stateLabel = (item: Pick<FoodItem, 'name' | 'state'>): string | null =>
-  item.state && !STATE_IN_NAME[item.state]?.test(norm(item.name)) ? STATE_LABEL[item.state] : null
+  item.state && !STATE_IN_NAME[item.state]?.test(norm(item.name)) ? stateLabels()[item.state] : null
 
 export const refKey = (r: FoodRef): string => `${r.source}:${r.id}`
 
 /** The name of a quick estimate logged without a name. */
-export const QUICK_NAME = 'Rýchly odhad'
+const QUICK_NAMES = ['Rýchly odhad', 'Quick estimate'] as const // i18n-ok
+export const QUICK_NAME: string = tr<string>(...QUICK_NAMES)
+/** True for the default name in either language: an entry keeps the name it was logged with when the language changes. */
+export const isQuickName = (name: string): boolean => QUICK_NAMES.some((q) => norm(q) === norm(name))
 
 const WORD_START = /[^a-z0-9]+/
 
@@ -136,18 +152,42 @@ function rank(item: FoodItem, query: string): number | null {
   return matchesWords([item.name, ...item.aliases].join(' '), query) ? 3 : null
 }
 
-/** Foods whose name (or alias) contains every word of the query, best matches first; an empty query finds nothing. */
+/** Among the forms of one food the one that is eaten as it is comes first, the raw or dry one last. */
+const FORM_ORDER: Record<FoodState, number> = { cooked: 0, prepared: 0, as_sold: 1, raw: 2, dry: 2 }
+const STATE_WORDS = Object.values(STATE_IN_NAME).filter((re): re is RegExp => !!re)
+
+/** The name without a last part that only says the state: "Ryža biela, varená" and "Ryža biela, surová" are forms of one food. */
+function formBase(name: string): string {
+  const i = name.lastIndexOf(',')
+  if (i < 0) return name
+  const tail = norm(name.slice(i + 1))
+  return STATE_WORDS.some((re) => re.test(tail)) ? name.slice(0, i).trim() : name
+}
+
+/**
+ * Foods whose name (or alias) contains every word of the query, best matches first; an empty query finds nothing.
+ * The forms of one food ("…, varená", "…, surová") stay together, the cooked one first: 100 g of raw rice has almost three
+ * times the energy of 100 g of cooked rice, and which name is shorter or earlier in the alphabet must not decide which of
+ * them is on top. The group stands where its shortest name would stand.
+ */
 export function searchFoods(items: FoodItem[], query: string, limit = 30): FoodItem[] {
   if (!norm(query)) return []
-  const hits: { item: FoodItem; rank: number }[] = []
+  const hits: { item: FoodItem; rank: number; custom: number; base: string; group: string }[] = []
   for (const item of items) {
     const r = rank(item, query)
-    if (r != null) hits.push({ item, rank: r })
+    if (r == null) continue
+    const custom = Number(item.ref.source === 'custom'), base = formBase(item.name)
+    hits.push({ item, rank: r, custom, base, group: `${r}|${custom}|${base}` })
   }
+  const shortest = new Map<string, number>()
+  for (const h of hits) shortest.set(h.group, Math.min(shortest.get(h.group) ?? Infinity, h.item.name.length))
   hits.sort((a, b) => a.rank - b.rank
-    || Number(b.item.ref.source === 'custom') - Number(a.item.ref.source === 'custom')
+    || b.custom - a.custom
+    || shortest.get(a.group)! - shortest.get(b.group)!
+    || a.base.localeCompare(b.base, locale())
+    || FORM_ORDER[a.item.state ?? 'as_sold'] - FORM_ORDER[b.item.state ?? 'as_sold']
     || a.item.name.length - b.item.name.length
-    || a.item.name.localeCompare(b.item.name, 'sk'))
+    || a.item.name.localeCompare(b.item.name, locale()))
   return hits.slice(0, limit).map((h) => h.item)
 }
 
@@ -193,7 +233,7 @@ export function amountText(a: FoodAmount | undefined, unit: 'g' | 'ml'): string 
   const own = labelHasAmount(label, a.grams / a.portionCount, unit)
   if (a.portionCount === 1) return own ? label : withAmount(label, total)
   const several = `${fmtNum(a.portionCount)} × ${label}`
-  return own || label.endsWith(')') ? `${several}, spolu ${total}` : `${several} (${total})`
+  return own || label.endsWith(')') ? tr(`${several}, spolu ${total}`, `${several}, ${total} in total`) : `${several} (${total})`
 }
 
 /**

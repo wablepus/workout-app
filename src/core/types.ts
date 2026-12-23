@@ -207,6 +207,11 @@ export interface WorkoutSession {
   sensitiveWrist?: boolean
   note?: string
   summary?: { durationMin: number; totalVolumeKg: number; hardSets: Record<string, number>; prs: string[] }
+  /**
+   * The stretches this workout stayed closed: each from its end to the moment it was opened again ("Pokračovať v tréningu").
+   * They do not count into its duration (activeMs in core/session.ts). A plain property of the stored row, not an index.
+   */
+  pauses?: { from: string; to: string }[]
   updatedAt: string
 }
 export interface SessionExercise {

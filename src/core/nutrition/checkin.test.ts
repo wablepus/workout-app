@@ -1,7 +1,8 @@
 // The weekly check-in (design doc 13, section 6.8): the decision table row by row, the limits of a proposal, the fast loss rule,
 // the protein recalculation, the maintenance offer, when the check-in is due, its sentence and what an accepted check-in changes.
-import { describe, expect, it } from 'vitest'
+import { afterEach, beforeEach, describe, expect, it } from 'vitest'
 import rulesJson from '../../../data/rules.json'
+import { setLang } from '../i18n'
 import { addDays } from '../text'
 import type { Rules } from '../types'
 import { checkinDue, checkinTargetChange, checkinText, evaluateCheckin, isFastLoss, type CheckinInput, type CheckinResult } from './checkin'
@@ -451,5 +452,41 @@ describe('checkinTargetChange: what an accepted check-in changes', () => {
   it('an accepted safety proposal with hidden calories raises the energy', () => {
     const lose = target('lose', 2700, '2026-10-01')
     expect(change(run({ target: lose, weighIns: w(-1.2), hideCalories: true }), { target: lose, decision: 'accepted' })).toMatchObject({ kcal: 2950, goal: 'lose', proteinGPerKg: 2.2 })
+  })
+})
+
+describe('checkinText in English', () => {
+  beforeEach(() => setLang('en'))
+  afterEach(() => setLang('sk'))
+  it('the intake, the proposal and a pace that is right', () => {
+    expect(text(run({ weighIns: w(0.1), days: logged(3000, 6, 6) }))).toBe('Your average intake over the last 2 weeks was 3,000 of 3,500 kcal. The target stays, try to get closer to it first.')
+    expect(text(run({ weighIns: w(0.1), days: logged(3450, 6, 6) }))).toBe('You are gaining more slowly than the target. Proposal: +200 kcal a day (approximate).')
+    expect(text(run({ weighIns: w(0.1), mode: 'weight_only' }))).toBe('You are gaining more slowly than the target. Proposal: +200 kcal a day (approximate). The app does not know your real intake, so take this as an estimate.')
+    expect(text(run({ weighIns: w(0.28), days: [] }))).toBe('The pace is right, the target stays.')
+  })
+  it('safety with and without numbers', () => {
+    const lose = target('lose', 2700, '2026-10-01'), top = target('lose', 3050, '2026-10-01')
+    expect(text(run({ target: lose, weighIns: w(-1.2) }), lose)).toBe('Your weight has been falling by more than 1% a week for 2 weeks. Proposal: raise your intake by 250 kcal a day.')
+    expect(text(run({ target: lose, weighIns: w(-1.2), hideCalories: true }), lose, true)).toBe('Your weight is falling faster than is good for the body. Proposal: eat slightly more. Consider support from a professional as well.')
+    expect(text(run({ target: top, weighIns: w(-1.2) }), top)).toBe('Your weight has been falling by more than 1% a week for 2 weeks. Talk to a nutrition professional.')
+  })
+  it('hidden: the target stays and what the app follows', () => {
+    expect(text(run({ weighIns: w(0.1), hideCalories: true }), T, true)).toBe('The target stays the same. The app follows your protein and workouts.')
+    expect(text(run({ weighIns: w(0.1), hideCalories: true, mode: 'weight_only' }), T, true, { mode: 'weight_only' })).toBe('The target stays the same. The app follows your weight and workouts.')
+  })
+  it('hold_data', () => {
+    const wait = 'The target stays. A reliable pace needs weigh-ins over a longer period. The first proposal will come 6 weeks after'
+    const recent = target('gain', 3500, '2026-11-20')
+    expect(text(run({ target: recent, weighIns: w(0.1) }), recent)).toBe(`${wait} setting the target at the earliest.`)
+    expect(text(run({ targets: [target('gain', 3300, '2026-10-01'), target('gain', 3500, '2026-12-10')], weighIns: w(0.1) }))).toBe(`${wait} setting or changing the target at the earliest.`)
+    expect(text(run({ weighIns: w(0.1).slice(-10) }))).toBe('The target stays. There are too few weigh-ins to tell the pace, weighing in at least 3 times a week is enough.')
+    expect(text(run({ weighIns: w(0.1), days: logged(3450, 3, 6) }))).toBe('The target stays. Too few days are logged to tell how much you really eat.')
+    expect(text({ ...run({ weighIns: w(0.1).slice(-10) }), reason: 'recent_change' })).toBe('The target stays. Less than 2 weeks have passed since the last change.')
+  })
+  it('floor', () => {
+    const floor: CheckinResult = { ...run({ weighIns: w(0.28) }), outcome: 'floor', floorSide: 'low' }
+    expect(text(floor, target('lose', 2400, '2026-10-01'))).toBe('The app does not lower the target any further. Consider maintenance or talk to a nutrition professional.')
+    expect(text(floor, target('maintain', 2900, '2026-10-01'))).toBe('The app does not lower the target any further. Talk to a nutrition professional.')
+    expect(text({ ...floor, floorSide: 'high' })).toBe('The app does not raise the target any further. Talk to a nutrition professional.')
   })
 })

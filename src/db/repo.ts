@@ -4,10 +4,14 @@ import { db, setSetting, getSetting, type PersonalRecord } from './db'
 import { updateState, type WorkSet } from '../core/progression'
 import { fractionalSets, type CountedSet } from '../core/volume'
 import { buildPool, type HistorySession } from '../core/generator'
-import { supersetLetters } from '../core/session'
-import { fmtKg, todayStr, uid } from '../core/text'
+import { activeMs, supersetLetters } from '../core/session'
+import { tr } from '../core/i18n'
+import { countEn, exName, fmtKg, todayStr, uid } from '../core/text'
 import { UserError } from '../core/errors'
 import type { BanReason, CorrectiveItem, Exercise, ExercisePref, ExerciseState, Limitation, Location, Rules, Rx, SessionExercise, SetLog, Workout, WorkoutSession } from '../core/types'
+
+/** The name stored with a workout row: in the language the workout is started in (the field keeps its old name). */
+const storedName = (byId: Map<string, Exercise>, id: string): string => { const ex = byId.get(id); return ex ? exName(ex) : id }
 
 export async function startSession(w: Workout, byId: Map<string, Exercise>, origin: 'plan' | 'manual'): Promise<string> {
   const id = uid()
@@ -22,11 +26,11 @@ export async function startSession(w: Workout, byId: Map<string, Exercise>, orig
   const letters = supersetLetters(w.blocks) // supersets A, B, C... (the preview shows the same letters)
   for (const [bi, b] of w.blocks.entries()) {
     const group = letters[bi] ?? undefined
-    b.items.forEach((it, i) => items.push({ id: uid(), sessionId: id, order: order++, exerciseId: it.exerciseId, exerciseNameSk: byId.get(it.exerciseId)?.nameSk ?? it.exerciseId, slotKey: it.slotKey, priority: it.priority, role: it.role, prescription: it.rx, supersetGroup: group, warmupSets: i === 0 ? b.warmupSets : 0, status: 'planned', note: it.note }))
+    b.items.forEach((it, i) => items.push({ id: uid(), sessionId: id, order: order++, exerciseId: it.exerciseId, exerciseNameSk: storedName(byId, it.exerciseId), slotKey: it.slotKey, priority: it.priority, role: it.role, prescription: it.rx, supersetGroup: group, warmupSets: i === 0 ? b.warmupSets : 0, status: 'planned', note: it.note }))
   }
   for (const c of w.corrective) items.push(correctiveToItem(c, id, order++, byId))
   await db.transaction('rw', db.workoutSessions, db.sessionExercises, async () => {
-    if (await db.workoutSessions.where('status').equals('in_progress').count()) throw new UserError('Už máš rozpracovaný tréning. Najprv ho ukonči.')
+    if (await db.workoutSessions.where('status').equals('in_progress').count()) throw new UserError(tr('Už máš rozpracovaný tréning. Najprv ho ukonči.', 'You already have a workout in progress. Finish it first.'))
     await db.workoutSessions.add(session)
     await db.sessionExercises.bulkAdd(items)
   })
@@ -35,7 +39,7 @@ export async function startSession(w: Workout, byId: Map<string, Exercise>, orig
 
 function correctiveToItem(c: CorrectiveItem, sessionId: string, order: number, byId: Map<string, Exercise>): SessionExercise {
   return {
-    id: uid(), sessionId, order, exerciseId: c.exerciseId, exerciseNameSk: byId.get(c.exerciseId)?.nameSk ?? c.exerciseId, slotKey: `corr-${c.exerciseId}`, priority: 3, role: 'core', isCorrective: true, status: 'planned', note: c.note,
+    id: uid(), sessionId, order, exerciseId: c.exerciseId, exerciseNameSk: storedName(byId, c.exerciseId), slotKey: `corr-${c.exerciseId}`, priority: 3, role: 'core', isCorrective: true, status: 'planned', note: c.note,
     prescription: { sets: c.sets, baseSets: c.sets, reps: c.reps ? [c.reps, c.reps] : undefined, hold: c.holdSec ? [c.holdSec, c.holdSec] : undefined, rir: null, restSec: c.restSec, loadKg: null, implementsCount: null },
   }
 }
@@ -57,7 +61,7 @@ export function addedOrder(rows: Pick<SessionExercise, 'order' | 'isCorrective'>
 export async function addExerciseToSession(sessionId: string, ex: Exercise, rx: Rx): Promise<string> {
   const order = addedOrder(await db.sessionExercises.where('sessionId').equals(sessionId).toArray())
   const id = uid()
-  await db.sessionExercises.add({ id, sessionId, order, exerciseId: ex.id, exerciseNameSk: ex.nameSk, slotKey: `extra-${ex.id}`, priority: 2, role: 'accessory', prescription: rx, status: 'planned' })
+  await db.sessionExercises.add({ id, sessionId, order, exerciseId: ex.id, exerciseNameSk: exName(ex), slotKey: `extra-${ex.id}`, priority: 2, role: 'accessory', prescription: rx, status: 'planned' })
   return id
 }
 
@@ -78,12 +82,12 @@ export async function swapExercise(se: SessionExercise, ex: Exercise, rx: Rx, no
   return db.transaction('rw', db.sessionExercises, db.setLogs, async () => {
     const hasSets = (await db.setLogs.where('sessionExerciseId').equals(se.id).count()) > 0
     if (!hasSets) {
-      await db.sessionExercises.update(se.id, { exerciseId: ex.id, exerciseNameSk: ex.nameSk, prescription: rx, note, status: 'planned', swappedFromExerciseId: se.swappedFromExerciseId ?? se.exerciseId })
+      await db.sessionExercises.update(se.id, { exerciseId: ex.id, exerciseNameSk: exName(ex), prescription: rx, note, status: 'planned', swappedFromExerciseId: se.swappedFromExerciseId ?? se.exerciseId })
       return se.id
     }
     await db.sessionExercises.update(se.id, { status: 'swapped' })
     const id = uid()
-    await db.sessionExercises.add({ ...se, id, order: se.order + 0.01, exerciseId: ex.id, exerciseNameSk: ex.nameSk, prescription: rx, note, status: 'planned', warmupSets: 0, swappedFromExerciseId: se.exerciseId })
+    await db.sessionExercises.add({ ...se, id, order: se.order + 0.01, exerciseId: ex.id, exerciseNameSk: exName(ex), prescription: rx, note, status: 'planned', warmupSets: 0, swappedFromExerciseId: se.exerciseId })
     return id
   })
 }
@@ -115,12 +119,27 @@ export async function logSet(se: SessionExercise, v: { loadKg: number | null; re
 }
 
 export async function updateSet(id: string, patch: Partial<Pick<SetLog, 'loadKg' | 'reps' | 'holdSec' | 'rir'>>): Promise<void> { await db.setLogs.update(id, patch) }
-/** Deletes a set; an exercise left without sets goes back to 'planned' (also used to undo a just-logged set). */
+
+/**
+ * The sets of one exercise row keep the numbers 1..n per kind in the order they were logged. Called after a delete (inside its
+ * transaction): logSet numbers a new set by the count of the sets, so a gap left by a deleted set would give two sets one number.
+ */
+async function renumberSets(sessionExerciseId: string): Promise<void> {
+  const sets = (await db.setLogs.where('sessionExerciseId').equals(sessionExerciseId).toArray()).sort((a, b) => a.completedAt.localeCompare(b.completedAt) || a.setIndex - b.setIndex)
+  const next: Partial<Record<SetLog['kind'], number>> = {}
+  for (const s of sets) {
+    const n = (next[s.kind] = (next[s.kind] ?? 0) + 1)
+    if (s.setIndex !== n) await db.setLogs.update(s.id, { setIndex: n })
+  }
+}
+
+/** Deletes a set; the sets after it move up by one number; an exercise left without sets goes back to 'planned' (also used to undo a just-logged set). */
 export async function deleteSet(id: string): Promise<void> {
   await db.transaction('rw', db.setLogs, db.sessionExercises, async () => {
     const s = await db.setLogs.get(id)
     await db.setLogs.delete(id)
     if (!s) return
+    await renumberSets(s.sessionExerciseId)
     const left = await db.setLogs.where('sessionExerciseId').equals(s.sessionExerciseId).count()
     const se = await db.sessionExercises.get(s.sessionExerciseId)
     if (!left && se?.status === 'done') await db.sessionExercises.update(se.id, { status: 'planned' })
@@ -187,7 +206,10 @@ export function computeSessionProgress(session: WorkoutSession, items: SessionEx
     for (const t of res.prs) {
       const value = t === 'load' ? res.state.bestLoadKg! : t === 'e1rm' ? res.state.bestE1rm! : res.state.bestReps!
       records.push({ id: uid(), exerciseId: ex.id, type: t, value, loadKg: res.state.bestLoadKg ?? undefined, reps: res.state.bestReps ?? undefined, sessionId: session.id, date: session.date })
-      prTexts.push(t === 'load' ? `${ex.nameSk}: nová najvyššia váha ${fmtKg(value)}` : t === 'e1rm' ? `${ex.nameSk}: nový odhad 1RM ${fmtKg(Math.round(value * 2) / 2)}` : `${ex.nameSk}: nový rekord ${value} opakovaní`)
+      const e1rm = fmtKg(Math.round(value * 2) / 2)
+      prTexts.push(`${exName(ex)}: ${t === 'load' ? tr(`nová najvyššia váha ${fmtKg(value)}`, `new highest weight ${fmtKg(value)}`)
+        : t === 'e1rm' ? tr(`nový odhad 1RM ${e1rm}`, `new 1RM estimate ${e1rm}`)
+          : tr(`nový rekord ${value} opakovaní`, `new record of ${countEn(value, 'rep', 'reps')}`)}`)
     }
   }
   return { states, records, prTexts, volume: Math.round(volume), hardSets: fractionalSets(counted, ctx.rules) }
@@ -220,7 +242,7 @@ const finishedRows = (): Table<FinishedRow, string> => db.sessionExercises as Ta
 export async function finishSession(sessionId: string, ctx: Omit<ProgressCtx, 'limitations' | 'prefs'>, opts: { endedAt?: string } = {}): Promise<WorkoutSession> {
   return db.transaction('rw', PROGRESS_TABLES(), async () => {
     const session = await db.workoutSessions.get(sessionId)
-    if (!session) throw new UserError('Tréning sa nenašiel.')
+    if (!session) throw new UserError(tr('Tréning sa nenašiel.', 'The workout was not found.'))
     if (session.status !== 'in_progress') return session // already finished (e.g. double tap)
     const items = await db.sessionExercises.where('sessionId').equals(sessionId).toArray()
     const sets = await db.setLogs.where('sessionId').equals(sessionId).toArray()
@@ -241,7 +263,8 @@ export async function finishSession(sessionId: string, ctx: Omit<ProgressCtx, 'l
     const tilt = limitations.find((l) => l.code === 'pelvic_tilt' && l.status === 'active')?.pelvicTiltType ?? 'unknown'
     if (correctiveDone) await db.correctiveLogs.add({ id: uid(), date: session.date, type: tilt, sessionId, exerciseIds: correctiveItems.map((i) => i.exerciseId) })
 
-    const durationMin = Math.max(1, Math.round((new Date(endedAt).getTime() - new Date(session.startedAt).getTime()) / 60000))
+    // the time the workout was open: a workout opened again does not count the hours it stayed closed
+    const durationMin = Math.max(1, Math.round(activeMs(session, new Date(endedAt).getTime()) / 60000))
     const done: WorkoutSession = { ...session, status: 'done', endedAt, corrective: { included: session.corrective.included, done: correctiveDone }, updatedAt: new Date().toISOString(), summary: { durationMin, totalVolumeKg: res.volume, hardSets: res.hardSets, prs: res.prTexts } }
     await db.workoutSessions.put(done)
 
@@ -268,19 +291,22 @@ export const endedToday = (s: Pick<WorkoutSession, 'status' | 'endedAt'>, today:
  * time and summary; the exercises that finishing marked skipped are planned again; the corrective log written for this workout is
  * removed; progression, records and the summaries of the other workouts are recomputed from the rest of the history
  * (rebuildDerived), so they are what they were before this workout was finished.
+ * The stretch it stayed closed (from its end to now) is kept in `pauses`, so its duration counts only the time it was open.
  * The carry-over setting stays as finishing left it: finishing the workout again derives the same change from the same workout.
  * A workout that is already in progress is returned as it is (a double tap).
  */
 export async function reopenSession(sessionId: string, ctx: Omit<ProgressCtx, 'limitations' | 'prefs'>): Promise<WorkoutSession> {
   return db.transaction('rw', PROGRESS_TABLES(), async () => {
     const session = await db.workoutSessions.get(sessionId)
-    if (!session) throw new UserError('Tréning sa nenašiel.')
+    if (!session) throw new UserError(tr('Tréning sa nenašiel.', 'The workout was not found.'))
     if (session.status === 'in_progress') return session
-    if (!endedToday(session)) throw new UserError('Pokračovať sa dá len v tréningu ukončenom dnes.')
-    if (await db.workoutSessions.where('status').equals('in_progress').count()) throw new UserError('Už máš rozpracovaný tréning. Najprv ho ukonči.')
-    const { endedAt: _endedAt, summary: _summary, ...rest } = session
-    void _endedAt; void _summary
-    const open: WorkoutSession = { ...rest, status: 'in_progress', corrective: { included: session.corrective.included, done: false }, updatedAt: new Date().toISOString() }
+    if (!endedToday(session)) throw new UserError(tr('Pokračovať sa dá len v tréningu ukončenom dnes.', 'Only a workout finished today can be continued.'))
+    if (await db.workoutSessions.where('status').equals('in_progress').count()) throw new UserError(tr('Už máš rozpracovaný tréning. Najprv ho ukonči.', 'You already have a workout in progress. Finish it first.'))
+    const { endedAt, summary: _summary, ...rest } = session
+    void _summary
+    const now = new Date().toISOString()
+    const pauses = endedAt ? [...(session.pauses ?? []), { from: endedAt, to: now }] : session.pauses
+    const open: WorkoutSession = { ...rest, status: 'in_progress', corrective: { included: session.corrective.included, done: false }, ...(pauses ? { pauses } : {}), updatedAt: now }
     await db.workoutSessions.put(open)
     const withSets = new Set((await db.setLogs.where('sessionId').equals(sessionId).toArray()).map((s) => s.sessionExerciseId))
     for (const it of await finishedRows().where('sessionId').equals(sessionId).toArray()) {
@@ -301,7 +327,7 @@ export async function closeStaleSession(sessionId: string, ctx: Omit<ProgressCtx
   if (lastSet) return (await finishSession(sessionId, ctx, { endedAt: lastSet })).status === 'abandoned' ? 'abandoned' : 'finished'
   const status = await db.transaction('rw', db.workoutSessions, db.setLogs, async () => {
     const session = await db.workoutSessions.get(sessionId)
-    if (!session) throw new UserError('Tréning sa nenašiel.')
+    if (!session) throw new UserError(tr('Tréning sa nenašiel.', 'The workout was not found.'))
     if (session.status !== 'in_progress') return session.status
     if (await db.setLogs.where('sessionId').equals(sessionId).count()) return 'has_sets' as const // a set was logged meanwhile
     const now = new Date().toISOString()
@@ -355,12 +381,13 @@ export async function updateFinishedSet(id: string, patch: Partial<Pick<SetLog, 
   })
 }
 
-/** Deletes a set of a finished workout; an exercise left without sets counts as skipped. Then the same recompute. */
+/** Deletes a set of a finished workout; the sets after it move up by one number; an exercise left without sets counts as skipped. Then the same recompute. */
 export async function deleteFinishedSet(id: string, ctx: Omit<ProgressCtx, 'limitations' | 'prefs'>): Promise<void> {
   await db.transaction('rw', PROGRESS_TABLES(), async () => {
     const s = await db.setLogs.get(id)
     if (!s) return
     await db.setLogs.delete(id)
+    await renumberSets(s.sessionExerciseId)
     const left = await db.setLogs.where('sessionExerciseId').equals(s.sessionExerciseId).count()
     const se = await db.sessionExercises.get(s.sessionExerciseId)
     if (!left && se?.status === 'done') await db.sessionExercises.update(se.id, { status: 'skipped' })

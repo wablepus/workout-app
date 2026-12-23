@@ -1,4 +1,5 @@
 // What a person has eaten: totals of a day, what remains against the target, the sentence for it and the weekly averages (design doc 13, sections 6.5 and 6.7).
+import { tr } from '../i18n'
 import { addDays, fmtInt } from '../text'
 import type { FoodEntry, NutritionDay, NutritionRules, TargetNumbers } from './types'
 
@@ -29,14 +30,14 @@ export const remaining = (target: TargetNumbers, t: DayTotals): Remaining => ({ 
 export function remainingText(r: Remaining, hideCalories: boolean): string {
   const protein = Math.round(r.protein)
   const proteinDone = protein <= 0
-  if (hideCalories) return proteinDone ? 'Bielkoviny máš splnené.' : `Zostáva ${fmtInt(protein)} g bielkovín.`
+  const first = proteinDone ? tr('Bielkoviny máš splnené.', 'Protein target met.') : tr(`Zostáva ${fmtInt(protein)} g bielkovín.`, `${fmtInt(protein)} g protein left.`)
+  if (hideCalories) return first
   const kcal = r.kcal == null ? null : Math.round(r.kcal)
-  if (!proteinDone && kcal != null && kcal > 0) return `Zostáva ${fmtInt(protein)} g bielkovín a ${fmtInt(kcal)} kcal.`
-  const first = proteinDone ? 'Bielkoviny máš splnené.' : `Zostáva ${fmtInt(protein)} g bielkovín.`
-  const second = kcal == null ? 'Niektorá položka nemá kalórie, preto zvyšok kalórií nie je známy.'
-    : kcal > 0 ? `Zostáva ${fmtInt(kcal)} kcal.`
-    : kcal < 0 ? `Kalórie sú o ${fmtInt(-kcal)} kcal nad cieľom.`
-    : 'Kalórie sú presne na cieli.'
+  if (!proteinDone && kcal != null && kcal > 0) return tr(`Zostáva ${fmtInt(protein)} g bielkovín a ${fmtInt(kcal)} kcal.`, `${fmtInt(protein)} g protein and ${fmtInt(kcal)} kcal left.`)
+  const second = kcal == null ? tr('Niektorá položka nemá kalórie, preto zvyšok kalórií nie je známy.', 'At least one item has no calories, so the calories left are not known.')
+    : kcal > 0 ? tr(`Zostáva ${fmtInt(kcal)} kcal.`, `${fmtInt(kcal)} kcal left.`)
+    : kcal < 0 ? tr(`Kalórie sú o ${fmtInt(-kcal)} kcal nad cieľom.`, `Calories are ${fmtInt(-kcal)} kcal over the target.`)
+    : tr('Kalórie sú presne na cieli.', 'Calories are exactly on target.')
   return `${first} ${second}`
 }
 

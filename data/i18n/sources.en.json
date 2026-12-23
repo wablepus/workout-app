@@ -1,0 +1,41 @@
+{
+ "titles": {
+  "free-exercise-db: inštrukcie datasetu, skrátene preložené do slovenčiny (pôvod textov nie je overený, pravdepodobne bodybuilding.com)": "free-exercise-db: instructions of the dataset, shortened; the English text is a translation of the Slovak one (the origin of the texts is not verified, probably bodybuilding.com)",
+  "free-exercise-db (štruktúrované polia, Unlicense)": "free-exercise-db (structured fields, Unlicense)",
+  "NASM (Cherry H., 2021, akt. 2026): Pelvic Tilt: How Personal Trainers Can Assess and Address It in Clients": "NASM (Cherry H., 2021, updated 2026): Pelvic Tilt: How Personal Trainers Can Assess and Address It in Clients",
+  "Catalyst Athletics: Ab Rollout (trénerský web)": "Catalyst Athletics: Ab Rollout (coaching website)",
+  "Greenblatt AB, The Philadelphia Inquirer (2021) If core-strengthening planks and push-ups are painful on your wrists, here are 5 modifications (osobná trénerka, nižšia sila zdroja)": "Greenblatt AB, The Philadelphia Inquirer (2021) If core-strengthening planks and push-ups are painful on your wrists, here are 5 modifications (personal trainer, a weaker source)",
+  "ACE Exercise Library: Side Plank with Straight Leg (variácia so zdvihom vrchnej nohy)": "ACE Exercise Library: Side Plank with Straight Leg (variation with the top leg raised)",
+  "WorkoutLabs: Roman Chair / Hyperextension Bench Side Bends (fitness web, nízka sila zdroja)": "WorkoutLabs: Roman Chair / Hyperextension Bench Side Bends (fitness website, a weak source)",
+  "Catalyst Athletics: Pallof Press (trénerský web)": "Catalyst Athletics: Pallof Press (coaching website)",
+  "Healthline, Read T., rec. Bubnis D. (2021) Hanging Knee Raises (spotrebiteľský web, nižšia sila zdroja)": "Healthline, Read T., reviewed by Bubnis D. (2021) Hanging Knee Raises (consumer website, a weaker source)",
+  "Physitrack Exercise Library: How to perform the Split Squat (fyzioterapeutická platforma)": "Physitrack Exercise Library: How to perform the Split Squat (physiotherapy platform)",
+  "Inspire US Foundation: Shrimp Squat (blog, nič lepšie sa nenašlo)": "Inspire US Foundation: Shrimp Squat (blog, nothing better was found)",
+  "Liftosaur: Bodyweight Shrimp Squat form guide (blog aplikácie, nič lepšie sa nenašlo)": "Liftosaur: Bodyweight Shrimp Squat form guide (blog of an app, nothing better was found)",
+  "Catalyst Athletics Exercise Library: Cossack Squat (trénerský web vzpierania)": "Catalyst Athletics Exercise Library: Cossack Squat (weightlifting coaching website)",
+  "Cherni B a kol. (2026). Beyond the Neutral Spine: A Narrative Review and Modern Framework for Low Back Injury Prevention in Deadlifting. Sports (Basel) 14(4):151": "Cherni B et al. (2026). Beyond the Neutral Spine: A Narrative Review and Modern Framework for Low Back Injury Prevention in Deadlifting. Sports (Basel) 14(4):151",
+  "Generation Iron: Banded Pull Through Exercise Guide (blog, nič lepšie sa nenašlo)": "Generation Iron: Banded Pull Through Exercise Guide (blog, nothing better was found)",
+  "The Prehab Guys: Single Leg Hamstring Curl - Slider (fyzioterapeutická knižnica cvikov)": "The Prehab Guys: Single Leg Hamstring Curl - Slider (physiotherapy exercise library)",
+  "Bouguezzi R a kol. (2024). The Effects of Reverse Nordic Exercise Training on Measures of Physical Fitness in Youth Karate Athletes. J Funct Morphol Kinesiol 9(4):265": "Bouguezzi R et al. (2024). The Effects of Reverse Nordic Exercise Training on Measures of Physical Fitness in Youth Karate Athletes. J Funct Morphol Kinesiol 9(4):265",
+  "Schaber M a kol. (2021). The Neuromuscular Effects of the Copenhagen Adductor Exercise: A Systematic Review. Int J Sports Phys Ther 16(5)": "Schaber M et al. (2021). The Neuromuscular Effects of the Copenhagen Adductor Exercise: A Systematic Review. Int J Sports Phys Ther 16(5)",
+  "NASM (Cherry H., 2022, akt. 2026): Chin-Ups vs. Pull-Ups": "NASM (Cherry H., 2022, updated 2026): Chin-Ups vs. Pull-Ups",
+  "ACE Exercise Library: Bent Knee Push-up (poznámka o záťaži zápästí a úchope rukovätí)": "ACE Exercise Library: Bent Knee Push-up (a note on the load on the wrists and on gripping handles)",
+  "Dale P. (2021, aktualizované 2024): Deficit Push-Ups, Fitness Volt (blog)": "Dale P. (2021, updated 2024): Deficit Push-Ups, Fitness Volt (blog)",
+  "ACE Exercise Library: Chest Press (jednoručky, lavička)": "ACE Exercise Library: Chest Press (dumbbells, bench)",
+  "ACE, Verstegen S.: Train This, Not That: The Upper-body Edition (ACE Expert Articles, rok neuvedený)": "ACE, Verstegen S.: Train This, Not That: The Upper-body Edition (ACE Expert Articles, no year given)",
+  "NASM Exercise Library: Close Grip Bench Press (2026), časť FAQ": "NASM Exercise Library: Close Grip Bench Press (2026), FAQ section",
+  "Smith K. (StrongFirst, rok neuvedený): Your Journey to a Handstand Push-up: Part 3 (trénerský článok)": "Smith K. (StrongFirst, no year given): Your Journey to a Handstand Push-up: Part 3 (coaching article)",
+  "ISSA: Overhead Press: Proper Form, Variations, and Common Mistakes (rok neuvedený)": "ISSA: Overhead Press: Proper Form, Variations, and Common Mistakes (no year given)",
+  "Boyle M. (2016): New Functional Training for Sports, 2nd ed., Human Kinetics, úryvok Overhead pressing": "Boyle M. (2016): New Functional Training for Sports, 2nd ed., Human Kinetics, excerpt Overhead pressing",
+  "ACE Exercise Library: Seated Overhead Press (jednoručky)": "ACE Exercise Library: Seated Overhead Press (dumbbells)",
+  "ISSA: Chest Dips: Form, Benefits, Variations, What to Avoid (rok neuvedený)": "ISSA: Chest Dips: Form, Benefits, Variations, What to Avoid (no year given)",
+  "Physitrack PLC: Band-assisted Triceps Dip (knižnica cvikov pre fyzioterapeutov)": "Physitrack PLC: Band-assisted Triceps Dip (exercise library for physiotherapists)",
+  "PureGym: Dumbbell Floor Fly (stránka fitnes reťazca, blog)": "PureGym: Dumbbell Floor Fly (website of a gym chain, blog)",
+  "ISSA: 5 Best Triceps Exercises for Strength and Muscle Growth (rok neuvedený)": "ISSA: 5 Best Triceps Exercises for Strength and Muscle Growth (no year given)",
+  "ACE Exercise Library: Triceps Extension (nad hlavou, jednoručka)": "ACE Exercise Library: Triceps Extension (overhead, dumbbell)"
+ },
+ "licences": {
+  "Unlicense deklarovaná, pôvod textov neistý": "Unlicense declared, origin of the texts uncertain",
+  "citované parafrázou": "cited by paraphrase"
+ }
+}

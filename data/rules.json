@@ -559,27 +559,27 @@
    "bounds": [
     {
      "from": "04:00",
-     "name": "Raňajky"
+     "name": "Raňajky", "nameEn": "Breakfast"
     },
     {
      "from": "10:00",
-     "name": "Desiata"
+     "name": "Desiata", "nameEn": "Morning snack"
     },
     {
      "from": "11:30",
-     "name": "Obed"
+     "name": "Obed", "nameEn": "Lunch"
     },
     {
      "from": "14:30",
-     "name": "Olovrant"
+     "name": "Olovrant", "nameEn": "Afternoon snack"
     },
     {
      "from": "17:30",
-     "name": "Večera"
+     "name": "Večera", "nameEn": "Dinner"
     },
     {
      "from": "21:30",
-     "name": "Pred spaním"
+     "name": "Pred spaním", "nameEn": "Before bed"
     }
    ],
    "evidence": "P",

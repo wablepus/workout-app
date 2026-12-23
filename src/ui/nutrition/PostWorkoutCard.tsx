@@ -7,6 +7,7 @@ import { useState } from 'react'
 import { useLiveQuery } from 'dexie-react-hooks'
 import { useApp } from '../../app/context'
 import { db } from '../../db/db'
+import { tr } from '../../core/i18n'
 import { totals } from '../../core/nutrition/intake'
 import { nowTime } from '../../core/nutrition/mealContext'
 import { addDays } from '../../core/text'
@@ -44,12 +45,12 @@ export function PostWorkoutCard({ session }: { session: WorkoutSession }) {
     <>
       {state.kind !== 'hidden' && (
         <Card>
-          <CardTitle>Jedlo po tréningu</CardTitle>
+          <CardTitle>{tr('Jedlo po tréningu', 'Meal after workout')}</CardTitle>
           {advice ? (
             <>
               <p className="mt-1">{postWorkoutText(advice, rules.nutrition.trainingMeals, profile?.sex ?? null)}</p>
               {advice.kind === 'eat' && <Muted className="mt-1">{POST_WORKOUT_NOTE}</Muted>}
-              {settings.nutritionMode !== 'weight_only' && <Btn variant="secondary" size="sm" className="mt-3" onClick={() => setOpen(true)}>Zapísať jedlo</Btn>}
+              {settings.nutritionMode !== 'weight_only' && <Btn variant="secondary" size="sm" className="mt-3" onClick={() => setOpen(true)}>{tr('Zapísať jedlo', 'Log a meal')}</Btn>}
             </>
           ) : <p className="mt-1"><Icon name="check" className="mr-1 h-4 w-4 align-[-0.15em]" />{POST_WORKOUT_LOGGED}</p>}
         </Card>

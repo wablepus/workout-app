@@ -4,7 +4,8 @@ A personal strength training app (PWA) for a single user. It runs offline in Chr
 
 ## Features (stage 1, MVP)
 - Profile, limitations (wrist, pelvic tilt) and locations with equipment. Available weights are computed from the plates, and the app never suggests a weight you do not have at the location.
-- A database of 288 exercises with Slovak names, technique, sources and notes on the wrist and pelvic posture.
+- A database of 288 exercises with Slovak and English names, technique, sources and notes on the wrist and pelvic posture.
+- Two languages of the interface, Slovak (the default) and English, switched in the settings (Viac > Vzhľad) and on the first screen. Texts sit side by side in the code as `tr('Slovak', 'English')` (`src/core/i18n.ts`); `node tools/check-i18n.mjs` lists text that would stay Slovak in English.
 - A "right now" workout generator: location, body part and time (20 to 90 min or no limit), supersets, exercise swap, corrective block.
 - A walkthrough of the workout before the start: one exercise at a time with a large image (start and end position), prescription, notes and technique.
 - A "working out now" screen built for one hand: progress by exercise, log a set with a tap (with undo), rest timer with a large preview of the next exercise, rare actions in a menu, the screen stays on.
@@ -24,8 +25,11 @@ npm test           # core and backup tests (Vitest)
 npm run lint       # Oxlint: React hook rules (a hook after an early return fails) and common mistakes
 npm run build      # lint, type check and production build into dist/
 npm run preview    # try the build locally at /workout-app/
+npm run test:e2e   # browser smoke suite: builds, then runs e2e/ against the build (Playwright)
 ```
 Note: the service worker (offline) is enabled only in the production build.
+
+The browser smoke suite (`e2e/`, `playwright.config.ts`) runs in Playwright's own Chromium, set up as Chrome on an Android phone at 390 x 844. It needs that browser once per machine: `npx playwright install chromium --only-shell`. Three tests, each on an empty database: the first-run setup with a proposed workout (choose a weight, log a set, finish, reopen from the summary, finish again), a nutrition goal with one food from the search and the totals of the day, and a reload without a network. After a failed run, `npx playwright show-report` opens the report with a trace of each failed test.
 
 ## Data
 - `data/exercises.json`: assembled by `npm run data:exercises` from `data/build/exercises/part-*.json` (validates muscles, equipment and references).
@@ -33,7 +37,7 @@ Note: the service worker (offline) is enabled only in the production build.
 - `data/rules.json`: rule constants (sets, reps, rest, progression, nutrition).
 
 ## Deploying to GitHub Pages
-The `.github/workflows/deploy.yml` workflow runs the tests and the build on every push to `main` and deploys `dist/`. In the repository, set Settings, Pages, Source to **GitHub Actions**. The app runs at `https://<name>.github.io/workout-app/`.
+The `.github/workflows/deploy.yml` workflow runs the unit tests, the build and the browser smoke suite on every push to `main` and deploys `dist/` only when all of them pass. When the smoke suite fails, its report is attached to the workflow run as the artifact `playwright-report`. In the repository, set Settings, Pages, Source to **GitHub Actions**. The app runs at `https://<name>.github.io/workout-app/`.
 
 The repository name (`workout-app`) is part of the address and of `vite.config.ts` (`BASE`). Renaming the repository or the account changes the address, and the data on the phone does not carry over, so make a backup first (in the app: Viac, Záloha).
 

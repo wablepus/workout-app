@@ -4,6 +4,9 @@ sources/
 data/build/*-report.json
 node_modules/
 dist/
+# Playwright (npm run test:e2e): the HTML report of the last run and the traces and screenshots of failed tests
+playwright-report/
+test-results/
 .DS_Store
 .claude/
 # Analýza a rešerše obsahujú osobné údaje (vek, výška, hmotnosť, obmedzenia). Repozitár pre GitHub Pages je verejný.

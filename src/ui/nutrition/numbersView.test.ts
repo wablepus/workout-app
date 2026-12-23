@@ -1,4 +1,5 @@
-import { describe, expect, it } from 'vitest'
+import { afterEach, beforeEach, describe, expect, it } from 'vitest'
+import { setLang } from '../../core/i18n'
 import { intakeNumbers, weekNumbers } from './numbersView'
 
 const NB = '\u00a0'
@@ -55,5 +56,30 @@ describe('the averages of the week', () => {
     expect(JSON.stringify(hidden)).not.toMatch(/kcal|Kalórie/)
     expect(weekNumbers({ ...s, avgKcal: null }, target, false)?.items[0]).toMatchObject({ value: 'neznáme', unit: null, of: `cieľ 3${NB}500 kcal` })
     expect(weekNumbers({ ...s, avgProtein: null, avgKcal: null }, target, false)).toBeNull()
+  })
+})
+
+describe('the numbers in English', () => {
+  beforeEach(() => setLang('en'))
+  afterEach(() => setLang('sk'))
+  const s = { loggedDays: 5, avgKcal: 3120, avgProtein: 172, kcalDays: 5, proteinDays: 5 }
+  it('the day against the target', () => {
+    const v = intakeNumbers(t, target, false)
+    expect(v.items.map((i) => [i.label, i.value, i.unit, i.of])).toEqual([['Calories', '1,240', 'kcal', 'of 3,500 kcal'], ['Protein', '82', 'g', 'of 190 g']])
+    expect(v.sr).toBe('Calories: 1,240 of 3,500 kcal. Protein: 82 of 190 g.')
+  })
+  it('missing and unknown calories', () => {
+    const some = intakeNumbers({ ...t, kcalUnknown: true }, target, false)
+    expect(some.items[0].note).toBe('kcal missing')
+    expect(some.sr).toBe('Calories: 1,240 of 3,500 kcal, at least one item has no calories. Protein: 82 of 190 g.')
+    const none = intakeNumbers({ ...t, kcal: 0, kcalUnknown: true }, target, false)
+    expect(none.items[0]).toMatchObject({ value: 'unknown', unit: null, of: 'target 3,500 kcal' })
+    expect(none.sr).toBe('Calories: unknown, target 3,500 kcal. Protein: 82 of 190 g.')
+  })
+  it('without a target, and the averages of the week', () => {
+    expect(intakeNumbers(t, null, false).sr).toBe('Logged: 1,240 kcal · 82 g protein')
+    expect(weekNumbers(s, target, false)?.items.map((i) => [i.label, i.value, i.of])).toEqual([['Calories', '3,120', 'of 3,500 kcal'], ['Protein', '172', 'of 190 g']])
+    expect(weekNumbers(s, target, false)?.sr).toBe('Average over 7 days: 3,120 of 3,500 kcal · 172 of 190 g protein')
+    expect(weekNumbers({ ...s, avgKcal: null }, target, false)?.items[0]).toMatchObject({ value: 'unknown', of: 'target 3,500 kcal' })
   })
 })

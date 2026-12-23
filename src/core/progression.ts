@@ -1,5 +1,6 @@
 // Double progression after a workout (docs/04, section 9; R06). Suggests only weights the location actually has.
 import type { Exercise, ExerciseState, Location, Rules, Suggestion } from './types'
+import { tr } from './i18n'
 import { loadOptions, locationTokens, nextAvailable, prevAvailable } from './weights'
 
 export interface WorkSet { loadKg: number | null; reps: number | null; holdSec: number | null; rir: number | null }
@@ -13,13 +14,19 @@ export const e1rmValid = (load: number | null, reps: number | null, rir: number 
 export const repsAtLoad = (load: number, reps: number, nextLoad: number): number => Math.floor(30 * (epley(load, Math.min(30, reps)) / nextLoad - 1))
 
 const METHODS = ['longer_rom', 'drop_set', 'eccentric_emphasis', 'rest_pause', 'loaded_backpack'] as const
-const METHOD_NOTE: Record<(typeof METHODS)[number], string> = {
+const METHOD_NOTE: Record<(typeof METHODS)[number], string> = tr({
   longer_rom: 'Skús väčší rozsah pohybu alebo dlhšiu dĺžku svalu (napr. deficit na podperách).',
   drop_set: 'Skús drop set: po zlyhaní hneď ľahší variant.',
   eccentric_emphasis: 'Skús pomalé spúšťanie (3 až 4 s).',
   rest_pause: 'Skús rest-pause: krátka pauza a ďalšie opakovania.',
   loaded_backpack: 'Pridaj záťaž v batohu.',
-}
+}, {
+  longer_rom: 'Try a larger range of motion or a longer muscle length (for example a deficit on handles).',
+  drop_set: 'Try a drop set: after failure go straight to an easier variant.',
+  eccentric_emphasis: 'Try slow lowering (3 to 4 s).',
+  rest_pause: 'Try rest-pause: a short break and then more reps.',
+  loaded_backpack: 'Add load in a backpack.',
+})
 
 export interface UpdateArgs {
   exercise: Exercise
@@ -85,7 +92,7 @@ export function updateState(a: UpdateArgs): { state: ExerciseState; prs: ('load'
   const keep: Suggestion = { loadKg: load, repMin: target.repMin, repMax: target.repMax, sets: target.sets }
   if (load != null && weights && st.lowStreak >= rules.progression.dropAfterLowSessions) {
     const p = prevAvailable(weights, load)
-    st.nextSuggestion = { loadKg: p ?? load, repMin: baseMin, repMax: baseMax, sets: Math.min(target.sets, 3), note: p != null ? 'Dva slabšie tréningy po sebe: o stupeň nižšia váha.' : undefined }
+    st.nextSuggestion = { loadKg: p ?? load, repMin: baseMin, repMax: baseMax, sets: Math.min(target.sets, 3), note: p != null ? tr('Dva slabšie tréningy po sebe: o stupeň nižšia váha.', 'Two weaker workouts in a row: one step less weight.') : undefined }
     st.lowStreak = 0
   } else if (!allTop) {
     st.nextSuggestion = keep
@@ -108,7 +115,7 @@ function onTop(a: UpdateArgs, load: number | null, weights: number[] | null, bas
   const stuck = (): Suggestion => {
     // load ceiling: harder variant (only if available and allowed), then reps up to the cap, then a method; never a weight that does not exist
     const harder = ex.progression.harder
-    if (harder && a.isAvailable(harder)) return { ...keep, variantId: harder, note: 'Dosiahol si strop tohto cviku. Skús ťažší variant.' }
+    if (harder && a.isAvailable(harder)) return { ...keep, variantId: harder, note: tr('Dosiahol si strop tohto cviku. Skús ťažší variant.', 'You have reached the ceiling of this exercise. Try a harder variant.') }
     if (target.repMax < ceiling) return { ...keep, repMax: Math.min(ceiling, target.repMax + 2) }
     const hasBackpack = locationTokens(a.location).has('backpack')
     const usable = METHODS.filter((m) => m !== 'loaded_backpack' || hasBackpack)
@@ -124,5 +131,5 @@ function onTop(a: UpdateArgs, load: number | null, weights: number[] | null, bas
   if (atNext >= base[0]) return { loadKg: next, repMin: base[0], repMax: base[1], sets: Math.min(target.sets, 3) }
   if (target.repMax < ceiling) return { ...keep, repMax: Math.min(ceiling, target.repMax + 2) }
   if (target.sets < rules.progression.maxSets) return { ...keep, sets: target.sets + 1 }
-  return { loadKg: next, repMin: Math.max(1, atNext), repMax: base[1], sets: 3, note: 'Skok na ďalšiu váhu: začni od nižšieho počtu opakovaní.' }
+  return { loadKg: next, repMin: Math.max(1, atNext), repMax: base[1], sets: 3, note: tr('Skok na ďalšiu váhu: začni od nižšieho počtu opakovaní.', 'A jump to the next weight: start with fewer reps.') }
 }

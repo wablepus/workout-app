@@ -9,6 +9,7 @@ import { type ReactNode, useEffect, useState } from 'react'
 import { useApp } from '../../app/context'
 import { nav } from '../../app/router'
 import { loadCheckinInput, saveCheckinWithUndo, undoCheckin } from '../../db/checkinRepo'
+import { tr } from '../../core/i18n'
 import { checkinText, evaluateCheckin, type CheckinInput, type CheckinResult } from '../../core/nutrition/checkin'
 import { Btn, Muted, Notice, Sheet, Toggle } from '../kit'
 import { checkinActions, checkinApplied, checkinRows, checkinSavedText, maintenanceChoice, PROTEIN_RECALC_DEFAULT, proposalNote, proteinRecalcText, type CheckinButton, type CheckinRow } from './checkinView'
@@ -71,12 +72,12 @@ function CheckinBody({ today, onClose, onSaved, onFailed }: CheckinSheetProps) {
   let content
   // closing in another way than a button: saves only a sheet without a decision (its only button is "Rozumiem")
   let dismiss = onClose
-  if (data === null) content = <Muted>Načítava sa…</Muted>
+  if (data === null) content = <Muted>{tr('Načítava sa…', 'Loading…')}</Muted>
   else if (data === 'failed') {
     content = (
       <div className="space-y-3">
-        <Notice tone="warn">Hodnotenie sa teraz nepodarilo pripraviť. Skús to o chvíľu znova.</Notice>
-        <Btn size="lg" className="w-full" onClick={onClose}>Zavrieť</Btn>
+        <Notice tone="warn">{tr('Hodnotenie sa teraz nepodarilo pripraviť. Skús to o chvíľu znova.', 'The check-in could not be prepared just now. Try again in a moment.')}</Notice>
+        <Btn size="lg" className="w-full" onClick={onClose}>{tr('Zavrieť', 'Close')}</Btn>
       </div>
     )
   } else {
@@ -95,7 +96,7 @@ function CheckinBody({ today, onClose, onSaved, onFailed }: CheckinSheetProps) {
       const text = checkinSavedText({ result, target: t, ...applied, hideCalories: hide })
       onClose()
       // the target changed: the usual "Vrátiť" puts the target back and the check-in is due again
-      if (text) onSaved(text, () => undoCheckin(undo), undoneText('zmena cieľa'))
+      if (text) onSaved(text, () => undoCheckin(undo), undoneText(tr('zmena cieľa', 'target change')))
     }, (e) => setError(errorText(e)))
     if (!actions.proposal) {
       // nothing to decide: closing counts as "Rozumiem" (without the protein, which only a pressed button applies)
@@ -113,7 +114,7 @@ function CheckinBody({ today, onClose, onSaved, onFailed }: CheckinSheetProps) {
       nav(MAINTENANCE_SETUP, true)
       onClose()
     }, (e) => setError(errorText(e)))
-    const maintenanceBtn = <Btn variant="ghost" className="-ml-4" disabled={busy} onClick={toMaintenance}>Prejsť na udržiavanie</Btn>
+    const maintenanceBtn = <Btn variant="ghost" className="-ml-4" disabled={busy} onClick={toMaintenance}>{tr('Prejsť na udržiavanie', 'Switch to maintenance')}</Btn>
 
     content = (
       <div className="space-y-4">
@@ -122,12 +123,12 @@ function CheckinBody({ today, onClose, onSaved, onFailed }: CheckinSheetProps) {
         {proteinText && (
           <Block>
             <p className="text-sm">{proteinText}</p>
-            <Toggle label="Upraviť bielkoviny" hint="Uplatní sa, keď hodnotenie potvrdíš tlačidlom nižšie." checked={protein} onChange={setProtein} />
+            <Toggle label={tr('Upraviť bielkoviny', 'Adjust protein')} hint={tr('Uplatní sa, keď hodnotenie potvrdíš tlačidlom nižšie.', 'Applies when you confirm the check-in with a button below.')} checked={protein} onChange={setProtein} />
           </Block>
         )}
         {maintenance === 'offer' && (
           <Block>
-            <p className="text-sm">Chudneš už dlhšie alebo ti stoja hlavné cviky. Ak chceš, prejdi na nejaký čas na udržiavanie. Je to tvoja voľba.</p>
+            <p className="text-sm">{tr('Chudneš už dlhšie alebo ti stoja hlavné cviky. Ak chceš, prejdi na nejaký čas na udržiavanie. Je to tvoja voľba.', 'You have been losing weight for a while, or your main exercises have stalled. If you like, switch to maintenance for some time. It is your choice.')}</p>
             {maintenanceBtn}
           </Block>
         )}
@@ -142,5 +143,5 @@ function CheckinBody({ today, onClose, onSaved, onFailed }: CheckinSheetProps) {
     )
   }
 
-  return <Sheet open area="food" onClose={dismiss} title="Týždenné hodnotenie">{content}</Sheet>
+  return <Sheet open area="food" onClose={dismiss} title={tr('Týždenné hodnotenie', 'Weekly check-in')}>{content}</Sheet>
 }

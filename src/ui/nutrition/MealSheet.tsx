@@ -10,7 +10,8 @@ import { useApp } from '../../app/context'
 import { db } from '../../db/db'
 import { loadFoods } from '../../data/foods'
 import { deleteEntry, deleteMeal, repeatMeal, restoreEntry, restoreMeal, saveMealAs, undoLog, undoSaveMealAs, updateEntry, updateMeal } from '../../db/foodLogRepo'
-import { fromCustom, itemFromEntry, QUICK_NAME, refKey, type FoodItem } from '../../core/nutrition/foods'
+import { tr } from '../../core/i18n'
+import { fromCustom, isQuickName, itemFromEntry, QUICK_NAME, refKey, type FoodItem } from '../../core/nutrition/foods'
 import { manualLabel, mealDisplayName, nowTime } from '../../core/nutrition/mealContext'
 import type { FoodAmount, FoodEntry, FoodSnapshot } from '../../core/nutrition/types'
 import { norm } from '../../core/text'
@@ -118,12 +119,12 @@ function MealBody({ mealId, startSave, onClose, onLogged }: MealSheetProps & { m
     onClose()
   }
 
-  let title = 'Jedlo'
+  let title = tr('Jedlo', 'Meal')
   let body: ReactNode
   let summary: string | null = null // the docked line "V tomto jedle"; only in the view of the items (not while one is edited)
   const meal = q?.meal ?? null
-  if (!q) body = <Muted>Načítava sa…</Muted>
-  else if (!meal) body = <p>Toto jedlo už nie je zapísané.</p>
+  if (!q) body = <Muted>{tr('Načítava sa…', 'Loading…')}</Muted>
+  else if (!meal) body = <p>{tr('Toto jedlo už nie je zapísané.', 'This meal is no longer logged.')}</p>
   else {
     const { entries } = q
     const name = mealDisplayName(meal, ctx)
@@ -142,7 +143,7 @@ function MealBody({ mealId, startSave, onClose, onLogged }: MealSheetProps & { m
     const saveAmount = (e: FoodEntry, amount: FoodAmount, snapshot: FoodSnapshot) => guard(async () => {
       await updateEntry(e.id, { amount, snapshot })
       setEdit(null)
-      inner.show(`Uložené: ${itemBarText({ snapshot, amount })}`, () => updateEntry(e.id, { amount: e.amount, snapshot: e.snapshot }), undoneText(e.snapshot.name))
+      inner.show(`${tr('Uložené:', 'Saved:')} ${itemBarText({ snapshot, amount })}`, () => updateEntry(e.id, { amount: e.amount, snapshot: e.snapshot }), undoneText(e.snapshot.name))
     })
 
     // with hidden calories the field is not there: the energy of the estimate stays as it was
@@ -150,13 +151,13 @@ function MealBody({ mealId, startSave, onClose, onLogged }: MealSheetProps & { m
       const snapshot: FoodSnapshot = { ...e.snapshot, name: v.name || QUICK_NAME, protein: v.protein, kcal: hide ? e.snapshot.kcal : v.kcal }
       await updateEntry(e.id, { snapshot })
       setEdit(null)
-      inner.show(`Uložené: ${snapshot.name}`, () => updateEntry(e.id, { snapshot: e.snapshot }), undoneText(e.snapshot.name))
+      inner.show(`${tr('Uložené:', 'Saved:')} ${snapshot.name}`, () => updateEntry(e.id, { snapshot: e.snapshot }), undoneText(e.snapshot.name))
     })
 
     /** The last item takes the meal with it: the sheet closes and the screen offers "Vrátiť" for both. */
     const removeEntry = (e: FoodEntry) => guard(async () => {
       const d = await deleteEntry(e.id)
-      const text = `Zmazané: ${itemBarText(e)}`
+      const text = `${tr('Zmazané:', 'Deleted:')} ${itemBarText(e)}`
       const run = () => restoreEntry(d.entry, d.meal)
       const undone = undoneText(e.snapshot.name)
       if (!d.mealRemoved) return inner.show(text, run, undone)
@@ -181,37 +182,37 @@ function MealBody({ mealId, startSave, onClose, onLogged }: MealSheetProps & { m
     const closeSaveForm = () => { setSaveOpen(false); setSaveName(null); setSaveError('') }
     const saveAs = () => {
       const n = saveValue.trim()
-      if (!n) return setSaveError('Zadaj názov jedla.')
+      if (!n) return setSaveError(tr('Zadaj názov jedla.', 'Enter the name of the meal.'))
       void guard(async () => {
         const { undo } = await saveMealAs(meal.id, n)
         closeSaveForm()
-        inner.show('Uložené medzi moje jedlá.', () => undoSaveMealAs(undo), undoneText(`moje jedlo ${n}`))
+        inner.show(tr('Uložené medzi moje jedlá.', 'Saved to My meals.'), () => undoSaveMealAs(undo), undoneText(tr(`moje jedlo ${n}`, `my meal ${n}`)))
       }, setSaveError)
     }
 
     /** "Vrátiť" removes only the copied items (an item added to the copy meanwhile stays). */
     const logToday = () => guard(async () => {
       const res = await repeatMeal(meal.id, today, nowTime())
-      inner.show(`Zapísané aj dnes: ${name}`, () => undoLog(res.undo), undoneText(name))
+      inner.show(`${tr('Zapísané aj dnes:', 'Also logged today:')} ${name}`, () => undoLog(res.undo), undoneText(name))
     })
 
     /** Asked once before (the question names the meal and its items); the screen then offers "Vrátiť" for the whole meal. */
     const removeMeal = () => guard(async () => {
       const d = await deleteMeal(meal.id)
       onClose()
-      onLogged(`Zmazané: ${name}`, () => restoreMeal(d.meal, d.entries), undoneText(name))
+      onLogged(`${tr('Zmazané:', 'Deleted:')} ${name}`, () => restoreMeal(d.meal, d.entries), undoneText(name))
     })
 
     let content: ReactNode
-    if (edit?.kind === 'loading') content = <Muted>Načítavam potravinu…</Muted>
+    if (edit?.kind === 'loading') content = <Muted>{tr('Načítavam potravinu…', 'Loading food…')}</Muted>
     else if (edit?.kind === 'food') {
-      content = <AmountStep key={edit.entry.id} item={edit.item} initial={edit.entry.amount} confirmLabel="Uložiť" onBack={() => setEdit(null)} onConfirm={(a, s) => saveAmount(edit.entry, a, s)} />
+      content = <AmountStep key={edit.entry.id} item={edit.item} initial={edit.entry.amount} confirmLabel={tr('Uložiť', 'Save')} onBack={() => setEdit(null)} onConfirm={(a, s) => saveAmount(edit.entry, a, s)} />
     } else if (edit?.kind === 'quick') {
       const s = edit.entry.snapshot
       content = (
         <div className="space-y-3">
           <div className="text-lg font-semibold leading-snug">{s.name}</div>
-          <QuickEstimate key={edit.entry.id} initial={{ name: s.name === QUICK_NAME ? '' : s.name, protein: s.protein, kcal: s.kcal }} confirmLabel="Uložiť"
+          <QuickEstimate key={edit.entry.id} initial={{ name: isQuickName(s.name) ? '' : s.name, protein: s.protein, kcal: s.kcal }} confirmLabel={tr('Uložiť', 'Save')}
             onBack={() => setEdit(null)} onConfirm={(v) => saveQuick(edit.entry, v)} />
         </div>
       )
@@ -220,8 +221,8 @@ function MealBody({ mealId, startSave, onClose, onLogged }: MealSheetProps & { m
       content = (
         <div className="space-y-4">
           <div className="space-y-2">
-            <Muted>Ťukni na položku a upravíš ju.</Muted>
-            <List label="Položky jedla">
+            <Muted>{tr('Ťukni na položku a upravíš ju.', 'Tap an item to edit it.')}</Muted>
+            <List label={tr('Položky jedla', 'Items of the meal')}>
               {entries.map((e) => (
                 <li key={e.id} className="flex items-stretch">
                   {/* the values wrap under the name when the name is long (narrow screen, large text) */}
@@ -230,9 +231,9 @@ function MealBody({ mealId, startSave, onClose, onLogged }: MealSheetProps & { m
                       <span className="min-w-0 break-words font-medium leading-snug">{e.snapshot.name}</span>
                       <span className="ml-auto whitespace-nowrap text-sm font-medium tabular-nums">{energyProteinText(e.snapshot, hide)}</span>
                     </span>
-                    <span className="block text-sm text-muted">{e.kind === 'quick' ? 'rýchly odhad' : entryAmountText(e.amount)}</span>
+                    <span className="block text-sm text-muted">{e.kind === 'quick' ? tr('rýchly odhad', 'quick estimate') : entryAmountText(e.amount)}</span>
                   </button>
-                  <button type="button" aria-label={`Zmazať položku: ${e.snapshot.name}`} onClick={() => void removeEntry(e)}
+                  <button type="button" aria-label={`${tr('Zmazať položku:', 'Delete item:')} ${e.snapshot.name}`} onClick={() => void removeEntry(e)}
                     className="grid w-12 shrink-0 place-items-center text-muted active:bg-well">
                     <Icon name="trash" />
                   </button>
@@ -240,18 +241,18 @@ function MealBody({ mealId, startSave, onClose, onLogged }: MealSheetProps & { m
               ))}
             </List>
           </div>
-          <Btn variant="secondary" className="w-full" onClick={() => setAdding(true)}><Icon name="plus" className="mr-1.5 h-5 w-5 align-[-0.2em]" />Pridať položku</Btn>
+          <Btn variant="secondary" className="w-full" onClick={() => setAdding(true)}><Icon name="plus" className="mr-1.5 h-5 w-5 align-[-0.2em]" />{tr('Pridať položku', 'Add item')}</Btn>
 
           <div className="flex flex-wrap gap-3">
             <div className="w-36 shrink-0">
-              <label className={LABEL} htmlFor={`${id}-time`}>Čas</label>
+              <label className={LABEL} htmlFor={`${id}-time`}>{tr('Čas', 'Time')}</label>
               <input id={`${id}-time`} type="time" className="w-full" value={timeValue} onChange={(e) => changeTime(e.target.value)} />
             </div>
             <div className="min-w-44 flex-1">
-              <label className={LABEL} htmlFor={`${id}-name`}>Názov jedla</label>
+              <label className={LABEL} htmlFor={`${id}-name`}>{tr('Názov jedla', 'Meal name')}</label>
               <input id={`${id}-name`} className="w-full" value={nameText ?? name} maxLength={60} enterKeyHint="done" aria-describedby={`${id}-name-h`}
                 onFocus={() => setNameText(name)} onBlur={() => setNameText(null)} onChange={(e) => changeName(e.target.value)} />
-              <span id={`${id}-name-h`} className="mt-1 block text-sm text-muted">Prázdne pole vráti názov podľa času.</span>
+              <span id={`${id}-name-h`} className="mt-1 block text-sm text-muted">{tr('Prázdne pole vráti názov podľa času.', 'An empty field brings back the name based on the time.')}</span>
             </div>
           </div>
 
@@ -259,22 +260,22 @@ function MealBody({ mealId, startSave, onClose, onLogged }: MealSheetProps & { m
             // opened from the hint of the day: the form scrolls into the visible part of the list (scroll-mb: with a little room under it)
             <form ref={(el) => { if (el && startSave && !scrolled.current) { scrolled.current = true; el.scrollIntoView({ block: 'nearest' }) } }}
               className="scroll-mb-4 space-y-2 rounded-xl bg-ground p-3 ring-1 ring-line" onSubmit={(e) => { e.preventDefault(); saveAs() }}>
-              <label className={LABEL} htmlFor={`${id}-saved`}>Názov môjho jedla</label>
-              <input id={`${id}-saved`} className="w-full" value={saveValue} maxLength={60} enterKeyHint="done" autoFocus={!startSave} placeholder="napríklad Raňajky: vločky s tvarohom"
+              <label className={LABEL} htmlFor={`${id}-saved`}>{tr('Názov môjho jedla', 'Name of my meal')}</label>
+              <input id={`${id}-saved`} className="w-full" value={saveValue} maxLength={60} enterKeyHint="done" autoFocus={!startSave} placeholder={tr('napríklad Raňajky: vločky s tvarohom', 'for example Breakfast: oats with quark')}
                 onChange={(e) => { setSaveName(e.target.value); setSaveError('') }} />
               {saveError && <Notice tone="danger">{saveError}</Notice>}
               {/* only when it matters: the name is already taken */}
-              {clash && <Muted>Jedlo s týmto názvom už máš. Uložením ho prepíšeš.</Muted>}
+              {clash && <Muted>{tr('Jedlo s týmto názvom už máš. Uložením ho prepíšeš.', 'You already have a meal with this name. Saving will replace it.')}</Muted>}
               <div className="flex gap-2">
-                <Btn variant="secondary" size="lg" onClick={closeSaveForm}>Zrušiť</Btn>
-                <Btn type="submit" size="lg" className="flex-1">{clash ? 'Prepísať' : 'Uložiť'}</Btn>
+                <Btn variant="secondary" size="lg" onClick={closeSaveForm}>{tr('Zrušiť', 'Cancel')}</Btn>
+                <Btn type="submit" size="lg" className="flex-1">{clash ? tr('Prepísať', 'Replace') : tr('Uložiť', 'Save')}</Btn>
               </div>
             </form>
-          ) : <Btn variant="secondary" className="w-full" onClick={() => setSaveOpen(true)}>Uložiť ako moje jedlo</Btn>}
-          {meal.date !== today && <Btn variant="secondary" className="w-full" onClick={() => void logToday()}>Zapísať aj dnes</Btn>}
+          ) : <Btn variant="secondary" className="w-full" onClick={() => setSaveOpen(true)}>{tr('Uložiť ako moje jedlo', 'Save as my meal')}</Btn>}
+          {meal.date !== today && <Btn variant="secondary" className="w-full" onClick={() => void logToday()}>{tr('Zapísať aj dnes', 'Log again today')}</Btn>}
           {/* the whole meal with its items would go: asked once, and the question names them (the hairline above is the action's own) */}
           <div ref={deleteRef} className="scroll-mb-4">
-            <DangerAction label="Zmazať jedlo" question={deleteMealQuestion(name, entries.length)} confirm="Zmazať" onArmedChange={setDeleteAsked} onConfirm={() => void removeMeal()} />
+            <DangerAction label={tr('Zmazať jedlo', 'Delete meal')} question={deleteMealQuestion(name, entries.length)} confirm={tr('Zmazať', 'Delete')} onArmedChange={setDeleteAsked} onConfirm={() => void removeMeal()} />
           </div>
         </div>
       )
@@ -301,7 +302,7 @@ function MealBody({ mealId, startSave, onClose, onLogged }: MealSheetProps & { m
                 <div className="flex items-center gap-2">
                   <span className="min-w-0 flex-1 break-words text-sm font-medium">{summary}</span>
                   {/* the one filled button of the sheet, unless the form "Uložiť ako moje jedlo" or the question before a delete shows its own */}
-                  <Btn variant={saveOpen || deleteAsked ? 'secondary' : 'primary'} className="shrink-0" onClick={close}>Hotovo</Btn>
+                  <Btn variant={saveOpen || deleteAsked ? 'secondary' : 'primary'} className="shrink-0" onClick={close}>{tr('Hotovo', 'Done')}</Btn>
                 </div>
               )}
             </div>

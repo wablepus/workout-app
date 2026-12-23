@@ -1,6 +1,7 @@
 // Logged food: entries, meals, my meals, repeating, the day flag, own foods, the last amount and the precise undo of every write.
 import 'fake-indexeddb/auto'
-import { beforeEach, describe, expect, it } from 'vitest'
+import { afterEach, beforeEach, describe, expect, it } from 'vitest'
+import { setLang } from '../core/i18n'
 import type { FoodRef, SavedMeal } from '../core/nutrition/types'
 import { db, getSetting, setSetting } from './db'
 import {
@@ -561,5 +562,15 @@ describe('codes of the repository errors and meal labels', () => {
     expect((await db.meals.get(b.mealId))?.label).toBe('Po tréningu')
     const c = await logSavedMeal('sm1', '2026-12-20', '18:45')
     expect((await db.meals.get(c.mealId))?.label).toBeUndefined()
+  })
+})
+
+describe('messages in English', () => {
+  beforeEach(() => setLang('en'))
+  afterEach(() => setLang('sk'))
+  it('a name that is already taken', async () => {
+    const meal = (id: string, name: string) => ({ id, name, items: [], useCount: 0, lastUsedAt: null, hours: Array.from({ length: 24 }, () => 0), updatedAt: '' })
+    await db.savedMeals.bulkPut([meal('en1', 'Chicken'), meal('en2', 'Rice')])
+    await expect(renameSavedMeal('en2', 'chicken')).rejects.toThrow('You already have a meal with this name.')
   })
 })

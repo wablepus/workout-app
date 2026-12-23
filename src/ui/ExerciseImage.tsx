@@ -5,13 +5,15 @@ import { useEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { useApp } from '../app/context'
 import { wristOverlay } from '../core/generator'
+import { tr } from '../core/i18n'
+import { exName } from '../core/text'
 import type { Exercise } from '../core/types'
 import { useOnline } from '../hooks/device'
 import { cx, useBackClose, useEscape, useModalLayer } from './kit'
 import { Icon } from './icons'
 
 const FRAME_MS = 1200
-const FRAME_LABEL = ['Začiatok', 'Koniec']
+const FRAME_LABEL = tr(['Začiatok', 'Koniec'], ['Start', 'End'])
 
 /**
  * Downloads the images of the given exercises in the background (the service worker stores them for offline use).
@@ -29,13 +31,13 @@ export function prefetchImages(exercises: (Exercise | undefined)[]): Promise<{ l
   }))).then((r) => ({ loaded: r.filter(Boolean).length, total: urls.length }))
 }
 
-/** "Nájsť video" style link: secondary (not a second primary button), marked when there is no connection. */
+/** "Nájsť video" ("Find a video") style link: secondary (not a second primary button), marked when there is no connection. */
 function VideoLink({ href, big }: { href: string; big?: boolean }) {
   const online = useOnline()
   return (
     <a href={href} target="_blank" rel="noreferrer" aria-disabled={!online || undefined}
       className={big ? 'inline-flex min-h-12 items-center gap-2 rounded-xl bg-well px-4 font-semibold text-ink active:bg-well-press' : 'inline-flex min-h-12 shrink-0 items-center gap-1.5 text-ink underline decoration-edge decoration-1 underline-offset-4'}>
-      <Icon name="play" solid className="h-4 w-4" />{big ? 'Nájsť video' : 'Video'}{online ? '' : ' (potrebuje internet)'}
+      <Icon name="play" solid className="h-4 w-4" />{big ? tr('Nájsť video', 'Find a video') : tr('Video', 'Video')}{online ? '' : tr(' (potrebuje internet)', ' (needs internet)')}
     </a>
   )
 }
@@ -75,7 +77,7 @@ function Frames({ ex, urls, frame, markBroken, fit }: { ex: Exercise; urls: stri
   return (
     <>
       {urls.map((u, i) => (
-        <img key={u} src={u} alt={i === frame ? `${ex.nameSk}: ${FRAME_LABEL[i]?.toLowerCase() ?? 'ukážka'}` : ''} aria-hidden={i !== frame} crossOrigin="anonymous" decoding="async"
+        <img key={u} src={u} alt={i === frame ? `${exName(ex)}: ${FRAME_LABEL[i]?.toLowerCase() ?? tr('ukážka', 'preview')}` : ''} aria-hidden={i !== frame} crossOrigin="anonymous" decoding="async"
           className={cx('absolute inset-0 h-full w-full transition-opacity duration-300', fit === 'contain' ? 'object-contain' : 'object-cover', i === frame ? 'opacity-100' : 'opacity-0')}
           onError={() => markBroken(u)} />
       ))}
@@ -110,7 +112,7 @@ export function ExerciseHero({ ex, className, compact }: { ex: Exercise; classNa
       <div className={cx('flex aspect-[3/2] w-full flex-col items-center justify-center gap-3 rounded-xl bg-well p-2 text-muted', compact && 'max-h-40', className)}>
         {overlayBox}
         <DumbbellIcon className="h-10 w-10" />
-        <span className="text-sm">{off ? 'Obrázky sú vypnuté v nastaveniach.' : 'Obrázok k tomuto cviku nie je.'}</span>
+        <span className="text-sm">{off ? tr('Obrázky sú vypnuté v nastaveniach.', 'Pictures are turned off in Settings.') : tr('Obrázok k tomuto cviku nie je.', 'There is no picture for this exercise.')}</span>
         {ex.media.video && <VideoLink href={ex.media.video} big />}
       </div>
     )
@@ -118,7 +120,7 @@ export function ExerciseHero({ ex, className, compact }: { ex: Exercise; classNa
   return (
     <figure className={className}>
       {/* dark background in the dark theme: no white bars next to portrait pictures */}
-      <button type="button" className={cx('relative block aspect-[3/2] w-full overflow-hidden rounded-xl bg-surface ring-1 ring-line', compact && 'max-h-40')} onClick={() => setOpen(true)} aria-label={`${ex.nameSk}: zväčšiť obrázok`}>
+      <button type="button" className={cx('relative block aspect-[3/2] w-full overflow-hidden rounded-xl bg-surface ring-1 ring-line', compact && 'max-h-40')} onClick={() => setOpen(true)} aria-label={tr(`${ex.nameSk}: zväčšiť obrázok`, `${exName(ex)}: enlarge the picture`)}>
         <Frames ex={ex} urls={urls} frame={frame} markBroken={markBroken} fit="contain" />
         {overlayBox && <span className="absolute inset-x-2 top-2">{overlayBox}</span>}
         {urls.length > 1 && <span className="absolute bottom-2 left-2 rounded-full bg-black/60 px-2 py-0.5 text-xs font-medium text-white">{FRAME_LABEL[frame]}</span>}
@@ -151,7 +153,7 @@ export function ExerciseThumb({ ex, size = 'md', onClick }: { ex: Exercise; size
     </>
   )
   const cls = cx(box, 'relative grid shrink-0 place-items-center overflow-hidden rounded-lg bg-well ring-1 ring-line')
-  return onClick ? <button type="button" className={cls} onClick={onClick} aria-label={`${ex.nameSk}: ukážka`}>{inner}</button> : <span className={cls}>{inner}</span>
+  return onClick ? <button type="button" className={cls} onClick={onClick} aria-label={tr(`${ex.nameSk}: ukážka`, `${exName(ex)}: preview`)}>{inner}</button> : <span className={cls}>{inner}</span>
 }
 
 /**
@@ -178,13 +180,13 @@ export function ImageViewer({ ex, urls, start = 0, onClose }: { ex: Exercise; ur
   }, [opener])
   // the viewer is black in both themes, so its colours are fixed and the focus ring is white
   return createPortal(
-    <div ref={root} tabIndex={-1} className="fixed inset-0 z-[60] flex flex-col bg-black text-white outline-none [--focus:#ffffff]" role="dialog" aria-modal="true" aria-label={`${ex.nameSk}: obrázok`}>
+    <div ref={root} tabIndex={-1} className="fixed inset-0 z-[60] flex flex-col bg-black text-white outline-none [--focus:#ffffff]" role="dialog" aria-modal="true" aria-label={tr(`${ex.nameSk}: obrázok`, `${exName(ex)}: picture`)}>
       <div className="flex items-center justify-between gap-2 p-3">
-        <span className="min-w-0 break-words font-semibold">{ex.nameSk}</span>
-        <button type="button" className="min-h-12 shrink-0 rounded-xl px-4 font-semibold underline decoration-1 underline-offset-4 active:bg-white/10" onClick={onClose}>Zavrieť</button>
+        <span className="min-w-0 break-words font-semibold">{exName(ex)}</span>
+        <button type="button" className="min-h-12 shrink-0 rounded-xl px-4 font-semibold underline decoration-1 underline-offset-4 active:bg-white/10" onClick={onClose}>{tr('Zavrieť', 'Close')}</button>
       </div>
-      <button type="button" className="relative flex-1 focus-visible:-outline-offset-2" onClick={() => setFrame((f) => (f + 1) % urls.length)} aria-label="Ďalší obrázok">
-        <img src={urls[frame]} alt={`${ex.nameSk}: ${FRAME_LABEL[frame]?.toLowerCase() ?? 'ukážka'}`} crossOrigin="anonymous" className="absolute inset-0 h-full w-full object-contain" />
+      <button type="button" className="relative flex-1 focus-visible:-outline-offset-2" onClick={() => setFrame((f) => (f + 1) % urls.length)} aria-label={tr('Ďalší obrázok', 'Next picture')}>
+        <img src={urls[frame]} alt={`${exName(ex)}: ${FRAME_LABEL[frame]?.toLowerCase() ?? tr('ukážka', 'preview')}`} crossOrigin="anonymous" className="absolute inset-0 h-full w-full object-contain" />
         {overlay && <span className="absolute inset-x-3 top-3 flex gap-2 rounded-lg bg-warn-solid px-3 py-2 text-left text-base font-semibold text-on-warn"><Icon name="alert" className="mt-0.5 h-5 w-5" />{overlay}</span>}
       </button>
       {urls.length > 1 && (

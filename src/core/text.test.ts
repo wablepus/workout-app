@@ -1,5 +1,6 @@
-import { describe, expect, it } from 'vitest'
-import { addDays, cap, count, daysBetween, distinctAliases, doseText, firstLoadRule, fmtDec, fmtDuration, fromCount, fmtInt, fmtLoad, fmtRange, fmtSigned, lastTimeText, loadGainText, noLoadText, parseDay, plural, rirSentence, rirText, rxFacts, rxText, setLoggedText, setTargetParts, setsDoneText, setsLeftText, setsOfText } from './text'
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
+import { setLang } from './i18n'
+import { addDays, bestSetText, cap, count, daysBetween, distinctAliases, doseText, firstLoadRule, fmtDate, fmtDateTime, fmtDec, fmtDuration, fromCount, fmtInt, fmtKg, fmtLoad, fmtRange, fmtSigned, lastTimeText, loadGainText, loadingParts, loadingShort, loadingText, noLoadText, parseDay, plural, rirSentence, rirText, rxFacts, rxText, setLoggedText, setSummary, setTargetParts, setsDoneText, setsLeftText, setsOfText, swapHint, warmupCells, warmupText } from './text'
 import type { Rx } from './types'
 
 const rx = (over: Partial<Rx> = {}): Rx => ({ sets: 3, reps: [8, 12], rir: [1, 2], restSec: 90, loadKg: null, implementsCount: null, ...over })
@@ -109,9 +110,23 @@ describe('status after a logged set', () => {
     expect(setLoggedText({ setIndex: 1, corrective: true, nextName: 'Mačka a krava' })).toBe('Zapísané · ďalej Mačka a krava')
     expect(setLoggedText({ setIndex: 2, nextName: null })).toBe('Séria 2 zapísaná')
   })
-  it('inside a superset the badge of the exercise that follows right away comes instead', () => {
-    expect(setLoggedText({ setIndex: 1, chainBadge: 'A2' })).toBe('Séria 1 zapísaná · hneď A2')
-    expect(setLoggedText({ setIndex: 1, chainBadge: 'A2', nextName: 'Drep' })).toBe('Séria 1 zapísaná · hneď A2')
+})
+
+describe('warm-up sets as rows of the set table', () => {
+  it('one row per set: the weight and the reps, a range of reps as written in the rule', () => {
+    expect(warmupCells([{ loadKg: 27.5, reps: 6 }, { loadKg: 47.5, reps: [3, 6] }])).toEqual([['27,5 kg', '6'], ['47,5 kg', '3-6']])
+    expect(warmupCells([])).toEqual([])
+  })
+})
+
+describe('what "Vymeniť cvik" offers, as the line under it in the menu', () => {
+  it('names the variants the exercise has', () => {
+    expect(swapHint({ easier: 'a', harder: 'b' })).toBe('Ľahší alebo ťažší variant, alebo iný cvik')
+    expect(swapHint({ easier: 'a', harder: null })).toBe('Ľahší variant alebo iný cvik')
+    expect(swapHint({ easier: null, harder: 'b' })).toBe('Ťažší variant alebo iný cvik')
+  })
+  it('says nothing for an exercise without variants', () => {
+    expect(swapHint({ easier: null, harder: null })).toBe('')
   })
 })
 
@@ -245,5 +260,129 @@ describe('fromCount', () => {
   it('hundreds and thousands follow their first spoken word (sto, štyristo, tisíc, štyritisíc)', () => {
     for (const n of [100, 101, 190, 400, 650, 700, 4000, 4200, 6000, 7999, 14000, 100000]) expect(fromCount(n)).toBe('zo')
     for (const n of [200, 250, 300, 500, 800, 1000, 1500, 2000, 3500, 5000, 8000, 21000]) expect(fromCount(n)).toBe('z')
+  })
+})
+
+/** The modules as they load when the app starts in English: the label maps are built when a module loads. */
+async function inEnglish<T>(load: () => Promise<T>): Promise<T> {
+  vi.resetModules()
+  ;(await import('./i18n')).setLang('en')
+  return load()
+}
+
+describe('texts of the workout in English', () => {
+  beforeEach(() => setLang('en'))
+  afterEach(() => setLang('sk'))
+
+  it('prescriptions name the reserve, the hold, each side and the weight per dumbbell', () => {
+    expect(rirText([1, 2])).toBe('reserve 1-2')
+    expect(rxText(rx({ loadKg: 8, implementsCount: 2 }))).toBe('3 × 8-12 · reserve 1-2 · 8 kg per dumbbell')
+    expect(rxText(rx(), { unilateral: true })).toBe('3 × 8-12 each side · reserve 1-2')
+    expect(rxText(rx({ reps: undefined, hold: [20, 40], rir: null }), { unilateral: true })).toBe('3 × 20-40 s hold each side')
+    expect(rxText(rx({ sets: 1, reps: [10, 10], hold: [6, 6], rir: null }))).toBe('10 reps, each held for 6 s')
+    expect(rxText(rx({ sets: 2, reps: [3, 3], hold: [5, 5], rir: null }), { unilateral: true })).toBe('2 sets: 3 reps each side, each held for 5 s')
+    expect(rxText(rx({ sets: 1, reps: undefined, rir: null }))).toBe('1 set')
+  })
+  it('the target of a set and the dose of a corrective item', () => {
+    expect(setTargetParts(rx(), { unilateral: true })).toEqual(['8-12 reps each side', 'reserve 1-2'])
+    expect(setTargetParts(rx({ reps: [1, 1], rir: null }))).toEqual(['1 rep'])
+    expect(setTargetParts(rx({ reps: undefined, hold: [20, 40], rir: null }))).toEqual(['20-40 s hold'])
+    expect(setTargetParts(rx({ reps: [10, 10], hold: [6, 6], rir: null }))).toEqual(['10 reps, each held for 6 s'])
+    expect(doseText({ sets: 1, reps: 1, holdSec: 6 })).toBe('1 rep, held for 6 s')
+    expect(doseText({ sets: 2, reps: 10, holdSec: 6 })).toBe('2 sets: 10 reps, each held for 6 s')
+    expect(doseText({ sets: 1, reps: 15 })).toBe('15 reps')
+    expect(doseText({ sets: 2, reps: 15 })).toBe('2 × 15 reps')
+    expect(doseText({ sets: 2, reps: 1 })).toBe('2 × 1 rep')
+    expect(doseText({ sets: 1, holdSec: 30 })).toBe('30 s hold')
+    expect(doseText({ sets: 3, holdSec: 30 })).toBe('3 × 30 s hold')
+    expect(doseText({ sets: 3 })).toBe('3 sets')
+  })
+  it('the reserve as an instruction', () => {
+    expect(rirSentence([1, 2])).toBe('End the set when you feel you could do 1-2 more reps.')
+    expect(rirSentence([1, 1])).toBe('End the set when you feel you could do 1 more rep.')
+    expect(rirSentence([0, 1])).toBe('End the set when you feel you could do at most 1 more rep.')
+    expect(rirSentence([0, 0])).toBe('End the set when you feel you could not do another rep.')
+  })
+  it('how to choose the first weight', () => {
+    expect(firstLoadRule(rx())).toBe('Choose a weight you can lift for 12 reps with 1-2 left in reserve.')
+    expect(firstLoadRule(rx(), { unilateral: true })).toBe('Choose a weight you can lift for 12 reps each side with 1-2 left in reserve.')
+    expect(firstLoadRule(rx({ reps: [1, 1], rir: [0, 2] }))).toBe('Choose a weight you can lift for 1 rep with at most 2 left in reserve.')
+    expect(firstLoadRule(rx({ rir: [0, 0] }))).toBe('Choose a weight you can lift for 12 reps, but not one more.')
+    expect(firstLoadRule(rx({ rir: null }))).toBe('Choose a weight you can lift for 12 reps.')
+    expect(firstLoadRule(rx({ reps: undefined, rir: null }))).toBe('Choose a weight to start with.')
+  })
+  it('the prescription as labelled values', () => {
+    const facts = (...a: Parameters<typeof rxFacts>) => rxFacts(...a).map((f) => `${f.label}: ${f.value}`)
+    expect(facts(rx({ loadKg: 8, implementsCount: 2 }), { rest: { sec: 90 } })).toEqual(['Sets: 3', 'Reps: 8-12', 'Weight: 8 kg per dumbbell', 'Reserve: 1-2', 'Rest: 90 s'])
+    expect(facts(rx({ rir: null }), { unilateral: true, rest: { sec: 60, round: true } })).toEqual(['Sets: 3', 'Reps each side: 8-12', 'Rest after a round: 60 s'])
+    expect(facts(rx({ sets: 1, reps: [10, 10], hold: [6, 6], rir: null }))).toEqual(['Set: 1', 'Reps: 10', 'Each held for: 6 s'])
+    expect(facts(rx({ reps: undefined, hold: [20, 40], rir: null }), { unilateral: true })).toEqual(['Sets: 3', 'Hold each side: 20-40 s'])
+  })
+  it('weights: bodyweight, per dumbbell, no load', () => {
+    expect(fmtKg(null)).toBe('bodyweight')
+    expect(fmtLoad(null, 2)).toBe('bodyweight')
+    expect(fmtLoad(10.5, 2)).toBe('10.5 kg per dumbbell')
+    expect(noLoadText()).toBe('No load')
+    expect(noLoadText(true)).toBe('No backpack')
+  })
+  it('how to load a weight', () => {
+    expect(loadingText({ kind: 'dumbbell', perSide: [2.5, 1.25], pair: false })).toBe('Plates on each side: 2.5 + 1.25 kg')
+    expect(loadingParts({ kind: 'dumbbell', perSide: [2.5], pair: true })).toEqual({ words: 'On each side of each dumbbell', value: '2.5 kg' })
+    expect(loadingText({ kind: 'dumbbell', perSide: [], pair: true })).toBe('Handles only, no plates')
+    expect(loadingText({ kind: 'dumbbell', perSide: [], pair: false })).toBe('Handle only, no plates')
+    expect(loadingText({ kind: 'barbell', perSideKg: 21.25 })).toBe('On each side of the bar: 21.25 kg')
+    expect(loadingText({ kind: 'barbell', perSideKg: 0 })).toBe('Bar only, no plates')
+    expect(loadingShort({ kind: 'barbell', perSideKg: 20 })).toBe('20 each side')
+    expect(loadingShort({ kind: 'barbell', perSideKg: 0 })).toBe('bar only')
+    expect(loadingShort({ kind: 'dumbbell', perSide: [], pair: true })).toBe('no plates')
+    expect(warmupText([{ loadKg: 27.5, reps: 6 }, { loadKg: 47.5, reps: [3, 6] }])).toBe('27.5 kg × 6, then 47.5 kg × 3-6')
+    expect(warmupCells([{ loadKg: 27.5, reps: 6 }])).toEqual([['27.5 kg', '6']])
+  })
+  it('what was done: the previous time, the best set, a logged set', () => {
+    expect(lastTimeText({ loadKg: 10.5, values: [10, 9], implementsCount: 2 })).toBe('10.5 kg per dumbbell × 10, 9 reps')
+    expect(lastTimeText({ loadKg: null, values: [6], noLoad: noLoadText() })).toBe('no load × 6 reps')
+    expect(lastTimeText({ loadKg: 60, values: [1] })).toBe('60 kg × 1 rep')
+    expect(lastTimeText({ loadKg: null, values: [30, 25], unit: 'hold' })).toBe('30, 25 s')
+    expect(bestSetText({ loadKg: 8, reps: 10, holdSec: null }, 2)).toBe('8 kg per dumbbell × 10')
+    expect(bestSetText({ loadKg: null, reps: 1, holdSec: null })).toBe('1 rep')
+    expect(bestSetText({ loadKg: null, reps: null, holdSec: 40 })).toBe('40 s hold')
+    expect(setSummary({ loadKg: 102.5, reps: 6, holdSec: null, rir: 4 })).toBe('102.5 kg × 6 · reserve 4+')
+    expect(setSummary({ loadKg: null, reps: 12, holdSec: null })).toBe('12 reps')
+    expect(setSummary({ loadKg: null, reps: 1, holdSec: null })).toBe('1 rep')
+  })
+  it('logged sets and what comes next', () => {
+    expect(setsOfText(2, 3)).toBe('2 of 3 sets')
+    expect(setsOfText(0, 1)).toBe('0 of 1 set')
+    expect(setsDoneText(3, 3)).toBe('3 of 3 sets done')
+    expect(setsDoneText(4, 3)).toBe('4 sets done, 3 planned')
+    expect(setsLeftText(1)).toBe('1 set left.')
+    expect(setsLeftText(3)).toBe('3 sets left.')
+    expect(setLoggedText({ setIndex: 2 })).toBe('Set 2 logged')
+    expect(setLoggedText({ setIndex: 1, corrective: true, nextName: 'Cat Stretch' })).toBe('Logged · next Cat Stretch')
+    expect(swapHint({ easier: 'a', harder: 'b' })).toBe('An easier or a harder variant, or another exercise')
+    expect(swapHint({ easier: 'a', harder: null })).toBe('An easier variant or another exercise')
+    expect(swapHint({ easier: null, harder: 'b' })).toBe('A harder variant or another exercise')
+  })
+  it('the weight that went up', () => {
+    const up = (name: string) => ({ name, entry: { trend: 'up' as const, best: { loadKg: 62.5 }, prev: { loadKg: 60 } } })
+    expect(loadGainText([up('Squat')])).toBe('The weight went up since last time on Squat.')
+    expect(loadGainText([up('Squat'), up('Press')])).toBe('The weight went up since last time on 2 exercises.')
+  })
+  it('dates name the weekday and the month, the clock has 24 hours', () => {
+    expect(fmtDate(new Date(2026, 11, 23, 18, 42).toISOString())).toBe('Wed 23 Dec')
+    expect(fmtDate(new Date(2026, 8, 6).toISOString())).toBe('Sun 6 Sep')
+    expect(fmtDateTime(new Date(2026, 11, 23, 18, 42).toISOString())).toBe('Wed 23 Dec 2026, 18:42')
+    expect(fmtDateTime(new Date(2026, 11, 13, 7, 5).toISOString())).toBe('Sun 13 Dec 2026, 07:05')
+  })
+  it('the label maps have the same keys as in Slovak', async () => {
+    const sk = await import('./text')
+    const en = await inEnglish(() => import('./text'))
+    expect(en.MUSCLE_SK.quadriceps).toBe('quads')
+    expect(en.PATTERN_SK.vertical_pull).toBe('vertical pull')
+    expect(en.TIER_SK).toEqual({ home: 'home', future: 'after buying equipment', gym: 'gym' })
+    for (const map of ['MUSCLE_SK', 'PATTERN_SK', 'TIER_SK'] as const) {
+      expect(Object.keys(en[map])).toEqual(Object.keys(sk[map]))
+      for (const label of Object.values(en[map])) expect(label).toMatch(/^[a-z][a-z :/()-]*$/)
+    }
   })
 })

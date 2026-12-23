@@ -1,5 +1,6 @@
 // Suggested items for the add sheet: my meals, foods and named quick estimates, ordered by how often, when and how recently they were used;
 // and what of them still fits the rest of the day (R07).
+import { locale } from '../i18n'
 import { daysBetween, norm, todayStr } from '../text'
 import { refKey } from './foods'
 import type { Remaining } from './intake'
@@ -59,7 +60,7 @@ export function suggestForNow(i: { savedMeals: SavedMeal[]; entries: FoodEntry[]
   }
 
   const name = (s: Suggestion): string => (s.kind === 'saved' ? s.meal.name : s.snapshot.name)
-  out.sort((a, b) => b.score - a.score || Number(b.kind === 'saved') - Number(a.kind === 'saved') || name(a).localeCompare(name(b), 'sk'))
+  out.sort((a, b) => b.score - a.score || Number(b.kind === 'saved') - Number(a.kind === 'saved') || name(a).localeCompare(name(b), locale()))
   return out.slice(0, i.rules.limit)
 }
 

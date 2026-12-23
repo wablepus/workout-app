@@ -1,6 +1,7 @@
 // The seven cells of the shared week strip (ui/WeekStrip.tsx). One grammar on every screen: a day is done, still open or in the
 // future, and may carry a mark for a second fact. The screen supplies the facts and their words. Pure and tested.
-import { addDays, parseDay } from './text'
+import { tr } from './i18n'
+import { addDays, dayMonthEn, parseDay } from './text'
 import { WEEKDAY_NAME, WEEKDAY_SHORT } from './week'
 
 /** `done`: the fact of the strip (filled), `open`: the day without it, `mark`: the second fact (the dot under the day). */
@@ -18,10 +19,10 @@ export function weekCells(i: { monday: string; today: string; done: ReadonlySet<
     const today = date === i.today
     const marked = markedDays.has(date)
     const state = i.done.has(date) ? 'done' : date > i.today ? 'future' : 'open'
-    const said = state === 'done' ? i.words.done : state === 'future' ? 'budúci deň' : i.words.open
+    const said = state === 'done' ? i.words.done : state === 'future' ? tr('budúci deň', 'future day') : i.words.open
     return {
       date, day: d.getDate(), weekday, state, marked, today,
-      label: `${WEEKDAY_NAME[n]} ${d.getDate()}. ${d.getMonth() + 1}.${today ? ' (dnes)' : ''}: ${said}${marked ? `, ${i.words.mark}` : ''}`,
+      label: `${WEEKDAY_NAME[n]} ${tr(`${d.getDate()}. ${d.getMonth() + 1}.`, dayMonthEn(d))}${today ? tr(' (dnes)', ' (today)') : ''}: ${said}${marked ? `, ${i.words.mark}` : ''}`,
     }
   })
 }

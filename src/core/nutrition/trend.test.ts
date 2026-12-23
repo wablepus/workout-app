@@ -1,9 +1,10 @@
 // Weight trend: 7-day average, trend line, weekly rate against the goal's band (design doc 13, section 6.4).
-import { describe, expect, it } from 'vitest'
+import { afterEach, beforeEach, describe, expect, it } from 'vitest'
 import rulesJson from '../../../data/rules.json'
+import { setLang } from '../i18n'
 import { addDays } from '../text'
 import type { Rules } from '../types'
-import { avg7, currentWeight, rateSentence, rateStatus, trendLine, weeklyRate, type WeighIn } from './trend'
+import { avg7, currentWeight, rateSentence, rateStatus, trendLine, weeklyRate, type WeighIn, weightJump } from './trend'
 
 const t = (rulesJson as unknown as Rules).nutrition.trend
 
@@ -132,5 +133,44 @@ describe('rate sentence for every goal and sign', () => {
     expect(rateSentence('lose', 'above', -0.1)).toBe('Chudneš pomalšie, než je cieľ.')
     expect(rateSentence('lose', 'above', 0)).toBe('Chudneš pomalšie, než je cieľ.')
     expect(rateSentence('lose', 'above', 0.2)).toBe('Hmotnosť rastie, hoci cieľ je chudnutie.')
+  })
+})
+
+describe('a new weigh-in far from the last one (a typo guard)', () => {
+  it('asks about a value with swapped or missing digits', () => {
+    expect(weightJump(28.5, 82.5)).toBe(true)
+    expect(weightJump(8.2, 82)).toBe(true)
+    expect(weightJump(820, 82)).toBe(true)
+  })
+  it('lets an ordinary change through, lighter or heavier', () => {
+    expect(weightJump(82.6, 82)).toBe(false)
+    expect(weightJump(80.9, 82)).toBe(false)
+    expect(weightJump(86, 82)).toBe(false)
+  })
+  it('asks in both directions once the change is large', () => {
+    expect(weightJump(92, 82)).toBe(true)
+    expect(weightJump(72, 82)).toBe(true)
+  })
+  it('never asks about the first weigh-in', () => {
+    expect(weightJump(82, null)).toBe(false)
+    expect(weightJump(82, undefined)).toBe(false)
+  })
+})
+
+describe('rate sentence in English', () => {
+  beforeEach(() => setLang('en'))
+  afterEach(() => setLang('sk'))
+  it('says how the rate compares to the target, and a weight that moves against the goal as it is', () => {
+    expect(rateSentence('gain', 'below', 0.1)).toBe('You are gaining more slowly than the target.')
+    expect(rateSentence('gain', 'in', 0.3)).toBe('The pace matches the target.')
+    expect(rateSentence('gain', 'above', 0.8)).toBe('You are gaining faster than the target.')
+    expect(rateSentence('gain', 'below', -0.3)).toBe('Your weight is falling although the goal is muscle gain.')
+    expect(rateSentence('maintain', 'below', -0.5)).toBe('Your weight is falling.')
+    expect(rateSentence('maintain', 'in', 0.1)).toBe('Your weight is holding steady.')
+    expect(rateSentence('maintain', 'above', 0.5)).toBe('Your weight is rising.')
+    expect(rateSentence('lose', 'below', -1)).toBe('You are losing faster than the target.')
+    expect(rateSentence('lose', 'in', -0.5)).toBe('The pace matches the target.')
+    expect(rateSentence('lose', 'above', -0.1)).toBe('You are losing more slowly than the target.')
+    expect(rateSentence('lose', 'above', 0.2)).toBe('Your weight is rising although the goal is fat loss.')
   })
 })

@@ -1,11 +1,12 @@
 // Daily targets (the target valid on a day) and the settings the screens write as actions (safety answers, seen intro cards and hints).
 import 'fake-indexeddb/auto'
-import { beforeEach, describe, expect, it } from 'vitest'
+import { afterEach, beforeEach, describe, expect, it } from 'vitest'
+import { setLang } from '../core/i18n'
 import { latestTarget } from '../core/nutrition/targets'
 import type { NutritionTarget } from '../core/nutrition/types'
 import { todayStr } from '../core/text'
 import { db, getSetting, setSetting } from './db'
-import { listTargets, markHintSeen, markIntroSeen, saveSafetyAnswers, saveTarget } from './targetRepo'
+import { listTargets, markHintSeen, markIntroSeen, saveSafetyAnswers, saveTarget, undoTarget } from './targetRepo'
 
 type TargetInput = Parameters<typeof saveTarget>[0]
 const input = (kcal: number, over: Partial<TargetInput> = {}): TargetInput => ({
@@ -118,5 +119,14 @@ describe('settings added in N2', () => {
     await markHintSeen('amount')
     await markHintSeen('quick')
     expect(await getSetting('nutritionHintsSeen')).toEqual(['amount', 'quick'])
+  })
+})
+
+describe('messages in English', () => {
+  beforeEach(() => setLang('en'))
+  afterEach(() => setLang('sk'))
+  it('an undo of a target that changed meanwhile', async () => {
+    const written = await saveTarget(input(3500), '2026-12-20')
+    await expect(undoTarget({ written: { ...written, updatedAt: 'earlier' }, previous: null })).rejects.toThrow('The target has changed again in the meantime, so it stays.')
   })
 })

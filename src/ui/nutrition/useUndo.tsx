@@ -4,12 +4,13 @@
 // (DESIGN.md, Snackbar). In a dock the notice takes the place of the bar; a screen whose bar floats over the page shows it in the
 // page instead, above its list (`error` of the hook with `ErrorNotice`, and `errorInPage` on the bar).
 import { useCallback, useEffect, useRef, useState } from 'react'
+import { tr } from '../../core/i18n'
 import { Snackbar } from '../kit'
 import { Icon } from '../icons'
 import { errorText, UNDONE } from './texts'
 
 /** The label of every undo: "Späť" is kept for a step back in navigation. */
-const UNDO_LABEL = 'Vrátiť'
+const UNDO_LABEL = tr('Vrátiť', 'Undo')
 /** How long the status after an undo stays (as the short messages of a workout). */
 const STATUS_MS = 5000
 
@@ -62,7 +63,7 @@ export function ErrorNotice({ text, onClose }: { text: string; onClose: () => vo
   return (
     <div ref={ref} role="alert" className="flex scroll-mb-36 scroll-mt-3 items-center gap-1 rounded-xl bg-danger-soft py-1 pl-3 pr-1 text-sm text-danger-ink ring-1 ring-danger-line">
       <span className="min-w-0 flex-1 break-words py-2">{text}</span>
-      <button type="button" aria-label="Zavrieť hlásenie" onClick={onClose} className="grid h-12 w-12 shrink-0 place-items-center rounded-xl active:bg-danger-line">
+      <button type="button" aria-label={tr('Zavrieť hlásenie', 'Close message')} onClick={onClose} className="grid h-12 w-12 shrink-0 place-items-center rounded-xl active:bg-danger-line">
         <Icon name="close" className="h-5 w-5" />
       </button>
     </div>

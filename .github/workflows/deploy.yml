@@ -25,6 +25,20 @@ jobs:
       - run: npm run lint
       - run: npm test
       - run: npm run build
+      # Browser smoke suite (e2e/) on the production build, in Playwright's own Chromium. A failure stops the job here,
+      # so nothing is uploaded and the deploy job does not run. The suite builds again itself (npm run test:e2e).
+      - run: npx playwright install --with-deps --only-shell chromium
+      - run: npm run test:e2e
+      # what the failed run saw: the HTML report with the trace and a screenshot of each failed test
+      - uses: actions/upload-artifact@v7
+        if: failure()
+        with:
+          name: playwright-report
+          path: |
+            playwright-report/
+            test-results/
+          if-no-files-found: ignore
+          retention-days: 7
       - uses: actions/configure-pages@v6
       - uses: actions/upload-pages-artifact@v5
         with:

@@ -1,8 +1,9 @@
 // Phase B2: progress per exercise ("Moje tréningy"), changes against the previous time in the summary, the week strip and
 // streak, word search, the full date in titles and "Zopakovať tréning".
-import { describe, expect, it } from 'vitest'
+import { afterEach, beforeEach, describe, expect, it } from 'vitest'
 import exercisesJson from '../../data/exercises.json'
 import rulesJson from '../../data/rules.json'
+import { setLang } from './i18n'
 import type { Exercise, ExercisePref, Limitation, Rules, Rx, SessionExercise, SetLog, WorkoutSession } from './types'
 import { defaultGym, defaultHome, defaultLimitations } from '../db/defaults'
 import { CORRECTIVE_FOCUS, CORRECTIVE_TEMPLATE, buildCorrective, prescribe } from './generator'
@@ -167,5 +168,22 @@ describe('"Zopakovať tréning" (F-2)', () => {
     const w = repeatPlan(input({ prefs: { plank: { exerciseId: 'plank', favorite: false, banned: true, updatedAt: '' }, 'hammer-curls': { exerciseId: 'hammer-curls', favorite: false, banned: true, updatedAt: '' } } }))
     for (const t of [w.reason ?? '', ...w.moved]) expect(t).not.toMatch(/[\u2013\u2014]/)
     void defaultGym
+  })
+})
+
+describe('"Zopakovať tréning" in English', () => {
+  beforeEach(() => setLang('en'))
+  afterEach(() => setLang('sk'))
+  it('the reason names the day, and a missing exercise has its English name', () => {
+    const exercises = (exercisesJson as unknown as { exercises: Exercise[] }).exercises
+    const rules = rulesJson as unknown as Rules
+    const curl = exercises.find((e) => e.id === 'hammer-curls')!
+    const startedAt = new Date(2026, 11, 5, 10, 0).toISOString()
+    const w = repeatPlan({
+      session: session('p', startedAt), items: [row('a', 'p', curl.id)], sets: [], exercises, rules, location: defaultHome(rules), limitations: [], states: {}, history: [], now: new Date(2026, 11, 10, 12, 0),
+      prefs: { [curl.id]: { exerciseId: curl.id, favorite: false, banned: true, updatedAt: '' } },
+    })
+    expect(w.reason).toBe('The same workout as Sat 5 Dec. Weights and reps follow the suggestion for next time.')
+    expect(w.moved).toEqual([`${curl.nameEn} is not available now (equipment, limitation or hidden exercise), so it is missing from the workout.`])
   })
 })
